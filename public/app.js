@@ -1531,13 +1531,24 @@
                   : "教室のWi-Fiにつながっているか確かめよう。") +
         "<span class=\"guide-small\">ほかのWi-Fiやモバイル通信では、教室のプリンターは出てきません。</span></div>" +
         (cfg.note ? '<p class="guide-note">' + esc(cfg.note) + "</p>" : "") +
-        (cfg.nup === 2 ? '<p class="guide-nup"><span class="nup-mark" aria-hidden="true"><i></i><i></i></span>' +
-          "<span><b>2in1</b>（1枚の紙に2ページ）で印刷されます。<span class=\"guide-small\">印刷画面で何も変えなくてOK。</span></span></p>" : "") +
-        (cfg.mono || cfg.draft ? '<p class="guide-small">' + (cfg.mono ? "<b>白黒</b>" : "") + (cfg.mono && cfg.draft ? "・" : "") +
-          (cfg.draft ? "<b>はやく出る設定（下書き）</b>" : "") + "で印刷されます。" +
-          (cfg.mono ? "印刷画面に「白黒」「モノクロ」があればオンにすると、さらに速くなります。" : "") + "</p>" : "") +
+        '<div class="pset"><b class="pset-title">印刷の設定</b>' +
+        '<div class="pset-row"><span class="pset-label">色</span><div class="pset-seg" data-key="color">' +
+          '<button type="button" data-v="color">カラー</button>' +
+          '<button type="button" data-v="mono">白黒</button>' +
+          '</div></div>' +
+        '<div class="pset-row"><span class="pset-label">割り付け</span><div class="pset-seg" data-key="nup">' +
+          '<button type="button" data-v="1">1枚に1ページ</button>' +
+          '<button type="button" data-v="2">2in1</button>' +
+          '</div></div>' +
+        '<div class="pset-row"><span class="pset-label">品質</span><div class="pset-seg" data-key="quality">' +
+          '<button type="button" data-v="draft">はやい</button>' +
+          '<button type="button" data-v="fine">きれい</button>' +
+          '</div></div>' +
+        '<p class="guide-small" id="psetHint"></p></div>' +
         '<div class="pg-pick"><div class="pg-pick-head"><b>印刷するページ</b>' +
         '<button type="button" class="pg-all" id="pgAll">すべて外す</button></div>' +
+        '<div class="pg-range"><input type="text" id="pgRange" inputmode="numeric" autocomplete="off" placeholder="例：1-3,5">' +
+        '<button type="button" class="pg-range-go" id="pgRangeGo">この範囲にする</button></div>' +
         '<div class="pg-chips" id="pgChips">' + chips + "</div>" +
         '<p class="guide-small" id="pgCount"></p></div>' +
         '<button type="button" class="qr-copy big" id="printGo">印刷する</button>' +
@@ -1556,6 +1567,53 @@
       var allBtn = document.getElementById("pgAll");
       var count = document.getElementById("pgCount");
       var go = document.getElementById("printGo");
+      // 生徒がえらぶ設定（はじめは print.json の設定）
+      var opt = { nup: cfg.nup, mono: cfg.mono, draft: cfg.draft };
+      var hint = document.getElementById("psetHint");
+      function paintSeg() {
+        var cur = { color: opt.mono ? "mono" : "color", nup: String(opt.nup), quality: opt.draft ? "draft" : "fine" };
+        s.el.querySelectorAll(".pset-seg").forEach(function (g) {
+          g.querySelectorAll("button").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === cur[g.getAttribute("data-key")]));
+          });
+        });
+        hint.innerHTML = (opt.nup === 2 ? "<b>2in1</b>：1枚の紙に2ページ（上下にならびます）。" : "") +
+          "印刷画面の「カラー／白黒」「割り付け」は変えなくてOK。" +
+          (opt.mono ? "<br>印刷画面に「白黒」「モノクロ」があればオンにすると、さらに速くなります。" : "");
+      }
+      s.el.querySelectorAll(".pset-seg").forEach(function (g) {
+        g.addEventListener("click", function (e) {
+          var b = e.target.closest("button");
+          if (!b) return;
+          var key = g.getAttribute("data-key"), v = b.getAttribute("data-v");
+          if (key === "color") opt.mono = v === "mono";
+          if (key === "nup") opt.nup = Number(v);
+          if (key === "quality") opt.draft = v === "draft";
+          paintSeg(); refresh();
+        });
+      });
+      // 「1-3,5」のような範囲でページをえらぶ
+      var rangeIn = document.getElementById("pgRange");
+      function applyRange() {
+        var txt = rangeIn.value.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+          .replace(/[ー－〜～~]/g, "-").replace(/[、，,\s]+/g, ",");
+        var set = {}, ok = false;
+        txt.split(",").forEach(function (part) {
+          var m = part.match(/^(\d+)(?:-(\d+))?$/);
+          if (!m) return;
+          var a = Number(m[1]), b = m[2] ? Number(m[2]) : a;
+          if (a > b) { var t = a; a = b; b = t; }
+          for (var i = Math.max(1, a); i <= Math.min(n, b); i++) { set[i] = true; ok = true; }
+        });
+        if (!ok) { rangeIn.focus(); rangeIn.select(); return; }
+        chipBox.querySelectorAll(".pg-chip").forEach(function (c) {
+          c.setAttribute("aria-pressed", String(!!set[c.getAttribute("data-pg")]));
+        });
+        refresh();
+      }
+      document.getElementById("pgRangeGo").addEventListener("click", applyRange);
+      rangeIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); applyRange(); } });
+      paintSeg();
       function picked() {
         return Array.from(chipBox.querySelectorAll(".pg-chip")).filter(function (b) {
           return b.getAttribute("aria-pressed") === "true";
@@ -1563,9 +1621,9 @@
       }
       function refresh() {
         var p = picked();
-        var paper = Math.ceil(p.length / cfg.nup);
+        var paper = Math.ceil(p.length / opt.nup);
         count.textContent = (p.length === n ? "全部で " + n + " ページ" : p.length + " ページえらんでいます（全部で " + n + " ページ）") +
-          " → " + (cfg.nup === 2 ? "2in1で " : "") + "A4用紙 " + paper + " 枚";
+          " → " + (opt.mono ? "白黒" : "カラー") + "・" + (opt.nup === 2 ? "2in1で " : "") + "A4用紙 " + paper + " 枚";
         allBtn.textContent = p.length === n ? "すべて外す" : "すべてえらぶ";
         go.disabled = p.length === 0;
       }
@@ -1586,7 +1644,7 @@
         var nums = picked();
         if (!nums.length) return;
         go.disabled = true;
-        buildPrintPages(doc, nums, cfg, function (i, total) {
+        buildPrintPages(doc, nums, opt, function (i, total) {
           go.textContent = "じゅんび中… " + i + " / " + total;
         }).then(function () {
           s.close();
