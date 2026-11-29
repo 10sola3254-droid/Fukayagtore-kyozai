@@ -13,7 +13,8 @@
     { name: "国語", icon: "国" },
     { name: "理科", icon: "理" },
     { name: "社会", icon: "社" },
-    { name: "北辰対策", icon: "北" }
+    { name: "北辰対策", icon: "北" },
+    { name: "公立入試対策", icon: "入" }
   ];
 
   var view = document.getElementById("view");
@@ -116,17 +117,27 @@
       var folderName = String(pick(row, ["フォルダ", "folder"])).trim();
       if (!subject) return;
       if (!bySubject[subject]) {
-        console.warn("materials.json: 知らない教科名です →", subject, "（数学・英語・国語・理科・社会・北辰対策のどれかにしてください）");
+        console.warn("materials.json: 知らない教科名です →", subject, "（数学・英語・国語・理科・社会・北辰対策・公立入試対策のどれかにしてください）");
         return;
       }
       // フォルダ（例：北辰対策の「11月」「12月」）。単元なしで書くと空のフォルダだけ作れる
+      // 「2026入試/過去問/英語」のように / で区切ると、フォルダの中にフォルダを作れる
       var folder = null;
       if (folderName) {
+        var parts = folderName.split(/[\/／]/).map(function (x) { return x.trim(); }).filter(Boolean);
         var fl = FOLDERS[subject];
-        for (var k = 0; k < fl.length; k++) {
-          if (norm(fl[k].name) === norm(folderName)) { folder = fl[k]; break; }
-        }
-        if (!folder) { folder = { name: folderName, units: [], order: i }; fl.push(folder); }
+        parts.forEach(function (part) {
+          var found = null;
+          for (var k = 0; k < fl.length; k++) {
+            if (norm(fl[k].name) === norm(part)) { found = fl[k]; break; }
+          }
+          if (!found) {
+            found = { name: part, path: (folder ? folder.path + "/" : "") + part, parent: folder, folders: [], units: [], order: i };
+            fl.push(found);
+          }
+          folder = found;
+          fl = found.folders;
+        });
       }
       if (!unitName || !title) return;
       var units = folder ? folder.units : bySubject[subject];
@@ -141,10 +152,13 @@
     Object.keys(bySubject).forEach(function (s) {
       bySubject[s].forEach(function (u) { u.topics.sort(compareTopics); });
       bySubject[s].sort(compareUnits);
-      FOLDERS[s].forEach(function (f) {
-        f.units.forEach(function (u) { u.topics.sort(compareTopics); });
-        f.units.sort(compareUnits);
-      });
+      (function sortFolders(list) {
+        list.forEach(function (f) {
+          f.units.forEach(function (u) { u.topics.sort(compareTopics); });
+          f.units.sort(compareUnits);
+          sortFolders(f.folders);
+        });
+      })(FOLDERS[s]);
     });
     return bySubject;
   }
@@ -219,6 +233,21 @@
     return part.length === 1 ? part[0] : null;
   }
 
+  // フォルダの中（下のフォルダもふくめて）の単元すべて
+  function allUnitsIn(list) {
+    var all = [];
+    list.forEach(function (x) { all = all.concat(x.units, allUnitsIn(x.folders)); });
+    return all;
+  }
+  function folderChain(f) {
+    var c = [];
+    for (; f; f = f.parent) c.unshift(f);
+    return c;
+  }
+  function folderLabel(f) {
+    return folderChain(f).map(function (x) { return x.name; }).join("　");
+  }
+
   function routeFromURL() {
     var q = new URLSearchParams(location.search);
     var r = { subject: null, folder: null, unit: null, topic: null, missing: "" };
@@ -228,8 +257,15 @@
     if (!r.subject) { r.missing = "教科「" + s + "」"; return r; }
     var f = q.get("folder");
     if (f) {
-      r.folder = findByName(FOLDERS[r.subject], f, function (x) { return x.name; });
-      if (!r.folder) { r.missing = "フォルダ「" + f + "」"; return r; }
+      var fl = FOLDERS[r.subject], cur = null;
+      var fparts = f.split(/[\/／]/).filter(Boolean);
+      for (var fi = 0; fi < fparts.length; fi++) {
+        cur = findByName(fl, fparts[fi], function (x) { return x.name; });
+        if (!cur) break;
+        fl = cur.folders;
+      }
+      if (!cur) { r.missing = "フォルダ「" + f + "」"; return r; }
+      r.folder = cur;
     }
     var u = q.get("unit");
     if (!u) return r;
@@ -237,9 +273,7 @@
     var unit = findByName(r.folder ? r.folder.units : DATA[r.subject], u, getName);
     if (!unit && !r.folder) {
       // フォルダ名なしの古いURL・QRコードでも開けるように、フォルダの中も探す
-      var all = [];
-      FOLDERS[r.subject].forEach(function (x) { all = all.concat(x.units); });
-      unit = findByName(all, u, getName);
+      unit = findByName(allUnitsIn(FOLDERS[r.subject]), u, getName);
     }
     if (!unit) { r.missing = "単元「" + u + "」"; return r; }
     r.unit = unit;
@@ -257,7 +291,7 @@
     folder = folder || (unit && unit.folder) || null;
     var q = new URLSearchParams();
     if (subject) q.set("subject", subject);
-    if (folder) q.set("folder", folder.name);
+    if (folder) q.set("folder", folder.path);
     if (unit) q.set("unit", unit.name);
     if (topic) q.set("topic", topic.title);
     var s = q.toString();
@@ -274,7 +308,7 @@
   }
   function depthOf(s, u, t, f) {
     f = f || (u && u.folder);
-    return (s ? 1 : 0) + (f ? 1 : 0) + (u ? 1 : 0) + (t ? 1 : 0);
+    return (s ? 1 : 0) + folderChain(f).length + (u ? 1 : 0) + (t ? 1 : 0);
   }
 
   // 「もどる」ボタン：1つ上の画面へ
@@ -283,7 +317,7 @@
     var parent;
     if (r.topic) parent = [r.subject, r.unit, null, null];
     else if (r.unit) parent = [r.subject, null, null, r.folder];
-    else if (r.folder) parent = [r.subject, null, null, null];
+    else if (r.folder) parent = [r.subject, null, null, r.folder.parent || null];
     else parent = [null, null, null, null];
     var st = history.state;
     if (st && st.app && st.depth === depthOf(r.subject, r.unit, r.topic, r.folder) && st.depth > 0 && st.fromParent) {
@@ -304,11 +338,12 @@
         ? '<li><a href="' + esc(urlFor(r.subject)) + '" data-go="subject">' + esc(r.subject) + "</a></li>"
         : '<li aria-current="page">' + esc(r.subject) + "</li>");
     }
-    if (r.folder) {
-      items.push(r.unit
-        ? '<li><a href="' + esc(urlFor(r.subject, null, null, r.folder)) + '" data-go="folder">' + esc(r.folder.name) + "</a></li>"
-        : '<li aria-current="page">' + esc(r.folder.name) + "</li>");
-    }
+    var chain = folderChain(r.folder);
+    chain.forEach(function (f, ci) {
+      items.push(r.unit || ci < chain.length - 1
+        ? '<li><a href="' + esc(urlFor(r.subject, null, null, f)) + '" data-go="folder" data-fi="' + ci + '">' + esc(f.name) + "</a></li>"
+        : '<li aria-current="page">' + esc(f.name) + "</li>");
+    });
     if (r.unit) {
       items.push(r.topic
         ? '<li><a href="' + esc(urlFor(r.subject, r.unit)) + '" data-go="unit">' + esc(r.unit.name) + "</a></li>"
@@ -325,7 +360,7 @@
         var g = a.getAttribute("data-go");
         if (g === "home") go(null);
         else if (g === "subject") go(r.subject);
-        else if (g === "folder") go(r.subject, null, null, r.folder);
+        else if (g === "folder") go(r.subject, null, null, chain[Number(a.getAttribute("data-fi"))]);
         else go(r.subject, r.unit);
       });
     });
@@ -348,7 +383,7 @@
     else if (screen === "topics") renderTopics(r, notice);
     else renderViewer(r);
 
-    var titles = { home: "", units: r.folder ? r.subject + " " + r.folder.name : r.subject, topics: r.unit && r.unit.name, viewer: r.topic && r.topic.title };
+    var titles = { home: "", units: r.folder ? r.subject + " " + folderLabel(r.folder) : r.subject, topics: r.unit && r.unit.name, viewer: r.topic && r.topic.title };
     document.title = (titles[screen] ? titles[screen] + "｜" : "") + "学習空間 深谷上柴教室　Gトレ教材";
     if (fromNav) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
     updateBarHeight();
@@ -460,17 +495,18 @@
 
   function renderUnits(r, notice) {
     var units = r.folder ? r.folder.units : DATA[r.subject];
-    var folders = r.folder ? [] : (FOLDERS[r.subject] || []);
-    var html = notice + '<h1 class="screen-title">' + esc(r.folder ? r.subject + "　" + r.folder.name : r.subject) +
+    var folders = r.folder ? r.folder.folders : (FOLDERS[r.subject] || []);
+    var html = notice + '<h1 class="screen-title">' + esc(r.folder ? (r.folder.parent ? folderLabel(r.folder) : r.subject + "　" + r.folder.name) : r.subject) +
       (folders.length && !units.length ? "：フォルダをえらぼう" : "：単元をえらぼう") + "</h1>";
     if (folders.length) {
       html += '<ul class="list folder-list">';
       folders.forEach(function (f, fi) {
-        var n = f.units.length;
-        html += '<li><button type="button" class="item-btn folder-btn' + (n ? "" : " is-soon") + '" data-f="' + fi + '">' +
+        var n = f.units.length, sub = f.folders.length;
+        var note = sub ? sub + "フォルダ" + (n ? "・教材 " + n + "セット" : "") : (n ? "教材 " + n + "セット" : "これから入ります");
+        html += '<li><button type="button" class="item-btn folder-btn' + (n || sub ? "" : " is-soon") + '" data-f="' + fi + '">' +
           '<span class="item-main"><span class="item-title"><span class="folder-icon" aria-hidden="true">📁</span>' + esc(f.name) + "</span>" +
-          '<span class="item-note">' + (n ? "教材 " + n + "セット" : "これから入ります") + "</span></span>" +
-          '<span class="item-right">' + (n ? '<span class="chev" aria-hidden="true">›</span>' : '<span class="chip">準備中</span>') + "</span>" +
+          '<span class="item-note">' + note + "</span></span>" +
+          '<span class="item-right">' + (n || sub ? '<span class="chev" aria-hidden="true">›</span>' : '<span class="chip">準備中</span>') + "</span>" +
           "</button></li>";
       });
       html += "</ul>";
@@ -513,7 +549,7 @@
       view.querySelectorAll(".folder-btn").forEach(function (b) {
         b.addEventListener("click", function () {
           var f = folders[Number(b.getAttribute("data-f"))];
-          if (!f.units.length) return;
+          if (!f.units.length && !f.folders.length) return;
           go(r.subject, null, null, f);
         });
       });

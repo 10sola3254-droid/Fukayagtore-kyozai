@@ -17,6 +17,7 @@
   --sci: #ea580c;
   --soc: #7c3aed;
   --hok: #0f766e;
+  --nyu: #b45309;
 
   /* 今いる教科の色（JSで切りかえ） */
   --c: var(--navy);
@@ -32,6 +33,7 @@ body[data-subject="国語"] { --c: var(--jpn);  --c-soft: #e5f4ea; }
 body[data-subject="理科"] { --c: var(--sci);  --c-soft: #fdeee3; }
 body[data-subject="社会"] { --c: var(--soc);  --c-soft: #f0eafd; }
 body[data-subject="北辰対策"] { --c: var(--hok);  --c-soft: #e3f4f1; }
+body[data-subject="公立入試対策"] { --c: var(--nyu);  --c-soft: #fdf1e1; }
 
 * { box-sizing: border-box; }
 
@@ -193,6 +195,8 @@ body[data-screen="home"] .back-btn { display: none; }
 .subject-btn[data-s="社会"] { --sc: var(--soc); }
 .subject-btn[data-s="北辰対策"] { --sc: var(--hok); }
 .subject-btn[data-s="北辰対策"] .subject-name { letter-spacing: .02em; }
+.subject-btn[data-s="公立入試対策"] { --sc: var(--nyu); }
+.subject-btn[data-s="公立入試対策"] .subject-name { letter-spacing: 0; font-size: 22px; white-space: nowrap; }
 
 .chip {
   display: inline-block;
