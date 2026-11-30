@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>2025年 公立高校入試（学校選択問題）リスニング 音声つき台本</title>
+<style>
+:root { --blue:#1F4E79; --red:#C00000; --green:#2E7D32; --orange:#C07000; --ink:#1d1d1d; --bg:#fff; --soft:#f3f7fb; --now:#e3effb; --ev:#fff176; --card:#fff; --line:#cfd8e3; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ink:#eee; --bg:#15191e; --soft:#1e2a36; --now:#1f3550; --ev:#8a7a12; --card:#1b2129; --line:#3a4654; --blue:#8fb8e0; --green:#7cc47f; --red:#ff8a80; }
+}
+:root[data-theme="dark"] { --ink:#eee; --bg:#15191e; --soft:#1e2a36; --now:#1f3550; --ev:#8a7a12; --card:#1b2129; --line:#3a4654; --blue:#8fb8e0; --green:#7cc47f; --red:#ff8a80; }
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; }
+body { background:var(--bg); color:var(--ink); font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif; line-height:1.6; -webkit-text-size-adjust:100%; }
+.wrap { max-width:720px; margin:0 auto; padding:12px 16px 48px; }
+h1 { font-size:20px; color:var(--blue); margin:8px 0 2px; }
+.sub { font-size:13px; opacity:.8; margin:0 0 10px; }
+.chip { display:inline-block; font-size:12px; color:#fff; background:#1F4E79; border-radius:4px; padding:1px 8px; margin-right:6px; }
+.howto { background:var(--soft); border-radius:8px; padding:8px 12px; font-size:14px; }
+.howto p { margin:2px 0; }
+.howto b { display:inline-block; width:20px; height:20px; line-height:20px; text-align:center; border-radius:50%; background:#1F4E79; color:#fff; font-size:12px; margin-right:4px; }
+.settings { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--bg); border-bottom:1.5px solid var(--line); padding:8px 0; margin:8px 0 4px; }
+.opt { font-size:14px; display:flex; align-items:center; gap:6px; }
+.opt input { width:20px; height:20px; accent-color:#1F4E79; }
+button { font:inherit; cursor:pointer; color:inherit; }
+.btn { border:1.5px solid var(--blue); background:var(--card); color:var(--blue); border-radius:8px; padding:6px 12px; min-height:44px; min-width:44px; font-weight:700; }
+.btn.main { background:#1F4E79; border-color:#1F4E79; color:#fff; min-width:92px; }
+.btn[aria-pressed="true"] { background:#1F4E79; border-color:#1F4E79; color:#fff; }
+.btn:disabled { opacity:.4; cursor:default; }
+.sec { margin-top:22px; }
+h2 { font-size:17px; color:var(--blue); border-left:5px solid var(--blue); padding-left:8px; margin:0 0 4px; }
+.inst-en { margin:0; font-size:14px; }
+.inst { margin:0; font-size:14px; }
+.prob { border:1.5px solid var(--line); border-radius:12px; padding:10px 12px 12px; margin:14px 0; background:var(--card); }
+h3 { margin:0 0 6px; font-size:18px; color:var(--blue); }
+.player { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.seek { flex:1 1 120px; min-width:100px; accent-color:#1F4E79; }
+.time { font-size:13px; font-variant-numeric:tabular-nums; min-width:80px; text-align:right; }
+.play-now { font-size:12px; color:var(--orange); font-weight:700; }
+
+/* 選択肢 */
+.chs { margin:10px 0 6px; display:grid; gap:8px; }
+.chs.pic { grid-template-columns:repeat(2, 1fr); }
+@media (min-width:600px) { .chs.pic { grid-template-columns:repeat(4, 1fr); } }
+.ch { position:relative; border:2px solid var(--line); border-radius:10px; background:#fff; color:#1d1d1d; padding:22px 6px 6px; text-align:center; min-height:44px; }
+.ch.pic svg { width:100%; max-width:130px; height:auto; display:block; margin:0 auto; }
+.ch .k { position:absolute; left:6px; top:4px; font-weight:800; font-size:15px; border:1.5px solid #333; border-radius:4px; padding:0 6px; line-height:1.3; background:#fff; color:#1d1d1d; }
+.ch .cap { display:block; font-size:13px; line-height:1.3; margin-top:2px; }
+.chs.txt { grid-template-columns:1fr; }
+.ch.txt { text-align:left; padding:10px 10px 10px 44px; font-size:16px; }
+.ch.txt .k { top:50%; transform:translateY(-50%); left:10px; }
+.ch[aria-pressed="true"] { border-color:#1F4E79; box-shadow:0 0 0 3px #9cc3ea; }
+.ch.ok { border-color:#2E7D32; box-shadow:0 0 0 3px #a5d6a7; }
+.ch.ng { border-color:#C00000; box-shadow:0 0 0 3px #f5b5b5; }
+.checkrow { display:flex; align-items:center; gap:10px; margin-top:6px; }
+.result { font-weight:800; font-size:16px; }
+.result.ok { color:var(--green); }
+.result.ng { color:var(--red); }
+
+/* 台本・解説 */
+details.sc { margin-top:10px; border-top:1.5px dashed var(--line); padding-top:6px; }
+details.sc summary { color:var(--green); font-weight:700; cursor:pointer; min-height:40px; line-height:40px; }
+.expl { border:1.5px solid var(--orange); border-radius:8px; padding:6px 10px; margin:6px 0; }
+.expl .h { font-weight:700; color:var(--orange); }
+.expl .h b { color:var(--red); font-size:18px; }
+.expl ul { margin:4px 0; padding-left:20px; font-size:14px; }
+.expl b { color:var(--red); }
+.tip { font-size:14px; margin:4px 0 2px; }
+.chmean { border:1px solid var(--line); border-radius:8px; padding:6px 10px; margin:6px 0; font-size:14px; }
+.chmean .h { font-weight:700; color:var(--blue); }
+.chmean p { margin:4px 0; }
+.note { font-size:13px; color:var(--green); margin:6px 0; }
+.turn { border-left:4px solid transparent; border-radius:8px; padding:6px 8px; margin:4px 0; cursor:pointer; }
+.turn.now { background:var(--now); border-left-color:var(--blue); }
+.who { display:inline-block; font-size:12px; font-weight:700; color:#fff; border-radius:4px; padding:0 7px; background:#1F4E79; }
+.who.f { background:#8a4b9c; }
+.who.c { background:#2E7D32; }
+.who.narr { background:#555; }
+.who.q { background:#C07000; }
+.s { margin:2px 0 6px; }
+.en { font-size:17px; line-height:2.3; overflow-wrap:break-word; }
+.en ruby { ruby-position:over; white-space:nowrap; }
+.en rt { font-size:10px; color:var(--blue); letter-spacing:0; }
+mark.ev { background:var(--ev); color:inherit; border-radius:3px; padding:0 1px; }
+.jp { font-size:14px; line-height:1.5; }
+.voc { font-size:13px; line-height:1.5; color:var(--green); margin-top:2px; }
+.vl { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#2E7D32; border-radius:3px; padding:0 5px; margin-right:6px; }
+.score { text-align:center; margin-top:20px; }
+#score { font-size:17px; font-weight:800; color:var(--blue); }
+
+mark.ev { background:var(--ev); }
+strong.key { color:var(--red); font-weight:800; font-size:1.12em; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+.hint2 { font-size:14px; line-height:1.5; margin:3px 0 2px; padding:3px 8px; border-left:4px solid var(--orange); background:rgba(192,112,0,.08); border-radius:4px; }
+.hint2 .hl { font-weight:800; color:var(--orange); margin-right:4px; }
+.link { font-size:13px; color:var(--blue); margin-top:2px; }
+.vl.lk { background:#1F4E79; }
+.pic-wrap img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.chs.abcd { grid-template-columns:repeat(4, 1fr); }
+.ch.abcd { padding:8px 4px; font-size:18px; font-weight:800; }
+.qq { margin:12px 0 2px; font-size:15px; }
+.qq .qn { display:inline-block; background:#C07000; color:#fff; border-radius:4px; font-size:12px; font-weight:700; padding:0 7px; margin-right:6px; }
+.wq { margin:10px 0; }
+.wq .ans-line { font-size:15px; margin:4px 0; }
+.wq input { font:inherit; font-size:16px; width:100%; max-width:420px; min-height:44px; padding:6px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+.model { display:none; margin-top:4px; color:var(--red); font-weight:700; }
+.model.show { display:block; }
+.exnote { font-size:13px; opacity:.85; margin:4px 0 0; }
+.key { font-size:1.2em; }
+.hint2 { font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="chip">リスニング</span><span class="chip">音声つき</span>
+  <h1>2025年 公立入試〈学校選択〉リスニング</h1>
+  <p class="sub">令和7年度 放送問題 No.1〜No.7（音声は練習用に作った読み上げです）</p>
+  <div class="howto">
+    <p><b>1</b> 「▶ 聞く」で放送を聞き、答えを選ぶ（本番と同じく2回流れます）。</p>
+    <p><b>2</b> 「答え合わせ」を押す。No.7 は答えを書いてから「答えを見る」。</p>
+    <p><b>3</b> 「台本・解説を見る」で、<mark class="ev">黄色の根拠</mark>と💡ヒント、日本語訳を見ながら、もう一度聞く。</p>
+  </div>
+  <div class="settings">
+    <span class="opt">速さ</span>
+    <button type="button" class="btn rate" data-rate="0.8" aria-pressed="false">ゆっくり</button>
+    <button type="button" class="btn rate" data-rate="1" aria-pressed="true">ふつう</button>
+    <label class="opt"><input type="checkbox" id="twice" checked>本番どおり2回流す</label>
+  </div>
+  <section class="sec"><h2>【No.1〜No.3】</h2><p class="inst-en">Listen to each talk, and choose the best answer for each question.</p></section>
+<section class="prob" id="no1" data-p="0">
+  <h3>No.1</h3>
+  <p class="inst">会話と質問を聞いて、質問の答えとして最も適切な絵を A〜D から1つ選びなさい。</p>
+  <div class="player" data-p="0">
+    <button type="button" class="btn main play" data-p="0">▶ 聞く</button>
+    <button type="button" class="btn again" data-p="0" aria-label="最初から">↺ 最初から</button>
+    <input type="range" class="seek" data-p="0" min="0" max="100" step="0.1" value="0" aria-label="再生位置">
+    <span class="time" data-p="0">0:00</span>
+  </div>
+  <div class="pic-wrap"><img src="img/nyushi2025s-no1.png" alt="No.1 の絵（A 病院・B 体育館・C 家・D 公園）" loading="lazy"></div>
+<div class="chs abcd" data-g="0"><button type="button" class="ch abcd" data-k="A"><span class="k">A</span></button><button type="button" class="ch abcd" data-k="B"><span class="k">B</span></button><button type="button" class="ch abcd" data-k="C"><span class="k">C</span></button><button type="button" class="ch abcd" data-k="D"><span class="k">D</span></button></div><div class="checkrow"><button type="button" class="btn check" data-g="0" disabled>答え合わせ</button><span class="result" data-g="0" aria-live="polite"></span></div>
+  <details class="sc" data-p="0">
+    <summary>台本・解説を見る</summary>
+    <div class="expl"><div class="h">正解 <b>B</b></div><ul><li>最後の Meet me in the <b>gym</b> after school.（放課後に<b>体育館</b>で会おう）が決め手。</li><li>絵は A 病院・B 体育館・C 家・D 公園。gym ＝ 体育館 → <b>B</b>。</li></ul><p class="tip"><span class="vl">ポイント</span>Where（どこ）の質問は、in the 〜 / at the 〜 のあとの場所を聞きとる。</p></div>
+    <p class="note"><mark class="ev">黄色</mark>が答えの根拠、<strong class="key">赤の太字</strong>が決め手の語です。行をタップすると、そこから流れます。</p>
+    <div class="script"><div class="turn" data-p="0" data-t="n"><span class="who narr">No.1</span><div class="s"><div class="en"><ruby>No.<rt>ナンバー</rt></ruby> <ruby>1<rt>ワン</rt></ruby></div></div></div><div class="turn" data-p="0" data-t="a1"><span class="who f">Sara</span><div class="s"><div class="en"><ruby>Hi,<rt>ハイ</rt></ruby> <ruby>Akira.<rt>アキラ</rt></ruby></div><div class="jp">こんにちは、アキラ。</div></div><div class="s"><div class="en"><ruby>Can<rt>キャン</rt></ruby> <ruby>I<rt>アイ</rt></ruby> <ruby>talk<rt>トーク</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>now?<rt>ナウ</rt></ruby></div><div class="jp">今、話してもいい？</div><div class="link"><span class="vl lk">音のつながり</span>Can I → 「キャナイ」とつながる</div></div></div><div class="turn" data-p="0" data-t="b1"><span class="who m">Akira</span><div class="s"><div class="en"><ruby>Hi,<rt>ハイ</rt></ruby> <ruby>Sara.<rt>サラ</rt></ruby></div><div class="jp">やあ、サラ。</div></div><div class="s"><div class="en"><ruby>Sure.<rt>シュア</rt></ruby></div><div class="jp">いいよ。</div></div><div class="s"><div class="en"><ruby>What's<rt>ワッツ</rt></ruby> <ruby>up?<rt>アップ</rt></ruby></div><div class="jp">どうしたの？</div><div class="voc"><span class="vl">語句</span>What's up?：どうしたの？</div></div></div><div class="turn" data-p="0" data-t="a2"><span class="who f">Sara</span><div class="s"><div class="en"><ruby>Well,<rt>ウェル</rt></ruby> <ruby>I'm<rt>アイム</rt></ruby> <ruby>interested<rt>インタレスティッド</rt></ruby> <ruby>in<rt>イン</rt></ruby> <ruby>basketball.<rt>バスケットボール</rt></ruby></div><div class="jp">ええと、バスケットボールに興味があるの。</div><div class="voc"><span class="vl">語句</span>be interested in 〜：〜に興味がある</div></div><div class="s"><div class="en"><ruby>I<rt>アイ</rt></ruby> <ruby>heard<rt>ハード</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>are<rt>アー</rt></ruby> <ruby>in<rt>イン</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>basketball<rt>バスケットボール</rt></ruby> <ruby>club.<rt>クラブ</rt></ruby></div><div class="jp">あなたがバスケットボール部だと聞いたよ。</div></div><div class="s"><div class="en"><ruby>I<rt>アイ</rt></ruby> <ruby>want<rt>ワント</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>teach<rt>ティーチ</rt></ruby> <ruby>me<rt>ミー</rt></ruby> <ruby>basketball.<rt>バスケットボール</rt></ruby></div><div class="jp">私にバスケットボールを教えてほしいの。</div><div class="voc"><span class="vl">語句</span>want 人 to 〜：人に〜してほしい</div></div><div class="s"><div class="en"><ruby>Do<rt>ドゥ</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>have<rt>ハヴ</rt></ruby> <ruby>time?<rt>タイム</rt></ruby></div><div class="jp">時間はある？</div></div></div><div class="turn" data-p="0" data-t="b2"><span class="who m">Akira</span><div class="s"><div class="en"><ruby>Of<rt>オヴ</rt></ruby> <ruby>course.<rt>コース</rt></ruby></div><div class="jp">もちろん。</div></div><div class="s"><div class="en"><mark class="ev"><ruby>Meet<rt>ミート</rt></ruby> <ruby>me<rt>ミー</rt></ruby> <ruby>in<rt>イン</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <strong class="key"><ruby>gym<rt>ジム</rt></ruby></strong> <ruby>after<rt>アフター</rt></ruby> <ruby>school.<rt>スクール</rt></ruby></mark></div><div class="jp">放課後に体育館で会おう。</div><div class="hint2"><span class="hl">💡ヒント</span>「どこで会う？」の答え → in the gym（体育館）＝ 絵 B</div><div class="voc"><span class="vl">語句</span>gym：体育館／after school：放課後</div></div></div><div class="turn" data-p="0" data-t="q"><span class="who q">質問</span><div class="s"><div class="en"><ruby>Question:<rt>クエスチョン</rt></ruby> <ruby>Where<rt>ウェア</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>Akira<rt>アキラ</rt></ruby> <ruby>going<rt>ゴウイング</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>meet<rt>ミート</rt></ruby> <ruby>Sara?<rt>サラ</rt></ruby></div><div class="jp">質問：アキラはどこでサラと会う予定ですか。</div></div></div></div>
+  </details>
+</section>
+<section class="prob" id="no2" data-p="1">
+  <h3>No.2</h3>
+  <p class="inst">会話と質問を聞いて、質問の答えとして最も適切な絵を A〜D から1つ選びなさい。</p>
+  <div class="player" data-p="1">
+    <button type="button" class="btn main play" data-p="1">▶ 聞く</button>
+    <button type="button" class="btn again" data-p="1" aria-label="最初から">↺ 最初から</button>
+    <input type="range" class="seek" data-p="1" min="0" max="100" step="0.1" value="0" aria-label="再生位置">
+    <span class="time" data-p="1">0:00</span>
+  </div>
+  <div class="pic-wrap"><img src="img/nyushi2025s-no2.png" alt="No.2 の時計（A 4:30・B 5:00・C 5:30・D 6:00）" loading="lazy"></div>
+<div class="chs abcd" data-g="1"><button type="button" class="ch abcd" data-k="A"><span class="k">A</span></button><button type="button" class="ch abcd" data-k="B"><span class="k">B</span></button><button type="button" class="ch abcd" data-k="C"><span class="k">C</span></button><button type="button" class="ch abcd" data-k="D"><span class="k">D</span></button></div><div class="checkrow"><button type="button" class="btn check" data-g="1" disabled>答え合わせ</button><span class="result" data-g="1" aria-live="polite"></span></div>
+  <details class="sc" data-p="1">
+    <summary>台本・解説を見る</summary>
+    <div class="expl"><div class="h">正解 <b>D</b></div><ul><li>I'm going to <b>leave the house at six</b>（6時に家を出る）→ <b>D</b>。</li><li>時刻が4つ出てくる：five thirty（お母さんの予想）・six（家を出る）・five（起きる）・four thirty（お母さんが起きる）。</li></ul><p class="tip"><span class="vl">ポイント</span>時刻がたくさん出る問題は、質問の動詞（leave the house）とセットの時刻だけを選ぶ。</p></div>
+    <p class="note"><mark class="ev">黄色</mark>が答えの根拠、<strong class="key">赤の太字</strong>が決め手の語です。行をタップすると、そこから流れます。</p>
+    <div class="script"><div class="turn" data-p="1" data-t="n"><span class="who narr">No.2</span><div class="s"><div class="en"><ruby>No.<rt>ナンバー</rt></ruby> <ruby>2<rt>トゥー</rt></ruby></div></div></div><div class="turn" data-p="1" data-t="a1"><span class="who m">Nick</span><div class="s"><div class="en"><ruby>Mom,<rt>マム</rt></ruby> <ruby>I<rt>アイ</rt></ruby> <ruby>need<rt>ニード</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>get<rt>ゲット</rt></ruby> <ruby>up<rt>アップ</rt></ruby> <ruby>early<rt>アーリィ</rt></ruby> <ruby>for<rt>フォー</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>field<rt>フィールド</rt></ruby> <ruby>trip<rt>トリップ</rt></ruby> <ruby>tomorrow.<rt>トゥモロウ</rt></ruby></div><div class="jp">お母さん、明日の校外学習のために早く起きないといけないんだ。</div><div class="voc"><span class="vl">語句</span>get up：起きる／field trip：校外学習</div></div></div><div class="turn" data-p="1" data-t="b1"><span class="who f">Mom</span><div class="s"><div class="en"><ruby>What<rt>ワット</rt></ruby> <ruby>time<rt>タイム</rt></ruby> <ruby>will<rt>ウィル</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>get<rt>ゲット</rt></ruby> <ruby>up,<rt>アップ</rt></ruby> <ruby>Nick?<rt>ニック</rt></ruby></div><div class="jp">何時に起きるの、ニック？</div></div><div class="s"><div class="en"><ruby>Around<rt>アラウンド</rt></ruby> <ruby>five<rt>ファイヴ</rt></ruby> <ruby>thirty?<rt>サーティ</rt></ruby></div><div class="jp">5時半くらい？</div><div class="hint2"><span class="hl">💡ヒント</span>5:30 は「お母さんの予想」。まだ決まっていない</div></div></div><div class="turn" data-p="1" data-t="a2"><span class="who m">Nick</span><div class="s"><div class="en"><ruby>Maybe<rt>メイビー</rt></ruby> <ruby>that's<rt>ザッツ</rt></ruby> <ruby>too<rt>トゥー</rt></ruby> <ruby>late.<rt>レイト</rt></ruby></div><div class="jp">たぶんそれだと遅すぎるよ。</div></div><div class="s"><div class="en"><mark class="ev"><ruby>I'm<rt>アイム</rt></ruby> <ruby>going<rt>ゴウイング</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <strong class="key"><ruby>leave<rt>リーヴ</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>house<rt>ハウス</rt></ruby> <ruby>at<rt>アット</rt></ruby> <ruby>six,<rt>スィックス</rt></ruby></strong></mark> <ruby>so<rt>ソウ</rt></ruby> <ruby>I'll<rt>アイル</rt></ruby> <ruby>get<rt>ゲット</rt></ruby> <ruby>up<rt>アップ</rt></ruby> <ruby>at<rt>アット</rt></ruby> <ruby>five.<rt>ファイヴ</rt></ruby></div><div class="jp">6時に家を出るから、5時に起きるよ。</div><div class="hint2"><span class="hl">💡ヒント</span>質問は「家を出る時刻」→ six（6:00）＝ D。five は「起きる」時刻</div><div class="voc"><span class="vl">語句</span>leave the house：家を出る</div></div></div><div class="turn" data-p="1" data-t="b2"><span class="who f">Mom</span><div class="s"><div class="en"><ruby>OK.<rt>オウケイ</rt></ruby></div><div class="jp">わかった。</div></div><div class="s"><div class="en"><ruby>I<rt>アイ</rt></ruby> <ruby>have<rt>ハヴ</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>get<rt>ゲット</rt></ruby> <ruby>up<rt>アップ</rt></ruby> <ruby>before<rt>ビフォー</rt></ruby> <ruby>four<rt>フォー</rt></ruby> <ruby>thirty.<rt>サーティ</rt></ruby></div><div class="jp">私は4時半前に起きないと。</div></div></div><div class="turn" data-p="1" data-t="q"><span class="who q">質問</span><div class="s"><div class="en"><ruby>Question:<rt>クエスチョン</rt></ruby> <ruby>What<rt>ワット</rt></ruby> <ruby>time<rt>タイム</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>Nick<rt>ニック</rt></ruby> <ruby>going<rt>ゴウイング</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>leave<rt>リーヴ</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>house?<rt>ハウス</rt></ruby></div><div class="jp">質問：ニックは何時に家を出る予定ですか。</div></div></div></div>
+  </details>
+</section>
+<section class="prob" id="no3" data-p="2">
+  <h3>No.3</h3>
+  <p class="inst">会話と質問を聞いて、質問の答えとして最も適切なものを、地図の A〜D から1つ選びなさい。</p>
+  <div class="player" data-p="2">
+    <button type="button" class="btn main play" data-p="2">▶ 聞く</button>
+    <button type="button" class="btn again" data-p="2" aria-label="最初から">↺ 最初から</button>
+    <input type="range" class="seek" data-p="2" min="0" max="100" step="0.1" value="0" aria-label="再生位置">
+    <span class="time" data-p="2">0:00</span>
+  </div>
+  <div class="pic-wrap"><img src="img/nyushi2025s-no3.png" alt="No.3 の路線図" loading="lazy"></div>
+<div class="chs abcd" data-g="2"><button type="button" class="ch abcd" data-k="A"><span class="k">A</span></button><button type="button" class="ch abcd" data-k="B"><span class="k">B</span></button><button type="button" class="ch abcd" data-k="C"><span class="k">C</span></button><button type="button" class="ch abcd" data-k="D"><span class="k">D</span></button></div><div class="checkrow"><button type="button" class="btn check" data-g="2" disabled>答え合わせ</button><span class="result" data-g="2" aria-live="polite"></span></div>
+  <details class="sc" data-p="2">
+    <summary>台本・解説を見る</summary>
+    <div class="expl"><div class="h">正解 <b>D</b></div><ul><li>① さいたま中央駅（Saitama Chuo Station）から <b>Blue Line</b> でつつじ駅へ。</li><li>② つつじ駅で <b>Purple Line</b> に乗りかえ。</li><li>③ つつじ駅から <b>third stop</b>（3つ目の駅）。紫の線を右下へ1・2・3と数えると <b>D</b>（左上へ1つ目の A はまちがい）。</li></ul><p class="tip"><span class="vl">ポイント</span>道順の問題は、地図を指でたどりながら聞く。「何線」「何個目」をメモする。</p></div>
+    <p class="note"><mark class="ev">黄色</mark>が答えの根拠、<strong class="key">赤の太字</strong>が決め手の語です。行をタップすると、そこから流れます。</p>
+    <div class="script"><div class="turn" data-p="2" data-t="n"><span class="who narr">No.3</span><div class="s"><div class="en"><ruby>No.<rt>ナンバー</rt></ruby> <ruby>3<rt>スリー</rt></ruby></div></div></div><div class="turn" data-p="2" data-t="a1"><span class="who f">A</span><div class="s"><div class="en"><ruby>Excuse<rt>イクスキューズ</rt></ruby> <ruby>me,<rt>ミー</rt></ruby> <ruby>could<rt>クッド</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>tell<rt>テル</rt></ruby> <ruby>me<rt>ミー</rt></ruby> <ruby>how<rt>ハウ</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>get<rt>ゲット</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>Sakura<rt>サクラ</rt></ruby> <ruby>Station?<rt>ステイション</rt></ruby></div><div class="jp">すみません、さくら駅への行き方を教えていただけますか。</div><div class="voc"><span class="vl">語句</span>how to get to 〜：〜への行き方</div></div></div><div class="turn" data-p="2" data-t="b1"><span class="who m">B</span><div class="s"><div class="en"><ruby>Sure.<rt>シュア</rt></ruby></div><div class="jp">いいですよ。</div></div><div class="s"><div class="en"><ruby>We<rt>ウィー</rt></ruby> <ruby>are<rt>アー</rt></ruby> <ruby>at<rt>アット</rt></ruby> <ruby>Saitama<rt>サイタマ</rt></ruby> <ruby>Chuo<rt>チュウオウ</rt></ruby> <ruby>Station.<rt>ステイション</rt></ruby></div><div class="jp">ここはさいたま中央駅です。</div><div class="hint2"><span class="hl">💡ヒント</span>スタートはさいたま中央駅</div></div><div class="s"><div class="en"><ruby>From<rt>フロム</rt></ruby> <ruby>here,<rt>ヒア</rt></ruby> <mark class="ev"><ruby>take<rt>テイク</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <strong class="key"><ruby>Blue<rt>ブルー</rt></ruby> <ruby>Line<rt>ライン</rt></ruby></strong> <ruby>to<rt>トゥ</rt></ruby> <ruby>Tsutsuji<rt>ツツジ</rt></ruby> <ruby>Station<rt>ステイション</rt></ruby> <ruby>and<rt>アンド</rt></ruby> <strong class="key"><ruby>change<rt>チェインジ</rt></ruby> <ruby>trains<rt>トレインズ</rt></ruby></strong> <ruby>there.<rt>ゼア</rt></ruby></mark></div><div class="jp">ここから青線でつつじ駅まで行き、そこで乗りかえてください。</div><div class="hint2"><span class="hl">💡ヒント</span>①青線でつつじ駅へ → ②乗りかえ</div><div class="voc"><span class="vl">語句</span>change trains：乗りかえる</div></div></div><div class="turn" data-p="2" data-t="a2"><span class="who f">A</span><div class="s"><div class="en"><ruby>I<rt>アイ</rt></ruby> <ruby>see.<rt>スィー</rt></ruby></div><div class="jp">わかりました。</div></div><div class="s"><div class="en"><ruby>Which<rt>ウィッチ</rt></ruby> <ruby>line<rt>ライン</rt></ruby> <ruby>should<rt>シュッド</rt></ruby> <ruby>I<rt>アイ</rt></ruby> <ruby>take<rt>テイク</rt></ruby> <ruby>from<rt>フロム</rt></ruby> <ruby>Tsutsuji<rt>ツツジ</rt></ruby> <ruby>Station?<rt>ステイション</rt></ruby></div><div class="jp">つつじ駅からはどの線に乗ればいいですか。</div></div></div><div class="turn" data-p="2" data-t="b2"><span class="who m">B</span><div class="s"><div class="en"><mark class="ev"><ruby>Take<rt>テイク</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <strong class="key"><ruby>Purple<rt>パープル</rt></ruby> <ruby>Line.<rt>ライン</rt></ruby></strong></mark></div><div class="jp">紫線に乗ってください。</div><div class="hint2"><span class="hl">💡ヒント</span>つつじ駅からは紫の線</div></div><div class="s"><div class="en"><mark class="ev"><ruby>Sakura<rt>サクラ</rt></ruby> <ruby>Station<rt>ステイション</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <strong class="key"><ruby>third<rt>サード</rt></ruby> <ruby>stop<rt>ストップ</rt></ruby></strong> <ruby>from<rt>フロム</rt></ruby> <ruby>Tsutsuji<rt>ツツジ</rt></ruby> <ruby>Station.<rt>ステイション</rt></ruby></mark></div><div class="jp">さくら駅はつつじ駅から3つ目の駅です。</div><div class="hint2"><span class="hl">💡ヒント</span>つつじ駅から3つ目 → 右下へ数えて D</div><div class="voc"><span class="vl">語句</span>the third stop：3つ目の停車駅</div></div></div><div class="turn" data-p="2" data-t="q"><span class="who q">質問</span><div class="s"><div class="en"><ruby>Question:<rt>クエスチョン</rt></ruby> <ruby>Where<rt>ウェア</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>Sakura<rt>サクラ</rt></ruby> <ruby>Station?<rt>ステイション</rt></ruby></div><div class="jp">質問：さくら駅はどこですか。</div></div></div></div>
+  </details>
+</section>
+  <section class="sec"><h2>【No.4・No.5】</h2><p class="inst-en">Listen to each situation, and choose the best answer for each question.</p></section>
+<section class="prob" id="no4" data-p="3">
+  <h3>No.4</h3>
+  <p class="inst">英文と質問を聞いて、質問の答えとして最も適切なものを A〜D から1つ選びなさい。</p>
+  <div class="player" data-p="3">
+    <button type="button" class="btn main play" data-p="3">▶ 聞く</button>
+    <button type="button" class="btn again" data-p="3" aria-label="最初から">↺ 最初から</button>
+    <input type="range" class="seek" data-p="3" min="0" max="100" step="0.1" value="0" aria-label="再生位置">
+    <span class="time" data-p="3">0:00</span>
+  </div>
+<div class="chs txt" data-g="3"><button type="button" class="ch txt" data-k="A"><span class="k">A</span><span class="cap">Will you get the movie tickets?</span></button><button type="button" class="ch txt" data-k="B"><span class="k">B</span><span class="cap">Don't buy a new bike.</span></button><button type="button" class="ch txt" data-k="C"><span class="k">C</span><span class="cap">Can you take me to the theater?</span></button><button type="button" class="ch txt" data-k="D"><span class="k">D</span><span class="cap">Meet my friends at the theater.</span></button></div><div class="checkrow"><button type="button" class="btn check" data-g="3" disabled>答え合わせ</button><span class="result" data-g="3" aria-live="polite"></span></div>
+  <details class="sc" data-p="3">
+    <summary>台本・解説を見る</summary>
+    <div class="expl"><div class="h">正解 <b>C</b></div><ul><li>自転車がこわれている → お父さんに<b>車で送ってもらう</b>（drive her there）。</li><li>同じ内容は C「映画館に<b>連れて行って</b>くれる？」。take 人 to 〜 ＝ 人を〜へ連れて行く。</li></ul><p class="tip"><span class="vl">ポイント</span>場面の問題は、so（だから）のあとに「何をするか」が出ることが多い。</p></div><div class="chmean"><div class="h">選択肢の意味</div><p>A Will you get the movie tickets?：映画のチケットを買ってくれる？</p><p>B Don't buy a new bike.：新しい自転車を買わないで。</p><p>C Can you take me to the theater?：映画館に連れて行ってくれる？</p><p>D Meet my friends at the theater.：映画館で私の友だちに会って。</p></div>
+    <p class="note"><mark class="ev">黄色</mark>が答えの根拠、<strong class="key">赤の太字</strong>が決め手の語です。行をタップすると、そこから流れます。</p>
+    <div class="script"><div class="turn" data-p="3" data-t="n"><span class="who narr">No.4</span><div class="s"><div class="en"><ruby>No.<rt>ナンバー</rt></ruby> <ruby>4<rt>フォー</rt></ruby></div></div></div><div class="turn" data-p="3" data-t="s1"><span class="who narr">放送</span><div class="s"><div class="en"><ruby>Tomorrow<rt>トゥモロウ</rt></ruby> <ruby>afternoon,<rt>アフタヌーン</rt></ruby> <ruby>Rachel<rt>レイチェル</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>going<rt>ゴウイング</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>see<rt>スィー</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>movie<rt>ムーヴィ</rt></ruby> <ruby>with<rt>ウィズ</rt></ruby> <ruby>her<rt>ハー</rt></ruby> <ruby>friends.<rt>フレンズ</rt></ruby></div><div class="jp">明日の午後、レイチェルは友だちと映画を見に行く予定です。</div></div><div class="s"><div class="en"><ruby>They<rt>ゼイ</rt></ruby> <ruby>are<rt>アー</rt></ruby> <ruby>meeting<rt>ミーティング</rt></ruby> <ruby>at<rt>アット</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>theater<rt>スィアター</rt></ruby> <ruby>at<rt>アット</rt></ruby> <ruby>two<rt>トゥー</rt></ruby> <ruby>o'clock.<rt>オクロック</rt></ruby></div><div class="jp">2時に映画館で待ち合わせています。</div><div class="voc"><span class="vl">語句</span>theater：映画館・劇場</div></div><div class="s"><div class="en"><ruby>But<rt>バット</rt></ruby> <mark class="ev"><ruby>her<rt>ハー</rt></ruby> <ruby>bike<rt>バイク</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <strong class="key"><ruby>broken,<rt>ブロウクン</rt></ruby></strong> <ruby>so<rt>ソウ</rt></ruby> <ruby>she<rt>シー</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>going<rt>ゴウイング</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>ask<rt>アスク</rt></ruby> <ruby>her<rt>ハー</rt></ruby> <ruby>father<rt>ファーザー</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <strong class="key"><ruby>drive<rt>ドライヴ</rt></ruby> <ruby>her<rt>ハー</rt></ruby> <ruby>there.<rt>ゼア</rt></ruby></strong></mark></div><div class="jp">でも自転車がこわれているので、お父さんにそこまで車で送ってもらうようにたのむつもりです。</div><div class="hint2"><span class="hl">💡ヒント</span>「そこ（映画館）まで車で送って」とたのむ → C Can you take me to the theater?</div><div class="voc"><span class="vl">語句</span>broken：こわれた／drive 人 there：人をそこへ車で送る</div></div></div><div class="turn" data-p="3" data-t="q"><span class="who q">質問</span><div class="s"><div class="en"><ruby>Question:<rt>クエスチョン</rt></ruby> <ruby>What<rt>ワット</rt></ruby> <ruby>will<rt>ウィル</rt></ruby> <ruby>Rachel<rt>レイチェル</rt></ruby> <ruby>say<rt>セイ</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>her<rt>ハー</rt></ruby> <ruby>father?<rt>ファーザー</rt></ruby></div><div class="jp">質問：レイチェルはお父さんに何と言うでしょうか。</div></div></div></div>
+  </details>
+</section>
+<section class="prob" id="no5" data-p="4">
+  <h3>No.5</h3>
+  <p class="inst">英文と質問を聞いて、質問の答えとして最も適切なものを A〜D から1つ選びなさい。</p>
+  <div class="player" data-p="4">
+    <button type="button" class="btn main play" data-p="4">▶ 聞く</button>
+    <button type="button" class="btn again" data-p="4" aria-label="最初から">↺ 最初から</button>
+    <input type="range" class="seek" data-p="4" min="0" max="100" step="0.1" value="0" aria-label="再生位置">
+    <span class="time" data-p="4">0:00</span>
+  </div>
+<div class="chs txt" data-g="4"><button type="button" class="ch txt" data-k="A"><span class="k">A</span><span class="cap">Excuse me, is that your smartphone?</span></button><button type="button" class="ch txt" data-k="B"><span class="k">B</span><span class="cap">Excuse me, how did you come here?</span></button><button type="button" class="ch txt" data-k="C"><span class="k">C</span><span class="cap">Do you know where the police station is?</span></button><button type="button" class="ch txt" data-k="D"><span class="k">D</span><span class="cap">What is my smartphone like?</span></button></div><div class="checkrow"><button type="button" class="btn check" data-g="4" disabled>答え合わせ</button><span class="result" data-g="4" aria-live="polite"></span></div>
+  <details class="sc" data-p="4">
+    <summary>台本・解説を見る</summary>
+    <div class="expl"><div class="h">正解 <b>A</b></div><ul><li>男の人がベンチに<b>スマートフォンを置き忘れた</b>（left his smartphone）。</li><li>持ち主はすぐそこにいる → まず本人に「あなたのですか？」と確かめる → <b>A</b>。</li></ul><p class="tip"><span class="vl">ポイント</span>left は leave（置き忘れる・去る）の過去形。「左」の意味ではない。</p></div><div class="chmean"><div class="h">選択肢の意味</div><p>A Excuse me, is that your smartphone?：すみません、あれはあなたのスマートフォンですか。</p><p>B Excuse me, how did you come here?：すみません、ここへどうやって来ましたか。</p><p>C Do you know where the police station is?：警察署がどこにあるか知っていますか。</p><p>D What is my smartphone like?：私のスマートフォンはどんなものですか。</p></div>
+    <p class="note"><mark class="ev">黄色</mark>が答えの根拠、<strong class="key">赤の太字</strong>が決め手の語です。行をタップすると、そこから流れます。</p>
+    <div class="script"><div class="turn" data-p="4" data-t="n"><span class="who narr">No.5</span><div class="s"><div class="en"><ruby>No.<rt>ナンバー</rt></ruby> <ruby>5<rt>ファイヴ</rt></ruby></div></div></div><div class="turn" data-p="4" data-t="s1"><span class="who narr">放送</span><div class="s"><div class="en"><ruby>Meg<rt>メグ</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>at<rt>アット</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>park<rt>パーク</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>walk<rt>ウォーク</rt></ruby> <ruby>her<rt>ハー</rt></ruby> <ruby>dog.<rt>ドッグ</rt></ruby></div><div class="jp">メグは犬の散歩をするために公園にいます。</div><div class="voc"><span class="vl">語句</span>walk 犬：犬を散歩させる</div></div><div class="s"><div class="en"><ruby>She<rt>シー</rt></ruby> <ruby>sees<rt>シーズ</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>man,<rt>マン</rt></ruby> <ruby>and<rt>アンド</rt></ruby> <ruby>he<rt>ヒー</rt></ruby> <ruby>walks<rt>ウォークス</rt></ruby> <ruby>away<rt>アウェイ</rt></ruby> <ruby>from<rt>フロム</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>bench.<rt>ベンチ</rt></ruby></div><div class="jp">男の人が見え、その人はベンチから歩いて離れていきます。</div><div class="voc"><span class="vl">語句</span>walk away from 〜：〜から歩いて離れる</div></div><div class="s"><div class="en"><ruby>She<rt>シー</rt></ruby> <ruby>realizes<rt>リアライズィズ</rt></ruby> <mark class="ev"><ruby>the<rt>ザ</rt></ruby> <ruby>man<rt>マン</rt></ruby> <strong class="key"><ruby>left<rt>レフト</rt></ruby> <ruby>his<rt>ヒズ</rt></ruby> <ruby>smartphone<rt>スマートフォウン</rt></ruby></strong> <ruby>on<rt>オン</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>bench.<rt>ベンチ</rt></ruby></mark></div><div class="jp">彼女は、男の人がベンチにスマートフォンを置き忘れたことに気づきます。</div><div class="hint2"><span class="hl">💡ヒント</span>置き忘れた持ち主に声をかける → A「あれはあなたのスマートフォンですか」</div><div class="voc"><span class="vl">語句</span>realize：気づく／left：leave（置き忘れる）の過去形</div></div></div><div class="turn" data-p="4" data-t="q"><span class="who q">質問</span><div class="s"><div class="en"><ruby>Question:<rt>クエスチョン</rt></ruby> <ruby>What<rt>ワット</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>Meg<rt>メグ</rt></ruby> <ruby>going<rt>ゴウイング</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>ask<rt>アスク</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>man?<rt>マン</rt></ruby></div><div class="jp">質問：メグは男の人に何とたずねるでしょうか。</div></div></div></div>
+  </details>
+</section>
+  <section class="sec"><h2>【No.6】</h2></section>
+<section class="prob" id="no6" data-p="5">
+  <h3>No.6</h3>
+  <p class="inst">中学校の ALT のホワイト先生の話を聞いて、質問1〜3の答えとして最も適切なものを A〜D から1つずつ選びなさい。</p>
+  <div class="player" data-p="5">
+    <button type="button" class="btn main play" data-p="5">▶ 聞く</button>
+    <button type="button" class="btn again" data-p="5" aria-label="最初から">↺ 最初から</button>
+    <input type="range" class="seek" data-p="5" min="0" max="100" step="0.1" value="0" aria-label="再生位置">
+    <span class="time" data-p="5">0:00</span>
+  </div>
+<p class="qq"><span class="qn">Question 1</span>Why will next month be special?</p>
+<div class="chs txt" data-g="5"><button type="button" class="ch txt" data-k="A"><span class="k">A</span><span class="cap">Because the students will have the school trip in Tokyo.</span></button><button type="button" class="ch txt" data-k="B"><span class="k">B</span><span class="cap">Because the students will go to many countries.</span></button><button type="button" class="ch txt" data-k="C"><span class="k">C</span><span class="cap">Because the students will have an English class with tourists.</span></button><button type="button" class="ch txt" data-k="D"><span class="k">D</span><span class="cap">Because the students will leave for school if it's sunny.</span></button></div><div class="checkrow"><button type="button" class="btn check" data-g="5" disabled>答え合わせ</button><span class="result" data-g="5" aria-live="polite"></span></div>
+<p class="qq"><span class="qn">Question 2</span>What can the students do in the history museum?</p>
+<div class="chs txt" data-g="6"><button type="button" class="ch txt" data-k="A"><span class="k">A</span><span class="cap">They can ask a lot of tourists from other countries about Ms. White.</span></button><button type="button" class="ch txt" data-k="B"><span class="k">B</span><span class="cap">They can buy old money and cars there.</span></button><button type="button" class="ch txt" data-k="C"><span class="k">C</span><span class="cap">They can learn about Japanese history there.</span></button><button type="button" class="ch txt" data-k="D"><span class="k">D</span><span class="cap">They can find that they don't have a chance to go to Tokyo.</span></button></div><div class="checkrow"><button type="button" class="btn check" data-g="6" disabled>答え合わせ</button><span class="result" data-g="6" aria-live="polite"></span></div>
+<p class="qq"><span class="qn">Question 3</span>What is Ms. White's advice to the students?</p>
+<div class="chs txt" data-g="7"><button type="button" class="ch txt" data-k="A"><span class="k">A</span><span class="cap">To ask the tourists some questions about Japanese history.</span></button><button type="button" class="ch txt" data-k="B"><span class="k">B</span><span class="cap">To enjoy talking with people from other countries in English.</span></button><button type="button" class="ch txt" data-k="C"><span class="k">C</span><span class="cap">To learn some useful English expressions from Ms. White.</span></button><button type="button" class="ch txt" data-k="D"><span class="k">D</span><span class="cap">To ask the tourists how to communicate with people.</span></button></div><div class="checkrow"><button type="button" class="btn check" data-g="7" disabled>答え合わせ</button><span class="result" data-g="7" aria-live="polite"></span></div>
+  <details class="sc" data-p="5">
+    <summary>台本・解説を見る</summary>
+    <div class="expl"><div class="h">正解 <b>Q1 A　Q2 C　Q3 B</b></div><ul><li>Q1：next month will be special …「<b>school trip to Tokyo</b>（東京への修学旅行）」→ <b>A</b>。</li><li>Q2：博物館では古いお金・おもちゃ・車・飛行機を<b>見られる</b>（see）。理由は you can <b>learn about Japanese history</b> → <b>C</b>。buy（買う）とは言っていない。</li><li>Q3：観光客と英語で話そう、Just <b>enjoy using English</b>.（英語を使うのを楽しんで）→ <b>B</b>。</li></ul><p class="tip"><span class="vl">ポイント</span>長い話は、質問を先に読んで「special」「museum」「advice」の場所で耳をすます。</p></div><div class="chmean"><div class="h">選択肢の意味</div><p><b>Question 1</b> Why will next month be special?（来月はなぜ特別なのですか。）</p><p>A Because the students will have the school trip in Tokyo.：生徒たちが東京へ修学旅行に行くから。</p><p>B Because the students will go to many countries.：生徒たちがたくさんの国へ行くから。</p><p>C Because the students will have an English class with tourists.：生徒たちが観光客と英語の授業をするから。</p><p>D Because the students will leave for school if it's sunny.：晴れたら生徒たちが学校へ出発するから。</p><p><b>Question 2</b> What can the students do in the history museum?（生徒たちは歴史博物館で何ができますか。）</p><p>A They can ask a lot of tourists from other countries about Ms. White.：外国からの観光客にホワイト先生のことをたずねられる。</p><p>B They can buy old money and cars there.：そこで古いお金や車を買える。</p><p>C They can learn about Japanese history there.：そこで日本の歴史について学べる。</p><p>D They can find that they don't have a chance to go to Tokyo.：東京へ行く機会がないとわかる。</p><p><b>Question 3</b> What is Ms. White's advice to the students?（ホワイト先生の生徒へのアドバイスは何ですか。）</p><p>A To ask the tourists some questions about Japanese history.：観光客に日本の歴史について質問すること。</p><p>B To enjoy talking with people from other countries in English.：外国の人と英語で話すのを楽しむこと。</p><p>C To learn some useful English expressions from Ms. White.：ホワイト先生から役に立つ英語の表現を学ぶこと。</p><p>D To ask the tourists how to communicate with people.：観光客に人との話し方をたずねること。</p></div>
+    <p class="note"><mark class="ev">黄色</mark>が答えの根拠、<strong class="key">赤の太字</strong>が決め手の語です。行をタップすると、そこから流れます。</p>
+    <div class="script"><div class="turn" data-p="5" data-t="n"><span class="who narr">No.6</span><div class="s"><div class="en"><ruby>No.<rt>ナンバー</rt></ruby> <ruby>6<rt>スィックス</rt></ruby></div></div><div class="s"><div class="en"><ruby>Listen<rt>リスン</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>Ms.<rt>ミズ</rt></ruby> <ruby>White.<rt>ホワイト</rt></ruby> <ruby>She's<rt>シーズ</rt></ruby> <ruby>an<rt>アン</rt></ruby> <ruby>ALT<rt>エーエルティー</rt></ruby> <ruby>at<rt>アット</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>junior<rt>ジュニア</rt></ruby> <ruby>high<rt>ハイ</rt></ruby> <ruby>school.<rt>スクール</rt></ruby></div><div class="jp">ホワイト先生の話を聞きなさい。彼女は中学校のALT（外国語指導助手）です。</div></div></div><div class="turn" data-p="5" data-t="j1"><span class="who f">Ms. White</span><div class="s"><div class="en"><ruby>Hello,<rt>ハロウ</rt></ruby> <ruby>everyone.<rt>エヴリワン</rt></ruby></div><div class="jp">みなさん、こんにちは。</div></div><div class="s"><div class="en"><ruby>I<rt>アイ</rt></ruby> <ruby>know<rt>ノウ</rt></ruby> <mark class="ev"><ruby>next<rt>ネクスト</rt></ruby> <ruby>month<rt>マンス</rt></ruby> <ruby>will<rt>ウィル</rt></ruby> <ruby>be<rt>ビー</rt></ruby> <strong class="key"><ruby>special<rt>スペシャル</rt></ruby></strong> <ruby>for<rt>フォー</rt></ruby> <ruby>you.<rt>ユー</rt></ruby></mark></div><div class="jp">来月はみなさんにとって特別ですね。</div><div class="hint2"><span class="hl">💡ヒント</span>Q1「来月はなぜ特別？」→ 次の文を聞く</div></div><div class="s"><div class="en"><ruby>Are<rt>アー</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>ready<rt>レディ</rt></ruby> <ruby>for<rt>フォー</rt></ruby> <mark class="ev"><ruby>the<rt>ザ</rt></ruby> <strong class="key"><ruby>school<rt>スクール</rt></ruby> <ruby>trip<rt>トリップ</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>Tokyo?<rt>トウキョウ</rt></ruby></strong></mark></div><div class="jp">東京への修学旅行の準備はできていますか。</div><div class="hint2"><span class="hl">💡ヒント</span>特別な理由 ＝ 東京への修学旅行 → Q1 は A</div><div class="voc"><span class="vl">語句</span>school trip：修学旅行／be ready for 〜：〜の準備ができている</div></div><div class="s"><div class="en"><ruby>Before<rt>ビフォー</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>go,<rt>ゴウ</rt></ruby> <ruby>I<rt>アイ</rt></ruby> <ruby>want<rt>ワント</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>give<rt>ギヴ</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>some<rt>サム</rt></ruby> <ruby>advice.<rt>アドヴァイス</rt></ruby></div><div class="jp">行く前に、少しアドバイスをしたいと思います。</div></div></div><div class="turn" data-p="5" data-t="j2"><span class="who f">Ms. White</span><div class="s"><div class="en"><ruby>There<rt>ゼア</rt></ruby> <ruby>are<rt>アー</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>lot<rt>ロット</rt></ruby> <ruby>of<rt>オヴ</rt></ruby> <ruby>wonderful<rt>ワンダフル</rt></ruby> <ruby>places<rt>プレイスィズ</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>visit<rt>ヴィズィット</rt></ruby> <ruby>in<rt>イン</rt></ruby> <ruby>Tokyo.<rt>トウキョウ</rt></ruby></div><div class="jp">東京には訪れるべきすばらしい場所がたくさんあります。</div></div><div class="s"><div class="en"><ruby>You<rt>ユー</rt></ruby> <ruby>should<rt>シュッド</rt></ruby> <ruby>go<rt>ゴウ</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>history<rt>ヒストリー</rt></ruby> <ruby>museum<rt>ミュージーアム</rt></ruby> <ruby>that<rt>ザット</rt></ruby> <ruby>I<rt>アイ</rt></ruby> <ruby>talked<rt>トークト</rt></ruby> <ruby>about<rt>アバウト</rt></ruby> <ruby>in<rt>イン</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>last<rt>ラスト</rt></ruby> <ruby>lesson.<rt>レスン</rt></ruby></div><div class="jp">前の授業で話した歴史博物館に行くといいですよ。</div><div class="voc"><span class="vl">語句</span>history museum：歴史博物館</div></div><div class="s"><div class="en"><ruby>You<rt>ユー</rt></ruby> <ruby>can<rt>キャン</rt></ruby> <ruby>see<rt>スィー</rt></ruby> <ruby>many<rt>メニー</rt></ruby> <ruby>things<rt>スィングズ</rt></ruby> <ruby>from<rt>フロム</rt></ruby> <ruby>Japanese<rt>ジャパニーズ</rt></ruby> <ruby>history,<rt>ヒストリー</rt></ruby> <ruby>for<rt>フォー</rt></ruby> <ruby>example<rt>イグザンプル</rt></ruby> <ruby>old<rt>オウルド</rt></ruby> <ruby>money,<rt>マニー</rt></ruby> <ruby>toys,<rt>トイズ</rt></ruby> <ruby>cars<rt>カーズ</rt></ruby> <ruby>and<rt>アンド</rt></ruby> <ruby>planes.<rt>プレインズ</rt></ruby></div><div class="jp">日本の歴史の品物をたくさん見ることができます。たとえば古いお金、おもちゃ、車や飛行機です。</div><div class="hint2"><span class="hl">💡ヒント</span>古いお金や車は「見る」もの。「買う」ではない（Q2 の B は×）</div></div><div class="s"><div class="en"><ruby>I'm<rt>アイム</rt></ruby> <ruby>sure<rt>シュア</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>will<rt>ウィル</rt></ruby> <ruby>have<rt>ハヴ</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>good<rt>グッド</rt></ruby> <ruby>time<rt>タイム</rt></ruby> <ruby>there<rt>ゼア</rt></ruby> <ruby>because<rt>ビコーズ</rt></ruby> <mark class="ev"><ruby>you<rt>ユー</rt></ruby> <ruby>can<rt>キャン</rt></ruby> <strong class="key"><ruby>learn<rt>ラーン</rt></ruby> <ruby>about<rt>アバウト</rt></ruby> <ruby>Japanese<rt>ジャパニーズ</rt></ruby> <ruby>history.<rt>ヒストリー</rt></ruby></strong></mark></div><div class="jp">日本の歴史について学べるので、きっとそこで楽しく過ごせるでしょう。</div><div class="hint2"><span class="hl">💡ヒント</span>博物館でできること → 日本の歴史を学べる → Q2 は C</div><div class="voc"><span class="vl">語句</span>I'm sure 〜：きっと〜だと思う</div></div></div><div class="turn" data-p="5" data-t="j3"><span class="who f">Ms. White</span><div class="s"><div class="en"><ruby>In<rt>イン</rt></ruby> <ruby>Tokyo,<rt>トウキョウ</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>can<rt>キャン</rt></ruby> <ruby>see<rt>スィー</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>lot<rt>ロット</rt></ruby> <ruby>of<rt>オヴ</rt></ruby> <ruby>tourists<rt>トゥアリスツ</rt></ruby> <ruby>from<rt>フロム</rt></ruby> <ruby>other<rt>アザー</rt></ruby> <ruby>countries.<rt>カントリーズ</rt></ruby></div><div class="jp">東京では外国からの観光客をたくさん見かけます。</div><div class="voc"><span class="vl">語句</span>tourist：観光客</div></div><div class="s"><div class="en"><ruby>I<rt>アイ</rt></ruby> <ruby>think<rt>スィンク</rt></ruby> <ruby>some<rt>サム</rt></ruby> <ruby>of<rt>オヴ</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>English<rt>イングリッシュ</rt></ruby> <ruby>expressions<rt>イクスプレッションズ</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>learned<rt>ラーンド</rt></ruby> <ruby>in<rt>イン</rt></ruby> <ruby>my<rt>マイ</rt></ruby> <ruby>class<rt>クラス</rt></ruby> <ruby>will<rt>ウィル</rt></ruby> <ruby>help<rt>ヘルプ</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>when<rt>ウェン</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <mark class="ev"><ruby>talk<rt>トーク</rt></ruby> <ruby>with<rt>ウィズ</rt></ruby> <ruby>them.<rt>ゼム</rt></ruby></mark></div><div class="jp">私の授業で学んだ英語の表現が、その人たちと話すときに役立つと思います。</div><div class="hint2"><span class="hl">💡ヒント</span>them ＝ 外国からの観光客。「外国の人と話す」がポイント</div></div><div class="s"><div class="en"><ruby>You<rt>ユー</rt></ruby> <ruby>can<rt>キャン</rt></ruby> <ruby>start<rt>スタート</rt></ruby> <ruby>with<rt>ウィズ</rt></ruby> <ruby>"Hi,<rt>ハイ</rt></ruby> <ruby>how<rt>ハウ</rt></ruby> <ruby>are<rt>アー</rt></ruby> <ruby>you?"<rt>ユー</rt></ruby> <ruby>or<rt>オア</rt></ruby> <ruby>"Excuse<rt>イクスキューズ</rt></ruby> <ruby>me,<rt>ミー</rt></ruby> <ruby>where<rt>ウェア</rt></ruby> <ruby>are<rt>アー</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>from?"<rt>フロム</rt></ruby></div><div class="jp">「こんにちは、元気ですか」や「すみません、どこから来ましたか」から始めるといいですよ。</div></div><div class="s"><div class="en"><ruby>Then,<rt>ゼン</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>can<rt>キャン</rt></ruby> <ruby>ask<rt>アスク</rt></ruby> <ruby>about<rt>アバウト</rt></ruby> <ruby>their<rt>ゼア</rt></ruby> <ruby>plans.<rt>プランズ</rt></ruby></div><div class="jp">それから、その人たちの予定をたずねるといいですね。</div></div></div><div class="turn" data-p="5" data-t="j4"><span class="who f">Ms. White</span><div class="s"><div class="en"><ruby>I<rt>アイ</rt></ruby> <ruby>think<rt>スィンク</rt></ruby> <ruby>your<rt>ユア</rt></ruby> <ruby>school<rt>スクール</rt></ruby> <ruby>trip<rt>トリップ</rt></ruby> <ruby>will<rt>ウィル</rt></ruby> <ruby>be<rt>ビー</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>good<rt>グッド</rt></ruby> <ruby>chance<rt>チャンス</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <mark class="ev"><strong class="key"><ruby>practice<rt>プラクティス</rt></ruby> <ruby>your<rt>ユア</rt></ruby> <ruby>English.<rt>イングリッシュ</rt></ruby></strong></mark></div><div class="jp">修学旅行は英語を練習するよい機会になると思います。</div><div class="voc"><span class="vl">語句</span>chance：機会・チャンス</div></div><div class="s"><div class="en"><mark class="ev"><ruby>Just<rt>ジャスト</rt></ruby> <strong class="key"><ruby>enjoy<rt>エンジョイ</rt></ruby> <ruby>using<rt>ユーズィング</rt></ruby> <ruby>English.<rt>イングリッシュ</rt></ruby></strong></mark></div><div class="jp">とにかく英語を使うことを楽しんでください。</div><div class="hint2"><span class="hl">💡ヒント</span>アドバイス ＝ 英語で話すのを楽しむ → Q3 は B（enjoy talking … in English）</div></div><div class="s"><div class="en"><ruby>You<rt>ユー</rt></ruby> <ruby>can<rt>キャン</rt></ruby> <ruby>do<rt>ドゥ</rt></ruby> <ruby>it.<rt>イット</rt></ruby></div><div class="jp">みなさんならできます。</div></div></div><div class="turn" data-p="5" data-t="q1"><span class="who q">質問</span><div class="s"><div class="en"><ruby>Question<rt>クエスチョン</rt></ruby> <ruby>1:<rt>ワン</rt></ruby> <ruby>Why<rt>ワイ</rt></ruby> <ruby>will<rt>ウィル</rt></ruby> <ruby>next<rt>ネクスト</rt></ruby> <ruby>month<rt>マンス</rt></ruby> <ruby>be<rt>ビー</rt></ruby> <ruby>special?<rt>スペシャル</rt></ruby></div><div class="jp">質問1：来月はなぜ特別なのですか。</div></div></div><div class="turn" data-p="5" data-t="q2"><span class="who q">質問</span><div class="s"><div class="en"><ruby>Question<rt>クエスチョン</rt></ruby> <ruby>2:<rt>トゥー</rt></ruby> <ruby>What<rt>ワット</rt></ruby> <ruby>can<rt>キャン</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>students<rt>ステューデンツ</rt></ruby> <ruby>do<rt>ドゥ</rt></ruby> <ruby>in<rt>イン</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>history<rt>ヒストリー</rt></ruby> <ruby>museum?<rt>ミュージーアム</rt></ruby></div><div class="jp">質問2：生徒たちは歴史博物館で何ができますか。</div></div></div><div class="turn" data-p="5" data-t="q3"><span class="who q">質問</span><div class="s"><div class="en"><ruby>Question<rt>クエスチョン</rt></ruby> <ruby>3:<rt>スリー</rt></ruby> <ruby>What<rt>ワット</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>Ms.<rt>ミズ</rt></ruby> <ruby>White's<rt>ホワイツ</rt></ruby> <ruby>advice<rt>アドヴァイス</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>students?<rt>ステューデンツ</rt></ruby></div><div class="jp">質問3：ホワイト先生の生徒へのアドバイスは何ですか。</div></div></div></div>
+  </details>
+</section>
+  <section class="sec"><h2>【No.7】</h2></section>
+<section class="prob" id="no7" data-p="6">
+  <h3>No.7</h3>
+  <p class="inst">トモコとカナダからの留学生ジャックの会話を聞いて、質問1〜3の答えを英語で書きなさい。（質問は放送されません。先に読んでおきます）</p>
+  <div class="player" data-p="6">
+    <button type="button" class="btn main play" data-p="6">▶ 聞く</button>
+    <button type="button" class="btn again" data-p="6" aria-label="最初から">↺ 最初から</button>
+    <input type="range" class="seek" data-p="6" min="0" max="100" step="0.1" value="0" aria-label="再生位置">
+    <span class="time" data-p="6">0:00</span>
+  </div>
+<div class="wq"><p class="qq"><span class="qn">Question 1</span>When did Tomoko get a new watch?</p><p class="ans-line">She（　　　）.</p><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="（　）に入る英語を書こう"><div class="model">答え：got it last weekend<br><span style="font-weight:400">→ She got it last weekend.</span></div></div>
+<div class="wq"><p class="qq"><span class="qn">Question 2</span>Why did Tomoko's family move out from her grandfather's house?</p><p class="ans-line">They had to move out because of（　　　）.</p><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="（　）に入る英語を書こう"><div class="model">答え：her father's job<br><span style="font-weight:400">→ They had to move out because of her father's job.</span></div></div>
+<div class="wq"><p class="qq"><span class="qn">Question 3</span>What is Tomoko's favorite present?</p><p class="ans-line">It's a watch her（　　　）.</p><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="（　）に入る英語を書こう"><div class="model">答え：grandfather bought her<br><span style="font-weight:400">→ It's a watch her grandfather bought her.</span></div></div>
+<div class="checkrow"><button type="button" class="btn showmodel" data-p="6">答えを見る</button></div>
+  <details class="sc" data-p="6">
+    <summary>台本・解説を見る</summary>
+    <div class="expl"><div class="h">正解 <b>Q1 got it last weekend　Q2 her father's job　Q3 grandfather bought her</b></div><ul><li>Q1：Last weekend に長野へ行き、Then, he <b>bought</b> me this nice watch. → 時計をもらったのは<b>先週末</b>。She <b>got it last weekend</b>（got は get の過去形、it ＝ the watch）。</li><li>Q2：because of <b>my father's job</b> → 答えの文はトモコのことなので my を <b>her</b> にかえる → her father's job。</li><li>Q3：It's my favorite watch now.（今いちばん好きな時計）＝ he <b>bought me</b> this nice watch → a watch her <b>grandfather bought her</b>（he → grandfather、me → her にかえる）。</li></ul><p class="tip"><span class="vl">ポイント</span>書く問題は、放送の my・me・he を、答えの文の人（her・she・grandfather）に言いかえる。</p></div>
+    <p class="note"><mark class="ev">黄色</mark>が答えの根拠、<strong class="key">赤の太字</strong>が決め手の語です。行をタップすると、そこから流れます。</p>
+    <div class="script"><div class="turn" data-p="6" data-t="n"><span class="who narr">No.7</span><div class="s"><div class="en"><ruby>No.<rt>ナンバー</rt></ruby> <ruby>7<rt>セヴン</rt></ruby></div></div><div class="s"><div class="en"><ruby>Listen<rt>リスン</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>talk<rt>トーク</rt></ruby> <ruby>between<rt>ビトウィーン</rt></ruby> <ruby>Tomoko<rt>トモコ</rt></ruby> <ruby>and<rt>アンド</rt></ruby> <ruby>Jack,<rt>ジャック</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>student<rt>ステューデント</rt></ruby> <ruby>from<rt>フロム</rt></ruby> <ruby>Canada.<rt>キャナダ</rt></ruby></div><div class="jp">トモコと、カナダからの留学生ジャックの会話を聞きなさい。</div></div></div><div class="turn" data-p="6" data-t="t1"><span class="who f">Tomoko</span><div class="s"><div class="en"><ruby>Hi,<rt>ハイ</rt></ruby> <ruby>Jack.<rt>ジャック</rt></ruby></div><div class="jp">こんにちは、ジャック。</div></div><div class="s"><div class="en"><ruby>Look<rt>ルック</rt></ruby> <ruby>at<rt>アット</rt></ruby> <ruby>this.<rt>ズィス</rt></ruby></div><div class="jp">これを見て。</div></div></div><div class="turn" data-p="6" data-t="e1"><span class="who m">Jack</span><div class="s"><div class="en"><ruby>Oh,<rt>オウ</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>that<rt>ザット</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>new<rt>ニュー</rt></ruby> <ruby>watch?<rt>ワッチ</rt></ruby></div><div class="jp">わあ、それは新しい腕時計？</div><div class="voc"><span class="vl">語句</span>watch：腕時計</div></div></div><div class="turn" data-p="6" data-t="t2"><span class="who f">Tomoko</span><div class="s"><div class="en"><ruby>Yes.<rt>イエス</rt></ruby></div><div class="jp">うん。</div></div><div class="s"><div class="en"><ruby>That's<rt>ザッツ</rt></ruby> <ruby>right.<rt>ライト</rt></ruby></div><div class="jp">そうなの。</div></div><div class="s"><div class="en"><ruby>This<rt>ズィス</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>my<rt>マイ</rt></ruby> <ruby>birthday<rt>バースデイ</rt></ruby> <ruby>present<rt>プレズント</rt></ruby> <mark class="ev"><ruby>from<rt>フロム</rt></ruby> <ruby>my<rt>マイ</rt></ruby> <strong class="key"><ruby>grandfather.<rt>グランドファーザー</rt></ruby></strong></mark></div><div class="jp">これはおじいちゃんからの誕生日プレゼントなの。</div><div class="hint2"><span class="hl">💡ヒント</span>時計をくれたのは祖父（Q3）</div></div></div><div class="turn" data-p="6" data-t="e2"><span class="who m">Jack</span><div class="s"><div class="en"><ruby>That's<rt>ザッツ</rt></ruby> <ruby>such<rt>サッチ</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>nice<rt>ナイス</rt></ruby> <ruby>watch,<rt>ワッチ</rt></ruby> <ruby>Tomoko.<rt>トモコ</rt></ruby></div><div class="jp">とてもすてきな時計だね、トモコ。</div></div><div class="s"><div class="en"><ruby>Your<rt>ユア</rt></ruby> <ruby>grandfather<rt>グランドファーザー</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>so<rt>ソウ</rt></ruby> <ruby>nice.<rt>ナイス</rt></ruby></div><div class="jp">きみのおじいさんはとてもやさしいね。</div></div></div><div class="turn" data-p="6" data-t="t3"><span class="who f">Tomoko</span><div class="s"><div class="en"><ruby>Yes,<rt>イエス</rt></ruby> <ruby>he<rt>ヒー</rt></ruby> <ruby>is.<rt>イズ</rt></ruby></div><div class="jp">うん、そうなの。</div></div><div class="s"><div class="en"><mark class="ev"><strong class="key"><ruby>Last<rt>ラスト</rt></ruby> <ruby>weekend,<rt>ウィークエンド</rt></ruby></strong></mark> <ruby>my<rt>マイ</rt></ruby> <ruby>family<rt>ファミリー</rt></ruby> <ruby>went<rt>ウェント</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>Nagano<rt>ナガノ</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>see<rt>スィー</rt></ruby> <ruby>my<rt>マイ</rt></ruby> <ruby>grandfather.<rt>グランドファーザー</rt></ruby></div><div class="jp">先週末、家族でおじいちゃんに会いに長野へ行ったの。</div><div class="hint2"><span class="hl">💡ヒント</span>時計をもらった日 ＝ 先週末（Q1）</div></div><div class="s"><div class="en"><ruby>When<rt>ウェン</rt></ruby> <ruby>I<rt>アイ</rt></ruby> <ruby>was<rt>ワズ</rt></ruby> <ruby>younger,<rt>ヤンガー</rt></ruby> <ruby>my<rt>マイ</rt></ruby> <ruby>family<rt>ファミリー</rt></ruby> <ruby>lived<rt>リヴド</rt></ruby> <ruby>with<rt>ウィズ</rt></ruby> <ruby>him.<rt>ヒム</rt></ruby></div><div class="jp">私がもっと小さかったころは、家族でおじいちゃんと住んでいたの。</div></div><div class="s"><div class="en"><ruby>But<rt>バット</rt></ruby> <mark class="ev"><ruby>because<rt>ビコーズ</rt></ruby> <ruby>of<rt>オヴ</rt></ruby> <strong class="key"><ruby>my<rt>マイ</rt></ruby> <ruby>father's<rt>ファーザーズ</rt></ruby> <ruby>job,<rt>ジャブ</rt></ruby></strong> <ruby>we<rt>ウィー</rt></ruby> <ruby>moved<rt>ムーヴド</rt></ruby> <ruby>out.<rt>アウト</rt></ruby></mark></div><div class="jp">でも父の仕事のために、引っ越したの。</div><div class="hint2"><span class="hl">💡ヒント</span>引っ越した理由 → 父の仕事。答えでは my → her（Q2）</div><div class="voc"><span class="vl">語句</span>because of 〜：〜のために／move out：引っ越して出ていく</div></div><div class="s"><div class="en"><ruby>Actually,<rt>アクチュアリー</rt></ruby> <ruby>I<rt>アイ</rt></ruby> <ruby>didn't<rt>ディドゥント</rt></ruby> <ruby>see<rt>スィー</rt></ruby> <ruby>him<rt>ヒム</rt></ruby> <ruby>for<rt>フォー</rt></ruby> <ruby>several<rt>セヴラル</rt></ruby> <ruby>years.<rt>イヤーズ</rt></ruby></div><div class="jp">実は、何年もおじいちゃんに会っていなかったの。</div></div><div class="s"><div class="en"><ruby>So,<rt>ソウ</rt></ruby> <ruby>I<rt>アイ</rt></ruby> <ruby>was<rt>ワズ</rt></ruby> <ruby>happy<rt>ハピー</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>see<rt>スィー</rt></ruby> <ruby>him<rt>ヒム</rt></ruby> <ruby>again.<rt>アゲン</rt></ruby></div><div class="jp">だから、また会えてうれしかったよ。</div></div></div><div class="turn" data-p="6" data-t="e3"><span class="who m">Jack</span><div class="s"><div class="en"><ruby>That<rt>ザット</rt></ruby> <ruby>sounds<rt>サウンズ</rt></ruby> <ruby>great.<rt>グレイト</rt></ruby></div><div class="jp">それはよかったね。</div></div><div class="s"><div class="en"><ruby>How<rt>ハウ</rt></ruby> <ruby>did<rt>ディッド</rt></ruby> <ruby>you<rt>ユー</rt></ruby> <ruby>spend<rt>スペンド</rt></ruby> <ruby>the<rt>ザ</rt></ruby> <ruby>time<rt>タイム</rt></ruby> <ruby>in<rt>イン</rt></ruby> <ruby>Nagano<rt>ナガノ</rt></ruby> <ruby>last<rt>ラスト</rt></ruby> <ruby>weekend?<rt>ウィークエンド</rt></ruby></div><div class="jp">先週末、長野でどんなふうに過ごしたの？</div><div class="voc"><span class="vl">語句</span>spend the time：時間を過ごす</div></div></div><div class="turn" data-p="6" data-t="t4"><span class="who f">Tomoko</span><div class="s"><div class="en"><ruby>Well,<rt>ウェル</rt></ruby> <ruby>we<rt>ウィー</rt></ruby> <ruby>went<rt>ウェント</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>his<rt>ヒズ</rt></ruby> <ruby>house<rt>ハウス</rt></ruby> <ruby>and<rt>アンド</rt></ruby> <ruby>had<rt>ハッド</rt></ruby> <ruby>lunch<rt>ランチ</rt></ruby> <ruby>together.<rt>トゥゲザー</rt></ruby></div><div class="jp">ええと、おじいちゃんの家に行っていっしょに昼食を食べたの。</div></div><div class="s"><div class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>made<rt>メイド</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>lot<rt>ロット</rt></ruby> <ruby>of<rt>オヴ</rt></ruby> <ruby>nice<rt>ナイス</rt></ruby> <ruby>dishes<rt>ディッシズ</rt></ruby> <ruby>for<rt>フォー</rt></ruby> <ruby>us.<rt>ユーエス</rt></ruby></div><div class="jp">私たちのためにおいしい料理をたくさん作ってくれたよ。</div></div><div class="s"><div class="en"><ruby>We<rt>ウィー</rt></ruby> <ruby>also<rt>オールソウ</rt></ruby> <ruby>visited<rt>ヴィズィティッド</rt></ruby> <ruby>some<rt>サム</rt></ruby> <ruby>famous<rt>フェイマス</rt></ruby> <ruby>places<rt>プレイスィズ</rt></ruby> <ruby>with<rt>ウィズ</rt></ruby> <ruby>him<rt>ヒム</rt></ruby> <ruby>after<rt>アフター</rt></ruby> <ruby>lunch.<rt>ランチ</rt></ruby></div><div class="jp">昼食のあと、おじいちゃんといっしょに有名な場所にも行ったの。</div></div><div class="s"><div class="en"><ruby>Then,<rt>ゼン</rt></ruby> <mark class="ev"><ruby>he<rt>ヒー</rt></ruby> <strong class="key"><ruby>bought<rt>ボート</rt></ruby> <ruby>me<rt>ミー</rt></ruby></strong> <ruby>this<rt>ズィス</rt></ruby> <ruby>nice<rt>ナイス</rt></ruby> <ruby>watch.<rt>ワッチ</rt></ruby></mark></div><div class="jp">それから、このすてきな時計を買ってくれたの。</div><div class="hint2"><span class="hl">💡ヒント</span>he（祖父）が me（トモコ）に買った → grandfather bought her（Q3）／このときに時計をもらった（Q1）</div></div><div class="s"><div class="en"><mark class="ev"><ruby>It's<rt>イッツ</rt></ruby> <ruby>my<rt>マイ</rt></ruby> <strong class="key"><ruby>favorite<rt>フェイヴァリット</rt></ruby></strong> <ruby>watch<rt>ワッチ</rt></ruby> <ruby>now.<rt>ナウ</rt></ruby></mark></div><div class="jp">今ではいちばんお気に入りの時計なの。</div><div class="hint2"><span class="hl">💡ヒント</span>favorite present ＝ この時計（Q3）</div></div><div class="s"><div class="en"><ruby>I<rt>アイ</rt></ruby> <ruby>had<rt>ハッド</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>really<rt>リアリー</rt></ruby> <ruby>good<rt>グッド</rt></ruby> <ruby>time<rt>タイム</rt></ruby> <ruby>with<rt>ウィズ</rt></ruby> <ruby>him.<rt>ヒム</rt></ruby></div><div class="jp">おじいちゃんと本当に楽しく過ごしたよ。</div></div></div><div class="turn" data-p="6" data-t="e4"><span class="who m">Jack</span><div class="s"><div class="en"><ruby>That's<rt>ザッツ</rt></ruby> <ruby>great.<rt>グレイト</rt></ruby></div><div class="jp">よかったね。</div></div><div class="s"><div class="en"><ruby>You<rt>ユー</rt></ruby> <ruby>should<rt>シュッド</rt></ruby> <ruby>give<rt>ギヴ</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>nice<rt>ナイス</rt></ruby> <ruby>present<rt>プレズント</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>your<rt>ユア</rt></ruby> <ruby>grandfather<rt>グランドファーザー</rt></ruby> <ruby>if<rt>イフ</rt></ruby> <ruby>he<rt>ヒー</rt></ruby> <ruby>comes<rt>カムズ</rt></ruby> <ruby>to<rt>トゥ</rt></ruby> <ruby>see<rt>スィー</rt></ruby> <ruby>you.<rt>ユー</rt></ruby></div><div class="jp">おじいさんが会いに来たら、すてきなプレゼントをあげるといいよ。</div></div></div><div class="turn" data-p="6" data-t="t5"><span class="who f">Tomoko</span><div class="s"><div class="en"><ruby>That's<rt>ザッツ</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>good<rt>グッド</rt></ruby> <ruby>idea.<rt>アイディーア</rt></ruby></div><div class="jp">いい考えだね。</div></div><div class="s"><div class="en"><ruby>I'll<rt>アイル</rt></ruby> <ruby>do<rt>ドゥ</rt></ruby> <ruby>that.<rt>ザット</rt></ruby></div><div class="jp">そうするね。</div></div></div></div>
+  </details>
+</section>
+  <section class="score">
+    <p id="score">答え合わせ：0／8問</p>
+    <button type="button" class="btn" id="reset">もう一度ちょうせん</button>
+  </section>
+</div>
+<audio id="audio" preload="none"></audio>
+<script>var P = [{"no": "1", "audio": "audio/nyushi2025s-no1.mp3", "times": {"n": [0.5, 1.417], "a1": [1.967, 4.721], "b1": [5.271, 8.9], "a2": [9.45, 17.859], "b2": [18.409, 22.123], "q": [23.273, 25.79]}}, {"no": "2", "audio": "audio/nyushi2025s-no2.mp3", "times": {"n": [0.5, 1.481], "a1": [2.031, 5.637], "b1": [6.187, 9.452], "a2": [10.002, 15.849], "b2": [16.399, 19.685], "q": [20.835, 23.609]}}, {"no": "3", "audio": "audio/nyushi2025s-no3.mp3", "times": {"n": [0.5, 1.503], "a1": [2.053, 5.359], "b1": [5.909, 14.915], "a2": [15.465, 19.242], "b2": [19.792, 25.809], "q": [26.959, 29.135]}}, {"no": "4", "audio": "audio/nyushi2025s-no4.mp3", "times": {"n": [0.5, 1.481], "s1": [2.031, 12.893], "q": [14.043, 16.624]}}, {"no": "5", "audio": "audio/nyushi2025s-no5.mp3", "times": {"n": [0.5, 1.524], "s1": [2.074, 10.311], "q": [11.461, 14.0]}}, {"no": "6", "audio": "audio/nyushi2025s-no6.mp3", "times": {"n": [0.5, 5.963], "j1": [6.513, 15.669], "j2": [16.219, 35.913], "j3": [36.463, 52.787], "j4": [53.337, 60.231], "q1": [61.381, 64.133], "q2": [65.283, 68.781], "q3": [69.931, 73.75]}}, {"no": "7", "audio": "audio/nyushi2025s-no7.mp3", "times": {"n": [0.5, 6.005], "t1": [6.555, 8.882], "e1": [9.432, 10.947], "t2": [11.497, 16.769], "e2": [17.319, 21.352], "t3": [21.902, 38.421], "e3": [38.971, 43.239], "t4": [43.789, 59.027], "e4": [59.577, 64.293], "t5": [64.843, 67.298]}}]; var G = [{"p": 0, "answer": "B"}, {"p": 1, "answer": "D"}, {"p": 2, "answer": "D"}, {"p": 3, "answer": "C"}, {"p": 4, "answer": "A"}, {"p": 5, "answer": "A"}, {"p": 5, "answer": "C"}, {"p": 5, "answer": "B"}];
+(function () {
+  var audio = document.getElementById("audio");
+  var twice = document.getElementById("twice");
+  var RATE = 1, cur = -1, pass = 0, pendingSeek = null;
+  var chosen = {}, checked = {};
+  function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function q(sel, i) { return document.querySelector(sel + '[data-p="' + i + '"]'); }
+  function g(sel, i) { return document.querySelector(sel + '[data-g="' + i + '"]'); }
+  function fmt(s) { if (!isFinite(s) || s < 0) s = 0; var m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ":" + (r < 10 ? "0" : "") + r; }
+  function total() { return isFinite(audio.duration) ? audio.duration : 0; }
+  function setBtn(i, playing) { var b = q(".play", i); if (b) b.textContent = playing ? "⏸ 止める" : "▶ 聞く"; }
+  function clearNow() { $all(".turn.now").forEach(function (el) { el.classList.remove("now"); }); }
+  function load(i) {
+    if (cur === i) return;
+    if (cur >= 0) setBtn(cur, false);
+    clearNow(); cur = i; pass = 0;
+    audio.src = P[i].audio; audio.load();
+  }
+  function start(i, t) {
+    var fresh = cur !== i;
+    load(i);
+    if (fresh) pendingSeek = t || 0; else audio.currentTime = t || 0;
+    audio.playbackRate = RATE;
+    var pr = audio.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  audio.addEventListener("loadedmetadata", function () {
+    if (pendingSeek) { try { audio.currentTime = pendingSeek; } catch (e) {} }
+    pendingSeek = null; audio.playbackRate = RATE;
+  });
+  audio.addEventListener("play", function () { audio.playbackRate = RATE; setBtn(cur, true); });
+  audio.addEventListener("pause", function () { setBtn(cur, false); });
+  audio.addEventListener("timeupdate", function () {
+    if (cur < 0) return;
+    var now = audio.currentTime, d = total();
+    var tm = q(".time", cur), sk = q(".seek", cur);
+    if (tm) tm.textContent = (pass ? "2回目 " : "") + fmt(now) + " / " + fmt(d);
+    if (sk && d) sk.value = String(now / d * 100);
+    var T = P[cur].times, hit = null;
+    Object.keys(T).forEach(function (id) { if (now >= T[id][0] - 0.05 && now < T[id][1] + 0.3) hit = id; });
+    $all('.turn[data-p="' + cur + '"]').forEach(function (el) {
+      var on = el.getAttribute("data-t") === hit;
+      if (on && !el.classList.contains("now")) {
+        el.classList.add("now");
+        var d2 = el.closest("details");
+        if (d2 && d2.open && !audio.paused) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } else if (!on) el.classList.remove("now");
+    });
+  });
+  audio.addEventListener("ended", function () {
+    if (twice.checked && pass === 0) { pass = 1; audio.currentTime = 0; audio.play(); return; }
+    pass = 0; setBtn(cur, false); clearNow();
+  });
+  $all(".play").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = Number(b.getAttribute("data-p"));
+      if (cur === i && !audio.paused) { audio.pause(); return; }
+      if (cur === i && !audio.ended && audio.currentTime > 0) { audio.play(); return; }
+      if (cur === i) pass = 0;
+      start(i, 0);
+    });
+  });
+  $all(".again").forEach(function (b) {
+    b.addEventListener("click", function () { var i = Number(b.getAttribute("data-p")); if (cur === i) pass = 0; start(i, 0); });
+  });
+  $all(".seek").forEach(function (s) {
+    s.addEventListener("input", function () {
+      var i = Number(s.getAttribute("data-p"));
+      if (cur !== i) { start(i, 0); return; }
+      if (total()) audio.currentTime = Number(s.value) / 100 * total();
+    });
+  });
+  $all(".turn").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var i = Number(el.getAttribute("data-p"));
+      var t = P[i].times[el.getAttribute("data-t")];
+      if (cur === i) pass = 0;
+      start(i, t ? t[0] : 0);
+    });
+  });
+  $all(".rate").forEach(function (b) {
+    b.addEventListener("click", function () {
+      RATE = Number(b.getAttribute("data-rate")); audio.playbackRate = RATE;
+      $all(".rate").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    });
+  });
+  $all(".chs").forEach(function (box) {
+    var i = Number(box.getAttribute("data-g"));
+    box.querySelectorAll(".ch").forEach(function (c) {
+      c.setAttribute("aria-pressed", "false");
+      c.addEventListener("click", function () {
+        if (checked[i]) return;
+        chosen[i] = c.getAttribute("data-k");
+        box.querySelectorAll(".ch").forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        g(".check", i).disabled = false;
+      });
+    });
+  });
+  function updateScore() {
+    var n = 0, ok = 0;
+    Object.keys(checked).forEach(function (i) { n++; if (checked[i] === "ok") ok++; });
+    document.getElementById("score").textContent = "答え合わせ：" + n + "／" + G.length + "問　正解：" + ok + "問";
+  }
+  $all(".check").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = Number(b.getAttribute("data-g"));
+      if (!chosen[i] || checked[i]) return;
+      var ans = G[i].answer, good = chosen[i] === ans;
+      checked[i] = good ? "ok" : "ng";
+      var r = g(".result", i);
+      r.textContent = good ? "○ 正解！" : "× 正解は " + ans;
+      r.className = "result " + (good ? "ok" : "ng");
+      g(".chs", i).querySelectorAll(".ch").forEach(function (x) {
+        var k = x.getAttribute("data-k");
+        if (k === ans) x.classList.add("ok"); else if (k === chosen[i]) x.classList.add("ng");
+      });
+      b.disabled = true;
+      var p = G[i].p, done = G.every(function (x, j) { return x.p !== p || checked[j]; });
+      if (done) q("details.sc", p).open = true;
+      updateScore();
+    });
+  });
+  $all(".showmodel").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = b.getAttribute("data-p");
+      $all('#no7 .model').forEach(function (m) { m.classList.add("show"); });
+      q("details.sc", p).open = true;
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    chosen = {}; checked = {};
+    $all(".ch").forEach(function (x) { x.setAttribute("aria-pressed", "false"); x.classList.remove("ok"); x.classList.remove("ng"); });
+    $all(".result").forEach(function (r) { r.textContent = ""; r.className = "result"; });
+    $all(".check").forEach(function (b) { b.disabled = true; });
+    $all("details.sc").forEach(function (d) { d.open = false; });
+    $all(".model").forEach(function (m) { m.classList.remove("show"); });
+    $all(".wq input").forEach(function (x) { x.value = ""; });
+    audio.pause(); updateScore(); window.scrollTo(0, 0);
+  });
+})();
+
+</script>
+</body>
+</html>
