@@ -621,6 +621,7 @@
       '<button type="button" class="tool-btn print-btn" id="printBtn" aria-label="印刷" disabled>' + PRINT_ICON_SVG + "<span>印刷</span></button>" +
       '<a class="tool-btn text" href="' + esc(m.open) + '" target="_blank" rel="noopener" id="openBtn">別画面</a>' +
       inkBarHTML() +
+      qaSwitchHTML(r) +
       '<div class="set-row" id="setRow">' +
       '<div class="set-tabs" id="setTabs" role="tablist" aria-label="教材の種類" hidden></div>' +
       '<a class="dl-btn" id="dlBtn" href="' + esc(m.src) + '" download="' + esc(dlName(r.topic.title, "")) + '">' +
@@ -629,6 +630,7 @@
       '<div class="pdf-pages" id="pdfPages"></div>';
     document.getElementById("printBtn").addEventListener("click", openPrintSheet);
     bindInkBar();
+    bindQaSwitch(r);
 
     var topic = r.topic;
     loadSets(m).then(function (sets) {
@@ -690,6 +692,65 @@
         openPdf(mm, label);
         if (currentPdfTask) currentPdfTask.saveName = dlName(topic.title, (set ? set.name + "・" : "") + "書きこみ");
       }
+    });
+  }
+
+  /* ---------------- 入試・北辰：問題 ⇔ 解説 の切りかえ（先生の指示：2026-12-04） ---------------- */
+  // 公立入試対策・私立入試対策・北辰対策で、同じ単元の中に
+  //   「（教科名）問題」と「（教科名）くわしい解説…」があれば、教材画面に［問題｜解説］のボタンを出す。
+  // 例）北辰「数学 問題」⇔「数学 くわしい解説（問題つき）」、公立「問題」⇔「くわしい解説（…）」
+  // 「問題＋くわしい解説」のような1冊にまとめた教材は対象外。
+  var QA_SUBJECTS = ["公立入試対策", "私立入試対策", "北辰対策"];
+  function qaKind(title) {
+    var t = String(title).trim();
+    if (/問題/.test(t) && /解説/.test(t)) {
+      // 「くわしい解説（問題つき）」は解説。「問題＋くわしい解説」は1冊なので対象外
+      var k = t.search(/(くわしい)?解説/);
+      var p = t.indexOf("問題");
+      if (p < k) return null;
+    }
+    var m = t.match(/^(.*?)\s*問題\s*$/);
+    if (m) return { kind: "q", key: norm(m[1]) };
+    m = t.match(/^(.*?)\s*(くわしい)?解説/);
+    if (m) return { kind: "a", key: norm(m[1]) };
+    return null;
+  }
+  function qaPair(r) {
+    if (!r.subject || !r.unit || !r.topic || QA_SUBJECTS.indexOf(r.subject) < 0) return null;
+    var me = qaKind(r.topic.title);
+    if (!me) return null;
+    var other = null;
+    r.unit.topics.some(function (t) {
+      if (t === r.topic || !t.url) return false;
+      var k = qaKind(t.title);
+      if (k && k.kind !== me.kind && k.key === me.key) { other = t; return true; }
+      return false;
+    });
+    if (!other) return null;
+    return me.kind === "q" ? { q: r.topic, a: other, now: "q" } : { q: other, a: r.topic, now: "a" };
+  }
+  function qaSwitchHTML(r) {
+    var p = qaPair(r);
+    if (!p) return "";
+    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題と解説の切りかえ">' +
+      '<button type="button" role="tab" data-qa="q" aria-selected="' + (p.now === "q") + '">問題</button>' +
+      '<button type="button" role="tab" data-qa="a" aria-selected="' + (p.now === "a") + '">解説</button>' +
+      "</div></div>";
+  }
+  function bindQaSwitch(r) {
+    var tabs = document.getElementById("qaTabs");
+    if (!tabs) return;
+    var p = qaPair(r);
+    tabs.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-qa]");
+      if (!b) return;
+      var k = b.getAttribute("data-qa");
+      if (k === p.now) return;
+      // 履歴を積まずに入れかえる（「もどる」で一覧にもどれるように）
+      var st = history.state || {};
+      history.replaceState({ app: true, depth: st.depth, fromParent: st.fromParent }, "", urlFor(r.subject, r.unit, k === "q" ? p.q : p.a));
+      window.scrollTo(0, 0);
+      render(true);
     });
   }
 
