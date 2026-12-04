@@ -730,3 +730,41 @@ body.has-sheet { overflow: hidden; }
   background: #fff; color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy);
   font-size: 14px; font-weight: 800; cursor: pointer;
 }
+
+/* =========================================================
+   ペンで書きこみ（iPad・Apple Pencil）
+   書きこみは保存しない。とじると消える。
+   ========================================================= */
+.ink-btn { gap: 4px; font-size: 14px; padding: 0 10px; }
+.ink-btn.on { background: var(--c); color: #fff; }
+@media (max-width: 420px) { .ink-btn span { display: none; } }
+
+.pdf-page canvas.ink-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 5;                 /* ○×のマス・色の上に重ねる */
+  pointer-events: none;       /* 「書く」がオフのときは今までどおり */
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+body.ink-on .pdf-page canvas.ink-layer { pointer-events: auto; touch-action: pan-x pan-y; cursor: crosshair; }
+body.ink-finger-on .pdf-page canvas.ink-layer { touch-action: none; }   /* 指で書くときはスクロールしない */
+
+.ink-bar {
+  flex: 1 0 100%;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 6px; border-radius: 14px; background: #eef0f4;
+}
+.ink-bar[hidden] { display: none; }
+.ink-tool {
+  flex: none; min-width: 44px; min-height: 44px; padding: 0 10px;
+  border: 2px solid transparent; border-radius: 12px; background: #fff;
+  color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ink-tool[aria-pressed="true"] { border-color: var(--c); background: var(--c-soft); color: var(--c); }
+.ink-color i { width: 22px; height: 22px; border-radius: 50%; display: block; }
+.ink-mark i { width: 26px; height: 14px; border-radius: 4px; background: #facc15; opacity: .8; display: block; }
+.ink-size { min-width: 40px; padding: 0 6px; }
+.ink-clear.armed { background: #fde1e1; color: #b91c1c; border-color: #dc2626; }
+.ink-sep { width: 1px; align-self: stretch; margin: 4px 2px; background: #cfd4dd; }
+.ink-note { flex: 1 0 100%; font-size: 12px; font-weight: 700; color: var(--ink-soft); padding: 0 4px; }
+@media (min-width: 700px) { .ink-note { flex: 1 1 auto; text-align: right; } }

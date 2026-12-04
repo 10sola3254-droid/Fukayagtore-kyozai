@@ -616,8 +616,10 @@
       '<span class="viewer-title" id="pgInfo">' + label + "</span>" +
       '<button type="button" class="tool-btn" id="zoomOut" aria-label="小さくする">－</button>' +
       '<button type="button" class="tool-btn" id="zoomIn" aria-label="大きくする">＋</button>' +
+      '<button type="button" class="tool-btn ink-btn" id="inkBtn" aria-pressed="false" aria-label="ペンで書きこむ">' + PEN_ICON_SVG + "<span>書く</span></button>" +
       '<button type="button" class="tool-btn print-btn" id="printBtn" aria-label="印刷" disabled>' + PRINT_ICON_SVG + "<span>印刷</span></button>" +
       '<a class="tool-btn text" href="' + esc(m.open) + '" target="_blank" rel="noopener" id="openBtn">別画面</a>' +
+      inkBarHTML() +
       '<div class="set-row" id="setRow">' +
       '<div class="set-tabs" id="setTabs" role="tablist" aria-label="教材の種類" hidden></div>' +
       '<a class="dl-btn" id="dlBtn" href="' + esc(m.src) + '" download="' + esc(dlName(r.topic.title, "")) + '">' +
@@ -625,6 +627,7 @@
       "</div>" +
       '<div class="pdf-pages" id="pdfPages"></div>';
     document.getElementById("printBtn").addEventListener("click", openPrintSheet);
+    bindInkBar();
 
     var topic = r.topic;
     loadSets(m).then(function (sets) {
@@ -725,6 +728,7 @@
 
   function openPdf(m, label) {
     var task = { cancelled: false, observers: [], doc: null, zoom: 1, pages: [], cleanup: function () {
+      if (task.ink) task.ink.destroy();   // 書きこみはここで消える（どこにも保存しない）
       task.observers.forEach(function (o) { o.disconnect(); });
       window.removeEventListener("resize", task.onResize);
       if (task.doc) task.doc.destroy();
@@ -762,7 +766,7 @@
       msg.remove();
       var pb = document.getElementById("printBtn");
       if (pb) pb.disabled = !!m.noPrint;
-      return setupPages(task, doc, stack, info, label).then(function () { return initQuiz(task, m); });
+      return setupPages(task, doc, stack, info, label).then(function () { setupInk(task); return initQuiz(task, m); });
     }).catch(function (e) {
       fail(esc(e && e.message ? e.message : "PDFが読みこめませんでした。"));
     });
@@ -1113,6 +1117,323 @@
     refreshQuiz(task);
     quizScrollTo(".hl-test", q.cfg.pages.test, task);
   }
+
+  /* ---------------- ペンで書きこみ（iPad の Apple Pencil・指・マウス） ----------------
+     ・「書く」ボタンでオン／オフ。オンのときだけページに書ける。
+     ・書きこみはこの画面の中だけ（メモリ上）。保存・送信はしない。
+       教材をとじる／ほかの教材・まとめ/A/Bに切りかえる／再読みこみ／アプリを閉じる と消える。
+       → 不特定多数で使う iPad でも、前の人の書きこみが次の人に残らない。
+     ・Apple Pencil で書き、指はスクロール（「指でも書く」をオンにすると指でも書ける）。
+     ・座標はページの大きさに対する割合で持つので、＋－で大きさを変えてもずれない。      */
+  var PEN_ICON_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M13.5 7.5l3 3"/></svg>';
+  var INK_COLORS = [
+    { key: "k", name: "黒", c: "#1f2430" },
+    { key: "r", name: "赤", c: "#dc2626" },
+    { key: "b", name: "青", c: "#1d4ed8" },
+    { key: "g", name: "緑", c: "#15803d" }
+  ];
+  var INK_SIZES = [{ key: "s", name: "細", w: 0.0018 }, { key: "m", name: "中", w: 0.0032 }, { key: "l", name: "太", w: 0.006 }];
+  // 道具の選び方だけは画面をまたいで覚える（書いた中身は覚えない）
+  var inkPrefs = { on: false, tool: "pen", color: "k", size: "m", finger: false };
+
+  function inkBarHTML() {
+    return '<div class="ink-bar" id="inkBar" hidden role="toolbar" aria-label="書きこみの道具">' +
+      INK_COLORS.map(function (x) {
+        return '<button type="button" class="ink-tool ink-color" data-tool="pen" data-color="' + x.key + '" aria-label="ペン（' + x.name + '）">' +
+          '<i style="background:' + x.c + '"></i></button>';
+      }).join("") +
+      '<button type="button" class="ink-tool ink-mark" data-tool="marker" aria-label="マーカー（黄色）"><i></i></button>' +
+      '<button type="button" class="ink-tool ink-text" data-tool="eraser" aria-label="消しゴム（なぞった線を消す）">消す</button>' +
+      '<span class="ink-sep"></span>' +
+      INK_SIZES.map(function (x) {
+        return '<button type="button" class="ink-tool ink-size" data-size="' + x.key + '" aria-label="線の太さ（' + x.name + '）">' + x.name + "</button>";
+      }).join("") +
+      '<span class="ink-sep"></span>' +
+      '<button type="button" class="ink-tool ink-text" id="inkUndo" aria-label="1つもどす">戻す</button>' +
+      '<button type="button" class="ink-tool ink-text ink-clear" id="inkClear" aria-label="書きこみを全部消す">全部消す</button>' +
+      '<button type="button" class="ink-tool ink-text ink-finger" id="inkFinger" aria-pressed="false">指でも書く</button>' +
+      '<span class="ink-note">書きこみは保存されません（とじると消えます）</span>' +
+      "</div>";
+  }
+
+  function bindInkBar() {
+    var btn = document.getElementById("inkBtn");
+    var bar = document.getElementById("inkBar");
+    if (!btn || !bar) return;
+    btn.addEventListener("click", function () { inkPrefs.on = !inkPrefs.on; refreshInkBar(); });
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.id === "inkUndo") { if (currentPdfTask && currentPdfTask.ink) currentPdfTask.ink.undo(); return; }
+      if (b.id === "inkClear") {
+        // まちがって消さないよう、2回押しで全部消す
+        if (!b.classList.contains("armed")) {
+          b.classList.add("armed"); b.textContent = "もう一度で消す";
+          clearTimeout(b._t);
+          b._t = setTimeout(function () { b.classList.remove("armed"); b.textContent = "全部消す"; }, 3000);
+          return;
+        }
+        clearTimeout(b._t); b.classList.remove("armed"); b.textContent = "全部消す";
+        if (currentPdfTask && currentPdfTask.ink) currentPdfTask.ink.clearAll();
+        return;
+      }
+      if (b.id === "inkFinger") { inkPrefs.finger = !inkPrefs.finger; refreshInkBar(); return; }
+      if (b.hasAttribute("data-size")) { inkPrefs.size = b.getAttribute("data-size"); if (inkPrefs.tool === "eraser") inkPrefs.tool = "pen"; refreshInkBar(); return; }
+      if (b.hasAttribute("data-tool")) {
+        inkPrefs.tool = b.getAttribute("data-tool");
+        if (b.hasAttribute("data-color")) inkPrefs.color = b.getAttribute("data-color");
+        refreshInkBar();
+      }
+    });
+    refreshInkBar();
+  }
+
+  function refreshInkBar() {
+    var btn = document.getElementById("inkBtn");
+    var bar = document.getElementById("inkBar");
+    if (!btn || !bar) return;
+    btn.setAttribute("aria-pressed", String(inkPrefs.on));
+    btn.classList.toggle("on", inkPrefs.on);
+    bar.hidden = !inkPrefs.on;
+    document.body.classList.toggle("ink-on", inkPrefs.on);
+    document.body.classList.toggle("ink-finger-on", inkPrefs.on && inkPrefs.finger);
+    bar.querySelectorAll("[data-tool]").forEach(function (b) {
+      var t = b.getAttribute("data-tool");
+      var sel = t === inkPrefs.tool && (t !== "pen" || b.getAttribute("data-color") === inkPrefs.color);
+      b.setAttribute("aria-pressed", String(sel));
+    });
+    bar.querySelectorAll("[data-size]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(inkPrefs.tool !== "eraser" && b.getAttribute("data-size") === inkPrefs.size));
+    });
+    var f = document.getElementById("inkFinger");
+    if (f) f.setAttribute("aria-pressed", String(inkPrefs.finger));
+  }
+
+  function setupInk(task) {
+    if (task.cancelled || !task.pages.length) return;
+    var pages = {};          // ページ番号 → { canvas, ctx, strokes: [] }
+    var history = [];        // 戻す用 { type: "add"|"erase"|"clear", ... }
+    var drawing = null;      // 書いている途中の線
+    var frame = 0;
+    var dirty = new Set();
+    var ro = new ResizeObserver(function (ents) {
+      ents.forEach(function (en) {
+        var pg = pages[en.target.getAttribute("data-ink-page")];
+        if (pg) { sizeCanvas(pg); dirty.add(pg); }
+      });
+      schedule();
+    });
+
+    task.pages.forEach(function (p) {
+      var c = document.createElement("canvas");
+      c.className = "ink-layer";
+      c.setAttribute("aria-hidden", "true");
+      c.setAttribute("data-ink-page", p.num);
+      p.box.appendChild(c);
+      var pg = { num: p.num, canvas: c, ctx: c.getContext("2d"), strokes: [], box: p.box };
+      pages[p.num] = pg;
+      sizeCanvas(pg);
+      ro.observe(c);
+
+      c.addEventListener("pointerdown", function (e) { down(pg, e); });
+      c.addEventListener("pointermove", function (e) { move(pg, e); });
+      c.addEventListener("pointerup", function (e) { up(pg, e); });
+      c.addEventListener("pointercancel", function (e) { up(pg, e); });
+      // iPad の Safari：Apple Pencil で書くときだけスクロールを止める（指のスクロールはそのまま）
+      var stopScroll = function (e) {
+        if (!inkPrefs.on) return;
+        for (var i = 0; i < e.touches.length; i++) {
+          if (e.touches[i].touchType === "stylus" || inkPrefs.finger) { e.preventDefault(); return; }
+        }
+      };
+      c.addEventListener("touchstart", stopScroll, { passive: false });
+      c.addEventListener("touchmove", stopScroll, { passive: false });
+    });
+
+    function sizeCanvas(pg) {
+      var w = pg.box.clientWidth, h = pg.box.clientHeight;
+      if (!w || !h) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      var cw = Math.min(Math.round(w * dpr), 2600);
+      var ch = Math.round(cw * h / w);
+      if (pg.canvas.width !== cw || pg.canvas.height !== ch) { pg.canvas.width = cw; pg.canvas.height = ch; }
+    }
+
+    function canDraw(e) {
+      if (!inkPrefs.on) return false;
+      if (e.pointerType === "touch") return inkPrefs.finger;
+      return true;   // pen（Apple Pencil）・mouse
+    }
+
+    function pt(pg, e) {
+      var r = pg.canvas.getBoundingClientRect();
+      var pr = e.pointerType === "pen" && e.pressure > 0 ? e.pressure : 0.5;
+      return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, pr];
+    }
+
+    function down(pg, e) {
+      if (!canDraw(e) || drawing) return;
+      e.preventDefault();
+      try { pg.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      var tool = inkPrefs.tool;
+      if (tool === "eraser") {
+        drawing = { pg: pg, id: e.pointerId, eraser: true, removed: [] };
+        eraseAt(pg, pt(pg, e));
+        return;
+      }
+      var color = tool === "marker" ? "#facc15" : INK_COLORS.filter(function (x) { return x.key === inkPrefs.color; })[0].c;
+      var size = INK_SIZES.filter(function (x) { return x.key === inkPrefs.size; })[0].w;
+      var s = { tool: tool, color: color, w: tool === "marker" ? size * 5 : size, pts: [pt(pg, e)] };
+      pg.strokes.push(s);
+      drawing = { pg: pg, id: e.pointerId, stroke: s };
+      dirty.add(pg); schedule();
+    }
+
+    function move(pg, e) {
+      if (!drawing || drawing.id !== e.pointerId || drawing.pg !== pg) return;
+      e.preventDefault();
+      var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      if (!evs.length) evs = [e];
+      evs.forEach(function (ev) {
+        if (drawing.eraser) eraseAt(pg, pt(pg, ev));
+        else drawing.stroke.pts.push(pt(pg, ev));
+      });
+      dirty.add(pg); schedule();
+    }
+
+    function up(pg, e) {
+      if (!drawing || drawing.id !== e.pointerId) return;
+      if (drawing.eraser) {
+        if (drawing.removed.length) history.push({ type: "erase", pg: pg, items: drawing.removed });
+      } else {
+        history.push({ type: "add", pg: pg, stroke: drawing.stroke });
+      }
+      drawing = null;
+      dirty.add(pg); schedule();
+    }
+
+    // 消しゴム：なぞったところを通る線を1本まるごと消す
+    function eraseAt(pg, p) {
+      var aspect = pg.canvas.height / pg.canvas.width;
+      var r = 0.018;
+      for (var i = pg.strokes.length - 1; i >= 0; i--) {
+        var s = pg.strokes[i], hit = false;
+        for (var j = 0; j < s.pts.length && !hit; j++) {
+          var dx = s.pts[j][0] - p[0], dy = (s.pts[j][1] - p[1]) * aspect;
+          if (dx * dx + dy * dy < (r + s.w) * (r + s.w)) hit = true;
+        }
+        if (hit) {
+          drawing.removed.push({ stroke: s, index: i });
+          pg.strokes.splice(i, 1);
+          dirty.add(pg);
+        }
+      }
+    }
+
+    function schedule() {
+      if (frame) return;
+      frame = requestAnimationFrame(function () {
+        frame = 0;
+        dirty.forEach(draw);
+        dirty.clear();
+      });
+    }
+
+    function draw(pg) {
+      var ctx = pg.ctx, W = pg.canvas.width, H = pg.canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      // マーカーを先（文字の下）に、ペンをあと（上）に描く
+      pg.strokes.forEach(function (s) { if (s.tool === "marker") drawStroke(ctx, s, W, H); });
+      pg.strokes.forEach(function (s) { if (s.tool !== "marker") drawStroke(ctx, s, W, H); });
+    }
+
+    function drawStroke(ctx, s, W, H) {
+      var pts = s.pts;
+      if (s.tool === "marker") {
+        ctx.save();
+        ctx.globalAlpha = 0.38;
+        ctx.globalCompositeOperation = "multiply";
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.w * W;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0] * W, pts[0][1] * H);
+        for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0] * W, pts[i][1] * H);
+        if (pts.length === 1) ctx.lineTo(pts[0][0] * W + 0.1, pts[0][1] * H);
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+      ctx.strokeStyle = s.color;
+      ctx.fillStyle = s.color;
+      if (pts.length === 1) {
+        ctx.beginPath();
+        ctx.arc(pts[0][0] * W, pts[0][1] * H, s.w * W * (0.5 + pts[0][2]) / 2, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+      // 筆圧で太さを少し変える（なめらかにするため中点をつないで描く）
+      var prevX = pts[0][0] * W, prevY = pts[0][1] * H;
+      for (var k = 1; k < pts.length; k++) {
+        var a = pts[k - 1], b = pts[k];
+        var mx = (a[0] + b[0]) / 2 * W, my = (a[1] + b[1]) / 2 * H;
+        ctx.beginPath();
+        ctx.lineWidth = s.w * W * (0.5 + (a[2] + b[2]) / 2);
+        ctx.moveTo(prevX, prevY);
+        ctx.quadraticCurveTo(a[0] * W, a[1] * H, mx, my);
+        if (k === pts.length - 1) ctx.lineTo(b[0] * W, b[1] * H);
+        ctx.stroke();
+        prevX = mx; prevY = my;
+      }
+    }
+
+    task.ink = {
+      undo: function () {
+        var h = history.pop();
+        if (!h) return;
+        if (h.type === "add") {
+          var i = h.pg.strokes.indexOf(h.stroke);
+          if (i >= 0) h.pg.strokes.splice(i, 1);
+          dirty.add(h.pg);
+        } else if (h.type === "erase") {
+          h.items.slice().reverse().forEach(function (it) { h.pg.strokes.splice(Math.min(it.index, h.pg.strokes.length), 0, it.stroke); });
+          dirty.add(h.pg);
+        } else if (h.type === "clear") {
+          h.saved.forEach(function (sv) { sv.pg.strokes = sv.strokes; dirty.add(sv.pg); });
+        }
+        schedule();
+      },
+      clearAll: function () {
+        var saved = [];
+        Object.keys(pages).forEach(function (k) {
+          var pg = pages[k];
+          if (pg.strokes.length) { saved.push({ pg: pg, strokes: pg.strokes }); pg.strokes = []; dirty.add(pg); }
+        });
+        if (saved.length) history.push({ type: "clear", saved: saved });
+        schedule();
+      },
+      wipe: function () {   // 戻すこともできないように全部消す
+        Object.keys(pages).forEach(function (k) {
+          var pg = pages[k];
+          pg.strokes = [];
+          pg.ctx.clearRect(0, 0, pg.canvas.width, pg.canvas.height);
+        });
+        history = []; drawing = null;
+      },
+      destroy: function () {
+        ro.disconnect();
+        if (frame) cancelAnimationFrame(frame);
+        Object.keys(pages).forEach(function (k) { pages[k].strokes = []; pages[k].canvas.remove(); });
+        history = []; drawing = null;
+      }
+    };
+  }
+
+  // アプリを閉じる・ほかのページへ移るときは、書きこみを必ず消す（戻るボタンで復活させない）
+  window.addEventListener("pagehide", function () {
+    if (currentPdfTask && currentPdfTask.ink) currentPdfTask.ink.wipe();
+  });
 
   function applyZoom(task, stack) {
     var wrap = stack.parentElement;
