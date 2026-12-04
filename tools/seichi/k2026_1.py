@@ -9,7 +9,7 @@ META = dict(year=2026, kai="第1回（単願）", subj="国語", chip="中3 国�
 MADE = "※練習用に作成した問題です。"
 
 def three(q, base, a):
-    return f'<div class="box3"><div><b>聞かれていること</b>{q}</div><div><b>本文の根拠</b>{mk(base)}</div><div><b>答え</b><span class="r">{a}</span></div></div>'
+    return f'<div class="box3"><div><b>聞かれていること</b>{q}</div><div><b>本文の根拠</b>{mk(base)}</div><div><b>答え</b><span class="r">{mk(a)}</span></div></div>'
 
 def flow(*xs):
     return "".join(f'<div class="card c{(i%3)+1}" style="display:block;margin:0.6mm 0">{mk(x)}</div>' + ('<div class="arrow" style="text-align:center">↓</div>' if i < len(xs)-1 else "") for i, x in enumerate(xs))

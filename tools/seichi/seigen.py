@@ -197,6 +197,7 @@ def page(hdr_chip, hdr_title, hdr_right, body):
 def build_kaisetsu(meta, daimon, out):
     t = f'{meta["year"]}年度 正智深谷 {meta["kai"]} {meta["subj"]} くわしい解説'
     body = f'<h1>{t}</h1><div class="lead">{meta["lead"]}</div>'
+    body += '<!--NOTE-->'
     if meta.get("anslist"):
         body += meta["anslist"]
     for i, d in enumerate(daimon):
@@ -207,7 +208,7 @@ def build_kaisetsu(meta, daimon, out):
             body += d["passage"]
         for q in d["qs"]:
             body += qblock(q)
-    body += f'<div class="note">{COPY_NOTE}</div>'
+    body = body.replace('<!--NOTE-->', f'<div class="note">{COPY_NOTE}</div>', 1)
     HTML(string=page(meta["chip"], t, "解説（図解つき）", body), base_url=meta.get("base", ".")).write_pdf(out)
 
 def build_tokinaoshi(meta, d, out):
