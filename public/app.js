@@ -14,7 +14,8 @@
     { name: "理科", icon: "理" },
     { name: "社会", icon: "社" },
     { name: "北辰対策", icon: "北" },
-    { name: "公立入試対策", icon: "入" }
+    { name: "公立入試対策", icon: "入" },
+    { name: "私立入試対策", icon: "私" }
   ];
 
   var view = document.getElementById("view");
@@ -117,7 +118,7 @@
       var folderName = String(pick(row, ["フォルダ", "folder"])).trim();
       if (!subject) return;
       if (!bySubject[subject]) {
-        console.warn("materials.json: 知らない教科名です →", subject, "（数学・英語・国語・理科・社会・北辰対策・公立入試対策のどれかにしてください）");
+        console.warn("materials.json: 知らない教科名です →", subject, "（数学・英語・国語・理科・社会・北辰対策・公立入試対策・私立入試対策のどれかにしてください）");
         return;
       }
       // フォルダ（例：北辰対策の「11月」「12月」）。単元なしで書くと空のフォルダだけ作れる
