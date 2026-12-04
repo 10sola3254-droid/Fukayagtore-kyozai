@@ -1500,17 +1500,9 @@
     });
   }
 
-  function saveInkPdf(btn) {
-    var task = currentPdfTask;
-    if (!task || !task.ink || !task.bytes) return;
-    if (!task.ink.hasInk()) { inkToast("まだ書きこみがありません"); return; }
-    if (btn.disabled) return;
-    btn.disabled = true;
-    var old = btn.textContent;
-    btn.textContent = "作成中…";
-    var name = task.saveName || "Gトレ_書きこみ.pdf";
-
-    loadScriptOnce("vendor/pdf-lib/pdf-lib.min.js").then(function () {
+  // 書きこみを重ねたPDFを作る（できたら PDF のバイト列を返す）
+  function buildInkPdf(task) {
+    return loadScriptOnce("vendor/pdf-lib/pdf-lib.min.js").then(function () {
       var L = window.PDFLib;
       return L.PDFDocument.load(task.bytes.slice(0)).then(function (doc) {
         var chain = Promise.resolve();
@@ -1545,16 +1537,52 @@
         });
         return chain.then(function () { return doc.save(); });
       });
-    }).then(function (bytes) {
-      if (task.cancelled) return;
-      var file = new File([bytes], name, { type: "application/pdf" });
-      showInkSaveSheet(file);
-    }).catch(function (e) {
-      inkToast("保存用のPDFが作れませんでした");
-    }).then(function () {
-      btn.disabled = false;
-      btn.textContent = old;
     });
+  }
+
+  // 保存場所は、使っている機種で生徒が自分で選ぶ
+  //  ・パソコン（Chrome・Edge）：「名前を付けて保存」の画面
+  //  ・iPad / iPhone / Android：共有メニュー →「ファイルに保存」などで保存先を選ぶ
+  //  ・それ以外：ダウンロード
+  function saveInkPdf(btn) {
+    var task = currentPdfTask;
+    if (!task || !task.ink || !task.bytes) return;
+    if (!task.ink.hasInk()) { inkToast("まだ書きこみがありません"); return; }
+    if (btn.disabled) return;
+    var name = task.saveName || "Gトレ_書きこみ.pdf";
+    var old = btn.textContent;
+    function busy(on) { btn.disabled = on; btn.textContent = on ? "作成中…" : old; }
+
+    if (window.showSaveFilePicker && !isTouchOnly()) {
+      // 先に保存場所を選んでもらう（タップの直後でないと画面が出せないため）
+      window.showSaveFilePicker({
+        suggestedName: name,
+        types: [{ description: "PDF", accept: { "application/pdf": [".pdf"] } }]
+      }).then(function (handle) {
+        busy(true);
+        return buildInkPdf(task).then(function (bytes) {
+          return handle.createWritable().then(function (w) {
+            return w.write(bytes).then(function () { return w.close(); });
+          });
+        }).then(function () { inkToast("保存しました"); });
+      }).catch(function (e) {
+        if (e && e.name === "AbortError") return;   // 保存場所を選ばずにやめた
+        inkToast("保存できませんでした");
+      }).then(function () { busy(false); });
+      return;
+    }
+
+    busy(true);
+    buildInkPdf(task).then(function (bytes) {
+      if (task.cancelled) return;
+      showInkSaveSheet(new File([bytes], name, { type: "application/pdf" }));
+    }).catch(function () {
+      inkToast("保存用のPDFが作れませんでした");
+    }).then(function () { busy(false); });
+  }
+
+  function isTouchOnly() {
+    return window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   }
 
   // 共有メニューは「タップしてすぐ」でないと開けないので、できあがったら確認の画面を出す
@@ -1562,15 +1590,17 @@
     if (inkSaveUrl) URL.revokeObjectURL(inkSaveUrl);
     inkSaveUrl = URL.createObjectURL(file);
     var canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var tip = canShare
+      ? (ios ? "「保存する」を押したあと、<b>「“ファイル”に保存」</b>を選ぶと、保存する場所（フォルダ）を選べます。"
+             : "「保存する」を押したあと、保存したいアプリや場所を選んでください。")
+      : "ダウンロードしたファイルは、ブラウザの「ダウンロード」から開けます。";
     var body =
       '<p class="ink-save-name">' + esc(file.name) + "</p>" +
-      (canShare ? '<button type="button" class="big-link ink-save-go" id="inkShareGo">保存・送る</button>' : "") +
+      (canShare ? '<button type="button" class="big-link ink-save-go" id="inkShareGo">保存する</button>' : "") +
       '<a class="' + (canShare ? "ink-save-dl" : "big-link ink-save-go") + '" href="' + inkSaveUrl + '" download="' + esc(file.name) + '">' +
       (canShare ? "うまくいかないときはこちら（ダウンロード）" : "ダウンロードする") + "</a>" +
-      '<ul class="ink-save-tips">' +
-      "<li><b>自分のスマホに送る</b>（AirDrop）か<b>印刷</b>がおすすめです。</li>" +
-      "<li>この iPad の「ファイル」や「写真」に保存すると、<b>ほかの人にも見えます</b>。</li>" +
-      "<li>アプリの中には保存されません。</li></ul>";
+      '<p class="ink-save-tips">' + tip + "</p>";
     var sh = openGuideSheet("inkSaveSheet", "書きこみ付きで保存", body);
     var go = document.getElementById("inkShareGo");
     if (go) go.addEventListener("click", function () {
