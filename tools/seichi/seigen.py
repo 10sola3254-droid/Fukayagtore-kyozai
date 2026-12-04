@@ -122,8 +122,16 @@ def mk(s):
 
 def sl(en, ja, spk=None):
     """スラッシュ区切り（en と ja を ' / ' で区切り、同じ数にする）"""
-    es = [x.strip() for x in en.split(" / ")]
-    js = [x.strip() for x in ja.split(" / ")]
+    def fix(parts):
+        out, open_ = [], False
+        for p in parts:
+            if open_: p = "[[" + p
+            open_ = p.count("[[") > p.count("]]")
+            if open_: p = p + "]]"
+            out.append(p)
+        return out
+    es = fix([x.strip() for x in en.split(" / ")])
+    js = fix([x.strip() for x in ja.split(" / ")])
     assert len(es) == len(js), (en, ja)
     out = '<div class="sl">'
     if spk:
