@@ -768,3 +768,6 @@ body.ink-finger-on .pdf-page canvas.ink-layer { touch-action: none; }   /* 指�
 .ink-sep { width: 1px; align-self: stretch; margin: 4px 2px; background: #cfd4dd; }
 .ink-note { flex: 1 0 100%; font-size: 12px; font-weight: 700; color: var(--ink-soft); padding: 0 4px; }
 @media (min-width: 700px) { .ink-note { flex: 1 1 auto; text-align: right; } }
+/* 「動かす」：ペンでスクロール（書かない） */
+.ink-hand { gap: 4px; }
+body.ink-hand .pdf-page canvas.ink-layer { pointer-events: none; cursor: auto; }

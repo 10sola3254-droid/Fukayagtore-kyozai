@@ -1127,6 +1127,8 @@
      ・座標はページの大きさに対する割合で持つので、＋－で大きさを変えてもずれない。      */
   var PEN_ICON_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M13.5 7.5l3 3"/></svg>';
+  var HAND_ICON_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>';
   var INK_COLORS = [
     { key: "k", name: "黒", c: "#1f2430" },
     { key: "r", name: "赤", c: "#dc2626" },
@@ -1139,6 +1141,8 @@
 
   function inkBarHTML() {
     return '<div class="ink-bar" id="inkBar" hidden role="toolbar" aria-label="書きこみの道具">' +
+      '<button type="button" class="ink-tool ink-hand" data-tool="hand" aria-label="動かす（ペンでスクロール）">' + HAND_ICON_SVG + "<span>動かす</span></button>" +
+      '<span class="ink-sep"></span>' +
       INK_COLORS.map(function (x) {
         return '<button type="button" class="ink-tool ink-color" data-tool="pen" data-color="' + x.key + '" aria-label="ペン（' + x.name + '）">' +
           '<i style="background:' + x.c + '"></i></button>';
@@ -1179,7 +1183,7 @@
         return;
       }
       if (b.id === "inkFinger") { inkPrefs.finger = !inkPrefs.finger; refreshInkBar(); return; }
-      if (b.hasAttribute("data-size")) { inkPrefs.size = b.getAttribute("data-size"); if (inkPrefs.tool === "eraser") inkPrefs.tool = "pen"; refreshInkBar(); return; }
+      if (b.hasAttribute("data-size")) { inkPrefs.size = b.getAttribute("data-size"); if (inkPrefs.tool === "eraser" || inkPrefs.tool === "hand") inkPrefs.tool = "pen"; refreshInkBar(); return; }
       if (b.hasAttribute("data-tool")) {
         inkPrefs.tool = b.getAttribute("data-tool");
         if (b.hasAttribute("data-color")) inkPrefs.color = b.getAttribute("data-color");
@@ -1197,14 +1201,16 @@
     btn.classList.toggle("on", inkPrefs.on);
     bar.hidden = !inkPrefs.on;
     document.body.classList.toggle("ink-on", inkPrefs.on);
-    document.body.classList.toggle("ink-finger-on", inkPrefs.on && inkPrefs.finger);
+    // 「動かす」のときは書かない：ペンでも指でもスクロールでき、○×の表もタップできる
+    document.body.classList.toggle("ink-hand", inkPrefs.on && inkPrefs.tool === "hand");
+    document.body.classList.toggle("ink-finger-on", inkPrefs.on && inkPrefs.finger && inkPrefs.tool !== "hand");
     bar.querySelectorAll("[data-tool]").forEach(function (b) {
       var t = b.getAttribute("data-tool");
       var sel = t === inkPrefs.tool && (t !== "pen" || b.getAttribute("data-color") === inkPrefs.color);
       b.setAttribute("aria-pressed", String(sel));
     });
     bar.querySelectorAll("[data-size]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(inkPrefs.tool !== "eraser" && b.getAttribute("data-size") === inkPrefs.size));
+      b.setAttribute("aria-pressed", String(inkPrefs.tool !== "eraser" && inkPrefs.tool !== "hand" && b.getAttribute("data-size") === inkPrefs.size));
     });
     var f = document.getElementById("inkFinger");
     if (f) f.setAttribute("aria-pressed", String(inkPrefs.finger));
@@ -1242,7 +1248,7 @@
       c.addEventListener("pointercancel", function (e) { up(pg, e); });
       // iPad の Safari：Apple Pencil で書くときだけスクロールを止める（指のスクロールはそのまま）
       var stopScroll = function (e) {
-        if (!inkPrefs.on) return;
+        if (!inkPrefs.on || inkPrefs.tool === "hand") return;
         for (var i = 0; i < e.touches.length; i++) {
           if (e.touches[i].touchType === "stylus" || inkPrefs.finger) { e.preventDefault(); return; }
         }
@@ -1261,7 +1267,7 @@
     }
 
     function canDraw(e) {
-      if (!inkPrefs.on) return false;
+      if (!inkPrefs.on || inkPrefs.tool === "hand") return false;
       if (e.pointerType === "touch") return inkPrefs.finger;
       return true;   // pen（Apple Pencil）・mouse
     }
