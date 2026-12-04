@@ -1137,35 +1137,55 @@
   ];
   var INK_SIZES = [{ key: "s", name: "細", w: 0.0018 }, { key: "m", name: "中", w: 0.0032 }, { key: "l", name: "太", w: 0.006 }];
   // 道具の選び方だけは画面をまたいで覚える（書いた中身は覚えない）
-  var inkPrefs = { on: false, tool: "pen", color: "k", size: "m", finger: false };
+  var inkPrefs = { on: false, tool: "pen", color: "k", size: "m", finger: false, folded: false };
 
+  // 道具は1行（はみ出したぶんは横にスクロール）。「しまう」でたたむと
+  // 「動かす」「いま選んでいるペン」「戻す」「ひらく」だけの小さい列になる
   function inkBarHTML() {
     return '<div class="ink-bar" id="inkBar" hidden role="toolbar" aria-label="書きこみの道具">' +
+      '<button type="button" class="ink-tool ink-text ink-fold" id="inkFold" aria-expanded="true"></button>' +
       '<button type="button" class="ink-tool ink-hand" data-tool="hand" aria-label="動かす（ペンでスクロール）">' + HAND_ICON_SVG + "<span>動かす</span></button>" +
-      '<span class="ink-sep"></span>' +
+      '<span class="ink-sep ink-opt"></span>' +
       INK_COLORS.map(function (x) {
-        return '<button type="button" class="ink-tool ink-color" data-tool="pen" data-color="' + x.key + '" aria-label="ペン（' + x.name + '）">' +
+        return '<button type="button" class="ink-tool ink-color ink-more" data-tool="pen" data-color="' + x.key + '" aria-label="ペン（' + x.name + '）">' +
           '<i style="background:' + x.c + '"></i></button>';
       }).join("") +
-      '<button type="button" class="ink-tool ink-mark" data-tool="marker" aria-label="マーカー（黄色）"><i></i></button>' +
-      '<button type="button" class="ink-tool ink-text" data-tool="eraser" aria-label="消しゴム（なぞった線を消す）">消す</button>' +
-      '<span class="ink-sep"></span>' +
+      '<button type="button" class="ink-tool ink-mark ink-more" data-tool="marker" aria-label="マーカー（黄色）"><i></i></button>' +
+      '<button type="button" class="ink-tool ink-text ink-more" data-tool="eraser" aria-label="消しゴム（なぞった線を消す）">消す</button>' +
+      '<span class="ink-sep ink-opt"></span>' +
       INK_SIZES.map(function (x) {
-        return '<button type="button" class="ink-tool ink-size" data-size="' + x.key + '" aria-label="線の太さ（' + x.name + '）">' + x.name + "</button>";
+        return '<button type="button" class="ink-tool ink-size ink-opt" data-size="' + x.key + '" aria-label="線の太さ（' + x.name + '）">' + x.name + "</button>";
       }).join("") +
-      '<span class="ink-sep"></span>' +
+      '<span class="ink-sep ink-opt"></span>' +
       '<button type="button" class="ink-tool ink-text" id="inkUndo" aria-label="1つもどす">戻す</button>' +
-      '<button type="button" class="ink-tool ink-text ink-clear" id="inkClear" aria-label="書きこみを全部消す">全部消す</button>' +
-      '<button type="button" class="ink-tool ink-text ink-finger" id="inkFinger" aria-pressed="false">指でも書く</button>' +
-      '<span class="ink-note">書きこみは保存されません（とじると消えます）</span>' +
+      '<button type="button" class="ink-tool ink-text ink-clear ink-opt" id="inkClear" aria-label="書きこみを全部消す">全部消す</button>' +
+      '<button type="button" class="ink-tool ink-text ink-finger ink-opt" id="inkFinger" aria-pressed="false">指でも書く</button>' +
       "</div>";
+  }
+
+  // 「書く」をオンにしたとき、保存されないことを少しだけ表示する
+  function inkToast() {
+    var old = document.getElementById("inkToast");
+    if (old) old.remove();
+    var t = document.createElement("div");
+    t.id = "inkToast";
+    t.className = "ink-toast";
+    t.setAttribute("role", "status");
+    t.textContent = "書きこみは保存されません（とじると消えます）";
+    document.body.appendChild(t);
+    setTimeout(function () { t.classList.add("out"); }, 2600);
+    setTimeout(function () { t.remove(); }, 3200);
   }
 
   function bindInkBar() {
     var btn = document.getElementById("inkBtn");
     var bar = document.getElementById("inkBar");
     if (!btn || !bar) return;
-    btn.addEventListener("click", function () { inkPrefs.on = !inkPrefs.on; refreshInkBar(); });
+    btn.addEventListener("click", function () {
+      inkPrefs.on = !inkPrefs.on;
+      refreshInkBar();
+      if (inkPrefs.on) inkToast();
+    });
     bar.addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
@@ -1182,6 +1202,7 @@
         if (currentPdfTask && currentPdfTask.ink) currentPdfTask.ink.clearAll();
         return;
       }
+      if (b.id === "inkFold") { inkPrefs.folded = !inkPrefs.folded; refreshInkBar(); return; }
       if (b.id === "inkFinger") { inkPrefs.finger = !inkPrefs.finger; refreshInkBar(); return; }
       if (b.hasAttribute("data-size")) { inkPrefs.size = b.getAttribute("data-size"); if (inkPrefs.tool === "eraser" || inkPrefs.tool === "hand") inkPrefs.tool = "pen"; refreshInkBar(); return; }
       if (b.hasAttribute("data-tool")) {
@@ -1214,6 +1235,13 @@
     });
     var f = document.getElementById("inkFinger");
     if (f) f.setAttribute("aria-pressed", String(inkPrefs.finger));
+    bar.classList.toggle("folded", inkPrefs.folded);
+    var fold = document.getElementById("inkFold");
+    if (fold) {
+      fold.textContent = inkPrefs.folded ? "ひらく" : "しまう";
+      fold.setAttribute("aria-expanded", String(!inkPrefs.folded));
+      fold.setAttribute("aria-label", inkPrefs.folded ? "道具をぜんぶ出す" : "道具を小さくしまう");
+    }
   }
 
   function setupInk(task) {
