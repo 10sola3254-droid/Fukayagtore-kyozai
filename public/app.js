@@ -1162,7 +1162,7 @@
       '<button type="button" class="ink-tool ink-text" id="inkUndo" aria-label="1つもどす">戻す</button>' +
       '<button type="button" class="ink-tool ink-text ink-save" id="inkSave" aria-label="書きこみ付きの教材を保存">保存</button>' +
       '<button type="button" class="ink-tool ink-text ink-clear ink-opt" id="inkClear" aria-label="書きこみを全部消す">全部消す</button>' +
-      '<button type="button" class="ink-tool ink-text ink-finger ink-opt" id="inkFinger" aria-pressed="false">指でも書く</button>' +
+      '<button type="button" class="ink-tool ink-text ink-finger ink-opt" id="inkFinger" aria-pressed="false" aria-label="指・タッチペンで書く（2本指でスクロール）">指・タッチペンで書く</button>' +
       "</div>";
   }
 
@@ -1207,7 +1207,12 @@
       }
       if (b.id === "inkSave") { saveInkPdf(b); return; }
       if (b.id === "inkFold") { inkPrefs.folded = !inkPrefs.folded; refreshInkBar(); return; }
-      if (b.id === "inkFinger") { inkPrefs.finger = !inkPrefs.finger; refreshInkBar(); return; }
+      if (b.id === "inkFinger") {
+        inkPrefs.finger = !inkPrefs.finger;
+        refreshInkBar();
+        if (inkPrefs.finger) inkToast("1本で書く・2本指でスクロール");
+        return;
+      }
       if (b.hasAttribute("data-size")) { inkPrefs.size = b.getAttribute("data-size"); if (inkPrefs.tool === "eraser" || inkPrefs.tool === "hand") inkPrefs.tool = "pen"; refreshInkBar(); return; }
       if (b.hasAttribute("data-tool")) {
         inkPrefs.tool = b.getAttribute("data-tool");
@@ -1299,16 +1304,65 @@
       c.addEventListener("pointermove", function (e) { move(pg, e); });
       c.addEventListener("pointerup", function (e) { up(pg, e); });
       c.addEventListener("pointercancel", function (e) { up(pg, e); });
-      // iPad の Safari：Apple Pencil で書くときだけスクロールを止める（指のスクロールはそのまま）
-      var stopScroll = function (e) {
-        if (!inkPrefs.on || inkPrefs.tool === "hand") return;
-        for (var i = 0; i < e.touches.length; i++) {
-          if (e.touches[i].touchType === "stylus" || inkPrefs.finger) { e.preventDefault(); return; }
-        }
-      };
-      c.addEventListener("touchstart", stopScroll, { passive: false });
-      c.addEventListener("touchmove", stopScroll, { passive: false });
+      // iPad の Safari：Apple Pencil で書くときはスクロールを止める（指のスクロールはそのまま）
+      // 「指・タッチペンで書く」のときは、1本で書き、2本指でスクロール
+      c.addEventListener("touchstart", onTouch, { passive: false });
+      c.addEventListener("touchmove", onTouch, { passive: false });
+      c.addEventListener("touchend", onTouch);
+      c.addEventListener("touchcancel", onTouch);
     });
+
+    // ---- 手のひら・2本指スクロール（「指・タッチペンで書く」のとき） ----
+    var PALM = 44;   // これより大きく触れているものは手のひらとみなして書かない（CSS px）
+    var pan = null;  // 2本指でスクロール中 { x, y }
+    function isPalmPointer(e) {
+      return e.pointerType === "touch" && Math.max(e.width || 0, e.height || 0) > PALM;
+    }
+    function isPalmTouch(t) {
+      return Math.max(t.radiusX || 0, t.radiusY || 0) * 2 > PALM;
+    }
+    function center(list) {
+      var x = 0, y = 0;
+      list.forEach(function (t) { x += t.clientX; y += t.clientY; });
+      return { x: x / list.length, y: y / list.length };
+    }
+    function onTouch(e) {
+      if (!inkPrefs.on || inkPrefs.tool === "hand") { pan = null; return; }
+      var fingers = [], stylus = false;
+      for (var i = 0; i < e.touches.length; i++) {
+        var t = e.touches[i];
+        if (t.touchType === "stylus") stylus = true;
+        else if (!isPalmTouch(t)) fingers.push(t);
+      }
+      var penBusy = drawing && drawing.ptype === "pen";
+      if (inkPrefs.finger && !stylus && !penBusy && fingers.length >= 2) {
+        e.preventDefault();
+        if (drawing) cancelStroke();   // 1本目の指で書きはじめた線は取り消す
+        var cpt = center(fingers);
+        if (pan) {
+          var scroller = task.pages[0] && task.pages[0].box.closest(".pdf-pages");
+          window.scrollBy(0, pan.y - cpt.y);
+          if (scroller) scroller.scrollLeft += pan.x - cpt.x;
+        }
+        pan = cpt;
+        return;
+      }
+      if (fingers.length < 2) pan = null;
+      if (e.type === "touchend" || e.type === "touchcancel") return;
+      if (stylus || inkPrefs.finger) e.preventDefault();
+    }
+    function cancelStroke() {
+      if (!drawing) return;
+      var pg = drawing.pg;
+      if (drawing.eraser) {
+        drawing.removed.slice().reverse().forEach(function (it) { pg.strokes.splice(Math.min(it.index, pg.strokes.length), 0, it.stroke); });
+      } else {
+        var k = pg.strokes.indexOf(drawing.stroke);
+        if (k >= 0) pg.strokes.splice(k, 1);
+      }
+      drawing = null;
+      dirty.add(pg); schedule();
+    }
 
     // ---- この機種に残す（教材ごと。IndexedDB。1人1台の機種で使う前提：2026-12-04） ----
     var inkKey = "gtore-ink:" + (task.material ? task.material.src : "");
@@ -1367,12 +1421,13 @@
     }
 
     function down(pg, e) {
-      if (!canDraw(e) || drawing) return;
+      if (!canDraw(e) || drawing || pan) return;
+      if (isPalmPointer(e)) return;   // 手のひらは書かない
       e.preventDefault();
       try { pg.canvas.setPointerCapture(e.pointerId); } catch (err) {}
       var tool = inkPrefs.tool;
       if (tool === "eraser") {
-        drawing = { pg: pg, id: e.pointerId, eraser: true, removed: [] };
+        drawing = { pg: pg, id: e.pointerId, ptype: e.pointerType, eraser: true, removed: [] };
         eraseAt(pg, pt(pg, e));
         return;
       }
@@ -1380,13 +1435,14 @@
       var size = INK_SIZES.filter(function (x) { return x.key === inkPrefs.size; })[0].w;
       var s = { tool: tool, color: color, w: tool === "marker" ? size * 5 : size, pts: [pt(pg, e)] };
       pg.strokes.push(s);
-      drawing = { pg: pg, id: e.pointerId, stroke: s };
+      drawing = { pg: pg, id: e.pointerId, ptype: e.pointerType, stroke: s };
       dirty.add(pg); schedule();
     }
 
     function move(pg, e) {
       if (!drawing || drawing.id !== e.pointerId || drawing.pg !== pg) return;
       e.preventDefault();
+      if (isPalmPointer(e)) { cancelStroke(); return; }   // 途中で手のひらとわかったら取り消す
       var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
       if (!evs.length) evs = [e];
       evs.forEach(function (ev) {
