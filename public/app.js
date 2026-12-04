@@ -1122,9 +1122,9 @@
 
   /* ---------------- ペンで書きこみ（iPad の Apple Pencil・指・マウス） ----------------
      ・「書く」ボタンでオン／オフ。オンのときだけページに書ける。
-     ・書きこみはこの画面の中だけ（メモリ上）。保存・送信はしない。
-       教材をとじる／ほかの教材・まとめ/A/Bに切りかえる／再読みこみ／アプリを閉じる と消える。
-       → 不特定多数で使う iPad でも、前の人の書きこみが次の人に残らない。
+     ・書きこみは教材ごとに、この機種のブラウザの中（IndexedDB）に残る。サーバーには送らない。
+       次に同じ教材を開くと続きから書ける（生徒は1人1台の自分の機種：2026-12-04）。
+       「全部消す」で消すと、残したものも消える。
      ・Apple Pencil で書き、指はスクロール（「指でも書く」をオンにすると指でも書ける）。
      ・座標はページの大きさに対する割合で持つので、＋－で大きさを変えてもずれない。      */
   var PEN_ICON_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
@@ -1174,7 +1174,7 @@
     t.id = "inkToast";
     t.className = "ink-toast";
     t.setAttribute("role", "status");
-    t.textContent = text || "書きこみはアプリに残りません（とじると消えます）";
+    t.textContent = text || "書きこみはこの機種に残ります（次に開くと続きから）";
     document.body.appendChild(t);
     setTimeout(function () { t.classList.add("out"); }, 2600);
     setTimeout(function () { t.remove(); }, 3200);
@@ -1248,6 +1248,27 @@
     }
   }
 
+  // 書きこみをしまう場所（この機種のブラウザの中だけ。サーバーには送らない）
+  var inkDbP = null;
+  function inkStore(op, key, val) {
+    if (!window.indexedDB) return Promise.resolve(null);
+    if (!inkDbP) inkDbP = new Promise(function (ok, ng) {
+      var rq = indexedDB.open("gtore-ink", 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore("ink"); };
+      rq.onsuccess = function () { ok(rq.result); };
+      rq.onerror = function () { ng(rq.error); };
+    });
+    return inkDbP.then(function (db) {
+      return new Promise(function (ok) {
+        var tx = db.transaction("ink", op === "get" ? "readonly" : "readwrite");
+        var st = tx.objectStore("ink");
+        var rq = op === "get" ? st.get(key) : op === "put" ? st.put(val, key) : st.delete(key);
+        rq.onsuccess = function () { ok(op === "get" ? rq.result : true); };
+        rq.onerror = function () { ok(null); };
+      });
+    }).catch(function () { inkDbP = null; return null; });
+  }
+
   function setupInk(task) {
     if (task.cancelled || !task.pages.length) return;
     var pages = {};          // ページ番号 → { canvas, ctx, strokes: [] }
@@ -1287,6 +1308,41 @@
       };
       c.addEventListener("touchstart", stopScroll, { passive: false });
       c.addEventListener("touchmove", stopScroll, { passive: false });
+    });
+
+    // ---- この機種に残す（教材ごと。IndexedDB。1人1台の機種で使う前提：2026-12-04） ----
+    var inkKey = "gtore-ink:" + (task.material ? task.material.src : "");
+    var saveTimer = 0;
+    function persist() {
+      // 線を書き終えるたびにすぐ残す（すぐアプリを閉じても消えないように）
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveNow, 0);
+    }
+    function saveNow() {
+      saveTimer = 0;
+      var data = {}, any = false;
+      Object.keys(pages).forEach(function (k) {
+        var list = pages[k].strokes;
+        if (!list.length) return;
+        any = true;
+        data[k] = list.map(function (s) {
+          return { tool: s.tool, color: s.color, w: s.w,
+                   pts: s.pts.map(function (q) { return [Math.round(q[0] * 1e4) / 1e4, Math.round(q[1] * 1e4) / 1e4, Math.round(q[2] * 100) / 100]; }) };
+        });
+      });
+      if (any) inkStore("put", inkKey, { saved: Date.now(), pages: data });
+      else inkStore("delete", inkKey);
+    }
+    // 前に書いたものを読みこむ
+    inkStore("get", inkKey).then(function (rec) {
+      if (!rec || !rec.pages || task.cancelled) return;
+      Object.keys(rec.pages).forEach(function (k) {
+        var pg = pages[k];
+        if (!pg || pg.strokes.length) return;
+        pg.strokes = rec.pages[k];
+        dirty.add(pg);
+      });
+      schedule();
     });
 
     function sizeCanvas(pg) {
@@ -1349,6 +1405,7 @@
       }
       drawing = null;
       dirty.add(pg); schedule();
+      persist();
     }
 
     // 消しゴム：なぞったところを通る線を1本まるごと消す
@@ -1451,6 +1508,7 @@
           h.saved.forEach(function (sv) { sv.pg.strokes = sv.strokes; dirty.add(sv.pg); });
         }
         schedule();
+        persist();
       },
       clearAll: function () {
         var saved = [];
@@ -1460,6 +1518,7 @@
         });
         if (saved.length) history.push({ type: "clear", saved: saved });
         schedule();
+        persist();
       },
       wipe: function () {   // 戻すこともできないように全部消す
         Object.keys(pages).forEach(function (k) {
@@ -1469,7 +1528,9 @@
         });
         history = []; drawing = null;
       },
+      flush: function () { if (saveTimer) { clearTimeout(saveTimer); saveNow(); } },
       destroy: function () {
+        if (saveTimer) { clearTimeout(saveTimer); saveNow(); }   // 閉じる前に最後の書きこみを残す
         ro.disconnect();
         if (frame) cancelAnimationFrame(frame);
         Object.keys(pages).forEach(function (k) { pages[k].strokes = []; pages[k].canvas.remove(); });
@@ -1609,8 +1670,11 @@
   }
 
   // アプリを閉じる・ほかのページへ移るときは、書きこみを必ず消す（戻るボタンで復活させない）
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden" && currentPdfTask && currentPdfTask.ink) currentPdfTask.ink.flush();
+  });
   window.addEventListener("pagehide", function () {
-    if (currentPdfTask && currentPdfTask.ink) currentPdfTask.ink.wipe();
+    if (currentPdfTask && currentPdfTask.ink) currentPdfTask.ink.flush();   // 最後の書きこみを残す
     if (inkSaveUrl) { URL.revokeObjectURL(inkSaveUrl); inkSaveUrl = null; }
   });
 
