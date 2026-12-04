@@ -792,3 +792,10 @@ body.ink-finger-on .pdf-page canvas.ink-layer { touch-action: none; }   /* 指�
 /* 「動かす」：ペンでスクロール（書かない） */
 .ink-hand { gap: 4px; }
 body.ink-hand .pdf-page canvas.ink-layer { pointer-events: none; cursor: auto; }
+/* 書きこみ付きで保存 */
+.ink-save { color: var(--c); }
+.ink-save:disabled { opacity: .6; }
+.ink-save-name { font-size: 13px; font-weight: 700; color: var(--ink-soft); word-break: break-all; margin: 0 0 12px; }
+.ink-save-go { width: 100%; border: 0; font-size: 17px; cursor: pointer; }
+.ink-save-dl { display: block; margin: 10px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.ink-save-tips { margin: 14px 0 0; padding-left: 1.2em; font-size: 13px; line-height: 1.6; color: var(--ink); text-align: left; }

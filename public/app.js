@@ -687,6 +687,7 @@
           '<div class="viewer-msg" id="pdfMsg"><div class="spinner"></div>読みこみ中…</div><div class="pdf-stack" id="pdfStack"></div>';
         if (fromTap) window.scrollTo(0, 0);
         openPdf(mm, label);
+        if (currentPdfTask) currentPdfTask.saveName = dlName(topic.title, (set ? set.name + "・" : "") + "書きこみ");
       }
     });
   }
@@ -754,6 +755,7 @@
       return res.arrayBuffer();
     }).then(function (buf) {
       if (task.cancelled) return;
+      task.bytes = buf.slice(0);   // 書きこみ付きPDFを作るときに使う元のPDF
       return pdfjsLib.getDocument({
         data: buf,
         cMapUrl: "vendor/pdfjs/cmaps/",
@@ -1158,20 +1160,21 @@
       }).join("") +
       '<span class="ink-sep ink-opt"></span>' +
       '<button type="button" class="ink-tool ink-text" id="inkUndo" aria-label="1つもどす">戻す</button>' +
+      '<button type="button" class="ink-tool ink-text ink-save" id="inkSave" aria-label="書きこみ付きの教材を保存">保存</button>' +
       '<button type="button" class="ink-tool ink-text ink-clear ink-opt" id="inkClear" aria-label="書きこみを全部消す">全部消す</button>' +
       '<button type="button" class="ink-tool ink-text ink-finger ink-opt" id="inkFinger" aria-pressed="false">指でも書く</button>' +
       "</div>";
   }
 
   // 「書く」をオンにしたとき、保存されないことを少しだけ表示する
-  function inkToast() {
+  function inkToast(text) {
     var old = document.getElementById("inkToast");
     if (old) old.remove();
     var t = document.createElement("div");
     t.id = "inkToast";
     t.className = "ink-toast";
     t.setAttribute("role", "status");
-    t.textContent = "書きこみは保存されません（とじると消えます）";
+    t.textContent = text || "書きこみはアプリに残りません（とじると消えます）";
     document.body.appendChild(t);
     setTimeout(function () { t.classList.add("out"); }, 2600);
     setTimeout(function () { t.remove(); }, 3200);
@@ -1202,6 +1205,7 @@
         if (currentPdfTask && currentPdfTask.ink) currentPdfTask.ink.clearAll();
         return;
       }
+      if (b.id === "inkSave") { saveInkPdf(b); return; }
       if (b.id === "inkFold") { inkPrefs.folded = !inkPrefs.folded; refreshInkBar(); return; }
       if (b.id === "inkFinger") { inkPrefs.finger = !inkPrefs.finger; refreshInkBar(); return; }
       if (b.hasAttribute("data-size")) { inkPrefs.size = b.getAttribute("data-size"); if (inkPrefs.tool === "eraser" || inkPrefs.tool === "hand") inkPrefs.tool = "pen"; refreshInkBar(); return; }
@@ -1388,7 +1392,7 @@
       if (s.tool === "marker") {
         ctx.save();
         ctx.globalAlpha = 0.38;
-        ctx.globalCompositeOperation = "multiply";
+        ctx.globalCompositeOperation = ctx.canvas._inkExport ? "source-over" : "multiply";
         ctx.strokeStyle = s.color;
         ctx.lineWidth = s.w * W;
         ctx.beginPath();
@@ -1423,6 +1427,16 @@
     }
 
     task.ink = {
+      hasInk: function () { return Object.keys(pages).some(function (k) { return pages[k].strokes.length > 0; }); },
+      // 保存用：ページの書きこみを、マーカー（"marker"）かペン（"pen"）だけ別の canvas に描く
+      paint: function (num, ctx, W, H, which) {
+        var pg = pages[num];
+        if (!pg) return false;
+        var list = pg.strokes.filter(function (s) { return (s.tool === "marker") === (which === "marker"); });
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        list.forEach(function (s) { drawStroke(ctx, s, W, H); });
+        return list.length > 0;
+      },
       undo: function () {
         var h = history.pop();
         if (!h) return;
@@ -1464,9 +1478,110 @@
     };
   }
 
+  /* ---------------- 書きこみ付きの教材を保存（ファイルとして書き出す） ----------------
+     元のPDFの各ページに、書きこみを透明な画像として重ねたPDFを作る（文字はきれいなまま）。
+     アプリの中には何も残さない。保存先（ファイル・写真・AirDrop・印刷）は iPad の共有メニューで選ぶ。 */
+  var inkSaveUrl = null;
+
+  function loadScriptOnce(src) {
+    return new Promise(function (ok, ng) {
+      if (document.querySelector('script[data-src="' + src + '"]')) return ok();
+      var sc = document.createElement("script");
+      sc.src = src; sc.setAttribute("data-src", src);
+      sc.onload = function () { ok(); };
+      sc.onerror = function () { sc.remove(); ng(new Error("部品が読みこめませんでした")); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function canvasPng(c) {
+    return new Promise(function (ok) {
+      c.toBlob(function (b) { b.arrayBuffer().then(ok); }, "image/png");
+    });
+  }
+
+  function saveInkPdf(btn) {
+    var task = currentPdfTask;
+    if (!task || !task.ink || !task.bytes) return;
+    if (!task.ink.hasInk()) { inkToast("まだ書きこみがありません"); return; }
+    if (btn.disabled) return;
+    btn.disabled = true;
+    var old = btn.textContent;
+    btn.textContent = "作成中…";
+    var name = task.saveName || "Gトレ_書きこみ.pdf";
+
+    loadScriptOnce("vendor/pdf-lib/pdf-lib.min.js").then(function () {
+      var L = window.PDFLib;
+      return L.PDFDocument.load(task.bytes.slice(0)).then(function (doc) {
+        var chain = Promise.resolve();
+        doc.getPages().forEach(function (page, i) {
+          chain = chain.then(function () {
+            var box = page.getCropBox ? page.getCropBox() : page.getMediaBox();
+            var rot = (page.getRotation().angle % 360 + 360) % 360;
+            var sideways = rot === 90 || rot === 270;
+            var vw = sideways ? box.height : box.width, vh = sideways ? box.width : box.height;   // 画面で見ている向きの大きさ
+            var scale = Math.min(2.5, 2400 / vw);
+            var layers = ["marker", "pen"].map(function (which) {
+              var c = document.createElement("canvas");
+              c._inkExport = true;
+              c.width = Math.round(vw * scale); c.height = Math.round(vh * scale);
+              var drew = task.ink.paint(i + 1, c.getContext("2d"), c.width, c.height, which);
+              return drew ? { which: which, c: c } : null;
+            }).filter(Boolean);
+            return layers.reduce(function (p2, ly) {
+              return p2.then(function () { return canvasPng(ly.c); }).then(function (png) {
+                return doc.embedPng(png);
+              }).then(function (img) {
+                var o = { width: vw, height: vh, x: box.x, y: box.y,
+                          blendMode: ly.which === "marker" ? L.BlendMode.Multiply : L.BlendMode.Normal };
+                // 回転しているページは、見ている向きに合わせて画像を回す
+                if (rot === 90)  { o = Object.assign(o, { x: box.x, y: box.y, rotate: L.degrees(90), width: vw, height: vh }); o.x = box.x + box.width; }
+                if (rot === 180) { o = Object.assign(o, { rotate: L.degrees(180) }); o.x = box.x + box.width; o.y = box.y + box.height; }
+                if (rot === 270) { o = Object.assign(o, { rotate: L.degrees(270) }); o.y = box.y + box.height; }
+                page.drawImage(img, o);
+              });
+            }, Promise.resolve());
+          });
+        });
+        return chain.then(function () { return doc.save(); });
+      });
+    }).then(function (bytes) {
+      if (task.cancelled) return;
+      var file = new File([bytes], name, { type: "application/pdf" });
+      showInkSaveSheet(file);
+    }).catch(function (e) {
+      inkToast("保存用のPDFが作れませんでした");
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = old;
+    });
+  }
+
+  // 共有メニューは「タップしてすぐ」でないと開けないので、できあがったら確認の画面を出す
+  function showInkSaveSheet(file) {
+    if (inkSaveUrl) URL.revokeObjectURL(inkSaveUrl);
+    inkSaveUrl = URL.createObjectURL(file);
+    var canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
+    var body =
+      '<p class="ink-save-name">' + esc(file.name) + "</p>" +
+      (canShare ? '<button type="button" class="big-link ink-save-go" id="inkShareGo">保存・送る</button>' : "") +
+      '<a class="' + (canShare ? "ink-save-dl" : "big-link ink-save-go") + '" href="' + inkSaveUrl + '" download="' + esc(file.name) + '">' +
+      (canShare ? "うまくいかないときはこちら（ダウンロード）" : "ダウンロードする") + "</a>" +
+      '<ul class="ink-save-tips">' +
+      "<li><b>自分のスマホに送る</b>（AirDrop）か<b>印刷</b>がおすすめです。</li>" +
+      "<li>この iPad の「ファイル」や「写真」に保存すると、<b>ほかの人にも見えます</b>。</li>" +
+      "<li>アプリの中には保存されません。</li></ul>";
+    var sh = openGuideSheet("inkSaveSheet", "書きこみ付きで保存", body);
+    var go = document.getElementById("inkShareGo");
+    if (go) go.addEventListener("click", function () {
+      navigator.share({ files: [file], title: file.name }).then(function () { sh.close(); }).catch(function () {});
+    });
+  }
+
   // アプリを閉じる・ほかのページへ移るときは、書きこみを必ず消す（戻るボタンで復活させない）
   window.addEventListener("pagehide", function () {
     if (currentPdfTask && currentPdfTask.ink) currentPdfTask.ink.wipe();
+    if (inkSaveUrl) { URL.revokeObjectURL(inkSaveUrl); inkSaveUrl = null; }
   });
 
   function applyZoom(task, stack) {
