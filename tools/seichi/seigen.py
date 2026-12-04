@@ -94,6 +94,15 @@ table.t td.x { color: #555; text-align: center; width: 7mm; }
 .frac > span { display: block; padding: 0 0.6mm; }
 .frac > span.d { border-top: 0.9pt solid #222; }
 img.cut { display: block; }
+
+.stc { border: 0.9pt solid #1F4E79; border-radius: 1.2mm; margin: 1.4mm 0 0; break-inside: avoid; }
+.stc .h { background: #e8f0f8; border-bottom: 0.6pt solid #c9d8ea; padding: 0.5mm 2mm; font-weight: bold; color: #1F4E79; font-size: 9.8pt; }
+.stc .h .sc { display: inline-block; background: #1F4E79; color: #fff; font-size: 8pt; padding: 0 1.6mm; border-radius: 0.8mm; margin-right: 1.6mm; }
+.stc .b { display: table; width: 100%; table-layout: fixed; }
+.stc .tx { display: table-cell; vertical-align: top; padding: 1mm 2mm; font-size: 9.6pt; }
+.stc .fg { display: table-cell; width: 56mm; vertical-align: middle; text-align: center; padding: 1mm 1.5mm; border-left: 0.6pt dashed #c9d8ea; }
+.stc .fg.w { width: 70mm; }
+.ansrow { margin-top: 0.4mm; }
 """
 
 COPY_NOTE = ("※問題の著作権は、出版社・出題者および各原著作者に帰属します。"
@@ -161,7 +170,36 @@ def oxtable(rows):
 def cards(words, cls=""):
     return "".join(f'<span class="card {cls}">{mk(w)}</span>' for w in words)
 
+def stcard(i, st):
+    t, body, fig = st[0], st[1], (st[2] if len(st) > 2 else None)
+    wide = len(st) > 3 and st[3]
+    if isinstance(body, (list, tuple)):
+        body = "".join(f'<div style="margin:0.4mm 0">{mk(x)}</div>' for x in body)
+    else:
+        body = mk(body)
+    fg = f'<div class="fg{" w" if wide else ""}">{fig}</div>' if fig else ""
+    return f'<div class="stc"><div class="h"><span class="sc">ステップ{i}</span>{mk(t)}</div><div class="b"><div class="tx">{body}</div>{fg}</div></div>'
+
+def qblock2(q):
+    kata = ""
+    if q.get("kata"):
+        kata = '<div class="kata">' + "".join(f'<div><b>{k}</b>{mk(v)}</div>' for k, v in q["kata"]) + '</div>'
+    terms = "<br>".join(mk(t) for t in q.get("terms", []))
+    miss = "<br>".join(mk(t) for t in q.get("miss", []))
+    cards = "".join(stcard(i + 1, st) for i, st in enumerate(q["ss"]))
+    return f'''<div class="qblock" style="break-inside:auto">
+<div style="break-inside:avoid"><div class="qhead"><span class="n">{q["no"]}</span><span class="tt">{q["ttl"]}</span></div>
+<div class="ask"><b class="l">聞かれていること</b>{mk(q["ask"])}</div>
+<div class="prob"><span class="l">問題</span>{mk(q["prob"])}</div>
+<div class="ansbox"><span class="c">答え</span><span class="a">{mk(q["ans"])}</span></div>{kata}</div>
+{cards}
+<div class="row2" style="break-inside:avoid"><div class="terms"><span class="cap">関連する語句</span><br>{terms}</div><div style="display:table-cell;width:2mm"></div>
+<div class="miss"><span class="cap">間違えやすい！</span><br>{miss}</div></div>
+</div>'''
+
 def qblock(q):
+    if q.get("ss"):
+        return qblock2(q)
     steps = "".join(f'<div class="s"><span class="sc">ステップ{i+1}</span>{mk(s)}</div>'
                     for i, s in enumerate(q["steps"]))
     kata = ""

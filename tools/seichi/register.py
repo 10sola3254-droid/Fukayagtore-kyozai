@@ -3,9 +3,10 @@
 import sys, os, json, shutil, subprocess, importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 mod = importlib.import_module(sys.argv[1]); code = sys.argv[2]; subj = sys.argv[3]
+suf = sys.argv[4] if len(sys.argv) > 4 else ""
 m = mod.META; y = m["year"]; k = 1 if "第1回" in m["kai"] else 2
 REPO = "/home/claude/fukayagtore-kyozai"; OUT = "/home/claude/gen/out"
-base = f"seichi-{y}-{k}-{code}"
+base0 = f"seichi-{y}-{k}-{code}"; base = base0 + suf
 unit = f"{y}年度 第{k}回（単願）"
 rows = []
 files = [(f"{base}-kaisetsu.pdf", f"くわしい解説", "くわしい解説（全大問を1冊に・図解つき）")]
@@ -22,6 +23,13 @@ assert lines[-1] == "]"
 body = lines[:-1]
 urls = {r["URL"] for r in rows}
 body = [l for l in body if not any(f'"{u}"' in l for u in urls)]
+if suf:
+    old = [l for l in body if f'"materials/{base0}-' in l]
+    body = [l for l in body if l not in old]
+    for l in old:
+        fn = json.loads(l.strip().rstrip(","))["URL"]
+        fp = f"{REPO}/public/{fn}"
+        if os.path.exists(fp): os.remove(fp)
 if not body[-1].endswith(","):
     body[-1] += ","
 new = [ "  " + json.dumps(r, ensure_ascii=False) + "," for r in rows]
