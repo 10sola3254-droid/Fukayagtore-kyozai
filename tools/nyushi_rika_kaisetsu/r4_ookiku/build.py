@@ -70,7 +70,7 @@ CSS=open(os.path.join(HERE,'style.css')).read()
 parts=[]
 intro=[sup(x) for x in D['intro']]
 parts.append(f'''<div class="cover"><div class="tag">中3 理科</div><h1>2026入試 理科 くわしい解説（大問1〜5）</h1>
-<p>このプリントだけで勉強できるように、<b>入試の問題をそのままのせて</b>あります。<br>① 「聞かれていること」で何を答えるかをつかむ → ② 問題を自分で解く → ③ 「図で見る」で考え方を目で確かめる → ④ 答え・ステップ・関連する語句を赤シートでかくして言えるようにする。</p>
+<p>このプリントだけで勉強できるように、<b>入試の問題をそのままのせて</b>あります。<br>① 問題を読む → ② 「聞かれていること」で何を答えるかをつかみ、自分で解く → ③ 「図で見る」で考え方を目で確かめる → ④ 答え・ステップ・関連する語句を赤シートでかくして言えるようにする。</p>
 <p class="leg"><b class="r">赤字</b>＝答え・大事な語（赤シートでかくす）　<span class="mk">黄色</span>＝注目するところ　<b class="g">緑のわく</b>＝図で見る</p></div>''')
 cursec=None
 for i,q in enumerate(D['Q']):
@@ -101,7 +101,7 @@ for i,q in enumerate(D['Q']):
     head=f'<div class="bar"><span class="dai">{q["dai"]}</span><span class="tt">{html.escape(q["title"])}</span><span class="pt">{q["pts"]}</span></div>'
     kik=f'<div class="kik"><b class="kl">聞かれていること</b>{sup(q["kik"])}</div>'
     brk=' np' if o.get('_np') else ''
-    parts.append(f'<div class="q{brk}">{head}{kik}{monbox}{zus}{row}</div>')
+    parts.append(f'<div class="q{brk}">{head}{monbox}{kik}{zus}{row}</div>')
 title='2026入試 理科 くわしい解説（大問1〜5）'
 doc=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>{title}</title><style>{CSS}</style></head><body>'+'\n'.join(parts)+'</body></html>'
 hp=os.path.join(HERE,'r4l.html'); open(hp,'w').write(doc)
