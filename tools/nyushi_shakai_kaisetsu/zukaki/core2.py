@@ -69,6 +69,9 @@ def doc(pdf):
 def find(pdf,page,text,idx=0,within=None):
     p=doc(pdf)[page-1]
     rs=p.search_for(text)
+    if not rs and 'nyushi-2024-shakai' in pdf:
+        from ocrfind import ofind
+        rs=[fitz.Rect(*r) for r in ofind(page,text)]
     if within: rs=[r for r in rs if r.y0>=within[0]-2 and r.y1<=within[1]+2]
     if not rs: raise ValueError(f'not found p{page}: {text}')
     return rs[idx] if idx!='all' else rs
@@ -91,7 +94,9 @@ def panel(pdf, spec, year):
         if k in ('hl','ok','ng','bx'):
             if isinstance(a[1],str):
                 idx=a[2] if len(a)>2 else 0
-                rs=find(pdf,page,a[1],idx,(y0,y1))
+                try: rs=find(pdf,page,a[1],idx,(y0,y1))
+                except ValueError as e:
+                    print('WARN',e); continue
                 rs=rs if isinstance(rs,list) else [rs]
             else:
                 rs=[fitz.Rect(*a[1])]

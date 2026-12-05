@@ -1,9 +1,10 @@
 import fitz,sys
 from PIL import Image, ImageDraw
 # zg.py page x0 y0 x1 y1 out [step]
-pdf='/home/claude/repo/public/materials/nyushi-2026-shakai-mondai-c.pdf'
+import os
+pdf=os.environ.get('PDF','/home/claude/repo/public/materials/nyushi-2026-shakai-mondai-c.pdf')
 p,x0,y0,x1,y1=map(int,sys.argv[1:6]); out=sys.argv[6]; st=int(sys.argv[7]) if len(sys.argv)>7 else 10
-z=min(2.5,1100/(x1-x0))
+z=min(2.5,float(os.environ.get('W','1100'))/(x1-x0))
 pix=fitz.open(pdf)[p-1].get_pixmap(matrix=fitz.Matrix(z,z),clip=fitz.Rect(x0,y0,x1,y1))
 im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples);dr=ImageDraw.Draw(im)
 for x in range((x0//st+1)*st,x1,st):
