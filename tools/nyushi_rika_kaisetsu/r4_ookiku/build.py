@@ -9,11 +9,18 @@ YEAR=os.environ.get('YEAR','2026'); OUTN=os.environ.get('OUTN','nyushi-2026-rika
 OVP=os.path.join(HERE,os.environ.get('OVR','overrides.json'))
 OV=json.load(open(OVP)) if os.path.exists(OVP) else {}
 CROP=os.path.join(HERE,'crop'+YEAR); os.makedirs(CROP,exist_ok=True)
+from PIL import Image
 def crop(pno, r, name, dpi=300):
-    path=os.path.join(CROP,name+'.png')
     pix=src[pno].get_pixmap(dpi=dpi, clip=fitz.Rect(r))
-    pix.save(path); return path
-def b64(path): return 'data:image/png;base64,'+base64.b64encode(open(path,'rb').read()).decode()
+    im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
+    if '_m' in name:
+        path=os.path.join(CROP,name+'.jpg'); im.save(path,quality=85,optimize=True)
+    else:
+        path=os.path.join(CROP,name+'.png'); im.quantize(colors=128,method=Image.Quantize.MEDIANCUT).save(path,optimize=True)
+    return path
+def b64(path):
+    mt='image/jpeg' if path.endswith('.jpg') else 'image/png'
+    return f'data:{mt};base64,'+base64.b64encode(open(path,'rb').read()).decode()
 def zu_content_rect(pno, box):
     p=src[pno]; B=fitz.Rect(box); U=None
     def add(r):
