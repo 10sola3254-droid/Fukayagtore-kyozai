@@ -4,3 +4,7 @@
 - 見た目（文字サイズ・色・余白）は `parts.py` の CSS。メインカラー #1F4E79、強調カラー #C00000 の2色。
 - 作り方：`pip install weasyprint` と BIZ UDPゴシック（~/.fonts）を入れて `python3 build.py` → out/ に PDF と HTML。
 - 文章だけ直すなら、HTML を Word やブラウザで開いて編集することもできます（ただし PDF の改ページは build.py で作り直したときに整います）。
+
+## 2022〜2025年度
+- 同じ部品（parts.py）で年度ごとに content{年}.py を作る。共通の表紙・正解一覧は common.py。
+- 作り方: `python3 build_year.py 2025` → out/tokyoseitoku-2025-eigo-kaisetsu.pdf

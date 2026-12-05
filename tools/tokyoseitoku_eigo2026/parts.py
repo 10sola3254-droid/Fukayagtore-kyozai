@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
 """東京成徳大深谷 2026年度 英語 くわしい解説（再設計版）の部品。WeasyPrint で A4 PDF にする。"""
 
+import os
+YEAR = os.environ.get("GT_YEAR", "2026")
 MAIN = "#1F4E79"   # メインカラー（濃い青）
 ACC = "#C00000"    # 強調カラー（赤）
 
 CSS = f"""
 @page {{
   size: A4; margin: 13mm 15mm 14mm 15mm;
-  @top-left {{ content: "東京成徳大深谷 2026年度 英語　くわしい解説"; font-family: "BIZ UDPGothic"; font-size: 9pt; color: #666; }}
+  @top-left {{ content: "東京成徳大深谷 {YEAR}年度 英語　くわしい解説"; font-family: "BIZ UDPGothic"; font-size: 9pt; color: #666; }}
   @top-right {{ content: string(dai); font-family: "BIZ UDPGothic"; font-size: 9pt; color: #666; }}
   @bottom-center {{ content: counter(page); font-family: "BIZ UDPGothic"; font-size: 10.5pt; color: #333; }}
   @bottom-right {{ content: "© 2026 学習空間 深谷上柴教室"; font-family: "BIZ UDPGothic"; font-size: 7.5pt; color: #888; }}
