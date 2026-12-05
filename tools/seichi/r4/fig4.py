@@ -518,3 +518,80 @@ def fig_rt(a="3", b="3", c="UR", n=("R", "M", "U"), w=46):
     f.text((1.5, 1.5), c, -16, -8, RED, TS, True)
     lab(f, P0, n[0], -12, 6); lab(f, M, n[1], 10, 8); lab(f, P2, n[2], 10, -6)
     return f.svg()
+
+# ================================================================ 2024-2
+def fig_tri24(w=80):
+    """2024-2 Ⅰ(ix) l 上の2点 L、R と下の頂点 V。124°、137° のとなりの角"""
+    L, R = (0, 2), (3.2, 2)
+    a, b = math.radians(56), math.radians(43)
+    # V：L から下向き右へ 56°、R から下向き左へ 43°
+    t = (R[0] - L[0]) / (math.cos(a) + math.sin(a) * math.cos(b) / math.sin(b))
+    V = (L[0] + t * math.cos(a), L[1] - t * math.sin(a))
+    f = Fig(-1.4, 4.6, V[1] - 0.6, 3.0, w)
+    f.line((-1.3, 2), (4.5, 2), K, 1.6); f.text((4.5, 2), "l", 8, -10, K, TS, True)
+    f.poly([L, R, V], fill="#EEF1F6", col="none")
+    ex = lambda P, Q, k: (P[0] + (P[0] - Q[0]) * k, P[1] + (P[1] - Q[1]) * k)
+    f.line(ex(L, V, 0.45), V, K, 1.6); f.line(ex(R, V, 0.45), V, K, 1.6)
+    angmark(f, L, (-1, 2), V, 0.24, K, 1.4)
+    f.text(L, "124°", -30, 18, K, TS, True)
+    angmark(f, R, (4.4, 2), V, 0.24, K, 1.4)
+    f.text(R, "137°", 32, 18, K, TS, True)
+    angmark(f, L, R, V, 0.32, RED, 2.4, "56°", 0.62)
+    angmark(f, R, L, V, 0.32, RED, 2.4, "43°", 0.62)
+    angmark(f, V, L, R, 0.3, K, 1.8, "x", 0.52)
+    for p, t_, dx, dy in [(L, "L", -4, -12), (R, "R", 4, -12), (V, "V", 0, 14)]:
+        lab(f, p, t_, dx, dy)
+    return f.svg()
+
+def _isect(p1, p2, p3, p4):
+    return inter(p1, p2, p3, p4)
+
+def fig_star24(mode=1, w=72):
+    """2024-2 Ⅱ 6つの印の角。mode=1：三角形 TBY、mode=2：五角形"""
+    S_ = 0.02
+    pt = lambda x, y: (x * S_, -y * S_)
+    L1, TR, B, T, BR, BL = pt(10, 50), pt(205, 15), pt(105, 215), pt(55, 15), pt(215, 180), pt(45, 175)
+    Y = _isect(TR, B, T, BR)
+    f = Fig(-0.3, 4.7, -4.7, 0.2, w)
+    if mode == 1:
+        f.poly([T, B, Y], fill="#d9d9d9", col="none")
+    else:
+        f.poly([L1, TR, Y, BR, BL], fill="#EEF1F6", col="none")
+    for p, q in [(L1, TR), (TR, B), (B, T), (T, BR), (BR, BL), (BL, L1)]:
+        f.line(p, q, K, 1.6)
+    marks1 = [(T, B, BR), (B, TR, T)]
+    marks2 = [(L1, TR, BL), (TR, L1, B), (BR, T, BL), (BL, BR, L1)]
+    for V, P1, P2 in marks1:
+        angmark(f, V, P1, P2, 0.28, RED if mode == 1 else GRAY, 2.4 if mode == 1 else 1.2)
+    for V, P1, P2 in marks2:
+        angmark(f, V, P1, P2, 0.28, NAVY if mode == 2 else GRAY, 2.4 if mode == 2 else 1.2)
+    angmark(f, Y, T, B, 0.22, K, 1.6, "y", 0.42)
+    f.dot(Y, K, 3)
+    for p, t_, dx, dy in [(T, "T", -6, -10), (B, "B", 0, 14), (Y, "Y", 14, -10)]:
+        lab(f, p, t_, dx, dy)
+    return f.svg()
+
+def fig_iv24(mode="ii", w=70):
+    """2024-2 Ⅳ l：y＝2x＋6、m：y＝−x＋3。mode="ii"：△QOR−△PTR、"iii"：△OST の回転"""
+    f = Fig(-4.2, 4.4, -1.4 if mode == "ii" else -3.6, 7.2, w)
+    f.line((-4.0, 0), (4.2, 0), K, 1.2); f.line((0, -1.2 if mode == "ii" else -3.4), (0, 7.0), K, 1.2)
+    f.text((4.2, 0), "x", -2, 14, K, 15, True); f.text((0, 7.0), "y", 12, 6, K, 15, True)
+    P_, Q_, R_, S_, T_, O = (-1, 4), (-3, 0), (0, 6), (3, 0), (0, 3), (0, 0)
+    if mode == "ii":
+        f.poly([Q_, O, R_], fill="#EEF1F6", col="none")
+        f.poly([P_, T_, R_], fill="#fff", col=RED, w=1.6, op=1)
+        f.poly([P_, Q_, O, T_], fill="#d9d9d9", col=K, w=2.2)
+        f.line(P_, (0, 4), GRAY, 1, "3,3"); f.text((-0.5, 4), "1", 0, -10, RED, TS, True)
+    else:
+        f.poly([O, S_, T_], fill="#d9d9d9", col=K, w=2.2)
+        f.poly([O, S_, (0, -3)], fill="#f2f2f2", col=GRAY, w=1.2)
+        f.line(T_, (0, -3), NAVY, 1, "4,3")
+        f.text((0, 1.5), "3", -12, 0, NAVY, TS, True); f.text((1.5, 0), "3", 0, 16, NAVY, TS, True)
+    f.line((-3.6, -1.2), (0.5, 7.0), K, 1.8); f.line((-3.8, 6.8), (4.2, -1.2), K, 1.8)
+    pts = [(P_, "P", -12, -6), (Q_, "Q", -6, 14), (R_, "R", 12, 0), (S_, "S", 4, 14), (T_, "T", 12, -4)]
+    if mode == "iii":
+        pts = [(S_, "S", 4, 14), (T_, "T", 12, -4)]
+    for p, t_, dx, dy in pts:
+        f.dot(p, K, 3.5); lab(f, p, t_, dx, dy)
+    f.text(O, "O", -10, 12, K, 15, True)
+    return f.svg()
