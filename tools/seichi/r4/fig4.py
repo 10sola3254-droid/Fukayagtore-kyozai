@@ -645,3 +645,120 @@ def fig_cone_cut(w=52):
     f.text((-2.0, 3.0), "上", 0, 0, K, TS, True); f.text((-2.6, 1.0), "下", 0, 0, K, TS, True)
     lab(f, O, "O", 0, -12)
     return f.svg()
+
+
+# ================================================================ 2023-2
+def fig_ix23b(w=84, a=23, v=89):
+    """2023-2 Ⅰ(ix) l 上の L（23°）と R（x）、下の交点 V（89°）。x は △LRV の外角"""
+    L, R = (0, 2), (3.4, 2)
+    r_in = math.radians(180 - a - v)
+    da = (math.cos(math.radians(-a)), math.sin(math.radians(-a)))
+    db = (math.cos(math.radians(180 + (180 - a - v))), math.sin(math.radians(180 + (180 - a - v))))
+    V = inter(L, (L[0] + da[0], L[1] + da[1]), R, (R[0] + db[0], R[1] + db[1]))
+    f = Fig(-1.4, 4.9, -0.7, 3.0, w)
+    f.line((-1.3, 2), (4.8, 2), K, 1.6); f.text((-1.3, 2), "l", -8, -10, K, TS, True)
+    f.line((-1.3, 0), (4.8, 0), K, 1.6); f.text((-1.3, 0), "m", -8, -10, K, TS, True)
+    f.poly([L, R, V], fill="#EEF1F6", col="none")
+    def seg(P0, d, y0, y1):
+        t0, t1 = (y0 - P0[1]) / d[1], (y1 - P0[1]) / d[1]
+        f.line((P0[0] + d[0] * t0, y0), (P0[0] + d[0] * t1, y1), K, 1.6)
+    seg(L, da, 2.5, -0.4); seg(R, db, 2.6, -0.4)
+    angmark(f, L, R, V, 0.5, RED, 2.4)
+    f.text(L, f"{a}°", 66, 12, RED, TS, True)
+    angmark(f, V, L, R, 0.26, RED, 2.4, f"{v}°", 0.55)
+    below1 = (2 * V[0] - L[0], 2 * V[1] - L[1]); below2 = (2 * V[0] - R[0], 2 * V[1] - R[1])
+    angmark(f, V, below1, below2, 0.22, K, 1.4, f"{v}°", 0.5)
+    angmark(f, R, (4.8, 2), V, 0.3, K, 2.0, "x", 0.6)
+    for p, t_, dx, dy in [(L, "L", -6, -12), (R, "R", -4, -12), (V, "V", -16, 2)]:
+        lab(f, p, t_, dx, dy)
+    return f.svg()
+
+def fig_sq23(mode="i", w=66):
+    """2023-2 Ⅳ ①y＝x、②y＝−2x＋4。P(4/3,4/3)、Q(2,0)"""
+    O, P_, Q_ = (0, 0), (4 / 3, 4 / 3), (2, 0)
+    lo = -1.9 if mode == "iii" else -0.7
+    f = Fig(-0.8, 3.0, lo, 2.9, w)
+    f.line((-0.7, 0), (2.9, 0), K, 1.2); f.line((0, lo + 0.1), (0, 2.8), K, 1.2)
+    f.text((2.9, 0), "x", -2, 14, K, 15, True); f.text((0, 2.8), "y", 12, 6, K, 15, True)
+    if mode == "i":
+        f.poly([O, P_, Q_], fill="#d9d9d9", col=K, w=1.6)
+        f.line(P_, (4 / 3, 0), RED, 2.2, "4,3")
+        f.text((4 / 3, 0.66), "4/3", 22, 0, RED, TS, True); f.text((1, 0), "2", 0, 16, NAVY, TS, True)
+    elif mode == "ii":
+        t = 0.8
+        f.poly([(t, t), (2 * t, t), (2 * t, 0), (t, 0)], fill="#d9d9d9", col=RED, w=2.2)
+        for p, t_, dx, dy in [((t, t), "A", -14, -4), ((2 * t, t), "B", 10, -10), ((2 * t, 0), "C", 6, 14), ((t, 0), "D", -4, 14)]:
+            f.dot(p, K, 3); lab(f, p, t_, dx, dy)
+        f.text((t, t / 2), "t", -10, 0, NAVY, TS, True); f.text((1.5 * t, t), "t", 0, -12, NAVY, TS, True)
+    else:
+        P2 = (4 / 3, -4 / 3)
+        f.poly([O, P_, Q_, P2], fill="#EEF1F6", col=NAVY, w=1.4)
+        f.poly([O, P_, Q_], fill="#d9d9d9", col=K, w=1.6)
+        f.line(P_, P2, RED, 2.2, "5,3")
+        f.text((4 / 3, 0.66), "4/3", 22, 0, RED, TS, True)
+        f.text((2 / 3, 0), "4/3", 0, 18, NAVY, TS, True); f.text((5 / 3, 0), "2/3", 4, 18, NAVY, TS, True)
+    f.line((-0.6, -0.6), (2.6, 2.6), K, 1.6); f.line((0.5, 3.0), (2.4, -0.8), K, 1.6)
+    f.text((2.6, 2.6), "①", 12, 6, K, TS, True); f.text((0.6, 2.8), "②", 16, 0, K, TS, True)
+    for p, t_, dx, dy in [(P_, "P", -14, -4), (Q_, "Q", 12, -10)]:
+        f.dot(p, K, 3.5); lab(f, p, t_, dx, dy)
+    f.text(O, "O", -10, 12, K, 15, True)
+    return f.svg()
+
+def fig_par23b(mode="ii", w=70):
+    """2023-2 Ⅴ y＝x²/4、A(−2,1)、B(6,9)、直線 y＝x＋3。mode="ii"：y 軸で分ける、"iii"：P(9,9)"""
+    sy = 0.9
+    A, B, C = (-2, 1 * sy), (6, 9 * sy), (0, 3 * sy)
+    f = Fig(-3.6, 10.4, -1.2, 10.2 * sy, w)
+    f.line((-3.4, 0), (10.2, 0), K, 1.2); f.line((0, -0.7), (0, 10 * sy), K, 1.2)
+    f.text((10.2, 0), "x", -2, 14, K, 15, True); f.text((0, 10 * sy), "y", 12, 6, K, 15, True)
+    pts = [(x / 10, (x / 10) ** 2 / 4 * sy) for x in range(-34, 64)]
+    for p, q in zip(pts, pts[1:]):
+        f.line(p, q, NAVY, 2)
+    f.line((-3.0, 0), (7.0, 10 * sy), K, 1.6)
+    if mode == "ii":
+        f.poly([(0, 0), A, C], fill="#d9d9d9", col=K, w=1.6)
+        f.poly([(0, 0), C, B], fill="#EEF1F6", col=K, w=1.6)
+        f.line((0, 0), C, RED, 2.6)
+        f.text((0, 1.5 * sy), "3", 10, 0, RED, TS, True)
+        f.line(A, (-2, 0), GRAY, 1, "3,3"); f.line(B, (6, 0), GRAY, 1, "3,3")
+        f.text((-1.1, 0), "2", 0, 16, NAVY, TS, True); f.text((3, 0), "6", 0, 16, NAVY, TS, True)
+    else:
+        Pp = (9, 9 * sy)
+        f.line((0, 9 * sy), (10.2, 9 * sy), GRAY, 1.2, "5,3")
+        f.poly([A, B, Pp], fill="#d9d9d9", col=K, w=1.6)
+        f.line(B, Pp, RED, 2.6)
+        f.line(A, (-2, 9 * sy), GRAY, 1, "3,3")
+        f.text((7.5, 9 * sy), "p−6", 8, -14, RED, TS, True); f.text((-2, 5 * sy), "8", -12, 0, NAVY, TS, True)
+        f.dot(Pp, K, 3.5); lab(f, Pp, "P", 12, 8)
+    for p, t_, dx, dy in [(A, "A", -14, -6), (B, "B", -14 if mode == "ii" else -4, -6 if mode == "ii" else -16), (C, "C", 12, -6)]:
+        if t_ == "C" and mode != "ii":
+            continue
+        f.dot(p, K, 3.5); lab(f, p, t_, dx, dy)
+    f.text((0, 0), "O", 12, 12, K, 15, True)
+    return f.svg()
+
+def fig_cube23(mode="ii", w=58):
+    """2023-2 Ⅵ 1辺4の立方体と三角すい A-DEB。mode="ii"：△DEB、"iii"：底面 △ABD と高さ AE"""
+    off = (1.7, 1.3)
+    A, B, F, E = (0, 4), (4, 4), (4, 0), (0, 0)
+    sh = lambda p: (p[0] + off[0], p[1] + off[1])
+    D, C, G, H = sh(A), sh(B), sh(F), sh(E)
+    f = Fig(-1.0, 6.6, -0.9, 6.2, w)
+    if mode == "ii":
+        f.poly([D, E, B], fill="#d9d9d9", col=RED, w=2.4)
+    else:
+        f.poly([A, B, D], fill="#d9d9d9", col=K, w=1.6)
+        f.line(A, E, RED, 2.6)
+        f.line(D, E, GRAY, 1.2); f.line(B, E, GRAY, 1.2)
+    for p, q in [(A, B), (B, F), (F, E), (E, A), (A, D), (D, C), (C, B), (C, G), (G, F)]:
+        f.line(p, q, K, 1.4)
+    for p, q in [(H, E), (H, D), (H, G)]:
+        f.line(p, q, GRAY, 1.2, "4,3")
+    if mode == "iii":
+        f.text((0, 2), "4", -12, 0, RED, TS, True)
+    else:
+        f.text((2, 2), "4√2", 22, 12, RED, TS, True)
+    for p, t_, dx, dy in [(A, "A", -12, -4), (B, "B", 12, 6), (C, "C", 10, -8), (D, "D", -10, -8),
+                          (E, "E", -10, 10), (F, "F", 10, 10), (G, "G", 10, 4), (H, "H", -12, 0)]:
+        lab(f, p, t_, dx, dy)
+    return f.svg()
