@@ -54,6 +54,40 @@ def mk(s):
     return seigen.mk(s)
 
 KAK = []
+
+D = "①②③④⑤⑥"
+def shuffle_choice(q, a, exp, n):
+    """確認問題の正解が①にかたよらないよう、選択肢の並びを入れかえる（中身は変えない）"""
+    if not a or a[0] not in D or any(c in (exp or "") for c in D):
+        return q, a
+    if any(q.count(D[j]) > 1 for j in range(6)):
+        return q, a
+    i0 = q.find("①")
+    if i0 < 0:
+        return q, a
+    if "番目" in q or (i0 > 0 and q[i0-1] in "(（"):
+        return q, a   # 並べかえは元の並びのまま（入れかえると正しい語順になることがある）
+    end = len(q)
+    seg = q[i0:end]
+    parts = re.split("([①-⑥])", seg)[1:]
+    labs, opts = parts[0::2], parts[1::2]
+    k = len(opts)
+    if k < 2 or "".join(labs) != D[:k]:
+        return q, a
+    ci = D.index(a[0])
+    if ci >= k: return q, a
+    t = (n * 5 + 1) % k
+    if t == ci: return q, a
+    # 最後の選択肢の後ろの文字（？や空白）を保つ
+    tail = opts[-1][len(opts[-1].rstrip()):]
+    core = [o.rstrip() if j == k-1 else o for j, o in enumerate(opts)]
+    seps = [o[len(o.rstrip()):] for o in core[:-1]]
+    body = [o.rstrip() for o in core]
+    order = [j for j in range(k) if j != ci]
+    order.insert(t, ci)
+    nb = [body[j] for j in order]
+    newseg = "".join(D[j] + nb[j] + (seps[j] if j < k-1 else "") for j in range(k)) + tail
+    return q[:i0] + newseg + q[end:], D[t] + a[1:]
 def q_html(d, q):
     steps = "".join(f'<div class="st"><div class="n"><span>{i+1}</span></div><div class="b">{mk(s)}</div></div>' for i, s in enumerate(q.get("steps", [])))
     fig = f'<div class="figw">{q["fig"]}</div>' if q.get("fig") else ""
@@ -65,6 +99,8 @@ def q_html(d, q):
     p = q.get("prac")
     if p:
         n = len(KAK) + 1
+        pq, pa = shuffle_choice(p["q"], p["a"], p.get("exp", ""), n)
+        p = dict(p, q=pq, a=pa)
         KAK.append((n, p["q"], p["a"], p.get("exp", "")))
         kk = (f'<div class="kak"><div class="t">確認問題 {n}<span class="s">入試問題ではありません。同じ知識で解けるか試そう</span></div>'
               f'<div>{strip(p["q"])}</div><div class="ref"><a href="#ka{n}">答え → </a></div></div>')
