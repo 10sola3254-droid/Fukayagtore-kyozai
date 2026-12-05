@@ -183,6 +183,7 @@ table.dice td, table.dice th { width: 9mm; height: 7.5mm; border: 0.8pt solid #5
 table.dice { border-collapse: collapse; }
 table.dice th { background: #eef1f6; }
 table.dice td.o { font-weight: bold; color: #C62828; }
+table.dice td.x { background: #c4c4c4; }
 .ladder { border-collapse: collapse; font-size: 14pt; display: inline-table; margin: 0 5mm 0 0; vertical-align: top; }
 .ladder td { padding: 0.3mm 2mm; }
 .ladder td.d { border-right: 1.2pt solid #111; text-align: right; }

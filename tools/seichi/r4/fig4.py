@@ -58,20 +58,21 @@ def fig_ix(a_deg=78, f_deg=26, e_deg=262, ang13="13°", ang26="26°", answer=Tru
     return f.svg()
 
 # ---------------------------------------------------------------- Ⅰ(xi) 箱ひげ図
-def boxplot2(v5, lo=0, hi=30, w=120):
+def boxplot2(v5, lo=0, hi=30, w=120, lstep=5):
     mn, q1, md, q3, mx = v5
-    f = Fig(lo - 1.5, hi + 1.5, -1.6, 3.0, w)
+    u = (hi - lo) / 30
+    f = Fig(lo - 1.5 * u, hi + 1.5 * u, -1.6 * u, 3.0 * u, w)
     f.line((lo, 0), (hi, 0), GRAY, 1.2)
-    for v in range(lo, hi + 1, 5):
-        f.line((v, 0), (v, -0.35), GRAY, 1.2); f.text((v, -1.05), str(v), size=15, col="#444")
+    for v in range(lo, hi + 1, lstep):
+        f.line((v, 0), (v, -0.35 * u), GRAY, 1.2); f.text((v, -1.05 * u), str(v), size=15, col="#444")
     for v in range(lo, hi + 1, 1):
-        f.line((v, 0), (v, -0.15), GRAY, 0.8)
-    y = 1.5
+        f.line((v, 0), (v, -0.15 * u), GRAY, 0.8)
+    y = 1.5 * u
     f.line((mn, y), (q1, y), NAVY, 2); f.line((q3, y), (mx, y), NAVY, 2)
     for v in (mn, mx):
-        f.line((v, y - 0.45), (v, y + 0.45), NAVY, 2)
-    f.poly([(q1, y - 0.8), (q3, y - 0.8), (q3, y + 0.8), (q1, y + 0.8)], fill="#fff", col=NAVY, w=2)
-    f.line((md, y - 0.8), (md, y + 0.8), RED, 3.2)
+        f.line((v, y - 0.45 * u), (v, y + 0.45 * u), NAVY, 2)
+    f.poly([(q1, y - 0.8 * u), (q3, y - 0.8 * u), (q3, y + 0.8 * u), (q1, y + 0.8 * u)], fill="#fff", col=NAVY, w=2)
+    f.line((md, y - 0.8 * u), (md, y + 0.8 * u), RED, 3.2)
     return f.svg()
 
 # ---------------------------------------------------------------- Ⅱ 黒板と円
@@ -300,4 +301,66 @@ def fig_net(base=6, h=4, w=70, hlab="4"):
     f.text((s / 2, 0), str(s), 0, 16, K, TS, True)
     f.text((s + h, s / 4), str(s // 2), 12, 0, GRAY, TS, True, "start")
     f.text(((s + h) / 2, 0), "", 0, 0)
+    return f.svg()
+
+
+# ================================================================ 2025-1
+def fig_bus(mode="ii", w=96):
+    """Ⅳ バスと智子さんのグラフ。y は 100m 単位。
+    mode="ii"：行き（0〜36分）と交点。mode="iii"：帰り（140〜170分）を重ねる"""
+    f = Fig(-5.5, 45, -3.6, 26.5, w)
+    f.line((0, 0), (38, 0), K, 1.2); f.line((0, 0), (0, 26), K, 1.2)
+    f.text((38, 0), "（分）", 4, 0, K, 14, False, "start")
+    f.text((0, 26), "（m）", -6, -2, K, 14, False, "end")
+    f.line((0, 24), (38, 24), GRAY, 0.8, "3,3")
+    f.text((0, 24), "2400", -5, 0, K, 15, True, "end")
+    f.text((0, 0), "0", -6, 10 if mode == "ii" else -4, K, 15, True, "end")
+    if mode == "ii":
+        bus = [(0, 24), (6, 0), (10, 0), (16, 24), (20, 24), (26, 0), (30, 0), (36, 24)]
+        ticks = [6, 10, 16, 20, 26, 30, 36]
+        me = [(0, 0), (30, 24)]
+        tl = {}
+    else:
+        bus = [(0, 24), (6, 0), (10, 0), (16, 24), (20, 24), (26, 0), (30, 0), (36, 24)]
+        ticks = [10, 20, 30]
+        me = [(0, 24), (30, 0)]
+    for p, q in zip(bus, bus[1:]):
+        f.line(p, q, NAVY, 2.2)
+    f.line(me[0], me[1], RED, 3.0)
+    for t in ticks:
+        f.line((t, 0), (t, -0.5), K, 1)
+        lb = str(t) if mode == "ii" else str(140 + t)
+        f.text((t, 0), lb, 0, 16, K, 14, False)
+    if mode == "ii":
+        X = (5, 4)
+        f.line((5, 0), X, GRAY, 1, "3,3")
+        f.text((5, 0), "5", 0, 30, RED, 15, True)
+        f.dot(X, RED, 4.5)
+        f.text((30, 24), "智子", 0, -12, RED, 15, True)
+        f.text((13, 12), "バス", -24, 0, NAVY, 15, True)
+    else:
+        f.line((0, 0), (0, -0.5), K, 1); f.text((0, 0), "140", 0, 16, K, 14, False)
+        pts = [(0, 24), (40 / 3, 40 / 3), (25, 4), (30, 0)]
+        for i, p in enumerate(pts, 1):
+            f.dot(p, RED, 4.5)
+            f.text(p, "①②③④"[i - 1], 14, -10, RED, 16, True)
+        f.text((0, 0), "（8時からの分）", -4, 34, K, 13, False, "start")
+    return f.svg()
+
+def fig_cone_net(R=12, deg=90, r=3, chord=True, w=60):
+    """円すいの展開図（側面のおうぎ形）。chord=True で AA' を赤で結ぶ"""
+    O = (0, 0)
+    a1, a2 = 90 - deg / 2 + 0.0, 90 + deg / 2
+    A = onc(O, R, a1); A2 = onc(O, R, a2)
+    f = Fig(-R * 0.85, R * 0.85, -1.5, R + 1.8, w)
+    f.arc(O, R, a1, a2, K, 1.8, fill="#EEF1F6")
+    f.line(O, A, K, 1.8); f.line(O, A2, K, 1.8)
+    angmark(f, O, A, A2, R * 0.16, NAVY, 2, f"{deg}°", R * 0.32)
+    if chord:
+        f.line(A, A2, RED, 3.0)
+        f.text(((A[0] + A2[0]) / 2, (A[1] + A2[1]) / 2), "最短", 0, 16, RED, TS, True)
+    f.text(((O[0] + A[0]) / 2, (O[1] + A[1]) / 2), str(R), 12, 4, K, TS, True)
+    f.text(((O[0] + A2[0]) / 2, (O[1] + A2[1]) / 2), str(R), -12, 4, K, TS, True)
+    f.text((0, R), f"弧＝{2*r}π", 0, -12, NAVY, TS, True)
+    lab(f, O, "O", 0, 14); lab(f, A, "A", 10, 4); lab(f, A2, "A'", -12, 4)
     return f.svg()

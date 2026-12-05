@@ -2,7 +2,7 @@
 """数学の図（SVG）。座標は数学の座標 → SVG に変換して描く。"""
 import math
 
-FONT = 'font-family="BIZ UDPGothic"'
+FONT = 'font-family="BIZ UDPGothic, IPAGothic"'
 
 class Fig:
     def __init__(self, xmin, xmax, ymin, ymax, w_mm=60, pad=4):
