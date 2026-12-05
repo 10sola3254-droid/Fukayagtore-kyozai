@@ -15,7 +15,7 @@ import pymupdf
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from materials import BY_ID
-from apply import apply_one
+from apply import apply_one, rebuild_ids
 
 
 def texts(pdf):
@@ -59,7 +59,7 @@ def main():
         err = apply_one(os.path.join(roots[m["branch"]], e["f"]), int(e["l"]), e["o"], e["n"])
         rep["edits"].append(dict(id=e["_id"], mid=e["mid"], page=e["page"], ok=not err, err=err or ""))
         if not err:
-            ids = [x for x in BY_ID if e["f"] in BY_ID[x]["src"]] if e["f"].endswith("common.py") else [e["mid"]]
+            ids = rebuild_ids(e)
             todo += [x for x in ids if x not in todo]
     for mid in todo:
         m = BY_ID[mid]; root = roots[m["branch"]]

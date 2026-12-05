@@ -6,6 +6,7 @@
   OUT/data/index.json  … 教材の一覧
 使い方:
   python3 extract.py OUT --root main=/path/to/repo --root seichi-sugaku-r4=/path/to/worktree [id ...]
+  python3 extract.py OUT --root main=/path/to/repo --group tokyoseitoku   … その修正画面の教材だけ（materials.py の groups）
 """
 import ast, html, io, json, os, re, sys
 import pymupdf
@@ -15,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from materials import MATERIALS, BY_ID
 from srcform import find
+from txtsrc import literals_txt
 
 BLOCK = re.compile(r"<\s*/?\s*(?:div|p|li|td|th|tr|table|thead|tbody|ol|ul|h[1-6]|br|hr|section|caption)\b[^>]*>", re.I)
 TAG = re.compile(r"<[^>]+>")
@@ -29,7 +31,13 @@ LABEL = {
     "why": "答えの理由", "made": "注記", "no": "番号", "theme": "見出し", "kind": "種類", "choices_text": "選択肢",
     "body": "本文", "oboe": "覚えること", "kak": "確認問題", "sol": "確認問題の解き方", "text": "本文の引用",
     "label": "見出し", "eq": "式", "choices": "選択肢", "around": "本文の前後", "why_fig": "図・表", "jp": "日本語", "order_en": "並べた英文", "en": "英文", "ja": "訳", "spk": "話す人", "words": "語句", "ttl2": "見出し", "yaku": "訳", "head": "表の見出し", "rows": "表", "items": "流れ",
+    # 東京成徳 数学 v3（engine.py の Prob・warn・dm・p）
+    "kq": "確認問題", "ka": "確認問題の答え", "where": "まちがえやすい（どこで）", "why_": "まちがえやすい（なぜ）",
+    "how": "まちがえやすい（防ぐには）", "tex": "式", "s": "解説", "after": "まちがえやすい",
 }
+# 関数ごとの呼び名（同じ引数名でも意味がちがうもの）
+FN_LABEL = {("S", 0): "手順の見出し", ("warn", 1): "まちがえやすい（なぜ）", ("eq", 0): "式（TeX）", ("eq", 1): "SKIP", ("dm", 0): "式（TeX）", ("dm", 1): "式の説明",
+            ("note", 0): "注記", ("A", 0): "確認問題の答え"}
 
 
 def signatures(path):
@@ -50,9 +58,11 @@ def signatures(path):
     return sig
 
 
-def norm(s):
+def norm(s, txt=False):
     s = html.unescape(TAG.sub("", s))
     s = re.sub(r"\[\[|\]\]|\{\{|\}\}|\*\*", "", s)
+    if txt:  # 国語 v3 の原稿：__下線__、「，」は「、」で印刷される
+        s = s.replace("__", "").replace("，", "、")
     s = re.sub(r"\$[^$]*\$", " ", s)  # 数式（TeX）はPDFの文字にならないので外す
     return re.sub(r"\s+", "", s)
 
@@ -78,6 +88,7 @@ def literals(path):
     def at(line, col):  # ast の列はバイト数なので文字数に直す
         return offs[line - 1] + len(lines[line - 1].encode("utf-8")[:col].decode("utf-8", "ignore"))
     sig = signatures(path)
+    fnl = "tokyoseitoku_sugaku" in path  # FN_LABEL は東京成徳 数学の engine.py 用
     tree = ast.parse(src)
     parent = {}
     for n in ast.walk(tree):
@@ -96,6 +107,7 @@ def literals(path):
                 names = sig.get(fn0, [])
                 i = p.args.index(child)
                 if fn0 == "EQ": kw = "eq"
+                elif fnl and (fn0, i) in FN_LABEL: kw = FN_LABEL[(fn0, i)]
                 elif i < len(names) and names[i] in LABEL: kw = names[i]
             if grp is None and isinstance(p, ast.Call):
                 fn = getattr(p.func, "id", getattr(p.func, "attr", ""))
@@ -103,9 +115,10 @@ def literals(path):
                 kno = next((k.value for k in p.keywords if k.arg in ("no", "id")), None)
                 lab = None
                 if isinstance(kno, ast.Constant) and isinstance(kno.value, str): lab = kno.value
-                elif fn in ("Q", "K") and isinstance(first, ast.Constant) and isinstance(first.value, str): lab = first.value
+                elif fn in ("Q", "K", "Prob") and isinstance(first, ast.Constant) and isinstance(first.value, str): lab = first.value
                 if lab and len(lab) <= 12: grp = lab
             child, p = p, parent.get(p)
+        if kw == "SKIP": continue  # 文字の大きさの指定など、紙面の文章ではないもの
         for off, run in runs_of(n.value):
             raw_ok = find(run, seg) is not None
             res.append(dict(f=path, l=n.lineno + n.value[:off].count("\n"), o=run, k=kw, g=grp, ok=raw_ok, pos=a + off))
@@ -121,7 +134,7 @@ def locate(fields, doc):
     pt = page_texts(doc)
     prev = 0
     for f in fields:
-        key = norm(f["o"])
+        key = norm(f["o"], f["f"].endswith(".txt"))
         f["p"] = None
         if len(key) < 3: continue
         k = key[:24]
@@ -145,6 +158,7 @@ def locate(fields, doc):
     for f in fields:
         if f["p"] is None or f.get("guess"): continue
         vis = re.sub(r"\s+", " ", html.unescape(TAG.sub("", re.sub(r"\[\[|\]\]|\{\{|\}\}", "", f["o"])))).strip()
+        if f["f"].endswith(".txt"): vis = vis.replace("**", "").replace("__", "").replace("，", "、")
         probe = vis[:12]
         if len(probe) < 2: continue
         pg = doc[f["p"]]
@@ -182,7 +196,10 @@ def main():
         i = args.index("--root"); k, v = args[i + 1].split("=", 1); roots[k] = v; del args[i:i + 2]
     noimg = "--noimg" in args
     if noimg: args.remove("--noimg")
-    ids = args or [m["id"] for m in MATERIALS]
+    group = None
+    if "--group" in args:
+        i = args.index("--group"); group = args[i + 1]; del args[i:i + 2]
+    ids = args or [m["id"] for m in MATERIALS if group is None or group in m.get("groups", [])]
     os.makedirs(f"{out}/data", exist_ok=True)
     idx_path = f"{out}/data/index.json"
     index = {m["id"]: m for m in json.load(open(idx_path))} if os.path.exists(idx_path) else {}
@@ -194,7 +211,10 @@ def main():
             pdf = os.path.join(root, "public/materials", current_pdf(root, m) or os.path.basename(m["pdf"]))
         doc = pymupdf.open(pdf)
         fields = []
-        for s in m["src"]:
+        for s in m.get("scan", m["src"]):
+            if s.endswith(".txt"):  # 行ごとの原稿（国語 v3 など）。INCLUDE 先も本の順に入る
+                fields += literals_txt(root, s)
+                continue
             for f in literals(os.path.join(root, s)):
                 f["f"] = s; fields.append(f)
         locate(fields, doc)
@@ -215,6 +235,7 @@ def main():
         if not noimg: render(doc, f"{out}/img/{mid}")
         print(f"{mid}: {len(doc)}p 文章{info['fields']} 場所不明{unplaced}")
     order = {m["id"]: i for i, m in enumerate(MATERIALS)}
+    index = {k: v for k, v in index.items() if k in order}
     json.dump(sorted(index.values(), key=lambda x: order[x["id"]]), open(idx_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
 

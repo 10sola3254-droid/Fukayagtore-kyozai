@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from materials import BY_ID
 from srcform import find, to_src
+from txtsrc import apply_txt
 
 
 def literal_spans(src):
@@ -25,6 +26,8 @@ def literal_spans(src):
 
 
 def apply_one(path, line, old, new):
+    if path.endswith(".txt"):
+        return apply_txt(path, line, old, new)
     src = open(path, encoding="utf-8").read()
     cands = []
     for l0, l1, a, b, val in literal_spans(src):
@@ -52,6 +55,12 @@ def apply_one(path, line, old, new):
     return None
 
 
+def rebuild_ids(e):
+    """直したファイルを使っている教材すべて（東京成徳 英語の common.py は全年度で共有）。"""
+    ids = [x for x in BY_ID if e["f"] in BY_ID[x]["src"]]
+    return ids if e["mid"] in ids else [e["mid"]] + ids
+
+
 def main():
     args = sys.argv[1:]
     path = args.pop(0)
@@ -66,8 +75,7 @@ def main():
         err = apply_one(os.path.join(root, e["f"]), int(e["l"]), e["o"], e["n"])
         print(("OK " if not err else "NG ") + e.get("key", "") + ("" if not err else "　" + err))
         if not err:
-            # 東京成徳の common.py は全年度で共有
-            ids = [x for x in BY_ID if e["f"] in BY_ID[x]["src"]] if e["f"].endswith("common.py") else [e["mid"]]
+            ids = rebuild_ids(e)
             for x in ids:
                 if x not in rebuild: rebuild.append(x)
     print("REBUILD:", " ".join(rebuild))

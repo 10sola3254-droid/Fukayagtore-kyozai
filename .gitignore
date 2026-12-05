@@ -6,3 +6,5 @@ __pycache__/
 tools/seichi_eigo_r4/out/
 tools/tokyoseitoku_eigo2026/out/
 tools/kyozai_editor/__pycache__/
+tools/tokyoseitoku_kokugo_v3/out/
+tools/tokyoseitoku_sugaku_v3/out/
