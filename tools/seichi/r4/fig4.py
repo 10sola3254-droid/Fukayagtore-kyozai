@@ -271,15 +271,15 @@ def fig_two_parab(t=2.0, a=1.0, c=-0.5, w=72, labels=True, tname=None):
     f.text((0, 0), "O", -10, 12, K, 15, True)
     return f.svg()
 
-def fig_oah(w=60):
+def fig_oah(w=60, oa="5", ah="3√2"):
     """正四角錐の高さ：直角三角形 OAH（OA=5、AH=3√2）"""
     O, A, H = (0, 4), (-3.2, 0), (0, 0)
     f = Fig(-4.6, 1.6, -1.0, 4.8, w)
     f.poly([O, A, H], fill="#EEF1F6", col=K, w=1.8)
     rmark(f, H, A, O, 0.35)
     lab(f, O, "O", 0, -12); lab(f, A, "A", -12, 6); lab(f, H, "H", 10, 8)
-    f.text(_cent(O, A), "5", -14, -2, NAVY, TS, True)
-    f.text(_cent(A, H), "3√2", 0, 16, NAVY, TS, True)
+    f.text(_cent(O, A), oa, -14 - 4 * (len(oa) - 1), -2, NAVY, TS, True)
+    f.text(_cent(A, H), ah, 0, 16, NAVY, TS, True)
     f.text(_cent(O, H), "高さ", 22, 0, RED, TS, True)
     return f.svg()
 
@@ -363,4 +363,75 @@ def fig_cone_net(R=12, deg=90, r=3, chord=True, w=60):
     f.text(((O[0] + A2[0]) / 2, (O[1] + A2[1]) / 2), str(R), -12, 4, K, TS, True)
     f.text((0, R), f"弧＝{2*r}π", 0, -12, NAVY, TS, True)
     lab(f, O, "O", 0, 14); lab(f, A, "A", 10, 4); lab(f, A2, "A'", -12, 4)
+    return f.svg()
+
+
+# ================================================================ 2025-2
+def fig_sq_sector(w=70):
+    """Ⅱ 正方形 ABCD と、A 中心・半径 AC のおうぎ形 ACE。斜線部＝おうぎ形−△ACE"""
+    A, B, C, D = (0, 0), (1, 0), (1, 1), (0, 1)
+    r = math.sqrt(2); E = (r, 0)
+    f = Fig(-0.25, 1.65, -0.28, 1.2, w)
+    pts = [onc(A, r, 45 - i * 45 / 30) for i in range(31)]
+    f.poly(pts, fill="#c9c9c9", col="none")
+    f.poly([A, B, C, D], fill="none", col=K, w=1.6)
+    f.line(A, C, K, 1.6); f.line(C, E, RED, 2.6); f.line(B, E, K, 1.6)
+    f.arc(A, r, 0, 45, RED, 2.6)
+    f.line(C, B, NAVY, 2.4, "6,4")
+    angmark(f, A, B, C, 0.28, NAVY, 2, "45°", 0.5)
+    rmark(f, B, A, C, 0.08)
+    for p, t, dx, dy in [(A, "A", -10, 8), (B, "B", -2, 16), (C, "C", 0, -12), (D, "D", -10, -6), (E, "E", 10, 10)]:
+        lab(f, p, t, dx, dy)
+    f.text((1, 0.5), "45", -16, 0, NAVY, TS, True)
+    f.text((0.5, 0.5), "r", -10, -8, K, TS, True)
+    return f.svg()
+
+def fig_pl(b=2, xa=-1, xb=2, mode="area", sy=1.0, w=70):
+    """Ⅳ y＝x² と y＝x＋b。mode="area"：△OAB を y 軸で2つに分ける。mode="ratio"：AC：CB を x 座標の比で見る"""
+    Y = lambda y: y * sy
+    x0, x1 = xa - 1.2, xb + 1.0
+    ytop = xb * xb + 1.2
+    f = Fig(x0, x1, -0.9 * max(1, sy * 3), Y(ytop) + 0.6, w)
+    f.line((x0, 0), (x1, 0), K, 1.2); f.line((0, -0.6 * max(1, sy * 3)), (0, Y(ytop) + 0.3), K, 1.2)
+    f.text((x1, 0), "x", -4, 14, K, 15, True); f.text((0, Y(ytop) + 0.3), "y", 12, 6, K, 15, True)
+    pts = [(t / 40, Y((t / 40) ** 2)) for t in range(int(x0 * 40), int(x1 * 40) + 1) if (t / 40) ** 2 <= ytop]
+    for p, q in zip(pts, pts[1:]):
+        f.line(p, q, NAVY, 2)
+    A, B, C = (xa, Y(xa * xa)), (xb, Y(xb * xb)), (0, Y(b))
+    if mode == "area":
+        f.poly([(0, 0), A, C], fill="#d9d9d9", col=K, w=1.2)
+        f.poly([(0, 0), C, B], fill="#EEF1F6", col=K, w=1.2)
+    lx0, lx1 = xa - 0.8, xb + 0.6
+    f.line((lx0, Y(lx0 + b)), (lx1, Y(lx1 + b)), K, 1.8)
+    for p, t, dx, dy in [(A, "A", -12, -6), (B, "B", 12, 4), (C, "C", -12, -8)]:
+        f.dot(p, K, 3.5); lab(f, p, t, dx, dy)
+    f.text((0, 0), "O", -10, 12, K, 15, True)
+    if mode == "area":
+        f.text(C, str(b), 12, 6, RED, TS, True)
+        f.text((xa / 2, 0), str(-xa), 0, 16, RED, TS, True)
+        f.text((xb / 2, 0), str(xb), 0, 16, RED, TS, True)
+        f.line((xa, A[1]), (xa, 0), GRAY, 1, "3,3"); f.line((xb, B[1]), (xb, 0), GRAY, 1, "3,3")
+    else:
+        f.line(A, (xa, 0), GRAY, 1.2, "4,3"); f.line(B, (xb, 0), GRAY, 1.2, "4,3")
+        f.text((xa / 2, 0), "3", 0, 16, RED, TS, True); f.text((xb / 2, 0), "4", 0, 16, RED, TS, True)
+    return f.svg()
+
+def fig_circ25(step=2, w=72):
+    """2025-2 Ⅰ(ix)。L・R は中心角140°、∠BQR＝38°、x＝∠LPB。step=1：70°、step=2：38°も"""
+    f = Fig(-1.3, 1.35, -1.25, 1.3, w)
+    O = (0, 0); L = onc(O, 1, 200); R = onc(O, 1, 340); B = onc(O, 1, 264); P = onc(O, 1, 112); Q = onc(O, 1, 50)
+    f.circle(O, 1, K, 1.6)
+    f.line(L, O, K, 1.4); f.line(O, R, K, 1.4)
+    f.line(P, L, K, 1.6); f.line(P, B, K, 1.6); f.line(Q, B, K, 1.6); f.line(Q, R, K, 1.6)
+    f.line(P, R, RED if step >= 1 else K, 2.2, "6,4")
+    angmark(f, O, L, R, 0.2, K, 1.6, "140°", 0.42)
+    if step == 1:
+        angmark(f, P, L, R, 0.42, RED, 2.2, "70°", 0.66)
+    if step >= 2:
+        angmark(f, Q, B, R, 0.3, NAVY, 2.2, "38°", 0.56)
+        angmark(f, P, B, R, 0.3, NAVY, 2.2, "38°", 0.56)
+    angmark(f, P, L, B, 0.2, K, 1.8, "x", 0.34)
+    f.dot(O)
+    for p, t, dx, dy in [(P, "P", -6, -12), (Q, "Q", 10, -8), (L, "L", -12, 2), (R, "R", 12, 4), (B, "B", 0, 14), (O, "O", -6, -12)]:
+        lab(f, p, t, dx, dy)
     return f.svg()
