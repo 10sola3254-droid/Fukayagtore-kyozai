@@ -39,6 +39,8 @@ LABEL = {
     # 公立入試（英語 2026・理科・社会）
     "goal": "今日の目標", "point": "問題の要点", "check": "自力で確認", "kata": "使う型", "first": "最初の一手",
     "ss": "ステップ", "touan": "答案の書き方", "pt": "配点", "cap": "図の説明", "alab": "解答の見出し",
+    # 英語 定期試験編（english_teiki）
+    "kotsu": "コツ", "test": "テストに出る", "topic": "テーマ", "inst": "指示文", "h": "見出し", "explain": "解説", "examples": "例題", "memo": "メモ",
 }
 # 関数ごとの呼び名（同じ引数名でも意味がちがうもの）
 FN_LABEL = {("S", 0): "手順の見出し", ("warn", 1): "まちがえやすい（なぜ）", ("eq", 0): "式（TeX）", ("eq", 1): "SKIP", ("dm", 0): "式（TeX）", ("dm", 1): "式の説明",
@@ -221,7 +223,173 @@ def render(doc, outdir, dpi=100):
     return W, H
 
 
+def pdf_path(root, m):
+    if m["pdf"].startswith("/"): return m["pdf"]
+    from reflect import current_pdf  # 反映で -e1, -e2 … と名前が変わるので、materials.json に載っている今のファイルを使う
+    return os.path.join(root, "public/materials", current_pdf(root, m) or os.path.basename(m["pdf"]))
+
+
+def pages_of(m, root, doc):
+    """1冊分の修正欄（ページごとのリスト）と、場所がわからなかった数を返す。"""
+    mid = m["id"]
+    if m.get("mode") == "pdf":
+        from pdfedit import extract_fields
+        return extract_fields(doc, mid), 0
+    fields = []
+    for s in m.get("scan", m["src"]):
+        if s.endswith(".txt"):  # 行ごとの原稿（国語 v3 など）。INCLUDE 先も本の順に入る
+            fields += literals_txt(root, s)
+            continue
+        rng = None
+        if m.get("only") and m["only"][0] == s:  # 1つのファイルに何冊分も入っているとき（英語 定期試験編）、この冊の dict(...) だけ
+            _, kw, val = m["only"]
+            for n in ast.walk(ast.parse(open(os.path.join(root, s), encoding="utf-8").read())):
+                if isinstance(n, ast.Call) and any(k.arg == kw and isinstance(k.value, ast.Constant) and k.value.value == val for k in n.keywords):
+                    rng = (n.lineno, n.end_lineno)
+        for f in literals(os.path.join(root, s)):
+            if rng and not (rng[0] <= f["l"] <= rng[1]): continue
+            f["f"] = s; fields.append(f)
+    locate(fields, doc)
+    # 見出し（理科の h3、社会の ('h', …)）のあとの「本文」は、その見出しの名前で呼ぶ
+    head, hg = None, None
+    for f in fields:
+        k = f["k"]
+        if f["g"] != hg: head, hg = None, f["g"]
+        if k == "@見出し": head = re.sub(r"<[^>]+>", "", f["o"])[:14]
+        elif k in (None, "body") and head: f["k"] = "@" + head
+    pages = [[] for _ in range(len(doc))]
+    for n, f in enumerate(fields):
+        if f["p"] is None: continue
+        if f.get("guess") and not re.search(r"[ぁ-んァ-ヶ一-龠]", f["o"]): continue  # 場所が推定で日本語のない文字列は出さない
+        pages[f["p"]].append(dict(id=f"{mid}:{f['f']}:{f['pos']}", f=f["f"], l=f["l"], o=f["o"],
+                                  k=f["k"][1:] if (f["k"] or "").startswith("@") else LABEL.get(f["k"], f["k"] or ""), g=f["g"] or "", ok=f["ok"],
+                                  r=f.get("r"), guess=f.get("guess", False), many=f.get("many", False)))
+    return pages, sum(1 for f in fields if f["p"] is None)
+
+
+def build_one(m, root, out, noimg=False):
+    pdf = pdf_path(root, m)
+    doc = pymupdf.open(pdf)
+    pages, unplaced = pages_of(m, root, doc)
+    r = doc[0].rect
+    info = dict(id=m["id"], mode=m["mode"], subject=m.get("gsubj", ""), folder=m.get("folder", ""), unit=m.get("unit", ""),
+                title=m.get("title", ""), branch=m["branch"], pdf=os.path.basename(pdf), n=len(doc),
+                fields=sum(len(p) for p in pages), unplaced=unplaced, w=round(r.width), h=round(r.height))
+    json.dump(dict(info, src=m["src"], legend=m.get("legend", ""), pages=pages),
+              open(f"{out}/data/{m['id']}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if m["branch"] != "main" and not noimg: render(doc, f"{out}/img/{m['id']}")  # ブランチの教材は前の形の画像
+    return info
+
+
+NPACK = 48  # 修正画面に載せるデータは、ファイル数を減らすため 48個の pack/p<k>.json にまとめる（教材の id で決まる）
+# アーティファクトは1つで512ファイル・合計256MBまでなので、ページ画像も pack ごとに「24ページ＝1枚」（2列×12段）のWebPにまとめ、
+# 64dpi・画質40にする（全部で約8000ページ）。データも短い形（compact）にして入れる。
+COLS, ROWS = 2, 12
+CW, CH = 529, 749  # 1マス（A4縦・64dpi）
+QA = 40
+
+
+def pack_of(mid):
+    import zlib
+    return zlib.crc32(mid.encode("utf-8")) % NPACK
+
+
+def write_index(out, roots):
+    """教材の一覧（data/index.json）を、materials.py とPDFから作り直す（ページ数・大きさ・pack番号）。"""
+    idx = []
+    for m in MATERIALS:
+        e = dict(id=m["id"], mode=m["mode"], subject=m.get("gsubj", ""), folder=m.get("folder", ""), unit=m.get("unit", ""),
+                 title=m.get("title", ""), branch=m["branch"])
+        if m["branch"] == "main":
+            doc = pymupdf.open(pdf_path(roots["main"], m))
+            r = doc[0].rect
+            e.update(pdf=os.path.basename(doc.name), n=len(doc), w=round(r.width), h=round(r.height), pk=pack_of(m["id"]))
+        else:  # ブランチの教材（正智 数学新版）は data/<id>.json を個別に置いている
+            e.update(n=m.get("n"), w=595, h=842)
+        idx.append(e)
+    json.dump(idx, open(f"{out}/data/index.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
+def compact(d):
+    """pack に入れるデータを短くする（修正画面の index.html の expand() で元の形にもどす）。
+    pdf: pages=[[[o, k, g番号, ok, why, x0, y0, x1, y1], …], …]、G=見出しの表、ps=[[ページ幅, 高さ], …]
+    src: pages=[[[o, k, g, ok, f番号, l, pos, r, guess], …], …]、F=ファイルの表"""
+    out = {k: v for k, v in d.items() if k != "pages"}
+    if d["mode"] == "pdf":
+        G, gi = [], {}
+        pages = []
+        for fs in d["pages"]:
+            row = []
+            for f in fs:
+                if f["g"] not in gi: gi[f["g"]] = len(G); G.append(f["g"])
+                row.append([f["o"], f["k"], gi[f["g"]], 1 if f["ok"] else 0, f.get("why", "")] + f["bb"])
+            pages.append(row)
+        ps = []
+        for fs in d["pages"]:  # ページの大きさ（r を bb から計算するため）
+            f = next((f for f in fs if f.get("r") and f["r"][2] > f["r"][0]), None)
+            ps.append([round(f["bb"][2] / f["r"][2], 1), round(f["bb"][3] / f["r"][3], 1)] if f else [d["w"], d["h"]])
+        out.update(pages=pages, G=G, ps=ps)
+    else:
+        F, fi = [], {}
+        pages = []
+        for fs in d["pages"]:
+            row = []
+            for f in fs:
+                if f["f"] not in fi: fi[f["f"]] = len(F); F.append(f["f"])
+                pos = f["id"].rsplit(":", 1)[1]; pos = int(pos) if pos.isdigit() else pos  # 国語 v3（行ごとの原稿）は「行.番号」
+                row.append([f["o"], f["k"], f["g"], 1 if f["ok"] else 0, fi[f["f"]], f["l"], pos, f.get("r"), 1 if f.get("guess") else 0])
+            pages.append(row)
+        out.update(pages=pages, F=F)
+    out["cz"] = 1
+    return out
+
+
+def write_packs(out, roots, packs, img=True):
+    """pack k に入る教材のデータを pack/p<k>.json にまとめ、ページ画像を img/a<k>-<j>.webp（24ページずつ）にまとめる。
+    各教材のデータに im=[[画像番号j, マス番号, x, y, w, h], …]（ページがマスのどこにあるか。0〜1）を入れる。"""
+    os.makedirs(f"{out}/pack", exist_ok=True); os.makedirs(f"{out}/img", exist_ok=True)
+    per = COLS * ROWS
+    for k in sorted(packs):
+        d, pages = {}, []
+        for m in MATERIALS:
+            if m["branch"] != "main" or pack_of(m["id"]) != k: continue
+            p = f"{out}/data/{m['id']}.json"
+            if not os.path.exists(p): build_one(m, roots["main"], out, noimg=True)
+            d[m["id"]] = compact(json.load(open(p, encoding="utf-8")))
+            doc = pymupdf.open(pdf_path(roots["main"], m))
+            d[m["id"]]["ps"] = [[round(pg.rect.width, 1), round(pg.rect.height, 1)] for pg in doc]
+            im = []
+            for i, pg in enumerate(doc):
+                n = len(pages); W, H = pg.rect.width, pg.rect.height
+                s = min(CW / W, CH / H); w, h = W * s, H * s
+                im.append([n // per, n % per, round((CW - w) / 2 / CW, 4), round((CH - h) / 2 / CH, 4), round(w / CW, 4), round(h / CH, 4)])
+                pages.append((m, i, s))
+            d[m["id"]]["im"] = im
+        json.dump(d, open(f"{out}/pack/p{k}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        if img:
+            for f in os.listdir(f"{out}/img"):
+                if re.fullmatch(rf"a{k}-\d+\.webp", f): os.remove(f"{out}/img/{f}")
+            docs = {}
+            for j in range(0, len(pages), per):
+                chunk = pages[j:j + per]
+                rows = (len(chunk) + COLS - 1) // COLS if j + per >= len(pages) else ROWS
+                sheet = Image.new("RGB", (CW * COLS, CH * ROWS), "white")
+                for c, (m, i, s) in enumerate(chunk):
+                    if m["id"] not in docs: docs[m["id"]] = pymupdf.open(pdf_path(roots["main"], m))
+                    pg = docs[m["id"]][i]
+                    pix = pg.get_pixmap(matrix=pymupdf.Matrix(s, s))
+                    im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+                    x = (c % COLS) * CW + (CW - pix.width) // 2; y = (c // COLS) * CH + (CH - pix.height) // 2
+                    sheet.paste(im, (x, y))
+                sheet.save(f"{out}/img/a{k}-{j // per}.webp", "WEBP", quality=QA, method=6)
+        print(f"pack/p{k}.json: {len(d)}冊 {len(pages)}ページ", flush=True)
+
+
 def main():
+    """使い方:
+      python3 extract.py OUT --root main=/repo --gtore (id ... | --all)   … Gトレ 全教材の修正画面（pack 形式。下の write_packs）
+      python3 extract.py OUT --root main=/repo --group tokyoseitoku [id ...] … 東京成徳・公立入試の画面（教材ごとの data/<id>.json と img/<id>/）
+    """
     args = sys.argv[1:]
     out = args.pop(0)
     roots = {}
@@ -229,6 +397,9 @@ def main():
         i = args.index("--root"); k, v = args[i + 1].split("=", 1); roots[k] = v; del args[i:i + 2]
     noimg = "--noimg" in args
     if noimg: args.remove("--noimg")
+    if "--gtore" in args:
+        args.remove("--gtore")
+        return main_gtore(out, roots, args, noimg)
     group = None
     if "--group" in args:
         i = args.index("--group"); group = args[i + 1]; del args[i:i + 2]
@@ -238,33 +409,8 @@ def main():
     index = {m["id"]: m for m in json.load(open(idx_path))} if os.path.exists(idx_path) else {}
     for mid in ids:
         m = BY_ID[mid]; root = roots[m["branch"]]
-        if m["pdf"].startswith("/"): pdf = m["pdf"]
-        else:  # 反映で -e1, -e2 … と名前が変わるので、materials.json に載っている今のファイルを使う
-            from reflect import current_pdf
-            pdf = os.path.join(root, "public/materials", current_pdf(root, m) or os.path.basename(m["pdf"]))
-        doc = pymupdf.open(pdf)
-        fields = []
-        for s in m.get("scan", m["src"]):
-            if s.endswith(".txt"):  # 行ごとの原稿（国語 v3 など）。INCLUDE 先も本の順に入る
-                fields += literals_txt(root, s)
-                continue
-            for f in literals(os.path.join(root, s)):
-                f["f"] = s; fields.append(f)
-        locate(fields, doc)
-        # 見出し（理科の h3、社会の ('h', …)）のあとの「本文」は、その見出しの名前で呼ぶ
-        head, hg = None, None
-        for f in fields:
-            k = f["k"]
-            if f["g"] != hg: head, hg = None, f["g"]
-            if k == "@見出し": head = re.sub(r"<[^>]+>", "", f["o"])[:14]
-            elif k in (None, "body") and head: f["k"] = "@" + head
-        pages = [[] for _ in range(len(doc))]
-        for n, f in enumerate(fields):
-            if f["p"] is None: continue
-            pages[f["p"]].append(dict(id=f"{mid}:{f['f']}:{f['pos']}", f=f["f"], l=f["l"], o=f["o"],
-                                      k=f["k"][1:] if (f["k"] or "").startswith("@") else LABEL.get(f["k"], f["k"] or ""), g=f["g"] or "", ok=f["ok"],
-                                      r=f.get("r"), guess=f.get("guess", False), many=f.get("many", False)))
-        unplaced = sum(1 for f in fields if f["p"] is None)
+        doc = pymupdf.open(pdf_path(root, m))
+        pages, unplaced = pages_of(m, root, doc)
         info = dict(id=mid, school=m["school"], subject=m["subject"], year=m["year"], kai=m["kai"],
                     branch=m["branch"], src=m["src"], pdf=os.path.basename(m["pdf"]), n=len(doc),
                     fields=sum(len(p) for p in pages), unplaced=unplaced)
@@ -277,6 +423,26 @@ def main():
     order = {m["id"]: i for i, m in enumerate(MATERIALS)}
     index = {k: v for k, v in index.items() if k in order}
     json.dump(sorted(index.values(), key=lambda x: order[x["id"]]), open(idx_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+
+
+def main_gtore(out, roots, args, noimg):
+    """Gトレ 全教材の修正画面：指定した教材のデータを作り、その教材が入っている pack と index.json を作り直す。
+    公開するのは OUT/index.html・OUT/data/index.json・OUT/pack/p<k>.json・OUT/img/a<k>-*.webp（変わった pack の分だけ）"""
+    ids = [m["id"] for m in MATERIALS if m["branch"] == "main"] if "--all" in args else [a for a in args if a != "--all"]
+    os.makedirs(f"{out}/data", exist_ok=True)
+    packs = set()
+    for mid in ids:
+        m = BY_ID[mid]
+        if m["branch"] not in roots: print(f"{mid}: ブランチ {m['branch']} の場所がないのでとばす"); continue
+        try:
+            info = build_one(m, roots[m["branch"]], out, noimg)
+        except Exception as e:
+            print(f"{mid}: ⚠ {type(e).__name__}: {e}"); continue
+        if m["branch"] == "main": packs.add(pack_of(mid))
+        print(f"{mid}: {info['n']}p 文章{info['fields']} 場所不明{info['unplaced']}" + ("" if m["branch"] == "main" else f"（ブランチ：data/{mid}.json を個別に置く）"), flush=True)
+    write_packs(out, roots, packs, img=not noimg)
+    write_index(out, roots)
+    print("pack:", " ".join(f"p{k}" for k in sorted(packs)))
 
 
 if __name__ == "__main__":

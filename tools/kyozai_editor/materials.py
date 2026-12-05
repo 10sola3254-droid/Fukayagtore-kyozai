@@ -1,15 +1,20 @@
 # -*- coding: utf-8 -*-
 """編集画面で扱う教材の一覧。
+mode="src"（元ファイルを直して build で作り直す。下に並べた教材）と mode="pdf"（元ファイルがない。PDFを直接直す）がある。
+mode="pdf" の教材は public/materials.json から自動で足す（_load）。gsubj・folder・unit・title は Gトレでの場所。
 1件 = 1冊（くわしい解説PDF）。src は文章が書いてある元ファイル（リポジトリの中の場所）。
 build は作り直しのコマンド（cwd で実行）、out はそのコマンドが作るPDF、pdf は Gトレで公開中のPDF。
 branch が main 以外の教材は、まだ Gトレに出ていない（ブランチで作業中）。
 groups は、その教材を載せる修正画面（アーティファクト）。EDITORS に画面ごとの slug。
 scan があれば、文章を取り出すのはそのファイルだけ（INCLUDE 先は自動で入る）。src は「このファイルを直したらこの教材を作り直す」の一覧。
 """
-import glob, os
+import glob, json, os, re
 
 EDITORS = {
-    # 正智深谷（＋東京成徳 英語）の修正画面。別プロジェクトで作ったもの
+    # Gトレ 全教材の修正画面（2026-12-05 に正智深谷の画面を広げた。materials.json のPDFすべて＋正智 数学新版）。
+    # extract.py --gtore で作る（pack 形式）。groups には入れない（全部の教材が載る）
+    "gtore": "0e50a648-20eb-4d67-adfc-9b5071594d99",
+    # 「seichi」は前の名前（同じ画面）。--group seichi は使わず --gtore を使う
     "seichi": "0e50a648-20eb-4d67-adfc-9b5071594d99",
     # 東京成徳大深谷 英語・数学・国語 の修正画面（東京成徳深谷高校プロジェクト）
     "tokyoseitoku": "a67be925-4032-48a1-96cc-a1a359ef7004",
@@ -107,4 +112,65 @@ for _y, _r in ((2024, "r3"), (2025, "r3"), (2026, "r7")):
         branch="main", src=[f"{_S}/a{str(_y)[2:]}.py"], cwd=_S, build=f"python3 build.py {_y} out/{_y}.pdf",
         out=f"{_S}/out/{_y}.pdf", pdf=f"public/materials/nyushi-{_y}-shakai-kaisetsu-{_r}.pdf"))
 
+# 修正欄の記号の説明（教材の種類ごと）
+LEG_SEIGEN = "<code>**太字**</code> は太字、<code>[[ ]]</code> は答えの根拠（マーカー・赤）、<code>{{ }}</code> は答え・強調、<code>$ $</code> は数式（TeX）"
+LEG_HTML = "<code>&lt;b&gt; &lt;span …&gt;</code> などのタグ（色・太字・マーカー）や <code>**太字**</code> はそのまま残してください"
+LEG_TEIKI = "<code>{ }</code> は赤字、<code>[[ ]]</code> は太字、<code>/</code> は語の区切り"
+LEG_SHAKAI = "<code>**太字**</code> は太字、<code>[事]</code>（資料の事実）<code>[推]</code>（知識で考える）は札になります"
+LEG_TXT = "<code>**太字**</code>、<code>__下線__</code>。<code>|</code> <code>;;</code> <code>::</code> <code>→</code> <code>||</code> の区切りは消さないでください"
+LEG_PDF = "PDFの文字を1行ずつ直します。<code>&lt;s1&gt;…&lt;/s1&gt;</code> は色や太さがちがう文字（赤字・太字など）の目印です。目印は消さずに、中の言葉だけ直してください。1行に入りきらないと文字が小さくなります（大きく増やすときは依頼欄へ）"
+
+
+# 英語 定期試験編（1単元 = 1冊。g1a.py などに数単元ずつ入っている）
+_T = "tools/english_teiki/"
+for g in sorted(os.listdir(os.path.join(_ROOT, _T))):
+    if not re.fullmatch(r"g\d\w*\.py", g): continue
+    for fn in re.findall(r'file="([^"]+)"', open(os.path.join(_ROOT, _T, g), encoding="utf-8").read()):
+        MATERIALS.append(dict(id=re.sub(r"-r\d+$", "", fn), school="", subject="英語", year=0, kai="", branch="main", groups=[],
+             src=[_T + g, _T + "common.py"], cwd=_T, build=f"python3 build.py {g[:-3]}",
+             out=_T + f"out/{fn}.pdf", pdf=f"public/materials/{fn}.pdf", legend=LEG_TEIKI,
+             only=(_T + g, "file", fn)))  # g1a.py の中の、この単元（file=…）の dict(...) の文字列だけを使う
+
+
+
+# ---- Gトレ 全教材の修正画面のための一覧：上の教材（元ファイルあり）に Gトレでの場所をつけ、
+# それ以外の materials.json のPDFは mode="pdf"（PDFを直接直す。pdfedit.py）で足す
+REPO = os.path.abspath(_ROOT)
+def base_of(fname):
+    """公開PDFの名前から、反映でつく -e1, -e2 … を外した名前"""
+    return re.sub(r"(-e\d+)?\.pdf$", "", os.path.basename(fname))
+
+
+def _load():
+    rows = [r for r in json.load(open(os.path.join(REPO, "public/materials.json"), encoding="utf-8"))
+            if r.get("URL", "").startswith("materials/") and r["URL"].endswith(".pdf")]
+    by_base = {}
+    for i, r in enumerate(rows):
+        by_base.setdefault(base_of(r["URL"]), (i, r))
+    out, used = [], set()
+    for m in MATERIALS:
+        b = re.sub(r"\.pdf$", "", os.path.basename(m["pdf"]))
+        hit = by_base.get(b)
+        m.setdefault("mode", "src")
+        if m["mode"] == "src" and "legend" not in m:
+            m["legend"] = LEG_TXT if m["src"][0].endswith(".txt") else LEG_TEIKI if "english_teiki" in m["src"][0] else LEG_SHAKAI if "shakai" in m["src"][0] \
+                else LEG_SEIGEN if ("seichi" in m["src"][0] or "tokyoseitoku_eigo" in m["src"][0]) else LEG_HTML
+        if hit:  # Gトレでの場所（全教材の修正画面の「教科 → まとまり → 教材」）
+            i, r = hit; used.add(b)
+            m["gsubj"] = r["教科"]; m["folder"] = r.get("フォルダ", ""); m["unit"] = r.get("単元", ""); m["title"] = r.get("細かい単元", ""); m["order"] = i
+        else:  # ブランチの教材（正智 数学新版）
+            m["gsubj"] = "私立入試対策"; m["folder"] = f"{m.get('school', '')}（{m.get('subject', '')} 新版・Gトレ未反映）"
+            m["unit"] = f"{m.get('year', '')}年度 {m.get('kai', '')}"; m["title"] = f"{m.get('subject', '')} くわしい解説（新版）"; m["order"] = 10 ** 6
+        out.append(m)
+    for b, (i, r) in by_base.items():
+        if b in used: continue
+        out.append(dict(id=b, mode="pdf", branch="main", src=[], groups=[], pdf="public/materials/" + b + ".pdf",
+                        school="", subject=r["教科"], year=0, kai="",
+                        gsubj=r["教科"], folder=r.get("フォルダ", ""), unit=r.get("単元", ""), title=r.get("細かい単元", ""),
+                        order=i, legend=LEG_PDF))
+    out.sort(key=lambda m: m["order"])
+    return out
+
+
+MATERIALS = _load()
 BY_ID = {m["id"]: m for m in MATERIALS}

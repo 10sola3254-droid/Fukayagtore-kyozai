@@ -16,3 +16,6 @@ tools/nyushi_rika_kaisetsu/*.html
 tools/nyushi_rika_kaisetsu/*_raw.pdf
 tools/nyushi_shakai_kaisetsu/out/
 tools/nyushi_shakai_kaisetsu/imgs/
+tools/nyushi_rika_kaisetsu/package*.json
+tools/english_teiki/out/
+tools/seichi/out/
