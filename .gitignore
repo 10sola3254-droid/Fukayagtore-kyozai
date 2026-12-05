@@ -3,3 +3,6 @@ Thumbs.db
 node_modules/
 .wrangler/
 __pycache__/
+tools/seichi_eigo_r4/out/
+tools/tokyoseitoku_eigo2026/out/
+tools/kyozai_editor/__pycache__/
