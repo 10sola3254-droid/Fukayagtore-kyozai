@@ -2,13 +2,15 @@ import json, re, html, os, base64, subprocess
 import pymupdf as fitz
 ZS=float(os.environ.get('ZS','1.3'))
 HERE=os.path.dirname(os.path.abspath(__file__))
-SRC='/tmp/v26/r4.pdf'
+SRC=os.environ.get('SRC','/tmp/v26/r4.pdf')
 src=fitz.open(SRC)
-D=json.load(open(os.path.join(HERE,'draft.json')))
-OV=json.load(open(os.path.join(HERE,'overrides.json'))) if os.path.exists(os.path.join(HERE,'overrides.json')) else {}
-os.makedirs(os.path.join(HERE,'crop'),exist_ok=True)
+D=json.load(open(os.path.join(HERE,os.environ.get('DRAFT','draft.json'))))
+YEAR=os.environ.get('YEAR','2026'); OUTN=os.environ.get('OUTN','nyushi-2026-rika-kaisetsu-r7')
+OVP=os.path.join(HERE,os.environ.get('OVR','overrides.json'))
+OV=json.load(open(OVP)) if os.path.exists(OVP) else {}
+CROP=os.path.join(HERE,'crop'+YEAR); os.makedirs(CROP,exist_ok=True)
 def crop(pno, r, name, dpi=300):
-    path=os.path.join(HERE,'crop',name+'.png')
+    path=os.path.join(CROP,name+'.png')
     pix=src[pno].get_pixmap(dpi=dpi, clip=fitz.Rect(r))
     pix.save(path); return path
 def b64(path): return 'data:image/png;base64,'+base64.b64encode(open(path,'rb').read()).decode()
@@ -69,7 +71,7 @@ def mon_html(rows):
 CSS=open(os.path.join(HERE,'style.css')).read()
 parts=[]
 intro=[sup(x) for x in D['intro']]
-parts.append(f'''<div class="cover"><div class="tag">中3 理科</div><h1>2026入試 理科 くわしい解説（大問1〜5）</h1>
+parts.append(f'''<div class="cover"><div class="tag">中3 理科</div><h1>{YEAR}入試 理科 くわしい解説（大問1〜5）</h1>
 <p>このプリントだけで勉強できるように、<b>入試の問題をそのままのせて</b>あります。<br>① 問題を読む → ② 「聞かれていること」で何を答えるかをつかみ、自分で解く → ③ 「図で見る」で考え方を目で確かめる → ④ 答え・ステップ・関連する語句を赤シートでかくして言えるようにする。</p>
 <p class="leg"><b class="r">赤字</b>＝答え・大事な語（赤シートでかくす）　<span class="mk">黄色</span>＝注目するところ　<b class="g">緑のわく</b>＝図で見る</p></div>''')
 cursec=None
@@ -78,21 +80,33 @@ for i,q in enumerate(D['Q']):
     q={**q,**{k:v for k,v in o.items() if not k.startswith('_')}}
     if q['sec']!=cursec:
         cursec=q['sec']
-        parts.append(f'<h2 class="sec{"" if i==0 else " np"}">{html.escape(cursec)}</h2>')
+        sech=f'<h2 class="sec">{html.escape(cursec)}</h2>'
+        newsec=True
+    else: newsec=False
     imgs=''
-    for j,im in enumerate(q['imgs']):
+    big=''
+    if q.get('mon_table'):
+        mb=q['mon_box']; p=crop(q['mon_page'],[mb[0]+2,mb[1]+16,mb[2]-2,mb[3]-2],f'q{i}_mb',dpi=220)
+        big=f'<img class="bigfig" src="{b64(p)}" style="max-height:{300*float(o.get("_mscale",1)):.0f}pt">'
+        mon=''
+    else:
+      for j,im in enumerate(q['imgs']):
         bb=im['bb']; w=bb[2]-bb[0]
         p=crop(q['mon_page'],bb,f'q{i}_m{j}',dpi=250)
+        if w>300:
+            big+=f'<img class="bigfig" src="{b64(p)}" style="width:{min(w*1.12,505)*float(o.get("_mscale",1)):.0f}pt;max-height:{300*float(o.get("_mscale",1)):.0f}pt">'; continue
         dw=max(110,min(200,w*1.9)) if len(q["imgs"])==1 else max(100,min(230,w*1.5))
         imgs+=f'<img src="{b64(p)}" style="width:{dw:.0f}pt">'
-    mon=q.get('mon_html') or mon_html(q['mon'])
-    monbox=f'<div class="mon"><span class="chip gray">問題</span>{"<div class=figs>"+imgs+"</div>" if imgs else ""}{mon}</div>'
+      mon=q.get('mon_html') or mon_html(q['mon'])
+    sc=f'<p class="scene">{q["scene"]}</p>' if q.get('scene') else ''
+    monbox=f'<div class="mon"><span class="chip gray">問題</span>{sc}{"<div class=figs>"+imgs+"</div>" if imgs else ""}{mon}{big}</div>'
     zus=''
     for j,z in enumerate(q['zu']):
         r=zu_content_rect(z['page'],z['r'])
         p=crop(z['page'],r,f'q{i}_z{j}',dpi=200)
         w=r.width*float(o.get('_zscale',ZS)); w=min(w,505)
-        zus+=f'<div class="zu"><div class="zl">図で見る</div><img src="{b64(p)}" style="width:{w:.0f}pt"></div>'
+        zt=(q.get('zt') or [''])[j] if j < len(q.get('zt') or []) else ''
+        zus+=f'<div class="zu"><div class="zl">図で見る<span class="ztt">{html.escape(zt)}</span></div><img src="{b64(p)}" style="width:{w:.0f}pt"></div>'
     steps=''.join(f'<div class="st"><span class="chip navy">ステップ{k+1}</span><div>{sup(s)}</div></div>' for k,s in enumerate([s for s in q['steps'] if s.strip()]))
     if '_steps_html' in o: steps=o['_steps_html']
     toki=f'<div class="toki"><span class="chip navy">解き方</span>{sup(q["toki"])}</div>' if q['toki'] else ''
@@ -100,21 +114,21 @@ for i,q in enumerate(D['Q']):
 <div class="ar"><div class="goku"><div class="gl">関連する語句</div>{sup(q["goku"])}</div><div class="machi"><div class="ml">間違えやすい！</div>{sup(q["machi"])}</div></div></div>'''
     head=f'<div class="bar"><span class="dai">{q["dai"]}</span><span class="tt">{html.escape(q["title"])}</span><span class="pt">{q["pts"]}</span></div>'
     kik=f'<div class="kik"><b class="kl">聞かれていること</b>{sup(q["kik"])}</div>'
-    brk=' np' if o.get('_np') else ''
-    parts.append(f'<div class="q{brk}">{head}{monbox}{kik}{zus}{row}</div>')
-title='2026入試 理科 くわしい解説（大問1〜5）'
+    brk=' np' if (o.get('_np') or (newsec and i>0)) else ''
+    parts.append(f'<div class="q{brk}">{sech if newsec else ""}{head}{monbox}{kik}{zus}{row}</div>')
+title=f'{YEAR}入試 理科 くわしい解説（大問1〜5）'
 doc=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>{title}</title><style>{CSS}</style></head><body>'+'\n'.join(parts)+'</body></html>'
-hp=os.path.join(HERE,'r4l.html'); open(hp,'w').write(doc)
-raw=os.path.join(HERE,'r4l_raw.pdf')
+hp=os.path.join(HERE,f'r4l{YEAR}.html'); open(hp,'w').write(doc)
+raw=os.path.join(HERE,f'r4l{YEAR}_raw.pdf')
 subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--no-pdf-header-footer','--run-all-compositor-stages-before-draw','--virtual-time-budget=20000',f'--print-to-pdf={raw}','file://'+hp],check=True,capture_output=True)
 d=fitz.open(raw); n=len(d)
 font='/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf'
 for k,p in enumerate(d):
     W,Hh=p.rect.width,p.rect.height
     p.draw_line((40,Hh-38),(W-40,Hh-38),color=(.79,.83,.85),width=.8)
-    p.insert_text((40,Hh-26),'中3 理科　2026入試 くわしい解説',fontsize=8,fontfile=font,fontname='ipag',color=(.35,.4,.44))
+    p.insert_text((40,Hh-26),f'中3 理科　{YEAR}入試 くわしい解説',fontsize=8,fontfile=font,fontname='ipag',color=(.35,.4,.44))
     s='学習空間　深谷上柴教室'; p.insert_text((W/2-46,Hh-26),s,fontsize=9,fontfile=font,fontname='ipag',color=(.12,.3,.47))
     ps=f'{k+1} / {n}'; p.insert_text((W-40-len(ps)*4.5,Hh-26),ps,fontsize=9,fontfile=font,fontname='ipag',color=(.35,.4,.44))
     p.insert_text((40,Hh-14),'© 2026 学習空間　深谷上柴教室　無断転載・複製・配布を禁じます　※入試問題の著作権は出題者・原著作者にあります。',fontsize=6.5,fontfile=font,fontname='ipag',color=(.45,.45,.45))
-d.subset_fonts(); out=os.path.join(HERE,'nyushi-2026-rika-kaisetsu-r7.pdf'); d.save(out,garbage=3,deflate=True)
+d.subset_fonts(); out=os.path.join(HERE,OUTN+'.pdf'); d.save(out,garbage=3,deflate=True)
 print(out,n)

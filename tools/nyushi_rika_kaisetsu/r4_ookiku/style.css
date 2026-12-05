@@ -44,3 +44,7 @@ sup{font-size:70%;vertical-align:0.5em;line-height:0}sub{font-size:70%;vertical-
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2pt}
 .kaitei{font-size:11.5pt;background:#f7f7f7;border:1px dashed #999;padding:4pt 6pt;margin-top:4pt;border-radius:3pt}
 .st b.r,.ans .at{white-space:nowrap}.ans .at{white-space:normal}.st b.r{white-space:nowrap}
+.zu .ztt{color:#1f4e79;margin-left:10pt;font-size:12pt}
+.mon .scene{font-size:11pt;color:#444;margin:0 0 3pt;border-bottom:1px dashed #bbb;padding-bottom:2pt}
+.mon .bigfig{display:block;margin:4pt auto 0;background:#fff}
+.mon .bigfig{width:auto;max-width:100%}
