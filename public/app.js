@@ -829,6 +829,11 @@
     pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
 
     fetch(m.src).then(function (res) {
+      // 開いたままの画面で、教材が差しかえられて古いPDFが消えていたら、一覧を読みなおすため1回だけ画面を再読みこみ（2026-12-05）
+      if (res.status === 404) {
+        var key = "gtore-reload-" + m.src;
+        if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, "1"); location.reload(); return new Promise(function () {}); }
+      }
       if (!res.ok) throw new Error(res.status === 404
         ? "PDFファイルが見つかりません。\n（" + decodeURI(m.src) + "）\nファイル名と materials.json のURLが同じか確認してください。"
         : "PDFが読みこめませんでした（" + res.status + "）");
