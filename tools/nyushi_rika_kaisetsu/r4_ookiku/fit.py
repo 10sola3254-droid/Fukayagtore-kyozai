@@ -2,7 +2,7 @@ import json, subprocess, os, sys, pymupdf as f, re
 y=sys.argv[1]; ovp=f'ov{y[2:]}.json'
 D=json.load(open(f'd{y[2:]}.json'))
 titles=[q['title'] for q in D['Q']]
-env=dict(os.environ,SRC=f'/tmp/v{y[2:]}/a.pdf',DRAFT=f'd{y[2:]}.json',YEAR=y,OVR=ovp,OUTN=f'nyushi-{y}-rika-kaisetsu-new')
+env=dict(os.environ,NOINTRO='1',SRC=f'/tmp/v{y[2:]}/a.pdf',DRAFT=f'd{y[2:]}.json',YEAR=y,OVR=ovp,OUTN=f'nyushi-{y}-rika-kaisetsu-new')
 for it in range(8):
     subprocess.run(['python3','build.py'],env=env,capture_output=True)
     d=f.open(f'nyushi-{y}-rika-kaisetsu-new.pdf')

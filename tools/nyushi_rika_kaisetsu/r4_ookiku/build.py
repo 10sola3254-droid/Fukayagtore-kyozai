@@ -78,7 +78,10 @@ def mon_html(rows):
 CSS=open(os.path.join(HERE,'style.css')).read()
 parts=[]
 intro=[sup(x) for x in D['intro']]
-parts.append(f'''<div class="cover"><div class="tag">中3 理科</div><h1>{YEAR}入試 理科 くわしい解説（大問1〜5）</h1>
+if os.environ.get('NOINTRO'):
+    parts.append(f'<div class="cover nointro"><div class="tag">中3 理科</div><h1>{YEAR}入試 理科 くわしい解説（大問1〜5）</h1></div>')
+else:
+    parts.append(f'''<div class="cover"><div class="tag">中3 理科</div><h1>{YEAR}入試 理科 くわしい解説（大問1〜5）</h1>
 <p>このプリントだけで勉強できるように、<b>入試の問題をそのままのせて</b>あります。<br>① 問題を読む → ② 「聞かれていること」で何を答えるかをつかみ、自分で解く → ③ 「図で見る」で考え方を目で確かめる → ④ 答え・ステップ・関連する語句を赤シートでかくして言えるようにする。</p>
 <p class="leg"><b class="r">赤字</b>＝答え・大事な語（赤シートでかくす）　<span class="mk">黄色</span>＝注目するところ　<b class="g">緑のわく</b>＝図で見る</p></div>''')
 cursec=None
