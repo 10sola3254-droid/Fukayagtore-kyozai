@@ -435,3 +435,86 @@ def fig_circ25(step=2, w=72):
     for p, t, dx, dy in [(P, "P", -6, -12), (Q, "Q", 10, -8), (L, "L", -12, 2), (R, "R", 12, 4), (B, "B", 0, 14), (O, "O", -6, -12)]:
         lab(f, p, t, dx, dy)
     return f.svg()
+
+# ================================================================ 2024-1
+def fig_par70(w=100):
+    """2024-1 Ⅰ(ix) l∥m、70°と163°。三角形 XM1M2 の外角"""
+    T = (1.0, 3.0); d1 = (math.cos(math.radians(250)), math.sin(math.radians(250)))
+    u = 3 / math.sin(math.radians(70)); X = (T[0] + u * d1[0], 0)
+    M1 = (T[0] + (1.4 / math.sin(math.radians(70))) * d1[0], 1.6)
+    s = 1.6 / math.sin(math.radians(17)); M2 = (X[0] + s * math.cos(math.radians(17)), 1.6)
+    f = Fig(-1.4, 6.6, -0.6, 3.5, w)
+    f.line((-1.2, 3), (6.4, 3), K, 1.6); f.line((-1.2, 1.6), (6.4, 1.6), K, 1.6)
+    f.text((6.4, 3), "l", 10, 0, K, TS, True); f.text((6.4, 1.6), "m", 12, 0, K, TS, True)
+    f.poly([X, M1, M2], fill="#EEF1F6", col="none")
+    f.line(T, X, K, 1.6); f.line(X, M2, K, 1.6)
+    angmark(f, T, (-1, 3), X, 0.3, NAVY, 2, "70°", 0.62)
+    angmark(f, M1, (-1, 1.6), X, 0.3, RED, 2.4, "70°", 0.66)
+    angmark(f, M2, M1, X, 1.4, NAVY, 2, None)
+    f.text((M2[0] - 2.0, 1.6 - 0.32), "17°", 0, 0, NAVY, TS, True)
+    f.arc(M2, 0.22, 197 - 360, 0, K, 1.4); f.text(M2, "163°", 30, 20, K, TS, True)
+    angmark(f, X, M1, M2, 0.32, K, 1.8, "x", 0.55)
+    for p, t, dx, dy in [(X, "X", -4, 14), (M1, "M", 12, -10), (M2, "N", 4, -12)]:
+        lab(f, p, t, dx, dy)
+    return f.svg()
+
+def fig_lines24(mode="base", w=72):
+    """2024-1 Ⅳ。l：y＝x/2＋4、m：y＝−2x＋14。mode="ii"：P(0,1)、"iii"：P(6,0) と外側の正方形"""
+    f = Fig(-1.6, 8.6, -1.4, 9.0, w)
+    f.line((-1.4, 0), (8.4, 0), K, 1.2); f.line((0, -1.2), (0, 8.8), K, 1.2)
+    f.text((8.4, 0), "x", -2, 14, K, 15, True); f.text((0, 8.8), "y", 12, 6, K, 15, True)
+    A, B, C, O = (0, 4), (7, 0), (4, 6), (0, 0)
+    if mode == "iii":
+        Pp = (6, 0)
+        f.poly([(0, 0), (6, 0), (6, 6), (0, 6)], fill="none", col=GRAY, w=1.2)
+        f.line((0, 6), (6, 6), GRAY, 1.2, "4,3"); f.line((6, 0), (6, 6), GRAY, 1.2, "4,3")
+        f.poly([A, C, Pp], fill="#d9d9d9", col=RED, w=2.4)
+        for c, t in [((1.3, 5.3), "4"), ((5.3, 4.4), "6"), ((2.2, 1.3), "12")]:
+            f.text(c, t, 0, 0, NAVY, TS, True)
+    elif mode == "ii":
+        Pp = (0, 1)
+        f.poly([A, C, Pp], fill="#d9d9d9", col=RED, w=2.4)
+        f.line(C, (0, 6), GRAY, 1, "3,3"); f.text((2, 6), "4", 0, -10, NAVY, TS, True)
+        f.text((0, 2.5), "3", -12, 0, NAVY, TS, True)
+    f.line((-1.4, -1.4 / 2 + 4), (8.4, 8.4 / 2 + 4), K, 1.8)
+    f.line((2.6, 8.8), (7.6, -1.2), K, 1.8)
+    f.text((8.0, 8.0), "l", 0, -12, K, TS, True); f.text((2.6, 8.8), "m", -12, 4, K, TS, True)
+    pts = [(A, "A", -14, 0), (B, "B", 8, 14), (C, "C", 0, -14)]
+    if mode in ("ii", "iii"):
+        pts.append((Pp, "P", 12 if mode == "ii" else 4, 12 if mode == "ii" else 14))
+    for p, t, dx, dy in pts:
+        f.dot(p, K, 3.5); lab(f, p, t, dx, dy)
+    f.text(O, "O", -10, 12, K, 15, True)
+    return f.svg()
+
+def fig_para24(w=66, dpts=True):
+    """2024-1 Ⅴ。y＝−x²、A(−1,−1)、B(3,−9)、C(1,−1)。D の3つの位置"""
+    sy = 0.6
+    f = Fig(-4.4, 6.4, -10.2 * sy, 8.2 * sy, w)
+    f.line((-4.2, 0), (6.2, 0), K, 1.2); f.line((0, -10 * sy), (0, 8 * sy), K, 1.2)
+    f.text((6.2, 0), "x", -2, 14, K, 15, True); f.text((0, 8 * sy), "y", 12, 6, K, 15, True)
+    pts = [(x / 20, -(x / 20) ** 2 * sy) for x in range(-62, 63) if (x / 20) ** 2 <= 9.6]
+    for p, q in zip(pts, pts[1:]):
+        f.line(p, q, NAVY, 2)
+    A, B, C = (-1, -1 * sy), (3, -9 * sy), (1, -1 * sy)
+    f.poly([A, B, C], fill="#EEF1F6", col=K, w=1.6)
+    for p, t, dx, dy in [(A, "A", -14, 8), (B, "B", 12, 6), (C, "C", 12, -8)]:
+        f.dot(p, K, 3.5); lab(f, p, t, dx, dy)
+    if dpts:
+        for (x, y), t, dx in [((1, -9), "D<tspan dy='4' font-size='12'>1</tspan>", -16), ((-3, 7), "D<tspan dy='4' font-size='12'>2</tspan>", -16), ((5, -9), "D<tspan dy='4' font-size='12'>3</tspan>", 14)]:
+            D = (x, y * sy); f.dot(D, RED, 4.5); f.text(D, t, dx, -8, RED, TS, True)
+        f.poly([A, (1, -9 * sy), B, C], fill="none", col=RED, w=1.2)
+    f.text((0, 0), "O", 10, -10, K, 15, True)
+    return f.svg()
+
+def fig_rt(a="3", b="3", c="UR", n=("R", "M", "U"), w=46):
+    """直角二等辺三角形：直角の頂点 n[1]、斜辺 n[0]n[2]"""
+    P0, M, P2 = (0, 0), (3, 0), (3, 3)
+    f = Fig(-0.9, 4.4, -0.9, 3.7, w)
+    f.poly([P0, M, P2], fill="#EEF1F6", col=K, w=1.8)
+    f.line(P0, P2, RED, 2.8)
+    rmark(f, M, P0, P2, 0.35)
+    f.text((1.5, 0), a, 0, 16, NAVY, TS, True); f.text((3, 1.5), b, 14, 0, NAVY, TS, True)
+    f.text((1.5, 1.5), c, -16, -8, RED, TS, True)
+    lab(f, P0, n[0], -12, 6); lab(f, M, n[1], 10, 8); lab(f, P2, n[2], 10, -6)
+    return f.svg()
