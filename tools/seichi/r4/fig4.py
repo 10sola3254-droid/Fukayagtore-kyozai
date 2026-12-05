@@ -224,3 +224,80 @@ def fig_v_prism(ab=4, ad=4, ae=5, w=62):
     f.text(((F[0] + G[0]) / 2, (F[1] + G[1]) / 2), str(ad), 12, 6, NAVY, TS, True)
     f.text(((A[0] + G[0]) / 2, (A[1] + G[1]) / 2), "切り口", 0, 0, RED, 15, True)
     return f.svg()
+
+# ================================================================ 2026年度 第2回
+def _cent(*ps):
+    return (sum(p[0] for p in ps) / len(ps), sum(p[1] for p in ps) / len(ps))
+
+def fig_para(areas=("1", "2", "4", "5"), w=90, show=4):
+    """平行四辺形 ABCD、E は CD の中点、G は AE と BD の交点。show：何個目の面積まで書くか"""
+    B, C, D, A = (0, 0), (5, 0), (7, 4), (2, 4)
+    E = _cent(C, D); G = inter(A, E, B, D)
+    f = Fig(-0.8, 7.8, -0.8, 4.8, w)
+    if show >= 4:
+        f.poly([B, C, E, G], fill="#EEF1F6")
+    f.poly([D, E, G], fill="#D3DAE6")
+    for p, q in [(A, B), (B, C), (C, D), (D, A)]:
+        f.line(p, q, K, 1.8)
+    f.line(B, D, K, 1.5); f.line(A, E, K, 1.5)
+    for p, t, dx, dy in [(A, "A", -8, -12), (B, "B", -12, 8), (C, "C", 8, 12), (D, "D", 10, -10), (E, "E", 14, 0), (G, "G", 2, 16)]:
+        lab(f, p, t, dx, dy)
+    pos = [_cent(D, E, G), _cent(A, D, G), _cent(A, B, G), _cent(B, C, E, G)]
+    for i in range(min(show, 4)):
+        f.text(pos[i], areas[i], 0, 0, RED if i in (0, 3) else NAVY, 18, True)
+    return f.svg()
+
+def fig_two_parab(t=2.0, a=1.0, c=-0.5, w=72, labels=True, tname=None):
+    """y=ax² 上の A(−t, at²)、B(t, at²) と y=cx² 上の C(t, ct²)"""
+    A, B, C = (-t, a * t * t), (t, a * t * t), (t, c * t * t)
+    ymax = a * t * t + 1.2; ymin = c * t * t - 1.0
+    f = Fig(-4.6, 4.2, ymin, ymax, w)
+    _axes(f, -4.4, 4.0, ymin, ymax)
+    _parab(f, a, -3.0, 3.0, ymax - 0.2)
+    pts = [(x / 20, c * (x / 20) ** 2) for x in range(-64, 65)]
+    pts = [p for p in pts if p[1] >= ymin + 0.2]
+    for p, q in zip(pts, pts[1:]):
+        f.line(p, q, NAVY, 2)
+    f.line(A, B, RED, 2.6); f.line(B, C, RED, 2.6); f.line(A, C, K, 1.6)
+    rmark(f, B, A, C, 0.3)
+    for p, s, dx, dy in [(A, "A", -14, -8), (B, "B", 12, -8), (C, "C", 12, 6)]:
+        f.dot(p, K, 3)
+        lab(f, p, s, dx, dy, K, 15)
+    if labels:
+        f.text(A, "(−2，4)", -10, 14, K, 15, True, "end") if t == 2 else None
+        f.text(B, "(2，4)", 6, 12, K, 15, True, "start") if t == 2 else None
+        f.text(C, "(2，−2)", 10, 14, K, 15, True, "start") if t == 2 else None
+    f.text((0, 0), "O", -10, 12, K, 15, True)
+    return f.svg()
+
+def fig_oah(w=60):
+    """正四角錐の高さ：直角三角形 OAH（OA=5、AH=3√2）"""
+    O, A, H = (0, 4), (-3.2, 0), (0, 0)
+    f = Fig(-4.6, 1.6, -1.0, 4.8, w)
+    f.poly([O, A, H], fill="#EEF1F6", col=K, w=1.8)
+    rmark(f, H, A, O, 0.35)
+    lab(f, O, "O", 0, -12); lab(f, A, "A", -12, 6); lab(f, H, "H", 10, 8)
+    f.text(_cent(O, A), "5", -14, -2, NAVY, TS, True)
+    f.text(_cent(A, H), "3√2", 0, 16, NAVY, TS, True)
+    f.text(_cent(O, H), "高さ", 22, 0, RED, TS, True)
+    return f.svg()
+
+def fig_net(base=6, h=4, w=70, hlab="4"):
+    """底面 ABCD と、BC で開いた側面 O'BC。O'A が最短の糸"""
+    s = base
+    A, B, C, D = (0, 0), (s, 0), (s, s), (0, s)
+    M = (s, s / 2); O2 = (s + h, s / 2)
+    f = Fig(-1.0, s + h + 1.2, -1.2, s + 1.0, w)
+    f.poly([A, B, C, D], fill="#fff", col=K, w=1.6)
+    f.poly([B, O2, C], fill="#EEF1F6", col=K, w=1.6)
+    f.line(A, O2, RED, 2.8)
+    f.line(M, O2, NAVY, 1.4, "5,4")
+    f.line(A, (s + h, 0), GRAY, 1, "3,3"); f.line((s + h, 0), O2, GRAY, 1, "3,3")
+    rmark(f, (s + h, 0), A, O2, 0.35, GRAY)
+    for p, t, dx, dy in [(A, "A", -12, 8), (B, "B", -6, 16), (C, "C", -12, -8), (D, "D", -12, -8), (O2, "O'", 14, -4)]:
+        lab(f, p, t, dx, dy)
+    f.text(((s + s + h) / 2, s / 2), hlab, 0, -10, NAVY, TS, True)
+    f.text((s / 2, 0), str(s), 0, 16, K, TS, True)
+    f.text((s + h, s / 4), str(s // 2), 12, 0, GRAY, TS, True, "start")
+    f.text(((s + h) / 2, 0), "", 0, 0)
+    return f.svg()
