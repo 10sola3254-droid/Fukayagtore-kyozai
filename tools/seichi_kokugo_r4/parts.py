@@ -56,6 +56,11 @@ h1.dai {{ string-set: dai content(text); font-size: 19pt; color: {MAIN}; border-
 /* 小問 */
 .q {{ margin: 0 0 7mm; break-inside: avoid; }}
 .q.newpage {{ break-before: page; }}
+.q.split {{ break-inside: auto; break-before: page; }}
+.q.split .qpart {{ break-inside: avoid; }}
+.q.split .qpart + .qpart {{ break-before: page; }}
+.mkr {{ font-size: 1pt; color: #fff; }}
+.cont {{ font-size: 14.5pt; font-weight: bold; color: {MAIN}; margin: 0 0 2mm; }}
 .q h2 {{ font-size: 15pt; margin: 0 0 2mm; color: {MAIN}; break-after: avoid; }}
 .q h2 .k {{ display: inline-block; font-size: 10.5pt; color: {MAIN}; border: 1pt solid {MAIN}; border-radius: 2pt;
   padding: 0 1.8mm; margin-left: 3mm; vertical-align: 2pt; font-weight: bold; }}
@@ -185,8 +190,8 @@ def ex(label, text, yaku=None):
     y = f'<span class="yk">（訳）{mk(yaku)}</span>' if yaku else ""
     return f'<div class="ex"><span class="lb">{mk(label)}</span>{mk(text)}{y}</div>'
 
-def render_q(q, kid):
-    o = [f'<div class="q{" newpage" if q.newpage else ""}">']
+def render_q(q, kid, idx=0, split=False):
+    o = [f'<div class="q{" newpage" if q.newpage else ""}{" split" if split else ""}"><div class="qpart"><span class="mkr">§Q{idx}§</span>']
     o.append(f'<h2>{q.no}　{mk(q.theme)}<span class="k">{q.kind}</span></h2>')
     # 問題
     p = f'<div class="prob"><div class="ins">{mk(q.prob)}</div>'
@@ -201,6 +206,8 @@ def render_q(q, kid):
     if q.ask: o.append(sec("何を聞かれている？", mk(q.ask)))
     if q.where:
         o.append(sec("本文のどこを見る？", "".join(w if w.startswith("<") else f"<p>{mk(w)}</p>" for w in q.where)))
+    if split and not q.check and (q.think or q.fig):
+        o.append(cont)
     if q.think or q.fig:
         b = ""
         if q.think:
@@ -211,6 +218,9 @@ def render_q(q, kid):
         if q.fig: b += q.fig
         o.append(sec("どう考える？", b))
     if q.body: o.append(q.body)
+    cont = f'</div><div class="qpart"><div class="cont">{q.no}（つづき）</div>'
+    if split and q.check:
+        o.append(cont)
     if q.check:
         rows = "".join(f'<tr class="{"hit" if m == "○" else ""}"><td class="no">{mk(no)}</td><td class="m">{m}</td><td>{mk(r)}</td></tr>' for no, m, r in q.check)
         o.append(sec("選択肢を確かめる", f'<table class="ch">{rows}</table>'))
@@ -224,12 +234,12 @@ def render_q(q, kid):
         o.append(f'<div class="rule"><div class="t">次の問題でも使える解き方{ref}</div>{mk(q.rule)}</div>')
     elif ref:
         o.append(f'<div style="text-align:right;margin-top:1.5mm">{ref}</div>')
-    o.append("</div>")
+    o.append("</div></div>")
     return "".join(o)
 
-def build(meta, daimon, out_pdf, out_html):
+def build(meta, daimon, out_pdf, out_html, splits=()):
     title = f'正智深谷 {meta["year"]}年度 {meta["kai"]} 国語　くわしい解説'
-    kid = [0]
+    kid = [0]; qi = [0]
     body = []
     # 表紙
     toc = "".join(f'<tr><td>{d["id"]}　{d["title"]}</td><td class="pg"><a href="#d{i}"></a></td></tr>' for i, d in enumerate(daimon))
@@ -250,7 +260,9 @@ def build(meta, daimon, out_pdf, out_html):
     for i, d in enumerate(daimon):
         s = f'<div class="pb" id="d{i}"></div><h1 class="dai">{d["id"]}　{d["title"]}</h1>'
         if d.get("ov"): s += f'<div class="ov">{d["ov"]}</div>'
-        s += "".join(render_q(q, kid) for q in d["qs"])
+        for q in d["qs"]:
+            qi[0] += 1
+            s += render_q(q, kid, qi[0], qi[0] in splits)
         ks = [q for q in d["qs"] if q.kaku]
         if ks:
             s += f'<div class="pb"></div><h2 class="kh">{d["id"]}の確認問題</h2><p class="small">この教材のために作った問題です（入試問題ではありません）。解説の「次の問題でも使える解き方」を使って解きましょう。答えは最後のページにあります。</p>'
