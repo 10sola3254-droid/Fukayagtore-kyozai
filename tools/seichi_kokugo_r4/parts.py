@@ -80,7 +80,7 @@ h1.dai {{ string-set: dai content(text); font-size: 19pt; color: {MAIN}; border-
 .st .b {{ display: table-cell; }}
 table.ch {{ border-collapse: collapse; width: 100%; font-size: 12pt; margin: 0.5mm 0 1mm; }}
 table.ch td {{ border-bottom: 0.6pt solid #bbb; padding: 1.2mm 2mm; vertical-align: top; line-height: 1.5; }}
-table.ch td.no {{ width: 9mm; font-weight: bold; text-align: center; }}
+table.ch td.no {{ width: 9mm; white-space: nowrap; font-weight: bold; text-align: center; }}
 table.ch td.m {{ width: 9mm; text-align: center; font-weight: bold; font-size: 14pt; }}
 table.ch tr.hit td {{ background: {GRAY}; }}
 table.ch tr.hit td.m {{ color: {ACC}; }}
