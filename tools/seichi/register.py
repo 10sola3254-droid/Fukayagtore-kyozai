@@ -2,15 +2,16 @@
 # 使い方: python3 register.py e2026_1 eigo 英語
 import sys, os, json, shutil, subprocess, importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from seigen import tn_units
 mod = importlib.import_module(sys.argv[1]); code = sys.argv[2]; subj = sys.argv[3]
 suf = sys.argv[4] if len(sys.argv) > 4 else ""
 m = mod.META; y = m["year"]; k = 1 if "第1回" in m["kai"] else 2
-REPO = "/home/claude/fukayagtore-kyozai"; OUT = "/home/claude/gen/out"
+REPO = "/home/claude/gtore2"; OUT = "/home/claude/gen/out"
 base0 = f"seichi-{y}-{k}-{code}"; base = base0 + suf
 unit = f"{y}年度 第{k}回（単願）"
 rows = []
-files = [(f"{base}-kaisetsu.pdf", f"くわしい解説", "くわしい解説（全大問を1冊に・図解つき）")]
-for i, d in enumerate(mod.DAIMON, 1):
+files = [(f"{base}-kaisetsu.pdf", f"くわしい解説", "くわしい解説（全大問・使う型・最初の一手・ステップごとの図）")]
+for i, d in enumerate(tn_units(mod.DAIMON, m["subj"]), 1):
     files.append((f"{base}-tn{i:02d}.pdf", "解き直しプリント", f"{d['id']} {d['title']}"))
 for fn, kind, topic in files:
     dst = f"{REPO}/public/materials/{fn}"

@@ -103,10 +103,19 @@ img.cut { display: block; }
 .stc .fg { display: table-cell; width: 56mm; vertical-align: middle; text-align: center; padding: 1mm 1.5mm; border-left: 0.6pt dashed #c9d8ea; }
 .stc .fg.w { width: 70mm; }
 .ansrow { margin-top: 0.4mm; }
+
+.qh3 { background: #1F4E79; color: #fff; font-weight: bold; font-size: 10pt; padding: 0.8mm 2.5mm; border-radius: 1mm; margin: -0.2mm 0 1.4mm; }
+.kt { border: 1pt solid #1F4E79; background: #f2f6fb; border-radius: 1mm; padding: 0.8mm 2mm; margin-top: 1.4mm; font-size: 9pt; }
+.kt .cap { display: inline-block; background: #1F4E79; color: #fff; font-size: 8pt; padding: 0 1.6mm; border-radius: 0.8mm; margin-bottom: 0.4mm; font-weight: bold; }
+.fm { border-left: 3pt solid #C07000; padding: 0.6mm 2mm; margin-top: 1.4mm; font-size: 9pt; }
+.fm b { color: #C07000; margin-right: 1.5mm; }
+.ex { margin-top: 1mm; padding-top: 1mm; border-top: 0.6pt dashed #bbb; }
+.ex .l2 { display: inline-block; background: #2E7D32; color: #fff; font-size: 7.8pt; padding: 0 1.4mm; border-radius: 0.8mm; margin-right: 1.4mm; }
+.prac .space { border-bottom: 0.8pt solid #999; height: 12mm; margin-top: 1mm; }
 """
 
-COPY_NOTE = ("※問題の著作権は、出版社・出題者および各原著作者に帰属します。"
-             "解説・練習問題・図解・構成の著作権は学習空間　深谷上柴教室に帰属します。")
+COPY_NOTE = ("※入試問題の著作権は、出題者および各原著作者に帰属します。"
+             "解説・類題・図解・構成の著作権は学習空間　深谷上柴教室に帰属します。")
 
 esc = html.escape
 
@@ -197,6 +206,58 @@ def qblock2(q):
 <div class="miss"><span class="cap">間違えやすい！</span><br>{miss}</div></div>
 </div>'''
 
+def _did(d):
+    return d.replace("大問", "")
+
+def qblock3(q, subj, did):
+    from kata import pick, first_move, auto_steps
+    kt, first, why = pick(subj, q, did)
+    if q.get("kt"): kt = q["kt"]
+    if q.get("_first"): first, why = q["_first"], q["_why"]
+    fm = q.get("fm") or first_move(q, first, why)
+    ss = q.get("ss") or auto_steps(q, subj)
+    no = q["no"]
+    lab = f"大問{_did(did)}" + ("" if no == did or no == _did(did) else (no if no.startswith(("(", "（", "［")) else f"（{no}）"))
+    ex = f'<div class="ex"><span class="l2">本文</span>{mk(q["ex"])}</div>' if q.get("ex") else ""
+    kth = '<div class="kt"><span class="cap">この問題で使う型</span>' + "".join(f'<div>{"①②③④⑤"[i]} {mk(x)}</div>' for i, x in enumerate(kt)) + '</div>'
+    terms = "<br>".join(mk(t) for t in q.get("terms", []))
+    miss = "<br>".join(mk(t) for t in q.get("miss", []))
+    cards = "".join(stcard(i + 1, st) for i, st in enumerate(ss))
+    return f'''<div class="qblock" style="break-inside:auto">
+<div style="break-inside:avoid"><div class="qh3">中3 {subj}｜{lab}｜{q["ttl"]}</div>
+<div class="ask"><b class="l">聞かれていること</b>{mk(q["ask"])}</div>
+<div class="prob"><span class="l">問題</span>{mk(q["prob"])}{ex}</div>
+<div class="ansbox"><span class="c">答え</span><span class="a">{mk(q["ans"])}</span></div>
+{kth}<div class="fm"><b>最初の一手の理由</b>{mk(fm)}</div></div>
+{cards}
+<div class="row2" style="break-inside:avoid"><div class="terms"><span class="cap">関連する語句</span><br>{terms}</div><div style="display:table-cell;width:2mm"></div>
+<div class="miss"><span class="cap">間違えやすい！</span><br>{miss}</div></div>
+</div>'''
+
+def pracblock3(q, k, subj):
+    from kata import prac_fig, CHECK
+    p = q["prac"]
+    card = stcard(1, ("答えの出し方", [p["exp"], f'<span class="g small">{CHECK[subj]}</span>'], prac_fig(p)))
+    return f'''<div class="prac"><span class="cap">練習{k}</span>　<span class="small">このプリントの{q["no"]}と同じ考え方</span><br>{mk(p["q"])}
+<div class="hint">ヒント：{mk(p["hint"]) if p.get("hint") else "このプリントの例題の「使う型」を思い出そう。"}</div><div class="small" style="color:#888;margin-top:0.6mm">解く場所</div><div class="space"></div>
+<div class="made">※練習用に作成した資料です。</div></div>
+<div class="cut">✂　練習{k}の解答・解説（解いてから見よう）</div>
+<div class="pans"><div class="prob" style="margin:0 0 0.8mm"><span class="l">練習{k}</span>{mk(p["q"])}</div>
+<div class="ansbox"><span class="c">答え</span><span class="a">{mk(p["a"])}</span></div>{card}</div>'''
+
+def tn_units(daimon, subj):
+    """解き直しプリントの単位（数学の大問Ⅰは前半・後半に分ける）"""
+    out = []
+    for d in daimon:
+        if subj == "数学" and len(d["qs"]) > 6:
+            h = (len(d["qs"]) + 1) // 2
+            a, b = d["qs"][:h], d["qs"][h:]
+            out.append(dict(d, qs=a, title=d["title"] + f"　{a[0]['no']}〜{a[-1]['no']}"))
+            out.append(dict(d, qs=b, title=d["title"] + f"　{b[0]['no']}〜{b[-1]['no']}", intro=d.get("intro")))
+        else:
+            out.append(d)
+    return out
+
 def qblock(q):
     if q.get("ss"):
         return qblock2(q)
@@ -245,9 +306,9 @@ def build_kaisetsu(meta, daimon, out):
         if d.get("passage"):
             body += d["passage"]
         for q in d["qs"]:
-            body += qblock(q)
+            body += qblock3(q, meta["subj"], d["id"])
     body = body.replace('<!--NOTE-->', f'<div class="note">{COPY_NOTE}</div>', 1)
-    HTML(string=page(meta["chip"], t, "解説（図解つき）", body), base_url=meta.get("base", ".")).write_pdf(out)
+    HTML(string=page(meta["chip"], t, "くわしい解説", body), base_url=meta.get("base", ".")).write_pdf(out)
 
 def build_tokinaoshi(meta, d, out):
     t = f'{meta["year"]}年度 正智深谷 {meta["kai"]} {meta["subj"]} 解き直し {d["id"]}'
@@ -257,11 +318,11 @@ def build_tokinaoshi(meta, d, out):
     if d.get("passage"):
         body += d["passage"]
     for k, q in enumerate(d["qs"], 1):
-        body += qblock(q)
+        body += qblock3(q, meta["subj"], d["id"])
         if q.get("prac"):
-            body += pracblock(q, k)
+            body += pracblock3(q, k, meta["subj"])
     body += f'<div class="note">{COPY_NOTE}</div>'
-    HTML(string=page(meta["chip"], t, "例題・練習（図解つき）", body), base_url=meta.get("base", ".")).write_pdf(out)
+    HTML(string=page(meta["chip"], t, "マスタープリント（解説＋練習）", body), base_url=meta.get("base", ".")).write_pdf(out)
 
 # ---- 数式（\sqrt・\dfrac を使い、根号に上線が入る形で画像化）----
 import matplotlib as _mpl
