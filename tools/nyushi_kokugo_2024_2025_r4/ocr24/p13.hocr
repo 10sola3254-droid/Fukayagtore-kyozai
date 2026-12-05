@@ -1,0 +1,1768 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <title></title>
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+  <meta name='ocr-system' content='tesseract 5.3.4' />
+  <meta name='ocr-capabilities' content='ocr_page ocr_carea ocr_par ocr_line ocrx_word ocrp_wconf'/>
+ </head>
+ <body>
+  <div class='ocr_page' id='page_1' title='image "p13.png"; bbox 0 0 3017 2100; ppageno 0; scan_res 300 300'>
+   <div class='ocr_carea' id='block_1_1' title="bbox 121 246 2821 2087">
+    <p class='ocr_par' id='par_1_1' lang='jpn_vert' title="bbox 121 11 2821 2087">
+     <span class='ocr_line' id='line_1_1' title="bbox 2791 322 2821 497; baseline 87.5 -175; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_1' title='bbox 2791 322 2821 358; x_wconf 57'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 93.888748'>0</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_2' title="bbox 2756 247 2794 1815; baseline 313.6 -2195.2; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_2' title='bbox 2758 247 2789 312; x_wconf 88'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.350517'>問</span>
+      </span>
+      <span class='ocrx_word' id='word_1_3' title='bbox 2750 322 2808 352; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.97303'>1</span>
+      </span>
+      <span class='ocrx_word' id='word_1_4' title='bbox 2758 380 2791 407; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.543144'>か</span>
+      </span>
+      <span class='ocrx_word' id='word_1_5' title='bbox 2750 406 2808 436; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.558884'>か</span>
+      </span>
+      <span class='ocrx_word' id='word_1_6' title='bbox 2756 427 2791 495; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.575462'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_7' title='bbox 2750 489 2808 544; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.950592'>事</span>
+      </span>
+      <span class='ocrx_word' id='word_1_8' title='bbox 2759 572 2789 600; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.555801'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_9' title='bbox 2761 604 2785 664; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.566368'>あ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.559547'>り</span>
+      </span>
+      <span class='ocrx_word' id='word_1_10' title='bbox 2757 673 2792 729; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.559441'>ま</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.568901'>す</span>
+      </span>
+      <span class='ocrx_word' id='word_1_11' title='bbox 2780 746 2789 756; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.961876'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_12' title='bbox 2750 757 2808 791; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.969185'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_13' title='bbox 2762 790 2786 811; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.967827'>こ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_14' title='bbox 2762 826 2786 847; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.920517'>こ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_15' title='bbox 2759 857 2790 884; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.043373'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_16' title='bbox 2758 890 2791 947; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.031479'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_17' title='bbox 2761 962 2790 991; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.799667'>誰</span>
+      </span>
+      <span class='ocrx_word' id='word_1_18' title='bbox 2764 1000 2793 1027; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.013565'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_19' title='bbox 2759 1031 2791 1088; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.762085'>ど</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.536301'>う</span>
+      </span>
+      <span class='ocrx_word' id='word_1_20' title='bbox 2750 1087 2808 1135; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.569923'>す</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.464493'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_21' title='bbox 2762 1149 2787 1206; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.558578'>こ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.531982'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_22' title='bbox 2759 1210 2792 1266; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.560791'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_23' title='bbox 2761 1283 2790 1349; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.516266'>指</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.507874'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_24' title='bbox 2761 1360 2791 1378; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.486992'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_25' title='bbox 2750 1390 2808 1436; x_wconf 87'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.166069'>い</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.529457'>ま</span>
+      </span>
+      <span class='ocrx_word' id='word_1_26' title='bbox 2759 1435 2793 1490; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.518669'>す</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.041328'>か</span>
+      </span>
+      <span class='ocrx_word' id='word_1_27' title='bbox 2780 1497 2792 1509; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.021698'>。</span>
+      </span>
+      <span class='ocrx_word' id='word_1_28' title='bbox 2760 1537 2793 1566; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.808952'>次</span>
+      </span>
+      <span class='ocrx_word' id='word_1_29' title='bbox 2761 1577 2792 1598; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.037338'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_30' title='bbox 2759 1616 2794 1674; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.939346'>空</span>
+      </span>
+      <span class='ocrx_word' id='word_1_31' title='bbox 2763 1679 2792 1708; x_wconf 38'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 91.250412'>棚</span>
+      </span>
+      <span class='ocrx_word' id='word_1_32' title='bbox 2762 1714 2792 1744; x_wconf 35'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 90.820236'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_33' title='bbox 2750 1743 2808 1780; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.569099'>あ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.527122'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_34' title='bbox 2763 1787 2793 1815; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.536842'>は</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_3' title="bbox 2686 317 2721 1024; baseline -707 707; x_size 38.650024; x_descenders 4.6500244; x_ascenders 8">
+      <span class='ocrx_word' id='word_1_35' title='bbox 2690 317 2714 382; x_wconf 94'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.497917'>ま</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.226395'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_36' title='bbox 2687 387 2719 437; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.032524'>内</span>
+      </span>
+      <span class='ocrx_word' id='word_1_37' title='bbox 2686 436 2719 459; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.83094'>容</span>
+      </span>
+      <span class='ocrx_word' id='word_1_38' title='bbox 2690 476 2716 493; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.012161'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_39' title='bbox 2686 508 2719 555; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.978043'>十</span>
+      </span>
+      <span class='ocrx_word' id='word_1_40' title='bbox 2687 568 2720 589; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.00843'>五</span>
+      </span>
+      <span class='ocrx_word' id='word_1_41' title='bbox 2687 605 2719 630; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.875015'>字</span>
+      </span>
+      <span class='ocrx_word' id='word_1_42' title='bbox 2688 638 2719 702; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.558876'>以</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.538002'>内</span>
+      </span>
+      <span class='ocrx_word' id='word_1_43' title='bbox 2686 709 2719 742; x_wconf 97'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.571877'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_44' title='bbox 2689 746 2717 814; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.496895'>書</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.512901'>き</span>
+      </span>
+      <span class='ocrx_word' id='word_1_45' title='bbox 2691 818 2715 840; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.543671'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_46' title='bbox 2679 839 2725 882; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.51265'>さ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.774399'>い</span>
+      </span>
+      <span class='ocrx_word' id='word_1_47' title='bbox 2686 929 2721 1024; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.005501'>。</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.00341'>(</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.031807'>3</span>
+      </span>
+      <span class='ocrx_word' id='word_1_48' title='bbox 2679 980 2725 1009; x_wconf 67'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 95.358444'>点</span>
+      </span>
+      <span class='ocrx_word' id='word_1_49' title='bbox 2679 1008 2725 1026; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.89418'>)</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_4' title="bbox 2503 314 2656 1587; baseline 637 -1273; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_50' title='bbox 2503 314 2653 694; x_wconf 30'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 90.118629'>[</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 90.732346'>卓</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 96.926933'>上</span>
+      </span>
+      <span class='ocrx_word' id='word_1_51' title='bbox 2503 704 2654 840; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 82.154892'>上</span>
+      </span>
+      <span class='ocrx_word' id='word_1_52' title='bbox 2503 842 2655 992; x_wconf 55'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 93.666283'>上</span>
+      </span>
+      <span class='ocrx_word' id='word_1_53' title='bbox 2504 1005 2655 1177; x_wconf 6'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 86.60704'>日</span>
+      </span>
+      <span class='ocrx_word' id='word_1_54' title='bbox 2504 1191 2655 1325; x_wconf 69'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 95.671478'>日</span>
+      </span>
+      <span class='ocrx_word' id='word_1_55' title='bbox 2504 1337 2656 1587; x_wconf 5'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 86.445816'>日</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_5' title="bbox 2380 324 2409 505; baseline 90.5 -181; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_56' title='bbox 2380 324 2409 357; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.416832'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_57' title='bbox 2382 363 2389 382; x_wconf 40'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 91.437599'>|</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_6' title="bbox 2346 247 2382 1814; baseline 522.333 -2089.333; x_size 38.650024; x_descenders 4.6500244; x_ascenders 8">
+      <span class='ocrx_word' id='word_1_58' title='bbox 2347 247 2377 313; x_wconf 87'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.168953'>問</span>
+      </span>
+      <span class='ocrx_word' id='word_1_59' title='bbox 2342 331 2389 361; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.015213'>2</span>
+      </span>
+      <span class='ocrx_word' id='word_1_60' title='bbox 2347 389 2377 423; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.47818'>お</span>
+      </span>
+      <span class='ocrx_word' id='word_1_61' title='bbox 2347 433 2377 455; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.549332'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_62' title='bbox 2342 454 2389 487; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.559998'>お</span>
+      </span>
+      <span class='ocrx_word' id='word_1_63' title='bbox 2347 486 2377 500; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.509666'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_64' title='bbox 2351 557 2373 575; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.308983'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_65' title='bbox 2348 592 2377 651; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.567421'>あ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.546371'>り</span>
+      </span>
+      <span class='ocrx_word' id='word_1_66' title='bbox 2346 666 2378 726; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.512283'>ま</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.557289'>す</span>
+      </span>
+      <span class='ocrx_word' id='word_1_67' title='bbox 2346 736 2380 763; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.00164'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_68' title='bbox 2368 771 2378 778; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.828171'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_69' title='bbox 2350 807 2374 834; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.031166'>こ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_70' title='bbox 2347 844 2379 874; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.0131'>れ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_71' title='bbox 2346 882 2380 940; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.994545'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_72' title='bbox 2348 959 2378 985; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.837212'>誰</span>
+      </span>
+      <span class='ocrx_word' id='word_1_73' title='bbox 2351 996 2376 1022; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.940109'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_74' title='bbox 2342 1032 2389 1081; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.515839'>こ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.527046'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_75' title='bbox 2347 1080 2380 1134; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.569824'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_76' title='bbox 2349 1147 2378 1214; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.388939'>指</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.548126'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_77' title='bbox 2350 1226 2379 1248; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.4935'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_78' title='bbox 2342 1258 2389 1307; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.512039'>い</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.500465'>ま</span>
+      </span>
+      <span class='ocrx_word' id='word_1_79' title='bbox 2348 1306 2381 1363; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.568718'>す</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.041428'>か</span>
+      </span>
+      <span class='ocrx_word' id='word_1_80' title='bbox 2368 1368 2380 1380; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.993851'>。</span>
+      </span>
+      <span class='ocrx_word' id='word_1_81' title='bbox 2348 1409 2380 1441; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.607872'>最</span>
+      </span>
+      <span class='ocrx_word' id='word_1_82' title='bbox 2348 1456 2381 1504; x_wconf 94'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.192581'>も</span>
+      </span>
+      <span class='ocrx_word' id='word_1_83' title='bbox 2347 1522 2381 1719; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.515327'>適</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.020142'>切</span>
+      </span>
+      <span class='ocrx_word' id='word_1_84' title='bbox 2342 1608 2389 1636; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.388107'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_85' title='bbox 2342 1635 2389 1659; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.565567'>も</span>
+      </span>
+      <span class='ocrx_word' id='word_1_86' title='bbox 2342 1658 2389 1686; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.444687'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_87' title='bbox 2342 1685 2389 1712; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.041489'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_88' title='bbox 2342 1711 2389 1756; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.006088'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_89' title='bbox 2350 1747 2382 1814; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.999649'>次</span>
+      </span>
+      <span class='ocrx_word' id='word_1_90' title='bbox 2342 1794 2389 1818; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.565781'>の</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_7' title="bbox 2274 319 2310 1238; baseline -919 919; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_91' title='bbox 2276 319 2307 347; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.018204'>ア</span>
+      </span>
+      <span class='ocrx_word' id='word_1_92' title='bbox 2287 354 2294 384; x_wconf 86'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.054787'>~</span>
+      </span>
+      <span class='ocrx_word' id='word_1_93' title='bbox 2276 393 2305 417; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.763176'>エ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_94' title='bbox 2276 428 2306 454; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.535492'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_95' title='bbox 2277 467 2306 494; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.326736'>中</span>
+      </span>
+      <span class='ocrx_word' id='word_1_96' title='bbox 2276 510 2308 528; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.033485'>か</span>
+      </span>
+      <span class='ocrx_word' id='word_1_97' title='bbox 2275 543 2307 585; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.988319'>ら</span>
+      </span>
+      <span class='ocrx_word' id='word_1_98' title='bbox 2266 586 2324 620; x_wconf 80'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 97.163948'>一</span>
+      </span>
+      <span class='ocrx_word' id='word_1_99' title='bbox 2275 619 2306 630; x_wconf 74'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 96.417282'>つ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_100' title='bbox 2275 652 2308 670; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.888641'>選</span>
+      </span>
+      <span class='ocrx_word' id='word_1_101' title='bbox 2277 688 2310 718; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.995895'>び</span>
+      </span>
+      <span class='ocrx_word' id='word_1_102' title='bbox 2266 717 2324 747; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.984612'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_103' title='bbox 2276 746 2306 772; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.663963'>そ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_104' title='bbox 2276 785 2306 810; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.568855'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_105' title='bbox 2274 817 2308 914; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.552025'>記</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.551788'>号</span>
+      </span>
+      <span class='ocrx_word' id='word_1_106' title='bbox 2274 923 2308 957; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.501823'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_107' title='bbox 2278 959 2307 1026; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.509636'>書</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.551392'>き</span>
+      </span>
+      <span class='ocrx_word' id='word_1_108' title='bbox 2281 1032 2305 1055; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.557785'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_109' title='bbox 2266 1054 2324 1096; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.436501'>さ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.949745'>い</span>
+      </span>
+      <span class='ocrx_word' id='word_1_110' title='bbox 2266 1105 2324 1178; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.0187'>。</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.970093'>(</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.042007'>3</span>
+      </span>
+      <span class='ocrx_word' id='word_1_111' title='bbox 2282 1195 2308 1217; x_wconf 59'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 94.26989'>点</span>
+      </span>
+      <span class='ocrx_word' id='word_1_112' title='bbox 2275 1224 2310 1238; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.938255'>)</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_8' title="bbox 2182 320 2218 1386; baseline -1066 2132; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_113' title='bbox 2185 320 2215 347; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.030518'>ア</span>
+      </span>
+      <span class='ocrx_word' id='word_1_114' title='bbox 2183 388 2217 494; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.403595'>百</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.001564'>姓</span>
+      </span>
+      <span class='ocrx_word' id='word_1_115' title='bbox 2174 468 2232 498; x_wconf 88'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.381096'>共</span>
+      </span>
+      <span class='ocrx_word' id='word_1_116' title='bbox 2186 639 2212 669; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.725304'>イ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_117' title='bbox 2184 721 2215 726; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.769699'>一</span>
+      </span>
+      <span class='ocrx_word' id='word_1_118' title='bbox 2182 745 2217 779; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.990601'>休</span>
+      </span>
+      <span class='ocrx_word' id='word_1_119' title='bbox 2187 924 2214 956; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.854446'>ウ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_120' title='bbox 2184 995 2218 1101; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.290283'>近</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.945045'>衛</span>
+      </span>
+      <span class='ocrx_word' id='word_1_121' title='bbox 2175 1079 2233 1105; x_wconf 60'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 94.416939'>殿</span>
+      </span>
+      <span class='ocrx_word' id='word_1_122' title='bbox 2187 1251 2216 1274; x_wconf 88'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.359688'>エ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_123' title='bbox 2184 1316 2217 1386; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 98.57518'>左</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 0; x_conf 99.539139'>近</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_9' title="bbox 2069 321 2122 1577; baseline 314 -4082; x_size 43.105244; x_descenders 11; x_ascenders 9.1052427">
+      <span class='ocrx_word' id='word_1_124' title='bbox 2078 321 2122 531; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 7; x_conf 96.600311'>e</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 0 0 22; x_conf 83.018532'>l</span>
+      </span>
+      <span class='ocrx_word' id='word_1_125' title='bbox 2071 1426 2077 1432; x_wconf 64'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 23 0 29; x_conf 94.87146'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_126' title='bbox 2069 1569 2078 1577; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 22 0 31; x_conf 83.309547'>&#39;</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_10' title="bbox 2041 246 2078 1816; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_127' title='bbox 2043 246 2073 312; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 27 0 57; x_conf 98.94593'>問</span>
+      </span>
+      <span class='ocrx_word' id='word_1_128' title='bbox 2033 310 2091 333; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 9 0 67; x_conf 98.803452'>3</span>
+      </span>
+      <span class='ocrx_word' id='word_1_129' title='bbox 2041 372 2076 456; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 25 0 59; x_conf 99.512802'>興</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 59; x_conf 99.042274'>じ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_130' title='bbox 2045 463 2074 492; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 26 0 55; x_conf 98.694283'>給</span>
+      </span>
+      <span class='ocrx_word' id='word_1_131' title='bbox 2043 506 2073 527; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 27 0 57; x_conf 99.01281'>ひ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_132' title='bbox 2033 535 2091 565; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 9 0 67; x_conf 99.508652'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_133' title='bbox 2044 597 2073 630; x_wconf 94'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 27 0 56; x_conf 99.167206'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_134' title='bbox 2046 638 2069 692; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 33 0 50; x_conf 99.569687'>あ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 31 0 54; x_conf 99.544365'>り</span>
+      </span>
+      <span class='ocrx_word' id='word_1_135' title='bbox 2033 691 2091 742; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 9 0 67; x_conf 99.570541'>ま</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 26 0 58; x_conf 99.560143'>す</span>
+      </span>
+      <span class='ocrx_word' id='word_1_136' title='bbox 2042 753 2076 777; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 58; x_conf 99.00808'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_137' title='bbox 2065 785 2074 791; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 26 0 35; x_conf 98.964828'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_138' title='bbox 2046 819 2071 844; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 29 0 54; x_conf 98.925186'>こ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_139' title='bbox 2044 857 2074 882; x_wconf 97'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 26 0 56; x_conf 99.572762'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_140' title='bbox 2043 890 2076 929; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 57; x_conf 99.54129'>部</span>
+      </span>
+      <span class='ocrx_word' id='word_1_141' title='bbox 2042 948 2077 969; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 23 0 58; x_conf 99.560997'>分</span>
+      </span>
+      <span class='ocrx_word' id='word_1_142' title='bbox 2042 977 2076 996; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 58; x_conf 99.030075'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_143' title='bbox 2033 996 2091 1025; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 9 0 67; x_conf 98.998688'>「</span>
+      </span>
+      <span class='ocrx_word' id='word_1_144' title='bbox 2043 1025 2077 1046; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 23 0 57; x_conf 99.03418'>現</span>
+      </span>
+      <span class='ocrx_word' id='word_1_145' title='bbox 2043 1061 2077 1109; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 23 0 57; x_conf 98.990051'>代</span>
+      </span>
+      <span class='ocrx_word' id='word_1_146' title='bbox 2043 1121 2076 1189; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 26 0 56; x_conf 99.495293'>仮</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 57; x_conf 99.564461'>名</span>
+      </span>
+      <span class='ocrx_word' id='word_1_147' title='bbox 2033 1198 2091 1254; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 25 0 57; x_conf 98.730209'>遣</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 9 0 67; x_conf 99.035614'>い</span>
+      </span>
+      <span class='ocrx_word' id='word_1_148' title='bbox 2043 1253 2077 1276; x_wconf 67'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 23 0 57; x_conf 95.3853'>」</span>
+      </span>
+      <span class='ocrx_word' id='word_1_149' title='bbox 2044 1281 2076 1305; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 56; x_conf 99.012779'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_150' title='bbox 2050 1318 2076 1363; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 26 0 50; x_conf 99.394043'>直</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 33; x_conf 98.875412'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_151' title='bbox 2045 1389 2076 1413; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 55; x_conf 98.959549'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_152' title='bbox 2044 1430 2076 1446; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 56; x_conf 98.97477'>す</span>
+      </span>
+      <span class='ocrx_word' id='word_1_153' title='bbox 2033 1445 2091 1479; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 9 0 67; x_conf 98.973755'>べ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_154' title='bbox 2046 1478 2075 1494; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 25 0 54; x_conf 99.011528'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_155' title='bbox 2044 1507 2077 1565; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 23 0 56; x_conf 99.543434'>ひ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 28 0 51; x_conf 99.531197'>ら</span>
+      </span>
+      <span class='ocrx_word' id='word_1_156' title='bbox 2046 1572 2075 1599; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 25 0 54; x_conf 99.554886'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_157' title='bbox 2047 1605 2075 1636; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 25 0 53; x_conf 99.519653'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_158' title='bbox 2046 1644 2077 1671; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 23 0 54; x_conf 99.551498'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_159' title='bbox 2033 1692 2091 1765; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 22 0 56; x_conf 99.545624'>書</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 9 0 67; x_conf 99.570328'>き</span>
+      </span>
+      <span class='ocrx_word' id='word_1_160' title='bbox 2048 1764 2076 1781; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 24 0 52; x_conf 98.922745'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_161' title='bbox 2050 1789 2073 1816; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 27 0 50; x_conf 98.959656'>さ</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_11' title="bbox 1970 322 2005 489; baseline -55.667 0; x_size 39.484375; x_descenders 4.4843736; x_ascenders 9.9262142">
+      <span class='ocrx_word' id='word_1_162' title='bbox 1973 322 2003 363; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 97 0 127; x_conf 98.695084'>い</span>
+      </span>
+      <span class='ocrx_word' id='word_1_163' title='bbox 1970 392 2005 489; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 95 0 130; x_conf 98.687439'>。</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 95 0 130; x_conf 98.965004'>(</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 95 0 130; x_conf 99.037857'>3</span>
+      </span>
+      <span class='ocrx_word' id='word_1_164' title='bbox 1962 444 2009 474; x_wconf 85'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 91 0 138; x_conf 97.923279'>点</span>
+      </span>
+      <span class='ocrx_word' id='word_1_165' title='bbox 1962 473 2009 492; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 91 0 138; x_conf 98.959518'>)</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_12' title="bbox 1797 246 1857 1817; baseline 785.5 -11782.5; x_size 62; x_descenders 16; x_ascenders 13">
+      <span class='ocrx_word' id='word_1_166' title='bbox 1810 246 1840 312; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 260 0 290; x_conf 98.889603'>問</span>
+      </span>
+      <span class='ocrx_word' id='word_1_167' title='bbox 1792 316 1862 339; x_wconf 80'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 97.227722'>4</span>
+      </span>
+      <span class='ocrx_word' id='word_1_168' title='bbox 1809 353 1842 436; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 258 0 291; x_conf 99.534157'>次</span>
+      </span>
+      <span class='ocrx_word' id='word_1_169' title='bbox 1792 421 1862 448; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 99.040596'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_170' title='bbox 1792 447 1862 470; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 98.956978'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_171' title='bbox 1813 469 1837 492; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 263 0 287; x_conf 99.040024'>こ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_172' title='bbox 1810 502 1840 528; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 260 0 290; x_conf 99.565651'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_173' title='bbox 1809 543 1842 636; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 258 0 291; x_conf 99.544815'>文</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 262 0 288; x_conf 99.395615'>章</span>
+      </span>
+      <span class='ocrx_word' id='word_1_174' title='bbox 1808 642 1842 675; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 258 0 292; x_conf 99.569717'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_175' title='bbox 1792 683 1862 754; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 258 0 290; x_conf 99.469154'>読</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 99.57383'>ん</span>
+      </span>
+      <span class='ocrx_word' id='word_1_176' title='bbox 1810 753 1840 776; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 260 0 290; x_conf 99.568718'>だ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_177' title='bbox 1792 775 1862 818; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 99.527451'>あ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 264 0 286; x_conf 99.553673'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_178' title='bbox 1810 828 1841 854; x_wconf 97'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 259 0 290; x_conf 99.573105'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_179' title='bbox 1809 867 1842 963; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 258 0 291; x_conf 99.516747'>先</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 263 0 285; x_conf 99.538925'>生</span>
+      </span>
+      <span class='ocrx_word' id='word_1_180' title='bbox 1812 971 1839 995; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 261 0 288; x_conf 99.014854'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_181' title='bbox 1792 994 1862 1017; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 98.878159'>A</span>
+      </span>
+      <span class='ocrx_word' id='word_1_182' title='bbox 1815 1016 1839 1037; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 261 0 285; x_conf 98.99234'>さ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_183' title='bbox 1813 1044 1843 1069; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 257 0 287; x_conf 99.567909'>ん</span>
+      </span>
+      <span class='ocrx_word' id='word_1_184' title='bbox 1812 1083 1842 1109; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 258 0 288; x_conf 99.530739'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_185' title='bbox 1810 1121 1844 1183; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 256 0 290; x_conf 99.016647'>会</span>
+      </span>
+      <span class='ocrx_word' id='word_1_186' title='bbox 1812 1190 1843 1217; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 257 0 288; x_conf 98.840424'>話</span>
+      </span>
+      <span class='ocrx_word' id='word_1_187' title='bbox 1811 1226 1843 1244; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 257 0 289; x_conf 99.032684'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_188' title='bbox 1792 1243 1862 1262; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 99.027931'>す</span>
+      </span>
+      <span class='ocrx_word' id='word_1_189' title='bbox 1811 1261 1844 1310; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 256 0 289; x_conf 99.01918'>。</span>
+      </span>
+      <span class='ocrx_word' id='word_1_190' title='bbox 1809 1313 1843 1365; x_wconf 77'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 257 0 291; x_conf 96.756287'>空</span>
+      </span>
+      <span class='ocrx_word' id='word_1_191' title='bbox 1792 1366 1862 1406; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 78.484917'>欄</span>
+      </span>
+      <span class='ocrx_word' id='word_1_192' title='bbox 1792 1405 1862 1437; x_wconf 38'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 93.930145'>|</span>
+      </span>
+      <span class='ocrx_word' id='word_1_193' title='bbox 1797 1458 1857 1481; x_wconf 20'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 243 0 303; x_conf 88.626297'>]</span>
+      </span>
+      <span class='ocrx_word' id='word_1_194' title='bbox 1792 1502 1862 1537; x_wconf 55'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 238 0 308; x_conf 93.628624'>|</span>
+      </span>
+      <span class='ocrx_word' id='word_1_195' title='bbox 1814 1537 1842 1560; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 258 0 286; x_conf 99.087143'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_196' title='bbox 1813 1576 1842 1633; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 258 0 287; x_conf 99.496338'>あ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 258 0 287; x_conf 99.440575'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_197' title='bbox 1814 1642 1843 1669; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 257 0 286; x_conf 99.510452'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_198' title='bbox 1815 1675 1840 1743; x_wconf 94'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 261 0 284; x_conf 99.574013'>ま</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 260 0 285; x_conf 99.278061'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_199' title='bbox 1814 1747 1844 1782; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 256 0 286; x_conf 99.018982'>内</span>
+      </span>
+      <span class='ocrx_word' id='word_1_200' title='bbox 1812 1790 1845 1817; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 255 0 288; x_conf 98.912514'>容</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_13' title="bbox 1737 316 1775 1777; baseline 1461 -4383; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_201' title='bbox 1743 316 1764 347; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 336 0 357; x_conf 99.557388'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_202' title='bbox 1744 353 1768 378; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 332 0 356; x_conf 99.558449'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_203' title='bbox 1739 391 1768 419; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 332 0 361; x_conf 99.562241'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_204' title='bbox 1738 428 1771 519; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 330 0 362; x_conf 99.445503'>最</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 329 0 362; x_conf 99.547745'>も</span>
+      </span>
+      <span class='ocrx_word' id='word_1_205' title='bbox 1737 532 1769 621; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 331 0 363; x_conf 99.487518'>適</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 332 0 360; x_conf 99.390549'>切</span>
+      </span>
+      <span class='ocrx_word' id='word_1_206' title='bbox 1730 620 1788 642; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 312 0 370; x_conf 99.466331'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_207' title='bbox 1739 642 1769 666; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 331 0 361; x_conf 99.550888'>も</span>
+      </span>
+      <span class='ocrx_word' id='word_1_208' title='bbox 1741 673 1767 700; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 333 0 359; x_conf 99.559326'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_209' title='bbox 1760 709 1769 719; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 331 0 340; x_conf 99.038795'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_210' title='bbox 1739 745 1768 762; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 332 0 361; x_conf 98.859428'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_211' title='bbox 1730 761 1788 795; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 312 0 370; x_conf 99.043045'>あ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_212' title='bbox 1743 794 1765 811; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 335 0 357; x_conf 99.566727'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_213' title='bbox 1739 826 1769 846; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 331 0 361; x_conf 99.028282'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_214' title='bbox 1739 859 1769 883; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 331 0 361; x_conf 99.002144'>ア</span>
+      </span>
+      <span class='ocrx_word' id='word_1_215' title='bbox 1751 892 1758 920; x_wconf 86'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 342 0 349; x_conf 98.129158'>~</span>
+      </span>
+      <span class='ocrx_word' id='word_1_216' title='bbox 1740 928 1769 952; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 331 0 360; x_conf 98.688972'>エ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_217' title='bbox 1740 963 1770 989; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 330 0 360; x_conf 99.391548'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_218' title='bbox 1741 1000 1770 1028; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 330 0 359; x_conf 99.375565'>中</span>
+      </span>
+      <span class='ocrx_word' id='word_1_219' title='bbox 1740 1047 1772 1063; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 328 0 360; x_conf 99.033142'>か</span>
+      </span>
+      <span class='ocrx_word' id='word_1_220' title='bbox 1740 1080 1771 1121; x_wconf 89'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 329 0 360; x_conf 98.480858'>ら</span>
+      </span>
+      <span class='ocrx_word' id='word_1_221' title='bbox 1739 1145 1770 1157; x_wconf 82'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 330 0 361; x_conf 97.547859'>一</span>
+      </span>
+      <span class='ocrx_word' id='word_1_222' title='bbox 1730 1156 1788 1190; x_wconf 70'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 312 0 370; x_conf 98.18692'>つ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 312 0 370; x_conf 95.809418'>っ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_223' title='bbox 1740 1189 1774 1255; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 326 0 360; x_conf 99.487473'>選</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 329 0 338; x_conf 98.991417'>び</span>
+      </span>
+      <span class='ocrx_word' id='word_1_224' title='bbox 1730 1254 1788 1284; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 312 0 370; x_conf 98.98642'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_225' title='bbox 1741 1283 1770 1309; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 330 0 359; x_conf 98.903961'>そ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_226' title='bbox 1741 1321 1770 1347; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 330 0 359; x_conf 99.566795'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_227' title='bbox 1739 1354 1772 1451; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 328 0 361; x_conf 99.486923'>記</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 331 0 357; x_conf 99.543571'>号</span>
+      </span>
+      <span class='ocrx_word' id='word_1_228' title='bbox 1739 1460 1772 1494; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 328 0 361; x_conf 99.516464'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_229' title='bbox 1743 1498 1770 1563; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 333 0 355; x_conf 99.548538'>書</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 330 0 357; x_conf 99.54409'>き</span>
+      </span>
+      <span class='ocrx_word' id='word_1_230' title='bbox 1745 1570 1768 1592; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 332 0 355; x_conf 99.543892'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_231' title='bbox 1730 1591 1788 1632; x_wconf 77'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 312 0 370; x_conf 99.552727'>さ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 329 0 358; x_conf 96.761078'>い</span>
+      </span>
+      <span class='ocrx_word' id='word_1_232' title='bbox 1730 1642 1788 1737; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 327 0 340; x_conf 99.02829'>。</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 312 0 370; x_conf 98.965599'>(</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 326 0 361; x_conf 99.0168'>3</span>
+      </span>
+      <span class='ocrx_word' id='word_1_233' title='bbox 1730 1736 1788 1766; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 312 0 370; x_conf 98.825081'>点</span>
+      </span>
+      <span class='ocrx_word' id='word_1_234' title='bbox 1740 1765 1775 1777; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 325 0 360; x_conf 99.01358'>)</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_14' title="bbox 1631 354 1669 1765; baseline 470.333 -1881.333; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_235' title='bbox 1632 354 1664 387; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 436 0 468; x_conf 98.948654'>先</span>
+      </span>
+      <span class='ocrx_word' id='word_1_236' title='bbox 1631 440 1664 458; x_wconf 88'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 436 0 469; x_conf 98.917503'>生</span>
+      </span>
+      <span class='ocrx_word' id='word_1_237' title='bbox 1631 499 1665 532; x_wconf 88'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 435 0 469; x_conf 98.881996'>「</span>
+      </span>
+      <span class='ocrx_word' id='word_1_238' title='bbox 1632 552 1664 582; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 436 0 468; x_conf 98.666725'>文</span>
+      </span>
+      <span class='ocrx_word' id='word_1_239' title='bbox 1634 589 1663 619; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 437 0 466; x_conf 98.96244'>章</span>
+      </span>
+      <span class='ocrx_word' id='word_1_240' title='bbox 1635 627 1662 648; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 438 0 465; x_conf 98.806458'>中</span>
+      </span>
+      <span class='ocrx_word' id='word_1_241' title='bbox 1623 647 1681 666; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 419 0 477; x_conf 98.960518'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_242' title='bbox 1631 665 1666 695; x_wconf 29'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 434 0 469; x_conf 89.957916'>【</span>
+      </span>
+      <span class='ocrx_word' id='word_1_243' title='bbox 1633 704 1663 731; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 437 0 467; x_conf 98.993942'>世</span>
+      </span>
+      <span class='ocrx_word' id='word_1_244' title='bbox 1623 730 1681 767; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 419 0 477; x_conf 99.562988'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_245' title='bbox 1634 766 1663 785; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 437 0 466; x_conf 99.535805'>中</span>
+      </span>
+      <span class='ocrx_word' id='word_1_246' title='bbox 1634 803 1663 851; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 437 0 466; x_conf 99.532036'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_247' title='bbox 1635 863 1663 892; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 437 0 465; x_conf 99.477455'>月</span>
+      </span>
+      <span class='ocrx_word' id='word_1_248' title='bbox 1634 897 1664 916; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 436 0 466; x_conf 99.566124'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_249' title='bbox 1623 915 1681 964; x_wconf 72'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 419 0 477; x_conf 96.077293'>む</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 439 0 462; x_conf 97.901436'>ら</span>
+      </span>
+      <span class='ocrx_word' id='word_1_250' title='bbox 1633 980 1666 1036; x_wconf 6'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 434 0 467; x_conf 86.70517'>雲</span>
+      </span>
+      <span class='ocrx_word' id='word_1_251' title='bbox 1636 1045 1664 1065; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 436 0 464; x_conf 98.994003'>花</span>
+      </span>
+      <span class='ocrx_word' id='word_1_252' title='bbox 1623 1064 1681 1094; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 419 0 477; x_conf 98.862846'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_253' title='bbox 1632 1093 1667 1113; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 433 0 468; x_conf 99.035889'>風</span>
+      </span>
+      <span class='ocrx_word' id='word_1_254' title='bbox 1632 1133 1666 1221; x_wconf 86'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 435 0 467; x_conf 98.042664'>近</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 434 0 468; x_conf 98.752335'>衛</span>
+      </span>
+      <span class='ocrx_word' id='word_1_255' title='bbox 1637 1227 1664 1256; x_wconf 56'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 436 0 463; x_conf 93.843597'>殿</span>
+      </span>
+      <span class='ocrx_word' id='word_1_256' title='bbox 1636 1262 1665 1282; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 435 0 464; x_conf 98.951683'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_257' title='bbox 1632 1296 1666 1318; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 434 0 468; x_conf 99.558578'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_258' title='bbox 1633 1334 1665 1402; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 435 0 467; x_conf 98.968384'>左</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 436 0 464; x_conf 99.276375'>近</span>
+      </span>
+      <span class='ocrx_word' id='word_1_259' title='bbox 1641 1407 1658 1434; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 442 0 459; x_conf 99.03479'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_260' title='bbox 1636 1444 1665 1467; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 435 0 464; x_conf 99.040207'>り</span>
+      </span>
+      <span class='ocrx_word' id='word_1_261' title='bbox 1623 1466 1681 1496; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 419 0 477; x_conf 98.843002'>け</span>
+      </span>
+      <span class='ocrx_word' id='word_1_262' title='bbox 1632 1495 1667 1525; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 433 0 468; x_conf 98.977592'>り</span>
+      </span>
+      <span class='ocrx_word' id='word_1_263' title='bbox 1639 1536 1661 1554; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 439 0 461; x_conf 98.90786'>』</span>
+      </span>
+      <span class='ocrx_word' id='word_1_264' title='bbox 1623 1553 1681 1587; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 419 0 477; x_conf 99.020493'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_265' title='bbox 1636 1586 1665 1641; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 435 0 464; x_conf 99.558212'>あ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 441 0 459; x_conf 99.506317'>り</span>
+      </span>
+      <span class='ocrx_word' id='word_1_266' title='bbox 1634 1651 1666 1713; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 438 0 461; x_conf 99.524857'>ま</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 434 0 466; x_conf 99.510216'>す</span>
+      </span>
+      <span class='ocrx_word' id='word_1_267' title='bbox 1635 1719 1669 1742; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 431 0 465; x_conf 98.988609'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_268' title='bbox 1658 1754 1667 1765; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 433 0 442; x_conf 98.872276'>、</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_15' title="bbox 1536 519 1601 1904; baseline -277 7202; x_size 37.113483; x_descenders 4.113483; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_269' title='bbox 1562 519 1594 583; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 511 0 535; x_conf 99.564178'>こ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 506 0 538; x_conf 99.572243'>れ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_270' title='bbox 1563 593 1592 618; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 508 0 537; x_conf 99.537437'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_271' title='bbox 1562 627 1595 687; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 505 0 534; x_conf 99.34874'>ど</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 508 0 538; x_conf 99.431015'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_272' title='bbox 1565 695 1588 763; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 512 0 535; x_conf 99.555832'>よ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 514 0 535; x_conf 99.435577'>う</span>
+      </span>
+      <span class='ocrx_word' id='word_1_273' title='bbox 1564 768 1591 798; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 509 0 536; x_conf 98.67836'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_274' title='bbox 1565 804 1589 867; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 511 0 535; x_conf 99.405098'>こ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 512 0 534; x_conf 99.499405'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_275' title='bbox 1560 873 1595 935; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 505 0 540; x_conf 99.565407'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_276' title='bbox 1565 943 1592 1011; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 508 0 535; x_conf 99.118439'>伝</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 511 0 533; x_conf 99.553978'>え</span>
+      </span>
+      <span class='ocrx_word' id='word_1_277' title='bbox 1567 1021 1590 1081; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 513 0 533; x_conf 99.554153'>よ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 510 0 532; x_conf 99.463341'>う</span>
+      </span>
+      <span class='ocrx_word' id='word_1_278' title='bbox 1569 1089 1593 1115; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 507 0 531; x_conf 99.54583'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_279' title='bbox 1564 1125 1593 1148; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 507 0 536; x_conf 99.440918'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_280' title='bbox 1568 1159 1589 1179; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 511 0 532; x_conf 99.564987'>た</span>
+      </span>
+      <span class='ocrx_word' id='word_1_281' title='bbox 1564 1199 1594 1213; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 506 0 536; x_conf 98.926384'>も</span>
+      </span>
+      <span class='ocrx_word' id='word_1_282' title='bbox 1556 1212 1601 1247; x_wconf 94'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 499 0 544; x_conf 99.18821'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_283' title='bbox 1565 1246 1593 1263; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 507 0 535; x_conf 98.942299'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_284' title='bbox 1564 1279 1593 1296; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 507 0 536; x_conf 99.393066'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_285' title='bbox 1564 1310 1595 1332; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 505 0 536; x_conf 99.562843'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_286' title='bbox 1569 1344 1593 1369; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 507 0 531; x_conf 99.041702'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_287' title='bbox 1574 1378 1593 1402; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 507 0 526; x_conf 98.919754'>ょ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_288' title='bbox 1564 1409 1596 1475; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 512 0 532; x_conf 99.430557'>う</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 504 0 536; x_conf 99.03717'>か</span>
+      </span>
+      <span class='ocrx_word' id='word_1_289' title='bbox 1556 1474 1601 1517; x_wconf 26'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 499 0 544; x_conf 96.718216'>。</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 504 0 538; x_conf 89.529854'>」</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 499 0 544; x_conf 94.030731'>]</span>
+      </span>
+      <span class='ocrx_word' id='word_1_290' title='bbox 1536 1900 1574 1904; x_wconf 87'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 526 0 564; x_conf 98.251755'>|</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_16' title="bbox 1481 357 1539 1917; baseline 312 -5304; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_291' title='bbox 1493 357 1519 385; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 581 0 607; x_conf 98.987404'>A</span>
+      </span>
+      <span class='ocrx_word' id='word_1_292' title='bbox 1495 396 1518 422; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 582 0 605; x_conf 98.873222'>さ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_293' title='bbox 1492 429 1522 458; x_wconf 89'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 578 0 608; x_conf 98.488632'>ん</span>
+      </span>
+      <span class='ocrx_word' id='word_1_294' title='bbox 1489 499 1523 507; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 577 0 611; x_conf 98.883934'>「</span>
+      </span>
+      <span class='ocrx_word' id='word_1_295' title='bbox 1490 516 1523 547; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 577 0 610; x_conf 99.01757'>上</span>
+      </span>
+      <span class='ocrx_word' id='word_1_296' title='bbox 1492 557 1521 582; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 579 0 608; x_conf 99.031296'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_297' title='bbox 1490 603 1521 654; x_wconf 85'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 579 0 610; x_conf 97.997719'>句</span>
+      </span>
+      <span class='ocrx_word' id='word_1_298' title='bbox 1481 653 1539 676; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 99.040878'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_299' title='bbox 1493 675 1521 691; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 579 0 607; x_conf 99.036339'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_300' title='bbox 1490 697 1524 767; x_wconf 89'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 578 0 587; x_conf 98.78936'>、</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 576 0 610; x_conf 98.554489'>『</span>
+      </span>
+      <span class='ocrx_word' id='word_1_301' title='bbox 1488 775 1523 807; x_wconf 88'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 577 0 612; x_conf 98.33712'>月</span>
+      </span>
+      <span class='ocrx_word' id='word_1_302' title='bbox 1481 806 1539 828; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 98.960464'>』</span>
+      </span>
+      <span class='ocrx_word' id='word_1_303' title='bbox 1490 827 1524 850; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 576 0 610; x_conf 99.030251'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_304' title='bbox 1481 849 1539 872; x_wconf 76'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 96.62886'>『</span>
+      </span>
+      <span class='ocrx_word' id='word_1_305' title='bbox 1493 871 1524 886; x_wconf 83'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 576 0 607; x_conf 97.670593'>も</span>
+      </span>
+      <span class='ocrx_word' id='word_1_306' title='bbox 1481 885 1539 928; x_wconf 48'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 92.620911'>む</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 581 0 603; x_conf 98.550804'>ら</span>
+      </span>
+      <span class='ocrx_word' id='word_1_307' title='bbox 1490 947 1524 991; x_wconf 76'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 576 0 610; x_conf 96.667809'>雲</span>
+      </span>
+      <span class='ocrx_word' id='word_1_308' title='bbox 1481 991 1539 1060; x_wconf 17'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 88.267899'>]</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 95.030884'>、</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 574 0 609; x_conf 97.666191'>『</span>
+      </span>
+      <span class='ocrx_word' id='word_1_309' title='bbox 1481 1059 1539 1093; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 98.877762'>花</span>
+      </span>
+      <span class='ocrx_word' id='word_1_310' title='bbox 1490 1092 1524 1115; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 576 0 610; x_conf 98.713936'>』</span>
+      </span>
+      <span class='ocrx_word' id='word_1_311' title='bbox 1492 1115 1526 1136; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 574 0 608; x_conf 98.939659'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_312' title='bbox 1490 1151 1525 1173; x_wconf 21'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 575 0 610; x_conf 88.856667'>【</span>
+      </span>
+      <span class='ocrx_word' id='word_1_313' title='bbox 1490 1191 1524 1213; x_wconf 89'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 576 0 610; x_conf 98.472122'>風</span>
+      </span>
+      <span class='ocrx_word' id='word_1_314' title='bbox 1481 1212 1539 1231; x_wconf 89'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 98.519363'>』</span>
+      </span>
+      <span class='ocrx_word' id='word_1_315' title='bbox 1494 1230 1523 1260; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 577 0 606; x_conf 98.897568'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_316' title='bbox 1481 1259 1539 1332; x_wconf 75'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 96.451881'>い</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 576 0 609; x_conf 99.486427'>う</span>
+      </span>
+      <span class='ocrx_word' id='word_1_317' title='bbox 1492 1355 1525 1421; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 577 0 607; x_conf 99.373085'>組</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 575 0 608; x_conf 99.574104'>み</span>
+      </span>
+      <span class='ocrx_word' id='word_1_318' title='bbox 1492 1426 1525 1488; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 577 0 605; x_conf 99.564995'>合</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 575 0 608; x_conf 99.003525'>わ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_319' title='bbox 1481 1487 1539 1510; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 99.024635'>せ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_320' title='bbox 1493 1509 1526 1530; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 574 0 607; x_conf 98.995117'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_321' title='bbox 1492 1538 1526 1600; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 574 0 608; x_conf 98.835785'>表</span>
+      </span>
+      <span class='ocrx_word' id='word_1_322' title='bbox 1494 1608 1526 1676; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 580 0 603; x_conf 99.522461'>現</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 574 0 606; x_conf 98.993538'>さ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_323' title='bbox 1495 1684 1524 1702; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 576 0 605; x_conf 99.030403'>れ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_324' title='bbox 1481 1701 1539 1727; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 561 0 619; x_conf 99.04306'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_325' title='bbox 1495 1726 1524 1787; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 576 0 605; x_conf 99.377029'>い</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 579 0 602; x_conf 99.561424'>ま</span>
+      </span>
+      <span class='ocrx_word' id='word_1_326' title='bbox 1486 1888 1518 1917; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 582 0 614; x_conf 99.454628'>3</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_17' title="bbox 1410 516 1468 1905; baseline 463 -5556; x_size 49.901955; x_descenders 5.9019542; x_ascenders 11">
+      <span class='ocrx_word' id='word_1_327' title='bbox 1419 516 1451 560; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 649 0 681; x_conf 98.947998'>す</span>
+      </span>
+      <span class='ocrx_word' id='word_1_328' title='bbox 1410 559 1468 596; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 632 0 690; x_conf 99.009178'>。</span>
+      </span>
+      <span class='ocrx_word' id='word_1_329' title='bbox 1423 595 1448 617; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 652 0 677; x_conf 99.037994'>こ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_330' title='bbox 1421 631 1453 655; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 647 0 679; x_conf 98.725571'>れ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_331' title='bbox 1423 667 1449 691; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 651 0 677; x_conf 99.032425'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_332' title='bbox 1419 704 1451 765; x_wconf 89'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 649 0 681; x_conf 98.519356'>ふ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 654 0 677; x_conf 99.526611'>ま</span>
+      </span>
+      <span class='ocrx_word' id='word_1_333' title='bbox 1421 769 1450 837; x_wconf 89'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 650 0 677; x_conf 98.529526'>え</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 650 0 679; x_conf 99.545349'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_334' title='bbox 1419 844 1454 955; x_wconf 87'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 649 0 680; x_conf 99.417068'>下</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 649 0 679; x_conf 99.550606'>の</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 646 0 681; x_conf 98.211555'>句</span>
+      </span>
+      <span class='ocrx_word' id='word_1_335' title='bbox 1410 954 1468 980; x_wconf 80'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 632 0 690; x_conf 97.260788'>『</span>
+      </span>
+      <span class='ocrx_word' id='word_1_336' title='bbox 1419 979 1454 1024; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 646 0 681; x_conf 98.984856'>近</span>
+      </span>
+      <span class='ocrx_word' id='word_1_337' title='bbox 1420 1043 1453 1076; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 647 0 680; x_conf 98.964767'>衛</span>
+      </span>
+      <span class='ocrx_word' id='word_1_338' title='bbox 1424 1082 1452 1111; x_wconf 81'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 648 0 676; x_conf 97.371773'>殿</span>
+      </span>
+      <span class='ocrx_word' id='word_1_339' title='bbox 1423 1118 1452 1136; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 648 0 677; x_conf 99.551949'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_340' title='bbox 1419 1151 1453 1172; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 647 0 681; x_conf 99.547531'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_341' title='bbox 1421 1188 1453 1256; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 647 0 679; x_conf 99.382225'>左</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 649 0 676; x_conf 99.380211'>近</span>
+      </span>
+      <span class='ocrx_word' id='word_1_342' title='bbox 1428 1261 1446 1285; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 654 0 672; x_conf 99.042252'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_343' title='bbox 1410 1284 1468 1314; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 632 0 690; x_conf 99.037155'>り</span>
+      </span>
+      <span class='ocrx_word' id='word_1_344' title='bbox 1423 1313 1452 1330; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 648 0 677; x_conf 99.011002'>け</span>
+      </span>
+      <span class='ocrx_word' id='word_1_345' title='bbox 1420 1338 1446 1368; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 654 0 680; x_conf 98.96328'>り</span>
+      </span>
+      <span class='ocrx_word' id='word_1_346' title='bbox 1410 1367 1468 1393; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 632 0 690; x_conf 98.867592'>』</span>
+      </span>
+      <span class='ocrx_word' id='word_1_347' title='bbox 1420 1392 1454 1444; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 646 0 680; x_conf 99.04261'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_348' title='bbox 1410 1453 1468 1513; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 648 0 676; x_conf 99.402824'>考</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 632 0 690; x_conf 99.526802'>え</span>
+      </span>
+      <span class='ocrx_word' id='word_1_349' title='bbox 1425 1512 1450 1530; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 650 0 675; x_conf 99.546211'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_350' title='bbox 1427 1537 1449 1564; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 651 0 673; x_conf 98.999115'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_351' title='bbox 1444 1571 1454 1581; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 646 0 656; x_conf 98.967262'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_352' title='bbox 1422 1608 1454 1640; x_wconf 87'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 646 0 678; x_conf 98.16571'>近</span>
+      </span>
+      <span class='ocrx_word' id='word_1_353' title='bbox 1421 1653 1454 1701; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 646 0 679; x_conf 98.767746'>衛</span>
+      </span>
+      <span class='ocrx_word' id='word_1_354' title='bbox 1410 1701 1468 1734; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 632 0 690; x_conf 98.896362'>殿</span>
+      </span>
+      <span class='ocrx_word' id='word_1_355' title='bbox 1423 1733 1456 1750; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 644 0 677; x_conf 98.878143'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_356' title='bbox 1422 1762 1455 1788; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 645 0 678; x_conf 98.833694'>領</span>
+      </span>
+      <span class='ocrx_word' id='word_1_357' title='bbox 1429 1901 1466 1905; x_wconf 72'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 634 0 671; x_conf 96.130249'>|</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_18' title="bbox 1331 516 1402 2086; baseline 196.25 -5691.25; x_size 48.186565; x_descenders 5.1865654; x_ascenders 14">
+      <span class='ocrx_word' id='word_1_358' title='bbox 1349 516 1381 549; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 719 0 751; x_conf 99.006813'>地</span>
+      </span>
+      <span class='ocrx_word' id='word_1_359' title='bbox 1349 565 1381 612; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 719 0 751; x_conf 99.037231'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_360' title='bbox 1350 625 1380 687; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 720 0 750; x_conf 99.514664'>治</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 723 0 748; x_conf 99.551735'>め</span>
+      </span>
+      <span class='ocrx_word' id='word_1_361' title='bbox 1342 686 1399 708; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 701 0 758; x_conf 99.571266'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_362' title='bbox 1348 707 1381 727; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 719 0 752; x_conf 99.534996'>上</span>
+      </span>
+      <span class='ocrx_word' id='word_1_363' title='bbox 1350 736 1381 758; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 719 0 750; x_conf 99.031784'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_364' title='bbox 1371 769 1380 779; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 720 0 729; x_conf 98.865082'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_365' title='bbox 1331 799 1400 860; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 700 0 769; x_conf 99.316383'>|</span>
+      </span>
+      <span class='ocrx_word' id='word_1_366' title='bbox 1331 941 1400 1024; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 704 0 765; x_conf 93.357635'>I</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 700 0 769; x_conf 82.940918'>I</span>
+      </span>
+      <span class='ocrx_word' id='word_1_367' title='bbox 1331 1096 1400 1157; x_wconf 49'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 700 0 769; x_conf 92.826324'>|</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 700 0 769; x_conf 97.426064'>_</span>
+      </span>
+      <span class='ocrx_word' id='word_1_368' title='bbox 1355 1172 1377 1202; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 723 0 745; x_conf 99.516624'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_369' title='bbox 1352 1213 1381 1277; x_wconf 68'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 719 0 748; x_conf 95.519295'>い</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 725 0 745; x_conf 99.537331'>う</span>
+      </span>
+      <span class='ocrx_word' id='word_1_370' title='bbox 1354 1283 1379 1347; x_wconf 94'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 721 0 746; x_conf 99.258247'>こ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 723 0 745; x_conf 99.330856'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_371' title='bbox 1349 1354 1384 1414; x_wconf 97'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 716 0 751; x_conf 99.571999'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_372' title='bbox 1354 1425 1381 1503; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 719 0 746; x_conf 99.347397'>伝</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 722 0 745; x_conf 99.566063'>え</span>
+      </span>
+      <span class='ocrx_word' id='word_1_373' title='bbox 1356 1508 1378 1564; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 725 0 744; x_conf 99.572685'>よ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 722 0 744; x_conf 99.553711'>う</span>
+      </span>
+      <span class='ocrx_word' id='word_1_374' title='bbox 1357 1573 1381 1596; x_wconf 97'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 719 0 743; x_conf 99.571907'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_375' title='bbox 1345 1595 1402 1624; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 698 0 755; x_conf 99.567764'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_376' title='bbox 1353 1624 1382 1639; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 718 0 747; x_conf 99.527832'>た</span>
+      </span>
+      <span class='ocrx_word' id='word_1_377' title='bbox 1357 1656 1378 1677; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 722 0 743; x_conf 99.541359'>も</span>
+      </span>
+      <span class='ocrx_word' id='word_1_378' title='bbox 1353 1688 1382 1711; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 718 0 747; x_conf 99.547852'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_379' title='bbox 1354 1718 1384 1749; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 716 0 746; x_conf 99.563019'>だ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_380' title='bbox 1357 1755 1379 1786; x_wconf 97'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 721 0 743; x_conf 99.572632'>と</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_19' title="bbox 1266 515 1334 2087; baseline 393 -5895; x_size 56.901955; x_descenders 5.9019542; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_381' title='bbox 1277 515 1310 617; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 790 0 823; x_conf 99.552338'>考</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 794 0 817; x_conf 99.448387'>え</span>
+      </span>
+      <span class='ocrx_word' id='word_1_382' title='bbox 1269 624 1334 670; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 789 0 821; x_conf 99.308968'>ら</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 766 0 831; x_conf 98.988945'>れ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_383' title='bbox 1278 669 1310 723; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 795 0 818; x_conf 99.559097'>ま</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 790 0 822; x_conf 99.033073'>す</span>
+      </span>
+      <span class='ocrx_word' id='word_1_384' title='bbox 1269 722 1334 761; x_wconf 11'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 766 0 831; x_conf 98.995262'>。</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 790 0 823; x_conf 87.341599'>」</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_20' title="bbox 1197 354 1254 2087; baseline 433.25 -5199; x_size 60; x_descenders 15; x_ascenders 11">
+      <span class='ocrx_word' id='word_1_385' title='bbox 1206 354 1239 387; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 894; x_conf 98.943542'>先</span>
+      </span>
+      <span class='ocrx_word' id='word_1_386' title='bbox 1206 456 1239 458; x_wconf 88'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 894; x_conf 98.995758'>生</span>
+      </span>
+      <span class='ocrx_word' id='word_1_387' title='bbox 1189 520 1257 550; x_wconf 39'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 860 0 895; x_conf 98.794212'>「</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 843 0 911; x_conf 91.309662'>[</span>
+      </span>
+      <span class='ocrx_word' id='word_1_388' title='bbox 1208 549 1238 576; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 862 0 892; x_conf 99.039886'>そ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_389' title='bbox 1212 589 1233 610; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 867 0 888; x_conf 99.540962'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_390' title='bbox 1189 609 1257 639; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 843 0 911; x_conf 99.535873'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_391' title='bbox 1207 639 1237 655; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 863 0 893; x_conf 98.916504'>お</span>
+      </span>
+      <span class='ocrx_word' id='word_1_392' title='bbox 1214 673 1231 693; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 869 0 886; x_conf 99.000381'>り</span>
+      </span>
+      <span class='ocrx_word' id='word_1_393' title='bbox 1208 702 1239 727; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 892; x_conf 98.98864'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_394' title='bbox 1206 736 1238 767; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 862 0 894; x_conf 99.021538'>す</span>
+      </span>
+      <span class='ocrx_word' id='word_1_395' title='bbox 1227 769 1239 781; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 873; x_conf 98.892426'>。</span>
+      </span>
+      <span class='ocrx_word' id='word_1_396' title='bbox 1206 818 1240 860; x_wconf 88'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 860 0 894; x_conf 98.335312'>一</span>
+      </span>
+      <span class='ocrx_word' id='word_1_397' title='bbox 1210 880 1239 899; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 890; x_conf 98.98996'>休</span>
+      </span>
+      <span class='ocrx_word' id='word_1_398' title='bbox 1189 898 1257 924; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 843 0 911; x_conf 99.040848'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_399' title='bbox 1209 923 1239 981; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 891; x_conf 99.551361'>そ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 891; x_conf 99.570679'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_400' title='bbox 1207 991 1242 1093; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 859 0 893; x_conf 99.539925'>意</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 858 0 891; x_conf 99.553535'>図</span>
+      </span>
+      <span class='ocrx_word' id='word_1_401' title='bbox 1231 1098 1240 1108; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 860 0 869; x_conf 98.990547'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_402' title='bbox 1189 1115 1257 1141; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 843 0 911; x_conf 98.984467'>、</span>
+      </span>
+      <span class='ocrx_word' id='word_1_403' title='bbox 1207 1140 1241 1188; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 859 0 893; x_conf 98.812416'>近</span>
+      </span>
+      <span class='ocrx_word' id='word_1_404' title='bbox 1207 1207 1240 1238; x_wconf 88'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 860 0 893; x_conf 98.394669'>衛</span>
+      </span>
+      <span class='ocrx_word' id='word_1_405' title='bbox 1211 1246 1239 1273; x_wconf 18'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 889; x_conf 88.407448'>服</span>
+      </span>
+      <span class='ocrx_word' id='word_1_406' title='bbox 1211 1289 1240 1309; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 860 0 889; x_conf 99.480049'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_407' title='bbox 1211 1319 1240 1347; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 860 0 889; x_conf 99.552399'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_408' title='bbox 1209 1353 1241 1413; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 859 0 891; x_conf 99.558388'>わ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 885; x_conf 99.555054'>か</span>
+      </span>
+      <span class='ocrx_word' id='word_1_409' title='bbox 1189 1412 1257 1443; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 843 0 911; x_conf 99.525261'>っ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_410' title='bbox 1210 1442 1239 1456; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 890; x_conf 99.518143'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_411' title='bbox 1214 1476 1236 1494; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 864 0 886; x_conf 98.803566'>も</span>
+      </span>
+      <span class='ocrx_word' id='word_1_412' title='bbox 1215 1510 1238 1529; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 862 0 885; x_conf 98.980042'>ら</span>
+      </span>
+      <span class='ocrx_word' id='word_1_413' title='bbox 1212 1544 1239 1567; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 861 0 888; x_conf 99.038857'>え</span>
+      </span>
+      <span class='ocrx_word' id='word_1_414' title='bbox 1212 1578 1237 1601; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 863 0 888; x_conf 98.998291'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_415' title='bbox 1214 1608 1236 1638; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 864 0 886; x_conf 99.397133'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_416' title='bbox 1189 1650 1257 1685; x_wconf 64'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 860 0 889; x_conf 98.952614'>い</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 843 0 911; x_conf 94.859879'>ら</span>
+      </span>
+      <span class='ocrx_word' id='word_1_417' title='bbox 1214 1684 1234 1715; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 866 0 886; x_conf 98.814674'>う</span>
+      </span>
+      <span class='ocrx_word' id='word_1_418' title='bbox 1208 1722 1242 1752; x_wconf 81'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 858 0 892; x_conf 97.326172'>確</span>
+      </span>
+      <span class='ocrx_word' id='word_1_419' title='bbox 1209 1765 1242 1789; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 858 0 891; x_conf 98.918442'>信</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_21' title="bbox 1182 2066 1195 2087; x_size 14.665625; x_descenders 1.6656245; x_ascenders 3.6868794">
+      <span class='ocrx_word' id='word_1_420' title='bbox 1182 2066 1195 2087; x_wconf 79'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 905 0 918; x_conf 97.142563'>気</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_22' title="bbox 1127 517 1195 2087; baseline -174.444 174.444; x_size 59.544258; x_descenders 5.5442595; x_ascenders 23">
+      <span class='ocrx_word' id='word_1_421' title='bbox 1136 517 1169 548; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 931 0 964; x_conf 99.563553'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_422' title='bbox 1138 555 1167 612; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 933 0 962; x_conf 99.545456'>あ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 933 0 958; x_conf 99.570389'>っ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_423' title='bbox 1138 627 1166 653; x_wconf 97'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 934 0 962; x_conf 99.573296'>た</span>
+      </span>
+      <span class='ocrx_word' id='word_1_424' title='bbox 1137 662 1167 687; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 933 0 963; x_conf 99.521385'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_425' title='bbox 1137 697 1168 723; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 932 0 963; x_conf 99.533607'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_426' title='bbox 1142 734 1166 761; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 934 0 958; x_conf 99.027962'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_427' title='bbox 1148 770 1165 793; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 935 0 952; x_conf 98.854507'>ょ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_428' title='bbox 1141 800 1161 832; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 939 0 959; x_conf 98.76683'>う</span>
+      </span>
+      <span class='ocrx_word' id='word_1_429' title='bbox 1138 838 1168 866; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 932 0 962; x_conf 98.943916'>ね</span>
+      </span>
+      <span class='ocrx_word' id='word_1_430' title='bbox 1127 865 1195 909; x_wconf 20'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 905 0 973; x_conf 98.933266'>。</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 931 0 964; x_conf 88.673836'>」</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 905 0 973; x_conf 91.550667'>]</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_23' title="bbox 1060 2066 1126 2087; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_431' title='bbox 1060 2066 1126 2087; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 974 0 1040; x_conf 83.510513'>。</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_24' title="bbox 992 319 1045 2086; baseline 353.4 -8481.6; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_432' title='bbox 1011 319 1041 346; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1059 0 1089; x_conf 99.026932'>ア</span>
+      </span>
+      <span class='ocrx_word' id='word_1_433' title='bbox 1009 398 1042 486; x_wconf 94'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1058 0 1091; x_conf 99.165352'>農</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1060 0 1089; x_conf 99.548462'>民</span>
+      </span>
+      <span class='ocrx_word' id='word_1_434' title='bbox 1000 485 1058 508; x_wconf 97'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1042 0 1100; x_conf 99.572784'>た</span>
+      </span>
+      <span class='ocrx_word' id='word_1_435' title='bbox 1012 507 1039 562; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1061 0 1088; x_conf 99.565598'>ち</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1063 0 1085; x_conf 99.559151'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_436' title='bbox 1008 572 1042 634; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1058 0 1092; x_conf 99.451691'>左</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1058 0 1090; x_conf 99.551514'>近</span>
+      </span>
+      <span class='ocrx_word' id='word_1_437' title='bbox 1013 648 1041 668; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1059 0 1087; x_conf 99.543869'>は</span>
+      </span>
+      <span class='ocrx_word' id='word_1_438' title='bbox 1009 681 1043 776; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1057 0 1091; x_conf 99.549438'>公</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1060 0 1087; x_conf 99.470238'>平</span>
+      </span>
+      <span class='ocrx_word' id='word_1_439' title='bbox 1009 781 1043 814; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1057 0 1091; x_conf 99.405014'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_440' title='bbox 1000 822 1058 895; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1057 0 1089; x_conf 99.346886'>扱</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1042 0 1100; x_conf 98.993332'>わ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_441' title='bbox 1013 895 1041 921; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1059 0 1087; x_conf 98.96965'>れ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_442' title='bbox 1013 925 1042 953; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1058 0 1087; x_conf 99.036301'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_443' title='bbox 1000 960 1058 1011; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1056 0 1088; x_conf 99.533165'>け</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1042 0 1100; x_conf 99.555893'>れ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_444' title='bbox 1013 1011 1045 1027; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1055 0 1087; x_conf 99.484642'>ば</span>
+      </span>
+      <span class='ocrx_word' id='word_1_445' title='bbox 1014 1043 1042 1064; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1058 0 1086; x_conf 98.986633'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_446' title='bbox 1017 1072 1040 1100; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1060 0 1083; x_conf 98.907509'>ら</span>
+      </span>
+      <span class='ocrx_word' id='word_1_447' title='bbox 1014 1105 1042 1135; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1058 0 1086; x_conf 98.964035'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_448' title='bbox 1013 1145 1042 1167; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1058 0 1087; x_conf 98.881393'>い</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_25' title="bbox 938 317 974 1205; baseline 252.714 -888; x_size 46.186565; x_descenders 5.1865654; x_ascenders 12">
+      <span class='ocrx_word' id='word_1_449' title='bbox 941 317 967 348; x_wconf 85'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1133 0 1159; x_conf 97.975471'>イ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_450' title='bbox 938 387 971 457; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1129 0 1162; x_conf 99.516144'>左</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1129 0 1161; x_conf 99.506325'>近</span>
+      </span>
+      <span class='ocrx_word' id='word_1_451' title='bbox 939 468 973 492; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1127 0 1161; x_conf 99.507896'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_452' title='bbox 939 502 972 590; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1128 0 1161; x_conf 99.456306'>反</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1130 0 1160; x_conf 99.478767'>乱</span>
+      </span>
+      <span class='ocrx_word' id='word_1_453' title='bbox 939 602 971 635; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1129 0 1161; x_conf 99.444107'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_454' title='bbox 929 640 983 715; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1132 0 1158; x_conf 99.519661'>動</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1117 0 1171; x_conf 99.509293'>き</span>
+      </span>
+      <span class='ocrx_word' id='word_1_455' title='bbox 939 714 970 740; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1130 0 1161; x_conf 99.287903'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_456' title='bbox 938 746 972 799; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1128 0 1162; x_conf 99.537163'>み</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1130 0 1160; x_conf 99.536591'>せ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_457' title='bbox 929 799 983 833; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1117 0 1171; x_conf 99.537407'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_458' title='bbox 941 832 970 883; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1130 0 1159; x_conf 99.403404'>い</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1133 0 1158; x_conf 99.426361'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_459' title='bbox 941 892 970 917; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1130 0 1159; x_conf 99.359146'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_460' title='bbox 941 928 972 954; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1128 0 1159; x_conf 99.391708'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_461' title='bbox 940 974 974 1086; x_wconf 81'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1126 0 1160; x_conf 97.75412'>警</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1128 0 1160; x_conf 97.377983'>戒</span>
+      </span>
+      <span class='ocrx_word' id='word_1_462' title='bbox 929 1085 983 1130; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1117 0 1171; x_conf 99.554314'>す</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1126 0 1160; x_conf 98.822983'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_463' title='bbox 929 1129 983 1171; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1117 0 1171; x_conf 99.486252'>べ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1133 0 1154; x_conf 99.559906'>き</span>
+      </span>
+      <span class='ocrx_word' id='word_1_464' title='bbox 942 1177 973 1205; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1127 0 1158; x_conf 99.531769'>だ</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_26' title="bbox 853 316 919 2087; baseline 253 -5313; x_size 50.544258; x_descenders 5.5442595; x_ascenders 14">
+      <span class='ocrx_word' id='word_1_465' title='bbox 871 316 897 348; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1203 0 1229; x_conf 98.955788'>ウ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_466' title='bbox 867 386 900 457; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1200 0 1233; x_conf 99.47995'>左</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1200 0 1232; x_conf 99.561081'>近</span>
+      </span>
+      <span class='ocrx_word' id='word_1_467' title='bbox 869 467 902 492; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1198 0 1231; x_conf 99.564468'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_468' title='bbox 868 511 900 595; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1200 0 1232; x_conf 98.970482'>農</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1202 0 1230; x_conf 99.555733'>民</span>
+      </span>
+      <span class='ocrx_word' id='word_1_469' title='bbox 871 602 897 621; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1203 0 1229; x_conf 99.041321'>た</span>
+      </span>
+      <span class='ocrx_word' id='word_1_470' title='bbox 861 620 919 650; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1181 0 1239; x_conf 98.90773'>ち</span>
+      </span>
+      <span class='ocrx_word' id='word_1_471' title='bbox 868 649 900 700; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1200 0 1232; x_conf 99.043312'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_472' title='bbox 870 710 899 775; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1202 0 1226; x_conf 99.438591'>苦</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1201 0 1230; x_conf 99.00618'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_473' title='bbox 871 783 896 805; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1204 0 1229; x_conf 98.984322'>め</span>
+      </span>
+      <span class='ocrx_word' id='word_1_474' title='bbox 872 819 896 834; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1204 0 1228; x_conf 99.03714'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_475' title='bbox 861 834 919 883; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1181 0 1239; x_conf 99.499657'>こ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1205 0 1226; x_conf 99.52211'>と</span>
+      </span>
+      <span class='ocrx_word' id='word_1_476' title='bbox 868 888 901 943; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1199 0 1232; x_conf 99.56086'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_477' title='bbox 870 960 900 1027; x_wconf 94'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1200 0 1230; x_conf 99.220039'>責</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1201 0 1228; x_conf 99.558723'>め</span>
+      </span>
+      <span class='ocrx_word' id='word_1_478' title='bbox 871 1037 901 1056; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1199 0 1229; x_conf 99.478767'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_479' title='bbox 861 1055 919 1099; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1181 0 1239; x_conf 99.461227'>い</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1198 0 1229; x_conf 99.559319'>で</span>
+      </span>
+      <span class='ocrx_word' id='word_1_480' title='bbox 872 1113 901 1170; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1199 0 1228; x_conf 99.568161'>ほ</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1200 0 1224; x_conf 99.025665'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_481' title='bbox 871 1180 900 1203; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1200 0 1229; x_conf 98.637337'>い</span>
+      </span>
+      <span class='ocrx_word' id='word_1_482' title='bbox 853 2066 919 2087; x_wconf 23'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1181 0 1247; x_conf 89.131622'>に</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_27' title="bbox 797 321 833 1206; baseline 252.286 -1641.857; x_size 48.650024; x_descenders 4.6500244; x_ascenders 18">
+      <span class='ocrx_word' id='word_1_483' title='bbox 800 321 829 344; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1271 0 1300; x_conf 98.776779'>エ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_484' title='bbox 798 397 831 489; x_wconf 83'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1269 0 1302; x_conf 97.585327'>農</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1271 0 1300; x_conf 99.198975'>民</span>
+      </span>
+      <span class='ocrx_word' id='word_1_485' title='bbox 801 496 827 513; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1273 0 1299; x_conf 99.027'>た</span>
+      </span>
+      <span class='ocrx_word' id='word_1_486' title='bbox 789 513 845 538; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1255 0 1311; x_conf 98.956413'>ち</span>
+      </span>
+      <span class='ocrx_word' id='word_1_487' title='bbox 798 537 830 587; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1270 0 1302; x_conf 98.787354'>を</span>
+      </span>
+      <span class='ocrx_word' id='word_1_488' title='bbox 789 603 845 653; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1271 0 1295; x_conf 99.312111'>苦</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1255 0 1311; x_conf 99.019356'>し</span>
+      </span>
+      <span class='ocrx_word' id='word_1_489' title='bbox 800 653 829 667; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1271 0 1300; x_conf 99.03083'>め</span>
+      </span>
+      <span class='ocrx_word' id='word_1_490' title='bbox 802 675 826 704; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1274 0 1298; x_conf 99.034843'>る</span>
+      </span>
+      <span class='ocrx_word' id='word_1_491' title='bbox 789 712 845 790; x_wconf 95'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1270 0 1303; x_conf 99.425499'>左</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1255 0 1311; x_conf 99.421669'>近</span>
+      </span>
+      <span class='ocrx_word' id='word_1_492' title='bbox 800 789 829 810; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1271 0 1300; x_conf 99.546341'>の</span>
+      </span>
+      <span class='ocrx_word' id='word_1_493' title='bbox 797 828 832 916; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1269 0 1303; x_conf 99.497467'>存</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1268 0 1301; x_conf 99.52993'>在</span>
+      </span>
+      <span class='ocrx_word' id='word_1_494' title='bbox 799 923 831 954; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1269 0 1301; x_conf 99.529755'>が</span>
+      </span>
+      <span class='ocrx_word' id='word_1_495' title='bbox 801 959 833 1026; x_wconf 81'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1267 0 1299; x_conf 97.294304'>妨</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1270 0 1298; x_conf 98.886917'>げ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_496' title='bbox 802 1032 830 1056; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1270 0 1298; x_conf 99.50943'>に</span>
+      </span>
+      <span class='ocrx_word' id='word_1_497' title='bbox 789 1055 845 1084; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1255 0 1311; x_conf 99.505989'>な</span>
+      </span>
+      <span class='ocrx_word' id='word_1_498' title='bbox 806 1083 830 1093; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1270 0 1294; x_conf 99.568619'>っ</span>
+      </span>
+      <span class='ocrx_word' id='word_1_499' title='bbox 802 1111 831 1135; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1269 0 1298; x_conf 99.525002'>て</span>
+      </span>
+      <span class='ocrx_word' id='word_1_500' title='bbox 802 1145 831 1206; x_wconf 90'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1269 0 1298; x_conf 98.689499'>い</span>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1272 0 1297; x_conf 99.539429'>る</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_28' title="bbox 739 2066 782 2087; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_501' title='bbox 739 2066 782 2087; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1318 0 1361; x_conf 79.292442'>芝</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_29' title="bbox 718 2067 733 2085; x_size 27.938202; x_descenders 7; x_ascenders 5.9382019">
+      <span class='ocrx_word' id='word_1_502' title='bbox 718 2067 733 2085; x_wconf 93'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1367 0 1382; x_conf 99.011711'>よ</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_30' title="bbox 695 2068 712 2085; x_size 19.178123; x_descenders 2.1781242; x_ascenders 4.8213038">
+      <span class='ocrx_word' id='word_1_503' title='bbox 695 2068 712 2085; x_wconf 96'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1388 0 1405; x_conf 99.520744'>お</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_31' title="bbox 647 2066 690 2087; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_504' title='bbox 647 2066 690 2087; x_wconf 9'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1410 0 1453; x_conf 87.128166'>正</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_32' title="bbox 609 2067 643 2087; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_505' title='bbox 609 2067 643 2087; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1457 0 1491; x_conf 68.565498'>豆</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_33' title="bbox 557 1849 607 2086; baseline 47.4 -237; x_size 50.053833; x_descenders 5.6847825; x_ascenders 12.583333">
+      <span class='ocrx_word' id='word_1_506' title='bbox 557 1849 594 1887; x_wconf 92'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1506 0 1543; x_conf 98.914154'>高</span>
+      </span>
+      <span class='ocrx_word' id='word_1_507' title='bbox 562 2066 607 2086; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1493 0 1538; x_conf 84.569252'>人</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_34' title="bbox 486 1852 512 2086; baseline 234 0; x_size 30.755789; x_descenders 3.7557888; x_ascenders 6">
+      <span class='ocrx_word' id='word_1_508' title='bbox 497 1852 512 1871; x_wconf 70'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1588 0 1603; x_conf 95.722855'>A</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_35' title="bbox 361 1849 438 2086; baseline 237 -2844; x_size 69; x_descenders 11; x_ascenders 22">
+      <span class='ocrx_word' id='word_1_509' title='bbox 361 1849 430 1947; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1670 0 1739; x_conf 77.078697'>王</span>
+      </span>
+      <span class='ocrx_word' id='word_1_510' title='bbox 357 1951 442 2010; x_wconf 25'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1658 0 1743; x_conf 89.362305'>園</span>
+      </span>
+      <span class='ocrx_word' id='word_1_511' title='bbox 357 2009 442 2026; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1658 0 1743; x_conf 90.36692'>。</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_36' title="bbox 181 1853 229 1952; baseline 346 -211; x_size 56.796188; x_descenders 6.7961893; x_ascenders 12">
+      <span class='ocrx_word' id='word_1_512' title='bbox 181 1853 219 1884; x_wconf 57'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1881 0 1919; x_conf 93.90641'>ル</span>
+      </span>
+      <span class='ocrx_word' id='word_1_513' title='bbox 182 1905 229 1952; x_wconf 0'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1871 0 1918; x_conf 76.896416'>革</span>
+      </span>
+     </span>
+     <span class='ocr_line' id='line_1_37' title="bbox 121 2067 139 2087; x_size 23.146442; x_descenders 5; x_ascenders 5.1464419">
+      <span class='ocrx_word' id='word_1_514' title='bbox 121 2067 139 2087; x_wconf 91'>
+       <span class='ocrx_cinfo' title='x_bboxes 0 1961 0 1979; x_conf 98.762337'>間</span>
+      </span>
+     </span>
+    </p>
+   </div>
+  </div>
+ </body>
+</html>
