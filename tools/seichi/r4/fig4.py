@@ -520,10 +520,10 @@ def fig_rt(a="3", b="3", c="UR", n=("R", "M", "U"), w=46):
     return f.svg()
 
 # ================================================================ 2024-2
-def fig_tri24(w=80):
+def fig_tri24(w=80, ea=124, eb=137):
     """2024-2 Ⅰ(ix) l 上の2点 L、R と下の頂点 V。124°、137° のとなりの角"""
     L, R = (0, 2), (3.2, 2)
-    a, b = math.radians(56), math.radians(43)
+    a, b = math.radians(180 - ea), math.radians(180 - eb)
     # V：L から下向き右へ 56°、R から下向き左へ 43°
     t = (R[0] - L[0]) / (math.cos(a) + math.sin(a) * math.cos(b) / math.sin(b))
     V = (L[0] + t * math.cos(a), L[1] - t * math.sin(a))
@@ -533,11 +533,11 @@ def fig_tri24(w=80):
     ex = lambda P, Q, k: (P[0] + (P[0] - Q[0]) * k, P[1] + (P[1] - Q[1]) * k)
     f.line(ex(L, V, 0.45), V, K, 1.6); f.line(ex(R, V, 0.45), V, K, 1.6)
     angmark(f, L, (-1, 2), V, 0.24, K, 1.4)
-    f.text(L, "124°", -30, 18, K, TS, True)
+    f.text(L, f"{ea}°", -30, 18, K, TS, True)
     angmark(f, R, (4.4, 2), V, 0.24, K, 1.4)
-    f.text(R, "137°", 32, 18, K, TS, True)
-    angmark(f, L, R, V, 0.32, RED, 2.4, "56°", 0.62)
-    angmark(f, R, L, V, 0.32, RED, 2.4, "43°", 0.62)
+    f.text(R, f"{eb}°", 32, 18, K, TS, True)
+    angmark(f, L, R, V, 0.32, RED, 2.4, f"{180 - ea}°", 0.62)
+    angmark(f, R, L, V, 0.32, RED, 2.4, f"{180 - eb}°", 0.62)
     angmark(f, V, L, R, 0.3, K, 1.8, "x", 0.52)
     for p, t_, dx, dy in [(L, "L", -4, -12), (R, "R", 4, -12), (V, "V", 0, 14)]:
         lab(f, p, t_, dx, dy)
@@ -594,4 +594,54 @@ def fig_iv24(mode="ii", w=70):
     for p, t_, dx, dy in pts:
         f.dot(p, K, 3.5); lab(f, p, t_, dx, dy)
     f.text(O, "O", -10, 12, K, 15, True)
+    return f.svg()
+
+
+# ================================================================ 2023-1
+def fig_rot23(w=64):
+    """2023-1 Ⅳ(iii) △BOC を y 軸のまわりに回す。B(0,3)、O、C(−2,−1)"""
+    B, O, C = (0, 3), (0, 0), (-2, -1); C2 = (2, -1)
+    f = Fig(-3.0, 3.0, -2.0, 4.0, w)
+    f.line((-2.8, 0), (2.8, 0), K, 1.0); f.line((0, -1.8), (0, 3.8), K, 1.0)
+    f.text((2.8, 0), "x", -2, 14, K, 15, True); f.text((0, 3.8), "y", 12, 6, K, 15, True)
+    f.poly([B, C, C2], fill="#EEF1F6", col=NAVY, w=1.4)
+    f.poly([O, C, C2], fill="#fff", col=GRAY, w=1.2)
+    f.poly([B, O, C], fill="#d9d9d9", col=RED, w=2.4)
+    f.line(C, C2, NAVY, 1.4, "5,3")
+    f.line((0, -1), C, GRAY, 1, "3,3")
+    for p, t_, dx, dy in [(B, "B", 12, -4), (O, "O", 12, 4), (C, "C", -12, 8)]:
+        f.dot(p, K, 3.5); lab(f, p, t_, dx, dy)
+    f.text((-1, -1), "2", 0, 16, NAVY, TS, True)
+    return f.svg()
+
+def fig_para23(w=70):
+    """2023-1 Ⅴ y＝x²、A(1,1)、B(2,4)、C(−2,4)、D(−3,9)。CB で2つに分ける"""
+    sy = 0.45
+    A, B, C, D = (1, 1 * sy), (2, 4 * sy), (-2, 4 * sy), (-3, 9 * sy)
+    f = Fig(-4.6, 4.8, -0.8, 10.2 * sy, w)
+    f.line((-4.0, 0), (3.2, 0), K, 1.2); f.line((0, -0.6), (0, 10 * sy), K, 1.2)
+    f.text((3.2, 0), "x", -2, 14, K, 15, True); f.text((0, 10 * sy), "y", 12, 6, K, 15, True)
+    pts = [(x / 20, (x / 20) ** 2 * sy) for x in range(-64, 64) if (x / 20) ** 2 <= 10]
+    for p, q in zip(pts, pts[1:]):
+        f.line(p, q, NAVY, 2)
+    f.poly([A, B, C], fill="#d9d9d9", col=K, w=1.6)
+    f.poly([B, D, C], fill="#EEF1F6", col=K, w=1.6)
+    f.line(C, B, RED, 2.6)
+    for p, t_, dx, dy in [(A, "A(1，1)", 34, 6), (B, "B(2，4)", 34, 0), (C, "C(−2，4)", -38, 4), (D, "D(−3，9)", -10, -12)]:
+        f.dot(p, K, 3.5); f.text(p, t_, dx, dy, K, 15, True)
+    f.text((0, 0), "O", -10, 12, K, 15, True)
+    return f.svg()
+
+def fig_cone_cut(w=52):
+    """円すいを高さの半分で切る（断面の三角形）"""
+    O, A, A2 = (0, 4), (-2.4, 0), (2.4, 0)
+    M1, M2 = (-1.2, 2), (1.2, 2)
+    f = Fig(-3.4, 3.6, -0.8, 4.6, w)
+    f.poly([O, M1, M2], fill="#d9d9d9", col=K, w=1.6)
+    f.poly([M1, A, A2, M2], fill="#EEF1F6", col=K, w=1.6)
+    f.line(M1, M2, RED, 2.4)
+    f.line(O, (0, 0), GRAY, 1, "3,3")
+    f.text((0, 3), "1", 14, 4, NAVY, TS, True); f.text((0, 1), "1", 14, 0, NAVY, TS, True)
+    f.text((-2.0, 3.0), "上", 0, 0, K, TS, True); f.text((-2.6, 1.0), "下", 0, 0, K, TS, True)
+    lab(f, O, "O", 0, -12)
     return f.svg()
