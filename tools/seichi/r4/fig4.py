@@ -1,0 +1,226 @@
+# -*- coding: utf-8 -*-
+"""r4 の図。文字は 15px（約11pt）以上。黒・濃紺・赤だけ。赤の所は線も太くする（白黒印刷用）。"""
+import math, sys, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from svgfig import Fig, ang, onc, inter
+
+NAVY, RED, GRAY, K = "#1B3A6B", "#C62828", "#888", "#111"
+TS = 16  # 図の文字（px）
+
+def _norm(a):
+    return a % 360
+
+def angmark(f, V, P, Q, r, col=NAVY, w=1.6, label=None, lr=None, size=TS, dbl=False):
+    """∠PVQ の弧（小さいほう）とラベル"""
+    a1, a2 = _norm(ang(V, P)), _norm(ang(V, Q))
+    if (a2 - a1) % 360 > 180:
+        a1, a2 = a2, a1
+    f.arc(V, r, a1, a1 + (a2 - a1) % 360, col, w)
+    if dbl:
+        f.arc(V, r * 0.82, a1, a1 + (a2 - a1) % 360, col, w)
+    if label:
+        m = math.radians(a1 + ((a2 - a1) % 360) / 2)
+        L = lr or r * 1.9
+        f.text((V[0] + L * math.cos(m), V[1] + L * math.sin(m)), label, col=col, size=size, bold=True)
+
+def rmark(f, V, P, Q, s, col=K):
+    """直角マーク"""
+    def u(a, b):
+        d = math.hypot(b[0] - a[0], b[1] - a[1]); return ((b[0] - a[0]) / d, (b[1] - a[1]) / d)
+    f.right(V, u(V, P), u(V, Q), s, col)
+
+def lab(f, p, t, dx, dy, col=K, size=TS + 1):
+    f.text(p, t, dx, dy, col=col, size=size, bold=True)
+
+# ---------------------------------------------------------------- Ⅰ(ix) 円周角
+def fig_ix(a_deg=78, f_deg=26, e_deg=262, ang13="13°", ang26="26°", answer=True, w=110):
+    f = Fig(-1.25, 1.95, -1.2, 1.25, w)
+    O = (0, 0); B = onc(O, 1, 180); C = onc(O, 1, 0); F = onc(O, 1, f_deg); A = onc(O, 1, a_deg); E = onc(O, 1, e_deg)
+    D = inter(A, F, B, C)
+    if answer:
+        f.poly([A, B, D], fill="#EEF1F6")
+    f.circle(O, 1, K, 1.6)
+    f.line(B, D, K, 1.6)
+    for p, q in [(A, B), (A, D), (B, F), (E, A), (E, F)] + ([(A, C)] if answer else []):
+        f.line(p, q, K, 1.6)
+    f.dot(O)
+    angmark(f, E, A, F, 0.26, NAVY, 2.2, ang26, 0.46)
+    angmark(f, B, C, F, 0.7, RED, 2.2, ang13, 1.02, dbl=True)
+    if answer:
+        angmark(f, B, A, F, 0.36, NAVY, 2.2, ang26, 0.56)
+        angmark(f, A, C, F, 0.4, RED, 2.2, ang13, 0.74, dbl=True)
+        rmark(f, A, B, C, 0.1)
+        m = math.radians((ang(A, B) + ang(A, C)) / 2)
+        f.text((A[0] + 0.3 * math.cos(m), A[1] + 0.3 * math.sin(m)), "90°", col=K, size=TS, bold=True)
+    angmark(f, D, B, A, 0.3, K, 2.2, "x", 0.48)
+    for p, t, dx, dy in [(A, "A", -4, -14), (B, "B", -14, 0), (C, "C", 6, 14), (F, "F", 12, -8), (E, "E", 0, 15), (O, "O", -13, 14), (D, "D", 8, 14)]:
+        lab(f, p, t, dx, dy)
+    return f.svg()
+
+# ---------------------------------------------------------------- Ⅰ(xi) 箱ひげ図
+def boxplot2(v5, lo=0, hi=30, w=120):
+    mn, q1, md, q3, mx = v5
+    f = Fig(lo - 1.5, hi + 1.5, -1.6, 3.0, w)
+    f.line((lo, 0), (hi, 0), GRAY, 1.2)
+    for v in range(lo, hi + 1, 5):
+        f.line((v, 0), (v, -0.35), GRAY, 1.2); f.text((v, -1.05), str(v), size=15, col="#444")
+    for v in range(lo, hi + 1, 1):
+        f.line((v, 0), (v, -0.15), GRAY, 0.8)
+    y = 1.5
+    f.line((mn, y), (q1, y), NAVY, 2); f.line((q3, y), (mx, y), NAVY, 2)
+    for v in (mn, mx):
+        f.line((v, y - 0.45), (v, y + 0.45), NAVY, 2)
+    f.poly([(q1, y - 0.8), (q3, y - 0.8), (q3, y + 0.8), (q1, y + 0.8)], fill="#fff", col=NAVY, w=2)
+    f.line((md, y - 0.8), (md, y + 0.8), RED, 3.2)
+    return f.svg()
+
+# ---------------------------------------------------------------- Ⅱ 黒板と円
+def fig_ii_45(ab=6, w=70):
+    h = ab / 2
+    f = Fig(-h - 1.2, h + 1.2, -h - 1.0, 1.1, w)
+    A, B, H, O = (-h, 0), (h, 0), (0, 0), (0, -h)
+    f.poly([A, B, O], fill="#EEF1F6")
+    f.line(A, B, K, 3); f.line(A, O, NAVY, 1.8); f.line(B, O, NAVY, 1.8); f.line(H, O, K, 1.3, "5,4")
+    rmark(f, O, A, B, 0.45); rmark(f, H, B, O, 0.35)
+    lab(f, A, "A", -12, -8); lab(f, B, "B", 12, -8); lab(f, H, "H", 0, -14); lab(f, O, "O", 0, 16)
+    f.text(((A[0] + H[0]) / 2, 0), "3", 0, -14, NAVY, TS, True); f.text(((B[0] + H[0]) / 2, 0), "3", 0, -14, NAVY, TS, True)
+    f.text((0, -h / 2), "3", 12, 0, NAVY, TS, True)
+    f.text(((A[0] + O[0]) / 2, (A[1] + O[1]) / 2), "半径", -26, 6, RED, TS, True)
+    return f.svg()
+
+def fig_ii_60(ab=6, w=70):
+    h = ab / 2; oh = h / math.sqrt(3)
+    f = Fig(-h - 1.2, h + 1.2, -oh - 1.2, 1.1, w)
+    A, B, H, O = (-h, 0), (h, 0), (0, 0), (0, -oh)
+    f.poly([A, H, O], fill="#EEF1F6")
+    f.line(A, B, K, 3); f.line(A, O, NAVY, 1.8); f.line(B, O, NAVY, 1.8); f.line(H, O, K, 1.6)
+    rmark(f, H, A, O, 0.32)
+    angmark(f, O, A, H, 0.45, RED, 2, "60°", 0.95)
+    lab(f, A, "A", -12, -8); lab(f, B, "B", 12, -8); lab(f, H, "H", 0, -14); lab(f, O, "O'", 0, 17)
+    f.text(((A[0] + H[0]) / 2, 0), "3", 0, -14, NAVY, TS, True)
+    f.text(((A[0] + O[0]) / 2, (A[1] + O[1]) / 2), "半径", -22, 12, RED, TS, True)
+    return f.svg()
+
+def fig_ii_lines(ab=6, w=92):
+    h = ab / 2
+    rO = h * math.sqrt(2); cO = (0, -h)
+    rP = 2 * h / math.sqrt(3); cP = (0, -h / math.sqrt(3))
+    f = Fig(-rO - 0.4, rO + 4.4, cO[1] - rO - 0.5, 1.4, w)
+    A, B, H = (-h, 0), (h, 0), (0, 0)
+    f.circle(cO, rO, K, 1.3, "6,4"); f.circle(cP, rP, NAVY, 1.6)
+    f.line(A, B, K, 3)
+    C = (0, cP[1] - rP); D = (0, cO[1] - rO)
+    E = (-h, cP[1] - math.sqrt(rP ** 2 - h ** 2)); Fp = (-h, cO[1] - math.sqrt(rO ** 2 - h ** 2))
+    f.line(H, D, K, 1.4); f.line(A, Fp, K, 1.4)
+    f.line(C, D, RED, 4); f.line(E, Fp, RED, 4)
+    for p in (C, D, E, Fp, cO, cP):
+        f.dot(p, K, 3)
+    rmark(f, A, B, Fp, 0.35); rmark(f, H, B, D, 0.35)
+    lab(f, A, "A", -12, -8); lab(f, B, "B", 12, -8); lab(f, H, "H", 8, -12)
+    lab(f, C, "C", 12, 2); lab(f, D, "D", 12, 6); lab(f, E, "E", -13, 0); lab(f, Fp, "F", -13, 4)
+    lab(f, cO, "O", 12, 0); lab(f, cP, "O'", 14, -2)
+    # 寸法
+    x0 = rO + 1.0
+    def dim(y1, y2, t, col, x):
+        f.line((x, y1), (x, y2), col, 1.4)
+        f.line((x - 0.18, y1), (x + 0.18, y1), col, 1.4); f.line((x - 0.18, y2), (x + 0.18, y2), col, 1.4)
+        f.text((x, (y1 + y2) / 2), t, 8, 0, col, 15, True, "start")
+    dim(0, cP[1], "√3", K, x0 - 0.6)
+    dim(cP[1], C[1], "2√3", NAVY, x0 - 0.6)
+    dim(0, cO[1], "3", K, x0 + 1.9)
+    dim(cO[1], D[1], "3√2", K, x0 + 1.9)
+    f.line((0, cP[1]), (x0 - 0.6, cP[1]), GRAY, 0.8, "2,3"); f.line((0, C[1]), (x0 - 0.6, C[1]), GRAY, 0.8, "2,3")
+    f.line((0, cO[1]), (x0 + 1.9, cO[1]), GRAY, 0.8, "2,3"); f.line((0, D[1]), (x0 + 1.9, D[1]), GRAY, 0.8, "2,3")
+    return f.svg()
+
+# ---------------------------------------------------------------- Ⅳ 放物線と直線
+def _axes(f, x0, x1, y0, y1):
+    f.line((x0, 0), (x1, 0), K, 1.2); f.line((0, y0), (0, y1), K, 1.2)
+    f.text((x1, 0), "x", -2, 14, K, 15, True); f.text((0, y1), "y", 12, 6, K, 15, True)
+
+def _parab(f, a, x0, x1, ymax, col=NAVY):
+    pts = [(x / 20, a * (x / 20) ** 2) for x in range(int(x0 * 20), int(x1 * 20) + 1)]
+    pts = [p for p in pts if p[1] <= ymax]
+    for p, q in zip(pts, pts[1:]):
+        f.line(p, q, col, 2)
+
+def fig_iv_ab(a=0.5, b=4, xa=-2, xb=4, w=80):
+    ya, yb = a * xa * xa, a * xb * xb
+    f = Fig(-4.6, 6, -1.2, yb + 1.6, w)
+    _axes(f, -4.6, 6, -1.2, yb + 1.6)
+    _parab(f, a, -4.4, 4.4, yb + 1.2)
+    f.line((-4.6, -4.6 + b), (yb + 1.4 - b, yb + 1.4), K, 1.6)
+    A, B, C = (xa, ya), (xb, yb), (xb, ya)
+    f.poly([A, B, C], fill="#EEF1F6", col=RED, w=2.6)
+    rmark(f, C, A, B, 0.45)
+    for p, t, dx, dy in [(A, "A(−2，2)", -40, -4), (B, "B(4，8)", -38, -6), (C, "C(4，2)", 34, 12)]:
+        f.dot(p, K, 3); lab(f, p, t, dx, dy, K, 15)
+    f.text(((xa + xb) / 2, ya), "6", 0, 14, RED, TS, True)
+    f.text((xb, (ya + yb) / 2), "6", 12, 0, RED, TS, True)
+    f.text((0, 0), "O", -10, 12, K, 15, True)
+    return f.svg()
+
+def fig_iv_area(a=0.5, b=4, xa=-2, xb=4, w=80):
+    ya, yb = a * xa * xa, a * xb * xb
+    f = Fig(-4.6, 6, -1.2, yb + 1.6, w)
+    O, A, B, D = (0, 0), (xa, ya), (xb, yb), (0, b)
+    f.poly([O, A, D], fill="#EEF1F6"); f.poly([O, B, D], fill="#D3DAE6")
+    _axes(f, -4.6, 6, -1.2, yb + 1.6)
+    _parab(f, a, -4.4, 4.4, yb + 1.2, "#999")
+    f.line((-4.6, -4.6 + b), (yb + 1.4 - b, yb + 1.4), K, 1.6)
+    f.line(O, A, NAVY, 1.8); f.line(O, B, NAVY, 1.8); f.line(O, D, RED, 3.4)
+    f.line(A, (0, ya), K, 1.3, "4,3"); f.line(B, (0, yb), K, 1.3, "4,3")
+    f.text((xa / 2, ya), "2", 0, 14, K, TS, True); f.text((xb / 2, yb), "4", 0, -12, K, TS, True)
+    for p, t, dx, dy in [(A, "A", -14, -4), (B, "B", 14, 4), (D, "D", -14, -6)]:
+        f.dot(p, K, 3); lab(f, p, t, dx, dy, K, 15)
+    f.text((0, b / 2), "4", 12, 4, RED, TS, True)
+    f.text((0, 0), "O", 10, 12, K, 15, True)
+    return f.svg()
+
+# ---------------------------------------------------------------- Ⅴ 直方体
+def _P3(x, y, z, k=0.5, deg=35):
+    a = math.radians(deg)
+    return (x + k * y * math.cos(a), z + k * y * math.sin(a))
+
+def fig_v(ab=4, ad=4, ae=5, mode="af", w=62):
+    P = _P3
+    E, F, G, H = P(0, 0, 0), P(ab, 0, 0), P(ab, ad, 0), P(0, ad, 0)
+    A, B, C, D = P(0, 0, ae), P(ab, 0, ae), P(ab, ad, ae), P(0, ad, ae)
+    f = Fig(-1.2, ab + 0.5 * ad + 1.4, -1.0, ae + 0.5 * ad * 0.574 + 1.0, w)
+    if mode == "af":
+        f.poly([A, E, F], fill="#EEF1F6")
+    if mode == "sec":
+        f.poly([A, F, G, D], fill="#EEF1F6")
+    for p, q in [(A, B), (B, C), (C, D), (D, A), (A, E), (B, F), (C, G), (E, F), (F, G)]:
+        f.line(p, q, K, 1.5)
+    for p, q in [(E, H), (H, G), (D, H)]:
+        f.line(p, q, K, 1.2, "5,4")
+    if mode == "af":
+        f.line(A, F, RED, 3); rmark(f, E, A, F, 0.4)
+    if mode == "sec":
+        f.line(A, F, RED, 3); f.line(D, G, RED, 3, "7,4"); f.line(A, D, RED, 3); f.line(F, G, RED, 3)
+    for p, t, dx, dy in [(A, "A", -12, -4), (B, "B", 4, -12), (C, "C", 12, -6), (D, "D", -4, -12), (E, "E", -12, 8), (F, "F", 6, 13), (G, "G", 13, 4), (H, "H", -13, -4)]:
+        lab(f, p, t, dx, dy, K, 15)
+    f.text(((A[0] + E[0]) / 2, (A[1] + E[1]) / 2), str(ae), -12, 0, NAVY, TS, True)
+    f.text(((E[0] + F[0]) / 2, (E[1] + F[1]) / 2), str(ab), 0, 14, NAVY, TS, True)
+    f.text(((F[0] + G[0]) / 2, (F[1] + G[1]) / 2), str(ad), 12, 6, NAVY, TS, True)
+    return f.svg()
+
+def fig_v_prism(ab=4, ad=4, ae=5, w=62):
+    P = _P3
+    E, F, G, H = P(0, 0, 0), P(ab, 0, 0), P(ab, ad, 0), P(0, ad, 0)
+    A, D = P(0, 0, ae), P(0, ad, ae)
+    f = Fig(-1.2, ab + 0.5 * ad + 1.4, -1.0, ae + 0.5 * ad * 0.574 + 1.0, w)
+    f.poly([A, F, G, D], fill="#EEF1F6")
+    for p, q in [(A, E), (E, F), (A, F), (F, G), (G, D), (D, A)]:
+        f.line(p, q, K, 1.6)
+    for p, q in [(E, H), (H, G), (D, H)]:
+        f.line(p, q, K, 1.2, "5,4")
+    rmark(f, E, A, F, 0.4)
+    for p, t, dx, dy in [(A, "A", -12, -4), (D, "D", -4, -12), (E, "E", -12, 8), (F, "F", 6, 13), (G, "G", 13, 4), (H, "H", -13, -4)]:
+        lab(f, p, t, dx, dy, K, 15)
+    f.text(((A[0] + E[0]) / 2, (A[1] + E[1]) / 2), str(ae), -12, 0, NAVY, TS, True)
+    f.text(((E[0] + F[0]) / 2, (E[1] + F[1]) / 2), str(ab), 0, 14, NAVY, TS, True)
+    f.text(((F[0] + G[0]) / 2, (F[1] + G[1]) / 2), str(ad), 12, 6, NAVY, TS, True)
+    f.text(((A[0] + G[0]) / 2, (A[1] + G[1]) / 2), "切り口", 0, 0, RED, 15, True)
+    return f.svg()
