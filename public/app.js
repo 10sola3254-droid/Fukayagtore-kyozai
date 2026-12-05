@@ -283,9 +283,22 @@
     if (!t) return r;
     var byCode = unit.topics.filter(function (x) { return norm(splitTopic(x.title).code) === norm(t); });
     var topic = byCode.length === 1 ? byCode[0] : findByName(unit.topics, t, function (x) { return x.title; });
+    if (!topic) topic = findRenamedTopic(unit, t);
     if (!topic) { r.missing = "細かい単元「" + t + "」"; return r; }
     r.topic = topic;
     return r;
+  }
+
+  // 教材を差しかえて「細かい単元」の名前が変わっても、前のURL（ブックマーク・開いていた画面・QR）で開けるようにする（2026-12-05）
+  //  1) 「（」より前の名前が同じ教材が1つだけならそれ  2) 解説／問題の種類が同じ教材が単元に1つだけならそれ
+  function findRenamedTopic(unit, t) {
+    var base = function (s) { return norm(String(s).split(/[（(]/)[0]); };
+    var hit = unit.topics.filter(function (x) { return x.url && base(x.title) === base(t); });
+    if (hit.length === 1) return hit[0];
+    var k = qaKind(t);
+    if (!k) return null;
+    hit = unit.topics.filter(function (x) { var kk = x.url && qaKind(x.title); return kk && kk.kind === k.kind; });
+    return hit.length === 1 ? hit[0] : null;
   }
 
   function urlFor(subject, unit, topic, folder) {
@@ -726,6 +739,11 @@
       if (k && k.kind !== me.kind && k.key === me.key) { other = t; return true; }
       return false;
     });
+    if (!other) {
+      var ones = r.unit.topics.filter(function (t) { var k = t !== r.topic && t.url && qaKind(t.title); return k && k.kind !== me.kind; });
+      var mine = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === me.kind; });
+      if (ones.length === 1 && mine.length === 1) other = ones[0];
+    }
     if (!other) return null;
     return me.kind === "q" ? { q: r.topic, a: other, now: "q" } : { q: other, a: r.topic, now: "a" };
   }
