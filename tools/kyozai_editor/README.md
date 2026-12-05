@@ -1,11 +1,14 @@
 # 教材の修正画面（くわしい解説PDFの文言をページを見ながら直す）
 
-修正画面（Claude のアーティファクト）は2つある。どちらも持ち主だけが開ける。教材の一覧は `materials.py`（`groups` と `EDITORS`）。
+修正画面（Claude のアーティファクト）は3つある。どれも持ち主だけが開ける。教材の一覧は `materials.py`（`groups` と `EDITORS`）。
 
 | 画面 | slug | 教材 |
 |---|---|---|
 | 正智深谷（＋東京成徳 英語）<br>https://claude.ai/artifact/2mXUwM5nCknTK8A17J966t | `0e50a648-20eb-4d67-adfc-9b5071594d99` | 正智深谷 2023〜2026 第1回・第2回の 英語・国語・数学（数学はブランチ `seichi-sugaku-r4`、Gトレ未反映）、東京成徳大深谷 英語 2022〜2026 |
 | 東京成徳大深谷<br>https://claude.ai/artifact/MZNeC7d968uSaVL3u2RUkj | `a67be925-4032-48a1-96cc-a1a359ef7004` | 東京成徳大深谷 英語 2022〜2026（v4）・数学 2022〜2025（v3）・国語 2022〜2026（v3） |
+| 埼玉県公立入試（公立入試対策プロジェクト）<br>https://claude.ai/artifact/KYzqqqDjas1VaPCJV1GDUk | `963c32ff-8a78-4dec-9e22-bb3daf99c791` | 公立入試 英語2026 くわしい解説・マスタープリント大問2〜5、理科・社会 くわしい解説 2024〜2026（`groups=["koritsu"]`。下の「公立入試の修正画面」） |
+
+どの画面の修正リストかは、頼まれたプロジェクトで決める（公立入試対策プロジェクトで「修正リストを反映して」→ koritsu の画面）。
 
 - 先生は画面で「教材・ページ」を選び、右の修正欄で文言を直して保存する（または「AIで直す」で案を作って採用）。
   直せない所（図・レイアウト・仕様）は「このページへの依頼」に書く。
@@ -34,6 +37,23 @@
 6. 作り直した教材だけデータと画像を作り直す。
    東京成徳の画面: `python3 tools/kyozai_editor/extract.py /home/claude/ed_ts --root main=<repo> <id ...>`
    正智の画面: `python3 tools/kyozai_editor/extract.py /home/claude/ed --root main=<repo> --root seichi-sugaku-r4=<worktree> <id ...>`
+   公立入試の画面: `python3 tools/kyozai_editor/extract.py /home/claude/ed_koritsu --root main=<repo> <id ...>`（下の「公立入試の修正画面」）
    修正画面に `data/<id>.json`・`data/index.json`・`img/<id>/s*.webp` を publish_files（patch）で上書きする。出力先に前回の data/index.json がなければ、先にアーティファクトから data/index.json を読みこむか、`--group tokyoseitoku`（または seichi）で全部作り直す。
 7. 反映できた修正は db_write の merge で `status: "applied", appliedAt: 日時` にする（依頼も対応したら applied）。
 8. 先生に「何件反映・どのページ・NG とその理由」を短く報告。
+
+## 公立入試の修正画面（2026-12-05 追加）
+- 載せている教材（元ファイルがリポジトリにあるものだけ・11冊。作り直すと公開中のPDFと全ページの文字が一致することを 2026-12-05 に確認）:
+  - 英語2026（学力検査）くわしい解説・マスタープリント大問2〜5 … `tools/nyushi_eigo2026`（d1〜d5.py。d2〜d5 は解説とマスタープリントの両方に出るので、直すと両方作り直す）
+  - 理科 くわしい解説 2024・2025・2026 … `tools/nyushi_rika_kaisetsu`（y20XX.py の `Q(...)` の f文字列。Chrome headless）
+  - 社会 くわしい解説 2024・2025・2026 … `tools/nyushi_shakai_kaisetsu`（a2X.py の `QS`。`**太字**` `==マーカー==` `[事]` `[推]` の記号はそのまま元ファイルに入る）
+- それ以外（2024・2025の英語・国語・数学、2026の国語・数学、マスタープリントの多く）は PDF しかなく、この画面では直せない（一覧はプロジェクトの「教材の修正画面/元ファイルがない教材.md」）。元ファイルを repo に入れて `materials.py` に足せば載せられる。
+- 準備（上の1に加えて）:
+  - 理科: `npm i @fontsource/biz-udpgothic` して `tools/nyushi_rika_kaisetsu/README.md` のとおり `font/` を作る。`google-chrome` が要る。
+  - 社会: BIZ UDPゴシックの ttf を `/tmp/fonts/BIZUDPGothic-400.ttf`・`-700.ttf` に置く（google/fonts の BIZUDPGothic-Regular/Bold.ttf をこの名前でコピー）。
+  - 英語: `~/.fonts` の BIZ UDPGothic と matplotlib。
+- 反映: `python3 tools/kyozai_editor/reflect.py /tmp/edits.json --root main=<repo> --publish --report /tmp/rep.json`
+  （公開PDFは `-r6-e1.pdf` のように別名になり、materials.json も書きかわる。社会は巻末の「自力で確認」答え一覧のページも変わるのがふつう）
+- 画面の更新: `python3 tools/kyozai_editor/extract.py /home/claude/ed_koritsu --root main=<repo> --group koritsu`（または作り直した id だけ）→ 公立入試の画面に `data/<id>.json`・`data/index.json`・`img/<id>/s*.webp` を publish_files（patch）。
+  `/home/claude/ed_koritsu/data/index.json` がないときは、id を指定せず `--group koritsu` で全部作る（index.json に公立入試の教材だけが入る）。
+- 2026-12-05 のためし: 理科2026 p5・社会2025 p8・英語マスタープリント大問3 p4 に1か所ずつ書きこんで作り直し → 変わったのはそのページだけ（社会は巻末の答え一覧 p38 も）。ためしは元に戻した。

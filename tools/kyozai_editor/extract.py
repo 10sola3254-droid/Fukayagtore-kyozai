@@ -7,6 +7,8 @@
 使い方:
   python3 extract.py OUT --root main=/path/to/repo --root seichi-sugaku-r4=/path/to/worktree [id ...]
   python3 extract.py OUT --root main=/path/to/repo --group tokyoseitoku   … その修正画面の教材だけ（materials.py の groups）
+  python3 extract.py OUT --root main=/path/to/repo --group koritsu        … 公立入試の修正画面
+  OUT は修正画面ごとに別のフォルダにする（data/index.json にその画面の教材だけが入るように）
 """
 import ast, html, io, json, os, re, sys
 import pymupdf
@@ -15,7 +17,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from materials import MATERIALS, BY_ID
-from srcform import find
+from srcform import find, fbrace
 from txtsrc import literals_txt
 
 BLOCK = re.compile(r"<\s*/?\s*(?:div|p|li|td|th|tr|table|thead|tbody|ol|ul|h[1-6]|br|hr|section|caption)\b[^>]*>", re.I)
@@ -34,10 +36,19 @@ LABEL = {
     # 東京成徳 数学 v3（engine.py の Prob・warn・dm・p）
     "kq": "確認問題", "ka": "確認問題の答え", "where": "まちがえやすい（どこで）", "why_": "まちがえやすい（なぜ）",
     "how": "まちがえやすい（防ぐには）", "tex": "式", "s": "解説", "after": "まちがえやすい",
+    # 公立入試（英語 2026・理科・社会）
+    "goal": "今日の目標", "point": "問題の要点", "check": "自力で確認", "kata": "使う型", "first": "最初の一手",
+    "ss": "ステップ", "touan": "答案の書き方", "pt": "配点", "cap": "図の説明", "alab": "解答の見出し",
 }
 # 関数ごとの呼び名（同じ引数名でも意味がちがうもの）
 FN_LABEL = {("S", 0): "手順の見出し", ("warn", 1): "まちがえやすい（なぜ）", ("eq", 0): "式（TeX）", ("eq", 1): "SKIP", ("dm", 0): "式（TeX）", ("dm", 1): "式の説明",
             ("note", 0): "注記", ("A", 0): "確認問題の答え"}
+# 公立入試 理科（nyushi_rika_kaisetsu）の部品関数：位置で渡した文字列の種類
+FUNC_LABEL = {"ans": ["答え"], "note": ["注意"], "mem": ["覚えておくこと"], "f": ["式"], "kk": ["確認問題", "確認問題の答え"],
+              "h3": ["見出し"], "img": [None, None, "図の説明"]}
+# 公立入試 社会（nyushi_shakai_kaisetsu）の body の並び ('h', 見出し) ('p', 文) …
+TUPLE_LABEL = {"h": "見出し", "H": "見出し", "p": "説明", "t": "表", "flow": "流れ", "ul": "箇条書き", "miss": "間違えやすい点", "fig": "図の説明"}
+NOISE = re.compile(r"[\w\-]*_[\w\-.]*|[\w\-]+\.(?:png|jpe?g|svg|webp|pdf)|\d+(?:\.\d+)?(?:mm|%|pt|px)")  # ファイル名・大きさ
 
 
 def signatures(path):
@@ -60,7 +71,8 @@ def signatures(path):
 
 def norm(s, txt=False):
     s = html.unescape(TAG.sub("", s))
-    s = re.sub(r"\[\[|\]\]|\{\{|\}\}|\*\*", "", s)
+    s = re.sub(r"\[\[|\]\]|\{\{|\}\}|\*\*|==", "", s)
+    s = s.replace("[事]", "資料の事実").replace("[推]", "知識で考える").replace("[○]", "○").replace("[×]", "×")
     if txt:  # 国語 v3 の原稿：__下線__、「，」は「、」で印刷される
         s = s.replace("__", "").replace("，", "、")
     s = re.sub(r"\$[^$]*\$", " ", s)  # 数式（TeX）はPDFの文字にならないので外す
@@ -89,10 +101,17 @@ def literals(path):
         return offs[line - 1] + len(lines[line - 1].encode("utf-8")[:col].decode("utf-8", "ignore"))
     sig = signatures(path)
     fnl = "tokyoseitoku_sugaku" in path  # FN_LABEL は東京成徳 数学の engine.py 用
+    rika = "nyushi_rika_kaisetsu" in path  # FUNC_LABEL は公立入試 理科用
     tree = ast.parse(src)
     parent = {}
     for n in ast.walk(tree):
         for c in ast.iter_child_nodes(n): parent[c] = n
+    fparts = {}  # f文字列の中の文字の部分 → f文字列全体のソース
+    for n in ast.walk(tree):
+        if isinstance(n, ast.JoinedStr):
+            js = src[at(n.lineno, n.col_offset):at(n.end_lineno, n.end_col_offset)]
+            for c in n.values:
+                if isinstance(c, ast.Constant): fparts[id(c)] = js
     res = []
     for n in ast.walk(tree):
         if not (isinstance(n, ast.Constant) and isinstance(n.value, str)): continue
@@ -100,8 +119,17 @@ def literals(path):
         a = at(n.lineno, n.col_offset); b = at(n.end_lineno, n.end_col_offset)
         seg = src[a:b]
         kw, grp, child, p = None, None, n, parent.get(n)
+        pp = parent.get(n)
+        if isinstance(pp, ast.Tuple) and pp.elts and isinstance(pp.elts[0], ast.Constant) and pp.elts[0].value in TUPLE_LABEL:
+            if pp.elts[0] is n: continue  # ('h', …) の 'h' そのもの
+            kw = "@" + TUPLE_LABEL[pp.elts[0].value]
+        elif isinstance(pp, ast.Tuple) and isinstance(parent.get(pp), ast.keyword) and parent[pp].arg == "check" and pp.elts.index(n) == 1:
+            kw = "@確認の答え"  # 社会 check=(問い, 答え)
         while p is not None:
             if kw is None and isinstance(p, ast.keyword): kw = p.arg
+            if kw is None and rika and isinstance(p, ast.Call) and child in p.args and getattr(p.func, "id", "") in FUNC_LABEL:
+                labs = FUNC_LABEL[p.func.id]; i = p.args.index(child)
+                if i < len(labs) and labs[i]: kw = "@" + labs[i]
             if kw is None and isinstance(p, ast.Call) and child in p.args:
                 fn0 = getattr(p.func, "id", getattr(p.func, "attr", ""))
                 names = sig.get(fn0, [])
@@ -116,11 +144,16 @@ def literals(path):
                 lab = None
                 if isinstance(kno, ast.Constant) and isinstance(kno.value, str): lab = kno.value
                 elif fn in ("Q", "K", "Prob") and isinstance(first, ast.Constant) and isinstance(first.value, str): lab = first.value
+                elif fn == "Q" and len(p.args) > 1 and isinstance(first, ast.Constant) and isinstance(first.value, int) \
+                        and isinstance(p.args[1], ast.Constant) and isinstance(p.args[1].value, str):
+                    lab = f"大問{first.value} {p.args[1].value}"  # 理科 Q(5, '問5', …)
                 if lab and len(lab) <= 12: grp = lab
             child, p = p, parent.get(p)
         if kw == "SKIP": continue  # 文字の大きさの指定など、紙面の文章ではないもの
+        qseg = fparts.get(id(n))
         for off, run in runs_of(n.value):
-            raw_ok = find(run, seg) is not None
+            if NOISE.fullmatch(run): continue  # ファイル名・CSSの大きさなど（文章ではない）
+            raw_ok = find(fbrace(run) if qseg else run, seg, qseg) is not None
             res.append(dict(f=path, l=n.lineno + n.value[:off].count("\n"), o=run, k=kw, g=grp, ok=raw_ok, pos=a + off))
     res.sort(key=lambda r: r["pos"])
     return res
@@ -218,11 +251,18 @@ def main():
             for f in literals(os.path.join(root, s)):
                 f["f"] = s; fields.append(f)
         locate(fields, doc)
+        # 見出し（理科の h3、社会の ('h', …)）のあとの「本文」は、その見出しの名前で呼ぶ
+        head, hg = None, None
+        for f in fields:
+            k = f["k"]
+            if f["g"] != hg: head, hg = None, f["g"]
+            if k == "@見出し": head = re.sub(r"<[^>]+>", "", f["o"])[:14]
+            elif k in (None, "body") and head: f["k"] = "@" + head
         pages = [[] for _ in range(len(doc))]
         for n, f in enumerate(fields):
             if f["p"] is None: continue
             pages[f["p"]].append(dict(id=f"{mid}:{f['f']}:{f['pos']}", f=f["f"], l=f["l"], o=f["o"],
-                                      k=LABEL.get(f["k"], f["k"] or ""), g=f["g"] or "", ok=f["ok"],
+                                      k=f["k"][1:] if (f["k"] or "").startswith("@") else LABEL.get(f["k"], f["k"] or ""), g=f["g"] or "", ok=f["ok"],
                                       r=f.get("r"), guess=f.get("guess", False), many=f.get("many", False)))
         unplaced = sum(1 for f in fields if f["p"] is None)
         info = dict(id=mid, school=m["school"], subject=m["subject"], year=m["year"], kai=m["kai"],

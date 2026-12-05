@@ -8,3 +8,11 @@ tools/tokyoseitoku_eigo2026/out/
 tools/kyozai_editor/__pycache__/
 tools/tokyoseitoku_kokugo_v3/out/
 tools/tokyoseitoku_sugaku_v3/out/
+# 公立入試の生成ツールの作業ファイル（修正画面の反映で作り直すとできる）
+tools/nyushi_eigo2026/out/
+tools/nyushi_rika_kaisetsu/out/
+tools/nyushi_rika_kaisetsu/font/
+tools/nyushi_rika_kaisetsu/*.html
+tools/nyushi_rika_kaisetsu/*_raw.pdf
+tools/nyushi_shakai_kaisetsu/out/
+tools/nyushi_shakai_kaisetsu/imgs/

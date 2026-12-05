@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # 2026年度（令和8年度）埼玉県公立入試 社会
-PDF='/home/claude/repo/public/materials/nyushi-2026-shakai-mondai-c.pdf'
+import os as _os
+PDF=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'../../public/materials/nyushi-2026-shakai-mondai-c.pdf')
 X0,X1=72,522
 def F(p,y0,y1,w=130,x0=X0,x1=X1,cap=None):
     t=('fig',(p,y0,y1,x0,x1),w)

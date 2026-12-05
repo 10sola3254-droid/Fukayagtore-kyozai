@@ -10,19 +10,27 @@ import ast, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from materials import BY_ID
-from srcform import find, to_src
+from srcform import find, to_src, fbrace
 from txtsrc import apply_txt
 
 
 def literal_spans(src):
+    """文字列リテラル（f文字列の中の文字の部分も）を (始行, 終行, 始位置, 終位置, 値, f文字列全体のソース or None) で返す。"""
     lines = src.splitlines(keepends=True)
     offs = [0]
     for ln in lines: offs.append(offs[-1] + len(ln))
     def at(line, col):
         return offs[line - 1] + len(lines[line - 1].encode("utf-8")[:col].decode("utf-8", "ignore"))
-    for n in ast.walk(ast.parse(src)):
+    tree = ast.parse(src)
+    fparts = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.JoinedStr):
+            js = src[at(n.lineno, n.col_offset):at(n.end_lineno, n.end_col_offset)]
+            for c in n.values:
+                if isinstance(c, ast.Constant): fparts[id(c)] = js
+    for n in ast.walk(tree):
         if isinstance(n, ast.Constant) and isinstance(n.value, str):
-            yield n.lineno, n.end_lineno, at(n.lineno, n.col_offset), at(n.end_lineno, n.end_col_offset), n.value
+            yield n.lineno, n.end_lineno, at(n.lineno, n.col_offset), at(n.end_lineno, n.end_col_offset), n.value, fparts.get(id(n))
 
 
 def apply_one(path, line, old, new):
@@ -30,22 +38,23 @@ def apply_one(path, line, old, new):
         return apply_txt(path, line, old, new)
     src = open(path, encoding="utf-8").read()
     cands = []
-    for l0, l1, a, b, val in literal_spans(src):
+    for l0, l1, a, b, val, qseg in literal_spans(src):
         if old not in val: continue
         seg = src[a:b]
-        f = find(old, seg)
+        o2, n2 = (fbrace(old), fbrace(new)) if qseg else (old, new)
+        f = find(o2, seg, qseg)
         if f is None: continue
         dist = 0 if l0 <= line <= l1 else min(abs(line - l0), abs(line - l1))
-        cands.append((dist, a, b, seg, f))
+        cands.append((dist, a, b, seg, f, o2, n2, qseg))
     if not cands:
         return "元の文字列が見つからない（すでに直っているか、別の人が書きかえた）"
     cands.sort(key=lambda c: c[0])
     if len(cands) > 1 and cands[0][0] == cands[1][0]:
         return "同じ文字列が近くに2か所以上あり、どちらか決められない"
-    dist, a, b, seg, f = cands[0]
+    dist, a, b, seg, f, o2, n2, qseg = cands[0]
     if dist > 30:
         return f"行がずれすぎている（{dist}行）"
-    seg2 = seg.replace(f, to_src(new, f, old, seg), 1)
+    seg2 = seg.replace(f, to_src(n2, f, o2, seg, qseg), 1)
     src2 = src[:a] + seg2 + src[b:]
     try:
         ast.parse(src2)

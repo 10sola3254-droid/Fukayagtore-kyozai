@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # 2024年度（令和6年度）埼玉県公立入試 社会（問題は画像PDF）
-PDF='/home/claude/repo/public/materials/nyushi-2024-shakai-mondai-c.pdf'
+import os as _os
+PDF=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'../../public/materials/nyushi-2024-shakai-mondai-c.pdf')
 X0,X1=40,470
 def F(p,y0,y1,w=125,x0=X0,x1=X1,cap=None):
     t=('fig',(p,y0,y1,x0,x1),w)

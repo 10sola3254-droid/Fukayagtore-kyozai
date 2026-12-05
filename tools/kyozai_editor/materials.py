@@ -13,6 +13,8 @@ EDITORS = {
     "seichi": "0e50a648-20eb-4d67-adfc-9b5071594d99",
     # 東京成徳大深谷 英語・数学・国語 の修正画面（東京成徳深谷高校プロジェクト）
     "tokyoseitoku": "a67be925-4032-48a1-96cc-a1a359ef7004",
+    # 埼玉県公立入試（公立入試対策プロジェクト）英語2026・理科・社会のくわしい解説
+    "koritsu": "963c32ff-8a78-4dec-9e22-bb3daf99c791",
 }
 _ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 
@@ -73,5 +75,36 @@ for y in range(2022, 2027):
         cwd=d, build=f"python3 render.py {y}",
         out=f"{d}/out/tokyoseitoku-{y}-kokugo-kaisetsu-v3.pdf",
         pdf=f"public/materials/tokyoseitoku-{y}-kokugo-kaisetsu-v3.pdf"))
+
+BY_ID = {m["id"]: m for m in MATERIALS}
+
+# ---- 埼玉県公立入試（公立入試対策）: 元ファイルがリポジトリにあるものだけ（2026-12-05 時点）
+# 英語2026（学力検査）: くわしい解説と大問2〜5のマスタープリント。d2〜d5.py は解説とマスタープリントの両方に使われる。
+_E = "tools/nyushi_eigo2026"
+MATERIALS.append(dict(
+    id="nyushi-2026-eigo-kaisetsu", groups=["koritsu"], school="埼玉県公立入試", subject="英語", year=2026, kai="くわしい解説",
+    branch="main", src=[f"{_E}/d{i}.py" for i in range(1, 6)] + [f"{_E}/build.py"],
+    cwd=_E, build="python3 build.py k", out=f"{_E}/out/kaisetsu.pdf",
+    pdf="public/materials/nyushi-2026-eigo-kaisetsu-r5.pdf"))
+for _n in (2, 3, 4, 5):
+    MATERIALS.append(dict(
+        id=f"nyushi-2026-eigo-master{_n}", groups=["koritsu"], school="埼玉県公立入試", subject="英語", year=2026, kai=f"マスタープリント 大問{_n}",
+        branch="main", src=[f"{_E}/d{_n}.py", f"{_E}/build.py"],
+        cwd=_E, build=f"python3 build.py {_n}", out=f"{_E}/out/master{_n}.pdf",
+        pdf=f"public/materials/nyushi-2026-eigo-master-dai{_n}-r4.pdf"))
+# 理科 くわしい解説 2024〜2026（Chrome headless。y20XX.py の Q(...) が1問）
+_R = "tools/nyushi_rika_kaisetsu"
+for _y, _r in ((2024, "r3"), (2025, "r4"), (2026, "r6")):
+    MATERIALS.append(dict(
+        id=f"nyushi-{_y}-rika-kaisetsu", groups=["koritsu"], school="埼玉県公立入試", subject="理科", year=_y, kai="くわしい解説",
+        branch="main", src=[f"{_R}/y{_y}.py"], cwd=_R, build=f"mkdir -p out && python3 y{_y}.py out",
+        out=f"{_R}/out/nyushi-{_y}-rika-kaisetsu-{_r}.pdf", pdf=f"public/materials/nyushi-{_y}-rika-kaisetsu-{_r}.pdf"))
+# 社会 くわしい解説 2024〜2026（WeasyPrint。a2X.py の QS の dict(...) が1問）
+_S = "tools/nyushi_shakai_kaisetsu"
+for _y, _r in ((2024, "r3"), (2025, "r3"), (2026, "r7")):
+    MATERIALS.append(dict(
+        id=f"nyushi-{_y}-shakai-kaisetsu", groups=["koritsu"], school="埼玉県公立入試", subject="社会", year=_y, kai="くわしい解説",
+        branch="main", src=[f"{_S}/a{str(_y)[2:]}.py"], cwd=_S, build=f"python3 build.py {_y} out/{_y}.pdf",
+        out=f"{_S}/out/{_y}.pdf", pdf=f"public/materials/nyushi-{_y}-shakai-kaisetsu-{_r}.pdf"))
 
 BY_ID = {m["id"]: m for m in MATERIALS}
