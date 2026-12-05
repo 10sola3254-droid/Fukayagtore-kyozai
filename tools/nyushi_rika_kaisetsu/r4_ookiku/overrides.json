@@ -1,0 +1,18 @@
+{
+ "7": {
+  "_steps_html": "<div class=\"st\"><span class=\"chip navy\">ステップ1</span><div><span class=\"frac\"><span>50000</span><span>100</span></span> ＝ 500 N　<span class=\"n\" style=\"font-size:10.5pt\">（50 kg＝50000 g、100 gで1 N）</span></div></div><div class=\"st\"><span class=\"chip navy\">ステップ2</span><div>500 × 10 ＝ 5000 J</div></div><div class=\"st\"><span class=\"chip navy\">ステップ3</span><div><span class=\"frac\"><span>5000</span><span>50</span></span> ＝ <b class=\"r\">100 W</b></div></div>"
+ },
+ "9": {
+  "_steps_html": "<div class=\"st\"><span class=\"chip navy\">ステップ1</span><div>20 cm ＝ <span class=\"frac\"><span>20</span><span>100</span></span> m ＝ 0.2 m</div></div><div class=\"st\"><span class=\"chip navy\">ステップ2</span><div>0.2 × 0.2 ＝ 0.04 m²</div></div><div class=\"st\"><span class=\"chip navy\">ステップ3</span><div>100000 × 0.04 ＝ <b class=\"r\">4000 N</b></div></div>"
+ },
+ "26": {
+  "toki": "弦の長さを線の長さで比べる",
+  "_steps_html": "<div class=\"st\"><span class=\"chip navy\">ステップ1</span><div>長さ × 振動数 ＝ 一定 → 1 × 330 ＝ <span class=\"frac\"><span>3</span><span>4</span></span> × x</div></div><div class=\"st\"><span class=\"chip navy\">ステップ2</span><div>x ＝ 330 × <span class=\"frac\"><span>4</span><span>3</span></span> ＝ 110 × 4 ＝ <b class=\"r\">440 Hz</b><br><span style=\"font-size:10.5pt\" class=\"n\">（330 ÷ 3 ＝ 110 と約分してから計算）</span></div></div><div class=\"st\"><span class=\"chip navy\">ステップ3</span><div>確かめ：330 Hz より高い → 短くしたので合う。</div></div>",
+  "machi": "イ 248 Hz は 330 × <span class=\"frac\"><span>3</span><span>4</span></span>（比例で計算）。短くしたのに低くなるのはおかしい。"
+ },
+ "27": {
+  "toki": "点Oでの聞こえ方（●が音）",
+  "_steps_html": "<div class=\"st\"><span class=\"chip navy\">ステップ1</span><div>間隔 ＝ <span class=\"frac\"><span>60</span><span>240</span></span> ＝ <span class=\"frac\"><span>1</span><span>4</span></span> 秒</div></div><div class=\"st\"><span class=\"chip navy\">ステップ2</span><div>84 m を <span class=\"frac\"><span>1</span><span>4</span></span> 秒で進んだ</div></div><div class=\"st\"><span class=\"chip navy\">ステップ3</span><div>84 ÷ <span class=\"frac\"><span>1</span><span>4</span></span> ＝ 84 × 4 ＝ <b class=\"r\">336 m/s</b></div></div><div class=\"kaitei\"><b>過程の例：</b>間隔は <span class=\"frac\"><span>60</span><span>240</span></span> ＝ <span class=\"frac\"><span>1</span><span>4</span></span> 秒。点Oでは1回分おくれたので、84 m を <span class=\"frac\"><span>1</span><span>4</span></span> 秒で進んだ。84 × 4 ＝ 336 m/s。</div>",
+  "machi": "84 × <span class=\"frac\"><span>1</span><span>4</span></span> ＝ 21（かけ算）は×。「最初の位置」なので、おくれは<b>1回分</b>。"
+ }
+}
