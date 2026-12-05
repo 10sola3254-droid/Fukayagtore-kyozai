@@ -180,6 +180,30 @@ def masu(text, on=None, cap="", every=5):
     return f'<div class="masu">{"".join(cells)}<span class="cap" style="border:none;width:auto;height:auto">{mk(cap)}</span></div>'
 
 # ---------- 小問 ----------
+CIR = "①②③④⑤"
+def shuffle_kaku(k, n):
+    """確認問題の正解が①にかたよらないよう、選択肢の順番を入れかえる（問題文の最後に ①… が並ぶ形だけ）。"""
+    import re
+    if k.get("_done") or k["a"] not in CIR: return
+    q = k["q"]; i = q.find("①")
+    if i < 0: return
+    tail = q[i:]
+    parts = re.split(r"(?=[①-⑤])", tail)[1:]
+    m = len(parts)
+    if [p[0] for p in parts] != list(CIR[:m]) or m < 2: return
+    a = CIR.index(k["a"])
+    want = (n * 7 + 3) % m          # 番号ごとに決まった位置へ
+    order = list(range(m)); order.remove(a)
+    order.insert(want, a)            # order[新しい位置] = もとの番号
+    newpos = {old: new for new, old in enumerate(order)}
+    body = [parts[o][1:].rstrip() for o in order]
+    sep = "　" if "<br>" not in tail else "　"
+    k["q"] = q[:i] + sep.join(CIR[j] + body[j] for j in range(m))
+    tr = {CIR[o]: CIR[newpos[o]] for o in range(m)}
+    k["a"] = tr[k["a"]]
+    k["why"] = "".join(tr.get(c, c) for c in k["why"])
+    k["_done"] = True
+
 class Q:
     def __init__(self, no, theme, kind, prob, choices_text=None, ask=None, where=None, think=None, fig=None,
                  check=None, ans=None, why=None, rule=None, kaku=None, newpage=False, body=None):
@@ -222,13 +246,13 @@ def render_q(q, kid, idx=0, split=False):
     if split and q.check:
         o.append(cont)
     if q.check:
-        rows = "".join(f'<tr class="{"hit" if m == "○" else ""}"><td class="no">{mk(no)}</td><td class="m">{m}</td><td>{mk(r)}</td></tr>' for no, m, r in q.check)
+        rows = "".join(f'<tr class="{"hit" if m.startswith("○") else ""}"><td class="no">{mk(no)}</td><td class="m">{m}</td><td>{mk(r)}</td></tr>' for no, m, r in q.check)
         o.append(sec("選択肢を確かめる", f'<table class="ch">{rows}</table>'))
     if q.ans:
         o.append(f'<div class="ans"><span class="k">正解</span><span class="v">{mk(q.ans)}</span>' + (f'<div class="why">{mk(q.why)}</div>' if q.why else "") + "</div>")
     ref = ""
     if q.kaku:
-        kid[0] += 1; q.kaku["n"] = kid[0]
+        kid[0] += 1; q.kaku["n"] = kid[0]; shuffle_kaku(q.kaku, kid[0])
         ref = f'<span class="small">　→ 確認問題 {kid[0]}（<a href="#kq{kid[0]}" class="pref"></a>）で練習</span>'
     if q.rule:
         o.append(f'<div class="rule"><div class="t">次の問題でも使える解き方{ref}</div>{mk(q.rule)}</div>')
