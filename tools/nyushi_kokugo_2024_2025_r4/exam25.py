@@ -1,4 +1,4 @@
-import pymupdf,re
+import pymupdf,re,os
 EX=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../')+'public/materials/nyushi-2025-kokugo-mondai-c.pdf'
 ex=pymupdf.open(EX)
 _idx={}
