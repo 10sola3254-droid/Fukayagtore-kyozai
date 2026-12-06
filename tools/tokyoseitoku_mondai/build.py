@@ -1,0 +1,75 @@
+"""東京成徳深谷 問題用紙（CamScannerのスキャン）を補正して 年度×英数国 のPDFに分ける。
+使い方: python3 build.py 元PDFのフォルダ 出力フォルダ [年度...]
+補正: 一番大きい画像だけ取り出す（CamScannerロゴは別画像なので消える）→白黒→背景・裏写りを白→
+      ふちの指（赤っぽい所＋影）を白→ふちの黒い帯を白→国語は270度回して縦書きを正しい向きに。
+学校の解答・解説ページは入れない（ひろ指示 2026-12-06）。"""
+import sys, io, os
+import numpy as np, pymupdf, img2pdf
+from PIL import Image
+from scipy import ndimage
+
+# 年度: (英語, 数学, 国語) のページ範囲（1始まり・両端ふくむ）
+PAGES = {
+    2022: ((1, 7), (8, 13), (14, 21)),
+    2023: ((1, 7), (8, 14), (15, 20)),
+    2024: ((1, 8), (9, 13), (14, 20)),
+    2025: ((1, 8), (9, 14), (15, 21)),
+    2026: ((1, 7), (8, 13), (14, 21)),
+}
+SUBJ = ('eigo', 'sugaku', 'kokugo')
+
+def erase_finger(a):
+    """a: RGB int配列。ふちの近くの赤っぽい所（指）とまわりの影を白くする。"""
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    H, W = r.shape
+    red = (r - g > 35) & (r - b > 35)
+    band = np.zeros_like(red); m = int(min(H, W) * 0.22)
+    band[:m, :] = band[-m:, :] = True; band[:, :m] = band[:, -m:] = True
+    red &= band
+    if red.sum() < 300: return a, 0
+    near = ndimage.binary_dilation(red, iterations=90)
+    light = a.min(axis=2) > 150
+    tinted = ((a.max(axis=2) - a.min(axis=2)) > 18) & (a.min(axis=2) > 70)
+    paint = ndimage.binary_dilation(red, iterations=12) | (near & (light | tinted) & ~(a.max(axis=2) < 90))
+    a = a.copy(); a[paint] = 255
+    return a, int(red.sum())
+
+def clean(im, rotate):
+    a = np.array(im.convert('RGB')).astype(int)
+    a, n = erase_finger(a)
+    gray = a.mean(axis=2)
+    # 背景・裏写りを白に、文字を濃く（白点185・黒点60）
+    out = np.clip((gray - 60) * 255.0 / (185 - 60), 0, 255)
+    out[gray >= 185] = 255
+    H, W = out.shape; e = int(min(H, W) * 0.018)
+    out[:e, :] = 255; out[-e:, :] = 255; out[:, :e] = 255; out[:, -e:] = 255
+    g = Image.fromarray(out.astype('uint8'), 'L')
+    if rotate: g = g.rotate(270, expand=True)
+    g = g.resize((round(g.width * 0.75), round(g.height * 0.75)), Image.LANCZOS)  # 266→約200dpi（軽くする）
+    return g, n
+
+def build(src, outdir, year):
+    d = pymupdf.open(src)
+    files = []
+    for subj, (p0, p1) in zip(SUBJ, PAGES[year]):
+        imgs = []
+        for p in range(p0, p1 + 1):
+            pg = d[p - 1]
+            xref = sorted(pg.get_images(), key=lambda x: -x[2] * x[3])[0][0]
+            im = Image.open(io.BytesIO(d.extract_image(xref)['image']))
+            g, n = clean(im, rotate=(subj == 'kokugo'))
+            if n: print(f'{year} p{p}: 指を消した（{n}px）')
+            buf = io.BytesIO(); g.save(buf, 'JPEG', quality=70, dpi=(200, 200)); imgs.append(buf.getvalue())
+        out = f'{outdir}/tokyoseitoku-{year}-{subj}-mondai.pdf'
+        with open(out, 'wb') as f:
+            f.write(img2pdf.convert(imgs))
+        files.append(out)
+        print(out, len(imgs), 'ページ', os.path.getsize(out) // 1024, 'KB')
+    return files
+
+if __name__ == '__main__':
+    src, outdir = sys.argv[1], sys.argv[2]
+    years = [int(y) for y in sys.argv[3:]] or sorted(PAGES)
+    os.makedirs(outdir, exist_ok=True)
+    for y in years:
+        build(f'{src}/東京成徳大学{y}.pdf', outdir, y)
