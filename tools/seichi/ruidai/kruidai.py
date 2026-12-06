@@ -96,7 +96,7 @@ def _ans_block(q):
     ask = f'<div class="ap"><span class="apt">{q["no"]}</span>{t(q["ask"])}'
     if q.get("sub"):
         ask += "".join(f'<div class="sq"><span class="sl">{a}</span><span class="sw">{t(w)}</span>{_chs(c, inline=True)}</div>' for a, w, c in q["sub"])
-    elif q["ch"]:
+    if q["ch"]:
         ask += _chs(q["ch"], inline=True)
     ask += "</div>"
     kind = f'<div class="kk2"><b>聞かれていること</b>{t(q["kind"])}</div>' if q.get("kind") else ""
