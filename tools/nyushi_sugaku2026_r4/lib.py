@@ -185,14 +185,15 @@ def angmark(v, p1, p2, r=20, color='#000', w=1.4, fill='none', label=None, lsize
     return out
 
 
-def arrow_label(at, tip, label, lsize=14, color='#000'):
-    """ラベル（角度の数字）を at に白い枠つきで置き、tip（角の印）まで矢印をひく"""
-    n = sum(2 if ord(ch) > 255 else 1 for ch in label)
-    bw, bh = max(n * lsize * 0.56 + 10, lsize + 8), lsize + 8
+def arrow_label(at, tip, label, lsize=14, color='#000', bg='#fff'):
+    """ラベル（角度の数字）を at に枠つきで置き、tip（角の印）まで矢印をひく。改行 \n で複数行"""
+    rows = label.split('\n')
+    n = max(sum(2 if (ord(ch) > 255 and ch not in '°×÷−') else 1 for ch in r) for r in rows)
+    lh = lsize * 1.25
+    bw, bh = max(n * lsize * 0.56 + 12, lsize + 8), lh * len(rows) + 8
     dx, dy = tip[0] - at[0], tip[1] - at[1]
     L = math.hypot(dx, dy) or 1
     ux, uy = dx / L, dy / L
-    # 枠のふちから出す
     t = min(bw / 2 / abs(ux) if ux else 1e9, bh / 2 / abs(uy) if uy else 1e9)
     st = (at[0] + ux * (t + 2), at[1] + uy * (t + 2))
     hl = 9
@@ -201,10 +202,17 @@ def arrow_label(at, tip, label, lsize=14, color='#000'):
     out = line(st, base, color, 1.6)
     out += '<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s"/>' % (
         tip[0], tip[1], base[0] + nx * 4.5, base[1] + ny * 4.5, base[0] - nx * 4.5, base[1] - ny * 4.5, color)
-    out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" fill="#fff" stroke="%s" stroke-width="1.4"/>' % (
-        at[0] - bw / 2, at[1] - bh / 2, bw, bh, color)
-    out += text(at, label, lsize, color, 'middle', 'bold')
+    out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" fill="%s" stroke="%s" stroke-width="1.4"/>' % (
+        at[0] - bw / 2, at[1] - bh / 2, bw, bh, bg, color)
+    for i, r in enumerate(rows):
+        y = at[1] - lh * (len(rows) - 1) / 2 + lh * i
+        out += text((at[0], y), r, lsize if i == 0 else lsize * 0.9, color, 'middle', 'bold')
     return out
+
+
+def polar(c, rho, deg):
+    """c から角度 deg（数学の向き、反時計回り）・距離 rho の点"""
+    return (c[0] + rho * math.cos(math.radians(deg)), c[1] - rho * math.sin(math.radians(deg)))
 
 
 def tick(p, q, n=1, color='#000', size=6):
@@ -279,3 +287,8 @@ def sfrac(p, num, den, size=14, color='#000', pre='', post='', weight='bold'):
     if post:
         s += text((x + w / 2 + 2, y), post, size, color, 'start', weight)
     return s
+
+
+def bigfig(fig, w=105):
+    """図を本文の下に大きく置く"""
+    return '<div class="bigfig" style="width:%dmm;margin:1mm auto 0">%s</div>' % (w, fig)

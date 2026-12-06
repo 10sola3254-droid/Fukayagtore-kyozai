@@ -468,38 +468,46 @@ def p16(no='⒃'):
 
 # ---------- 学校選択 ⑺ ----------
 def figs7(stage):
-    cx, cy, r = 175, 125, 95
+    """stage 0: 問題 / 1: ①∠BOD / 2: ②∠COD / 3: ③∠CBD。わかった角に番号と求め方をつける"""
+    cx, cy, r = 215, 140, 95
+    O = (cx, cy)
     A = _circ_pts(cx, cy, r, 110)
     B = _circ_pts(cx, cy, r, 218)
     C = _circ_pts(cx, cy, r, 300)
     D = _circ_pts(cx, cy, r, 6)
-    O = (cx, cy)
     s = circle(O, r) + line(A, B) + line(A, D)
-    s += angmark(A, B, D, 22, RED, 1.6, label='74°', lsize=17, lcolor=RED, at=(55, 34))
-    if stage == 0:
-        s += line(O, B) + line(O, C) + line(B, D)
-        s += angmark(O, B, C, 22, '#000', 1.4, label='82°', lsize=17, at=(38, 118))
-        s += angmark(B, C, D, 50, '#000', 1.4, label='x', lsize=18, at=(55, 250)) + line(B, C)
+    s += line(O, B, BLU if stage >= 1 else '#000', 2 if stage >= 1 else 1.5) + line(O, C, '#000', 1.5) + line(B, C) + line(B, D)
     if stage >= 1:
-        s += line(O, B, BLU, 2) + line(O, D, BLU, 2) + line(O, C, '#000', 1.5)
-        s += angmark(O, B, C, 22, '#000', 1.4, label='82°', lsize=17, at=(38, 118))
-        s += angmark(O, C, D, 30, GRN, 1.8, fill='#a5d6a7', label='66°', lsize=17, lcolor=GRN, at=(312, 205))
+        s += line(O, D, BLU, 2)
+    # 問題で与えられた角
+    s += angmark(A, B, D, 22, RED, 1.6, fill='#ef9a9a', label='74°', lsize=16, lcolor=RED, at=(70, 42))
+    s += angmark(O, B, C, 40, '#000', 1.4)
+    s += arrow_label((48, 178), polar(O, 40, 259), '82°', 16, '#000')
+    if stage >= 1:
+        s += angmark(O, B, D, 18, BLU, 1.8, fill='#90caf9')
+        s += arrow_label((330, 292), polar(O, 14, 335), '① 148°\n74°×2', 16, BLU, '#e3f2fd')
     if stage >= 2:
-        s += line(B, D, '#000', 1.5) + line(B, C, '#000', 1.5)
-        s += angmark(B, C, D, 50, ORG, 1.8, fill='#ffcc80', label='33°', lsize=17, lcolor=ORG, at=(55, 250))
+        s += angmark(O, C, D, 58, GRN, 1.8, fill='#a5d6a7')
+        s += arrow_label((390, 205), polar(O, 52, 333), '② 66°\n148°−82°', 16, GRN, '#e8f5e9')
+    if stage >= 3:
+        s += angmark(B, C, D, 70, ORG, 1.8, fill='#ffcc80')
+        s += arrow_label((70, 292), polar(B, 60, 7), '③ 33°\n66°÷2', 16, ORG, '#fff3e0')
+    else:
+        s += angmark(B, C, D, 70, '#000', 1.4)
+        s += arrow_label((70, 292), polar(B, 62, 7), 'x', 18, '#000')
     s += dot(O) + text((O[0] - 4, O[1] - 13), 'O')
     s += text((A[0] - 2, A[1] - 13), 'A') + text((B[0] - 13, B[1] + 6), 'B') + text((C[0] + 8, C[1] + 12), 'C') + text((D[0] + 13, D[1]), 'D')
-    return svg(350, 275, s, cls='fig angfig')
+    return svg(440, 320, s, cls='fig angfig')
 
 
 def s7(no='⑺'):
     h = head('円', U1 + no, '円周角と中心角')
-    h += mondai('右の図のように，円Oの周上に4点A，B，C，Dがあります。∠BAD＝74°，∠BOC＝82°のとき，∠CBD の大きさ \\(x\\) を求めなさい。（5点）', figs7(0), 66) + answer('33°')
+    h += mondai('右の図のように，円Oの周上に4点A，B，C，Dがあります。∠BAD＝74°，∠BOC＝82°のとき，∠CBD の大きさ \\(x\\) を求めなさい。（5点）', figs7(0), 70) + answer('33°')
     h += ENSHU
-    h += ''
-    st1 = step(1, '弧BD の中心角を求める', calc([(r'\angle BOD=74^\circ\times2=148^\circ', '弧BD の円周角は ∠BAD')]), figs7(1), 58)
-    st2 = step(2, '弧CD の中心角を求める', calc([(r'\angle COD=148^\circ-82^\circ=66^\circ', '∠BOD から ∠BOC をひく')]))
-    st3 = step(3, '弧CD の円周角を求める', calc([(r'x=\angle CBD=66^\circ\div2=33^\circ', '円周角は中心角の半分')]), figs7(2), 58)
+    h += '<p class="g">わかった角には、わかった順に <b>① ② ③</b> の番号をつけ、図の中に「求め方」といっしょにかいていく。</p>'
+    st1 = step(1, '① 弧BD の中心角 ∠BOD を求める', calc([(r'\angle BOD=74^\circ\times2=148^\circ', '弧BD の円周角は ∠BAD（74°）。中心角はその 2 倍')]) + bigfig(figs7(1)))
+    st2 = step(2, '② 弧CD の中心角 ∠COD を求める', calc([(r'\angle COD=148^\circ-82^\circ=66^\circ', '① の ∠BOD から ∠BOC（82°）をひく')]) + bigfig(figs7(2)))
+    st3 = step(3, '③ 弧CD の円周角 ∠CBD を求める', calc([(r'x=\angle CBD=66^\circ\div2=33^\circ', '弧CD の円周角は ② の中心角の半分')]) + bigfig(figs7(3)))
     return problem([h, st1, st2, st3 + miss(['× 74°−41°＝33° のように、たまたま合っても理由が書けない → ○ 中心角にそろえてから計算'])])
 
 

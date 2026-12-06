@@ -139,6 +139,7 @@ def d41(no='⑴', unit='大問4'):
     h = head('データの活用', unit + no, '四分位範囲（箱ひげ図）')
     h += mondai('図1は，国語，数学，英語（各50点満点）のテストについて，1班の12人の得点を箱ひげ図に表したものです。ただし，得点は整数とします。四分位範囲が最小となる教科の四分位範囲を求めなさい。（4点）', boxfig(False), 82) + answer('10 点')
     h += kata(['四分位範囲 ＝ 第3四分位数 − 第1四分位数 ＝ 箱の長さ', 'ひげ（最小・最大）は使わない'])
+    h += qhow([3, 5, 6, 8, 9, 10, 12, 13, 14, 16, 18, 20], '四分位数の求め方（例：データが 12 個のとき）')
     st1 = step(1, '箱の両はしを読む', boxfig(True, '国語'))
     st2 = step(2, '箱の長さをくらべる', calc([
         (r'\text{国語}\quad34-24=10', ''),
@@ -171,7 +172,8 @@ def d42(no='⑵', unit='大問4'):
         (r'\dfrac{x+28}{2}=26', ''),
         (r'x+28=52', '両辺に 2 をかける'),
         (r'x=24', ''),
-    ]) + '<p class="why">確かめ：第1四分位数＝(16＋20)÷2＝18、第3四分位数＝(30＋34)÷2＝32 で図と合う。</p>')
+    ]) + '<p class="why">確かめ：x＝24 を入れて四分位数を求めると、箱ひげ図（最小 10・第1四分位数 18・中央値 26・第3四分位数 32・最大 46）と合う。</p>'
+       + '<div style="width:150mm;margin:1mm auto 0">%s</div>' % qfig([10, 12, 16, 20, 20, 24, 28, 30, 30, 34, 40, 46], hl=[6]))
     return problem([h, st1, st2, st3 + miss(['× 並べかえずに、6 番目と 7 番目を読む → ○ 必ず小さい順に並べる'])])
 
 
@@ -179,10 +181,10 @@ def s43(no='⑶', unit='大問4'):
     h = head('データの活用', unit + no, '9 番目のとりうる値')
     h += mondai('図1の英語（最小値14，第1四分位数22，中央値30，第3四分位数34，最大値46）について，得点を小さい方から順に並べると，6番目の値が30となりました。このとき，小さい方から9番目の得点としてとりうる値をすべて求めなさい。（6点）', boxfig(True, None, '英語'), 70) + answer('30，31，32，33，34')
     h += kata(['12 個：中央値は 6・7 番目の平均、第3四分位数は 9・10 番目の平均', '「小さい順」だから、うしろの番目ほど同じか大きい'])
-    st1 = step(1, '7 番目を求める', calc([
+    st1 = step(1, '7 番目を求める', '<p>12 個なので、中央値は 6 番目と 7 番目の平均、第3四分位数は 9 番目と 10 番目の平均（下の図）。</p>' + calc([
         (r'\dfrac{30+(7\text{番目})}{2}=30', '中央値＝30'),
         (r'7\text{番目}=30', ''),
-    ]) + cells([14, '', '', '', '', 30, 30, '', '?', '', '', 46], hl=[9]))
+    ]) + '<div style="width:150mm;margin:1mm auto 0">%s</div>' % qfig([14, '', '', '', '', 30, 30, '', '?', '', '', 46], box=False, hl=[6, 7, 9, 10]))
     st2 = step(2, '9 番目と 10 番目の和', calc([
         (r'\dfrac{(9\text{番目})+(10\text{番目})}{2}=34', '第3四分位数＝34'),
         (r'(9\text{番目})+(10\text{番目})=68', ''),
@@ -334,3 +336,72 @@ def s52(no='⑵', unit='大問5'):
         (r'=\dfrac{27\sqrt2}{4}\pi\ (\text{cm}^3)', '6 で約分'),
     ]))
     return problem([h, st1, st2, st3 + miss([r'× \(\dfrac{1}{3}\) をかけ忘れる → ○ 円すいは円柱の \(\dfrac{1}{3}\)', '× 半径を OG、高さを OP と逆にする → ○ 軸の上にある OG が高さ'])])
+
+
+# ---------- 四分位数の求め方（12 個のとき）の図 ----------
+def qfig(vals, top=50, box=True, hl=None):
+    """vals: 小さい順の 12 個（数 or 文字）。box=True なら下に箱ひげ図をかいて矢印でつなぐ"""
+    cw, x0 = 40, 40
+    cx = lambda i: x0 + cw * (i - 0.5)          # i 番目のセルの中心
+    s = ''
+    # 前半・後半
+    for a, b, t in [(1, 6, '前半 6 個'), (7, 12, '後半 6 個')]:
+        xa, xb = x0 + cw * (a - 1) + 4, x0 + cw * b - 4
+        s += '<path d="M%.1f 42 Q%.1f 28 %.1f 28 L%.1f 28 Q%.1f 28 %.1f 42" fill="none" stroke="#666" stroke-width="1.4"/>' % (xa, xa, xa + 10, xb - 10, xb, xb)
+        s += text(((xa + xb) / 2, 16), t, 15, '#444', 'middle', 'bold')
+    # セル
+    for i in range(1, 13):
+        x = x0 + cw * (i - 1)
+        f = '#fff59d' if (hl and i in hl) else '#fff'
+        s += '<rect x="%d" y="50" width="%d" height="38" fill="%s" stroke="#444" stroke-width="1.3"/>' % (x, cw, f)
+        s += text((cx(i), 69), str(vals[i - 1]), 17, '#000', 'middle', 'bold')
+        s += text((cx(i), 100), '%d' % i, 11, '#888')
+    # 区切り
+    s += line((x0 + cw * 6, 38), (x0 + cw * 6, 112), RED, 3.2)
+    s += line((x0 + cw * 3, 44), (x0 + cw * 3, 112), GRN, 2.4, '5,3') + line((x0 + cw * 9, 44), (x0 + cw * 9, 112), BLU, 2.4, '5,3')
+    # 平均するペア → 名前
+    labs = [(3, GRN, '第1四分位数', '3番目と4番目の平均'), (6, RED, '中央値（第2四分位数）', '6番目と7番目の平均'), (9, BLU, '第3四分位数', '9番目と10番目の平均')]
+    num = all(isinstance(v, (int, float)) for v in vals)
+    qv = {}
+    for k, c, nm, how in labs:
+        xm = x0 + cw * k
+        s += '<path d="M%.1f 114 L%.1f 122 L%.1f 122 L%.1f 114" fill="none" stroke="%s" stroke-width="2"/>' % (cx(k), cx(k), cx(k + 1), cx(k + 1), c)
+        if num:
+            v = (vals[k - 1] + vals[k]) / 2
+            qv[k] = v
+            how2 = '(%g＋%g)÷2＝%g' % (vals[k - 1], vals[k], v)
+        else:
+            how2 = how
+        ly = 205 if k == 6 else 155
+        s += arrow_label((xm, ly), (xm, 124), nm + '\n' + how2, 14, c, '#fff')
+    H = 235
+    if box and num:
+        lo, hi = 0, max(vals) + (10 - max(vals) % 10) % 10
+        X = lambda v: x0 + 10 + (v - lo) / (hi - lo) * (cw * 12 - 20)
+        y = 300
+        for v in range(lo, hi + 1, 10 if hi > 20 else 5):
+            s += line((X(v), y + 22), (X(v), y + 28), '#999', 1) + text((X(v), y + 38), str(v), 12, '#666')
+        s += line((X(lo), y + 22), (X(hi), y + 22), '#999', 1)
+        mn, mx = vals[0], vals[-1]
+        s += line((X(mn), y), (X(qv[3]), y)) + line((X(qv[9]), y), (X(mx), y))
+        s += line((X(mn), y - 9), (X(mn), y + 9)) + line((X(mx), y - 9), (X(mx), y + 9))
+        s += '<rect x="%.1f" y="%d" width="%.1f" height="26" fill="#fff" stroke="#000" stroke-width="1.6"/>' % (X(qv[3]), y - 13, X(qv[9]) - X(qv[3]))
+        s += line((X(qv[6]), y - 13), (X(qv[6]), y + 13), RED, 2.4)
+        for k, c, nm, how in labs:
+            s += line((x0 + cw * k, 228 if k == 6 else 178), (X(qv[k]), y - 16), c, 1.6, '4,3') + dot((X(qv[k]), y - 14), 3.5, c)
+        s += line((cx(1), 88), (X(mn), y - 10), '#999', 1.2, '2,3') + line((cx(12), 88), (X(mx), y - 10), '#999', 1.2, '2,3')
+        s += text((X(mn), y + 52), '最小値', 12, '#666') + text((X(mx), y + 52), '最大値', 12, '#666')
+        s += '<path d="M%.1f %d L%.1f %d" stroke="%s" stroke-width="2"/>' % (X(qv[3]), y + 62, X(qv[9]), y + 62, ORG)
+        s += line((X(qv[3]), y + 14), (X(qv[3]), y + 66), ORG, 1, '2,2') + line((X(qv[9]), y + 14), (X(qv[9]), y + 66), ORG, 1, '2,2')
+        s += text(((X(qv[3]) + X(qv[9])) / 2, y + 76), '四分位範囲（箱の長さ）', 13, ORG, 'middle', 'bold')
+        H = 390
+    return svg(x0 * 2 + cw * 12, H, s)
+
+
+def qhow(vals, title='四分位数の求め方（データが 12 個のとき）'):
+    return ('<div class="kos"><div class="ksh">覚えよう（公式）　%s</div><div class="ksb">'
+            '<p>① 小さい順に並べて、<b class="r">真ん中（赤い線）</b>で前半 6 個・後半 6 個に分ける。</p>'
+            '<p>② 前半の真ん中が<b style="color:%s">第1四分位数</b>、全体の真ん中が<b class="r">中央値</b>、後半の真ん中が<b style="color:%s">第3四分位数</b>。'
+            'ちょうど間にあるときは、両どなりの 2 つをたして 2 でわる（平均）。</p>'
+            '<p>③ 箱ひげ図の<b>箱</b>は 第1四分位数 から 第3四分位数 まで。箱の長さ＝<b>四分位範囲</b>（第3四分位数 − 第1四分位数）。</p>'
+            '<div style="width:150mm;margin:1mm auto 0">%s</div></div></div>') % (title, GRN, BLU, qfig(vals))
