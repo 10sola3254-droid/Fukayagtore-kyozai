@@ -145,7 +145,7 @@ def candles2(hA, hB, t, w=60, rests=None, burnt=None):
     return f.svg()
 
 # ---------------------------------------------------------------- △OPQ を x 軸で回す（2023-2 Ⅳ(iii) の形）
-def rot_x(Pp, Qx, mode, w=56, s=1.0):
+def rot_x(Pp, Qx, mode, w=56, s=1.0, names=("P", "O", "Q")):
     O, P, Q = (0, 0), (Pp[0] * s, Pp[1] * s), (Qx * s, 0)
     P2 = (P[0], -P[1]); M = (P[0], 0)
     f = Fig(-0.8, Q[0] + 1.0, -P[1] - 1.0, P[1] + 1.2, w)
@@ -165,7 +165,7 @@ def rot_x(Pp, Qx, mode, w=56, s=1.0):
         f.text((M[0], P[1] / 2), "半径", 8, 0, RED, 12, True, "start")
         f.text((M[0] / 2, 0), "左の円すい", 0, 30, NAVY, 11, True)
         f.text(((M[0] + Q[0]) / 2 + 0.2, 0), "右", 0, 30, NAVY, 11, True)
-    for p, t_, dx, dy in [(P, "P", 4, -10), (O, "O", -10, 12), (Q, "Q", 6, 14)]:
+    for p, t_, dx, dy in [(P, names[0], 4, -10), (O, names[1], -10, 12), (Q, names[2], 6, 14)]:
         f.dot(p, K, 3.2); lab(f, p, t_, dx, dy, K, 13)
     return f.svg()
 
@@ -194,7 +194,7 @@ def eq_tri(side_lbl, half_lbl, w=36, fill="#F6C9C9", names=("D", "E", "B", "M"))
     s6 = math.sqrt(6)
     D, E, B, M = names
     return flat({D: (0, 2 * s6), E: (-2 * math.sqrt(2), 0), B: (2 * math.sqrt(2), 0), M: (0, 0)}, [[D, E, B]], w, fill=fill,
-                red=[(D, M)], rmarks=[(M, B, D)], labels=[(D, 0, -10), (E, -10, 8), (B, 10, 8), (M, 0, 16)],
+                red=[(D, M)], rmarks=[(M, B, D)], labels=[(D, 0, -10), (E, -10, 8), (B, 10, 8), (M, 8, 15)],
                 dims=[(D, B, side_lbl, 22, 0, NAVY), (E, M, half_lbl, 0, 14, NAVY), (D, M, "?", -10, 0, RED)])
 
 # ---------------------------------------------------------------- ℓ 上の2点と下の頂点（2023-1 Ⅰ(ix) の形）。x の文字つき
