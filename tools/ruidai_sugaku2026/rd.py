@@ -59,7 +59,7 @@ JS = r"""
   blocks.forEach(b=>{
     if(b.classList.contains('brk')){ if(body.children.length) body=newPage(); return; }
     body.appendChild(b);
-    if(over() && body.children.length>1){ b.remove(); body=newPage(); body.appendChild(b); }
+    if(over() && body.children.length>1){ b.remove(); const pv=body.lastElementChild; const keep=(pv&&pv.classList.contains('akh')&&body.children.length>1); if(keep) pv.remove(); body=newPage(); if(keep) body.appendChild(pv); body.appendChild(b); }
   });
   const ps=[...document.querySelectorAll('#book .page')];
   ps.forEach((p,k)=>{p.querySelector('.pn').textContent='- '+(k+1)+' -';});
