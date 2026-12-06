@@ -55,9 +55,13 @@ def build_doc(M):
             cards.append(ac('%s-%d' % (no, i + 1), qs, a, body))
         o.append(apair(*cards))
     o += [BRK, wrap(sec('b', 'B　本番と同じ形の類題', M.BSUB))]
+    for pre in getattr(M, 'BPRE', []):
+        o.append(wrap(pre))
     for i, b in enumerate(M.B):
         o.append(bq('問%d' % (i + 1), b[0], b[1]))
     o += [BRK, wrap(sec('ans', 'B の答えと解説'))]
+    for pre in getattr(M, 'BPRE_ANS', []):
+        o.append(wrap(pre))
     for i, (q, h, ttl, ans, steps, misses) in enumerate(M.B):
         parts = [rhead(M.FIELD, '%s問%d' % (M.U, i + 1), ttl), mondai(q), answer(ans)]
         for k, st in enumerate(steps):
