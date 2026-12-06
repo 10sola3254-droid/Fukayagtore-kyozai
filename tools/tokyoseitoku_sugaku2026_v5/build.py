@@ -110,6 +110,10 @@ table.hs td.nt { text-align: left; color: #2e7d32; font-size: 10.5pt; padding-le
 .kq .kn, .ka .kn { display:inline-block; background:#1f4e79; color:#fff; font-weight:bold; padding:0 2.2mm; border-radius:1mm; margin-right:1.5mm; }
 .kq .ks { color:#1f6fb5; font-size:10pt; }
 .ka { border-bottom: 1px dashed #bbb; padding: 1mm 0; }
+table.rt { border-collapse: collapse; margin: 1mm 0 2mm; }
+table.rt td { padding: 0.6mm 1.6mm; text-align: center; white-space: nowrap; }
+table.rt tr.w td { font-size: 10.5pt; color: #1f6fb5; font-weight: bold; border-bottom: 1px dashed #999; }
+table.rt tr.n td { font-size: 14pt; font-weight: bold; }
 .note { font-size: 9pt; color: #333; margin-top: 3mm; }
 .hl { background: #fff59d; }
 '''
