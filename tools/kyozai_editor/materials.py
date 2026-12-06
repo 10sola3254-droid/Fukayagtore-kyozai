@@ -70,16 +70,16 @@ for y in range(2022, 2026):
         out=f"{d}/out/tokyoseitoku-{y}-sugaku-kaisetsu-v3.pdf",
         pdf=f"public/materials/tokyoseitoku-{y}-sugaku-kaisetsu-v3.pdf"))
 
-# 東京成徳 国語 v3（2022〜2025）。2026年度は v4（1問1ページのカード）で下に別にある。原稿は行ごとのテキスト content/YEAR.txt（本文は content/passages/YEAR-N.txt）。
+# 東京成徳 国語 2022〜2025 v4（2026と同じ1問1ページのカード）。解説の文は v3 の content/YEAR.txt、マーカーの位置は tools/tokyoseitoku_kokugo_card/yYEAR/spec.py。
+# 作り直しには問題用紙 /mnt/project-files/tokyoseitoku-mondai/東京成徳大学YEAR.pdf が要る（README を参照）。
 for y in range(2022, 2026):
-    d = "tools/tokyoseitoku_kokugo_v3"
-    pas = sorted(os.path.relpath(p, _ROOT).replace(os.sep, "/") for p in glob.glob(os.path.join(_ROOT, d, "content/passages", f"{y}-*.txt")))
+    d = "tools/tokyoseitoku_kokugo_card"
     MATERIALS.append(dict(
         id=f"tokyoseitoku-{y}-kokugo", school="東京成徳大深谷", subject="国語", year=y, kai="", groups=["tokyoseitoku"],
-        branch="main", src=[f"{d}/content/{y}.txt"] + pas, scan=[f"{d}/content/{y}.txt"],
-        cwd=d, build=f"python3 render.py {y}",
-        out=f"{d}/out/tokyoseitoku-{y}-kokugo-kaisetsu-v3.pdf",
-        pdf=f"public/materials/tokyoseitoku-{y}-kokugo-kaisetsu-v3.pdf"))
+        branch="main", src=[f"tools/tokyoseitoku_kokugo_v3/content/{y}.txt", f"{d}/y{y}/spec.py"], scan=[f"tools/tokyoseitoku_kokugo_v3/content/{y}.txt"],
+        cwd=d, build=f"TSY={y} python3 prep.py && TSY={y} python3 mkshots.py && TSY={y} python3 build.py tokyoseitoku-{y}-kokugo-kaisetsu-v4.pdf",
+        out=f"{d}/y{y}/out/tokyoseitoku-{y}-kokugo-kaisetsu-v4.pdf",
+        pdf=f"public/materials/tokyoseitoku-{y}-kokugo-kaisetsu-v4.pdf"))
 
 # 東京成徳 国語 2026 v4（1問1ページのカード・問題用紙のスキャンにマーカー）。解説の文は v3 の content/2026.txt、マーカーの位置は spec.py。
 # 作り直しには問題用紙 /mnt/project-files/tokyoseitoku-mondai/東京成徳大学2026.pdf が要る（prep.py → mkshots.py → build.py）。
