@@ -112,36 +112,81 @@ def TABLE(head, rows, cls="tb", hl_rows=()):
         b += f"<tr{c}>" + "".join(f"<td>{tx(str(x))}</td>" for x in r) + "</tr>"
     return f'<table class="{cls}">' + (f"<tr>{h}</tr>" if h else "") + b + "</table>"
 
-def LADDER(n, note=True):
-    """はしご算（割り算の逆の形）で素因数分解"""
-    def prime(k):
-        return k > 1 and all(k % d for d in range(2, int(k ** 0.5) + 1))
-    h, m, p, fs = "", n, 2, []
-    while not prime(m) and m > 1:
+def _factors(n):
+    fs, m, p = [], n, 2
+    while m > 1:
         while m % p:
             p += 1
-        h += f'<tr><td class="d">{p}</td><td class="v">{m}</td></tr>'
         fs.append(p); m //= p
-    h += f'<tr><td></td><td class="v last">{m}</td></tr>'
-    fs.append(m)
-    return f'<table class="ladder">{h}</table>'
+    return fs
+
+def LADDER(n, note=True, root=True):
+    """はしご算（割り算の逆の形）で素因数分解。1 になるまで割る。
+    同じ数2つを1つの〇でくくり、〇の左にその整数（√の外に出る数）をのせる。root=True で下に √n＝○√△"""
+    fs = _factors(n)
+    rows = []
+    m = n
+    for p in fs:
+        rows.append((p, m)); m //= p
+    fsz, rh = 16, 22
+    nw = len(str(n)) * fsz * 0.6
+    xo, xd, xv = 12, 40, 52          # 外に出る数・割る数・割られる数の x
+    W = xv + nw + 10
+    H = (len(rows) + 1) * rh + 8
+    it = []
+    # 〇でくくる組（上から順に同じ数を2つずつ）
+    pairs, i, out, inside = [], 0, 1, 1
+    while i < len(fs):
+        if i + 1 < len(fs) and fs[i] == fs[i + 1]:
+            pairs.append(i); out *= fs[i]; i += 2
+        else:
+            inside *= fs[i]; i += 1
+    paired = set(pairs) | {k + 1 for k in pairs}
+    for k in pairs:
+        cy = 4 + rh * (k + 1.5) - 10
+        it.append(f'<ellipse cx="{xd - 5}" cy="{cy}" rx="11" ry="{rh * 0.95:.1f}" fill="none" stroke="#CC0000" stroke-width="1.8"/>')
+        it.append(f'<text x="{xo - 2}" y="{cy + 6}" font-size="{fsz}" fill="#CC0000" font-weight="bold" text-anchor="middle">{fs[k]}</text>')
+    for k, (p, v) in enumerate(rows):
+        y = 4 + rh * (k + 1) - 5
+        col = "#1E5AAA" if k in paired else "#1a1a1a"
+        it.append(f'<text x="{xd}" y="{y}" font-size="{fsz}" fill="{col}" font-weight="bold" text-anchor="end">{p}</text>')
+        it.append(f'<text x="{xv + 3}" y="{y}" font-size="{fsz}" fill="#1a1a1a">{v}</text>')
+        yl = 4 + rh * (k + 1) + 1
+        it.append(f'<polyline points="{xd + 4},{yl - rh + 4} {xd + 4},{yl} {xv + nw + 6},{yl}" fill="none" stroke="#222" stroke-width="1.4"/>')
+    it.append(f'<text x="{xv + 3}" y="{4 + rh * (len(rows) + 1) - 5}" font-size="{fsz}" fill="#888">1</text>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}" '
+           f'font-family="BIZ UDPGothic, IPAGothic">' + "".join(it) + "</svg>")
+    res = ""
+    if root:
+        o = "" if out == 1 else str(out)
+        r = "" if inside == 1 else f"\\sqrt{{{inside}}}"
+        res = f'<div class="lres">{T(chr(92) + "sqrt{" + str(n) + "}=" + (o + r if (o or r) else "1"))}</div>'
+    return f'<div class="ladder">{svg}{res}</div>'
 
 def LADDERS(*ns):
-    return '<div class="ladders">' + "".join(f'<div>{LADDER(n)}</div>' for n in ns) + "</div>"
+    return '<div class="ladders">' + "".join(LADDER(n) for n in ns) + "</div>"
 
-def DICE(cond, rowlab="A", collab="B", mark="○"):
-    """さいころ2つの表（1〜6）。cond(a, b) が真のマスに○"""
-    h = f'<tr><th class="c">{rowlab}＼{collab}</th>' + "".join(f"<th>{b}</th>" for b in range(1, 7)) + "</tr>"
+def DICE(cond, rowlab="A", collab="B", mark="○", val=None):
+    """さいころ2つの表（1〜6）。val(a, b) があれば各マスにその数（TeX）を入れ、cond が真のマスは数に赤丸。
+    val が無ければ cond が真のマスに○"""
+    corner = f'<th class="c"><span class="cb">{collab}→</span><span class="ca">{rowlab}↓</span></th>'
+    h = f'<tr>{corner}' + "".join(f"<th>{b}</th>" for b in range(1, 7)) + "</tr>"
     n = 0
     for a in range(1, 7):
         h += f"<tr><th>{a}</th>"
         for b in range(1, 7):
-            if cond(a, b):
-                h += f'<td class="o">{mark}</td>'; n += 1
+            ok = cond(a, b)
+            n += 1 if ok else 0
+            if val:
+                v = T(val(a, b))
+                h += f'<td class="v{" o" if ok else ""}"><span class="{"rc" if ok else "ng"}">{v}</span></td>'
+            elif ok:
+                h += f'<td class="o">{mark}</td>'
             else:
                 h += "<td></td>"
         h += "</tr>"
-    return f'<table class="dice">{h}</table>', n
+    cls = "dice dv" if val else "dice"
+    return f'<table class="{cls}">{h}</table>', n
 
 def PAIRS(rows, hl=None, head=("かけて", "たして")):
     """（ ）（ ）の数さがし：rows = [(a, b)] → a×b と a＋b。hl の行が当たり"""
@@ -173,6 +218,45 @@ def RENRITSU(rows):
         cls = {"op": "uline", "sum": "sum"}.get(k, "")
         out += f'<tr class="{cls}">{lab}{opc}{cells}</tr>'
     return f'<table class="ren">{out}</table>'
+
+def ARCS(tokens, arcs, size=24, gap=6):
+    """式に湾曲した矢印をかく（分配法則）。
+    tokens = [("4", "n"), ("(", "o"), ("a", "v"), ...]　n=数 v=文字（斜体） o=記号
+    arcs = [(from_i, to_i, "×", 色), ...]　同じ from の1本目は式の上、2本目は式の下に弧の矢印"""
+    wmap = {"n": 0.6, "v": 0.55, "o": 0.75}
+    xs, x = [], 6
+    for t, k in tokens:
+        w = sum(wmap["n"] if c.isdigit() else wmap.get(k, 0.6) for c in t) * size
+        if t in ("(", ")"):
+            w = 0.42 * size
+        xs.append((x, w)); x += w + (gap if t not in ("(",) else 1)
+    W = x + 6
+    base = size * 2.3
+    H = base + size * 1.35
+    it = []
+    for i, (t, k) in enumerate(tokens):
+        x0, w = xs[i]
+        sty = ' font-style="italic" font-family="Times New Roman, serif"' if k == "v" else ' font-family="Times New Roman, serif"'
+        it.append(f'<text x="{x0 + w / 2:.1f}" y="{base:.1f}" font-size="{size}" text-anchor="middle"{sty}>{t}</text>')
+    rank = {}
+    for a, b, lab, col in arcs:
+        xa = xs[a][0] + xs[a][1] / 2; xb = xs[b][0] + xs[b][1] / 2
+        r_ = rank.get(a, 0); rank[a] = r_ + 1
+        up = r_ == 0
+        y0 = base - size * 0.82 if up else base + size * 0.22
+        hgt = size * 0.55 * (-1 if not up else 1)
+        cx = (xa + xb) / 2
+        ye = y0 - (2 if up else -2)
+        it.append(f'<path d="M{xa:.1f},{y0:.1f} Q{cx:.1f},{y0 - hgt * 2:.1f} {xb:.1f},{ye:.1f}" fill="none" stroke="{col}" stroke-width="1.6"/>')
+        if up:
+            it.append(f'<polygon points="{xb:.1f},{y0:.1f} {xb - 6:.1f},{y0 - 8:.1f} {xb + 3:.1f},{y0 - 8:.1f}" fill="{col}"/>')
+        else:
+            it.append(f'<polygon points="{xb:.1f},{y0:.1f} {xb - 6:.1f},{y0 + 8:.1f} {xb + 3:.1f},{y0 + 8:.1f}" fill="{col}"/>')
+        ly = y0 - hgt - (4 if up else -size * 0.62)
+        it.append(f'<text x="{cx:.1f}" y="{ly:.1f}" font-size="{size * 0.66:.1f}" fill="{col}" font-weight="bold" text-anchor="middle" '
+                  f'font-family="BIZ UDPGothic, IPAGothic">{lab}</text>')
+    return (f'<svg class="arcs" xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}">'
+            + "".join(it) + "</svg>")
 
 def BOX(kind, title, *parts):
     """kind: order（計算する順番・使う型） / formula（覚えよう） / miss（間違えやすい） / first（最初の一手） / write（答案の書き方）"""
@@ -210,10 +294,10 @@ class _Step:
 def ST(title, *parts):
     return _Step(title, parts)
 
-def PG(unit, no, title, prob, ans, blocks, probfig=None, split=None, pfw="40%", ans_note=""):
+def PG(unit, no, title, prob, ans, blocks, probfig=None, split=None, pfw="40%", ans_note="", cont=False):
     """1問（1ページ）。blocks は ORDER/FORMULA/ST/MISS などを順に並べたもの。"""
     return dict(unit=unit, no=no, title=title, prob=prob, ans=ans, blocks=blocks, probfig=probfig, split=split,
-                pfw=pfw, ans_note=ans_note)
+                pfw=pfw, ans_note=ans_note, cont=cont)
 
 # ------------------------------------------------------------------ CSS
 def css(footer):
@@ -227,7 +311,8 @@ def css(footer):
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { font-family: "BIZ UDPGothic", "IPAGothic", sans-serif; font-size: 10.5pt; line-height: 1.55; color: #1a1a1a; margin: 0; }
 .pg { break-before: page; }
-.pg:first-child { break-before: auto; }
+.pg.pg0 { break-before: auto; }
+.pg.cont { break-before: auto; break-inside: avoid; margin-top: 5mm; padding-top: 4mm; border-top: 1.5px dashed #9DB3D3; }
 .hd { display: flex; align-items: center; border-bottom: 2.2px solid #1F3F73; margin-bottom: 2.5mm; break-after: avoid; }
 .hd .tag { background: #1F3F73; color: #fff; font-weight: bold; font-size: 10.5pt; padding: 1.2mm 3mm; margin-right: 3mm; white-space: nowrap; }
 .hd .tt { color: #1F3F73; font-weight: bold; font-size: 14.5pt; line-height: 1.3; padding: 1mm 0; }
@@ -288,12 +373,18 @@ table.dice th, table.dice td { width: 8mm; height: 6.5mm; border: 1px solid #7A8
 table.dice th { background: #E8EDF5; }
 table.dice th.c { font-size: 8pt; }
 table.dice td.o { color: #CC0000; font-weight: bold; }
-.ladders { display: flex; gap: 7mm; margin: 1mm 0 1mm 2mm; }
-table.ladder { border-collapse: collapse; font-size: 12pt; }
-table.ladder td { padding: 0.2mm 2mm; }
-table.ladder td.d { text-align: right; color: #1E5AAA; font-weight: bold; }
-table.ladder td.v { border-left: 1.5px solid #222; border-bottom: 1.5px solid #222; }
-table.ladder td.v.last { border: none; }
+.ladders { display: flex; gap: 9mm; margin: 1mm 0 1mm 2mm; align-items: flex-start; }
+div.ladder { display: inline-block; text-align: left; }
+div.ladder svg { display: block; }
+.lres { color: #CC0000; font-weight: bold; margin-top: 0.5mm; }
+table.dice.dv th, table.dice.dv td { width: 11mm; height: 10mm; }
+table.dice th.c { position: relative; background: linear-gradient(to top right, #E8EDF5 49%%, #7A8699 50%%, #E8EDF5 51%%); }
+table.dice th.c .cb { position: absolute; right: 0.6mm; top: 0.2mm; font-size: 8pt; }
+table.dice th.c .ca { position: absolute; left: 0.6mm; bottom: 0.2mm; font-size: 8pt; }
+table.dice td.v .ng { color: #888; }
+table.dice td.v { font-size: 14pt; }
+table.dice td.v .rc { display: inline-flex; align-items: center; justify-content: center; width: 7.6mm; height: 7.6mm; border: 2px solid #CC0000; border-radius: 50%%; color: #CC0000; font-weight: bold; }
+svg.arcs { display: block; margin: 0.5mm 0 0 0; }
 table.ren { border-collapse: collapse; font-size: 11.5pt; margin: 1mm 0; }
 table.ren td { padding: 0.6mm 1.5mm; text-align: right; white-space: nowrap; }
 table.ren td.lb { color: #1E5AAA; text-align: left; font-size: 10pt; padding-right: 2mm; }
@@ -322,7 +413,7 @@ def _blocks_html(blocks, sn):
             out.append(b)
     return out
 
-def page_html(q):
+def page_html(q, pre="", first=False):
     sn = [0]
     bl = _blocks_html(q["blocks"], sn)
     if q["split"] is not None:
@@ -332,7 +423,8 @@ def page_html(q):
         body = "".join(bl)
     pf = f'<div class="pf" style="flex:0 0 {q["pfw"]}">{q["probfig"]}</div>' if q["probfig"] else ""
     an = f'<span class="an">{tx(q["ans_note"])}</span>' if q["ans_note"] else ""
-    return (f'<section class="pg"><div class="hd"><span class="tag">中3 数学</span><span class="tt"><span class="u">{q["unit"]}</span>'
+    cls = "pg cont" if q.get("cont") else ("pg pg0" if first else "pg")
+    return (f'<section class="{cls}">{pre}<div class="hd"><span class="tag">中3 数学</span><span class="tt"><span class="u">{q["unit"]}</span>'
             f'{q["no"]}　{tx(q["title"])}</span></div>'
             f'<div class="prob"><div class="pt">{tx(q["prob"])}</div>{pf}</div>'
             f'<div class="ans"><span class="at">答え</span><span class="av">{tx(q["ans"])}</span>{an}</div>'
@@ -340,14 +432,12 @@ def page_html(q):
 
 def build(meta, pages, out_pdf, keep_html=None):
     footer = meta["footer"]
-    intro = (f'<section class="pg"><h1>{meta["title"]}</h1>'
+    intro = (f'<h1>{meta["title"]}</h1>'
              f'<div class="cover"><b>使い方</b>　① 問題を読んで、まず自分で解く。② 答えを見て、合っていたら「間違えやすい！」だけ読む。'
-             f'③ まちがえたら、ステップを1つずつ読んで、式をノートに写す。緑の「←」は、その式で何をしたかの説明。<br>'
+             f'③ まちがえたら、途中式やステップを1つずつ読んで、式をノートに写す。緑の「←」は、その式で何をしたかの説明。<br>'
              f'<span style="font-size:9pt;color:#555">［ ］の番号は本番のマークシートの番号。点の名前は説明のためにつけたものがある。'
              f'入試問題の著作権は出題校に帰属します。解説・図の著作権は学習空間 深谷上柴教室に帰属します。</span></div>')
-    toc = "".join(f'<div>{q["no"]}　{q["unit"]}　{tx(q["title"])}</div>' for q in pages)
-    intro += f'<div class="toc">{toc}</div></section>'
-    body = intro + "".join(page_html(q) for q in pages)
+    body = "".join(page_html(q, intro if i == 0 else "", i == 0) for i, q in enumerate(pages))
     links = "".join(f'<link rel="stylesheet" href="file://{FONTCSS}/{w}.css">' for w in ("400", "700"))
     doc = (f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>{meta["title"]}</title>{links}'
            f'<style>{css(footer)}</style></head><body>{body}</body></html>')

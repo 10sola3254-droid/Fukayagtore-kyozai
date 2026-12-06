@@ -385,7 +385,7 @@ def fig_parab_line(w=56):
 
 # ================================================================ r5.1 追加：吹き出し・番号つきの角
 def _tw(t, size):
-    return sum(size * (0.58 if ord(c) < 0x2000 else 1.0) for c in t)
+    return sum(size * (0.62 if ord(c) < 0x2000 else 1.0) for c in t)
 
 def callout(f, target, pos, lines, col=RED, size=11.5, bg="#FFFFFF"):
     """pos（数学座標）に吹き出し（角丸の枠＋文）。target へ矢印。lines は1行か複数行"""
@@ -617,5 +617,235 @@ def fig_pyr2(mode, w=62):
         f.line(O, Q, RED, 2.6); f.line(Q, A, RED, 2.6); f.dot(Q, RED, 3)
         f.text(Q, "辺BCの上", 18, 26, RED, 11, True)
     for p, t, dx, dy in [(A, "A", -10, 8), (B, "B", 6, 13), (C, "C", 12, 2), (D, "D", -10, -6), (O, "O", 0, -12), (H, "H", 4, 13)]:
+        lab(f, p, t, dx, dy, K, 14)
+    return f.svg()
+
+# ================================================================ r5.2（2026-12-06 ひろさん追加修正）
+# ---- データ：数直線に点 → 四分位数 → 箱ひげ図
+def _numline(f, lo, hi, y, step=5, minor=1):
+    f.line((lo, y), (hi, y), GRAY, 1.2)
+    for v in range(lo, hi + 1, minor):
+        f.line((v, y), (v, y - (0.35 if v % step == 0 else 0.15)), GRAY, 1 if v % step == 0 else 0.7)
+    for v in range(lo, hi + 1, step):
+        f.text((v, y - 0.85), str(v), 0, 0, "#444", 12)
+
+def fig_dots_box(vals, w=160):
+    """小さい順の値を数直線の上に点でおき、前半・後半、Q1・中央値・Q3 の位置をしめし、下の箱ひげ図に線でつなぐ"""
+    v = sorted(vals); n = len(v); half = n // 2
+    q1 = (v[half // 2 - 1] + v[half // 2]) / 2; md = (v[half - 1] + v[half]) / 2; q3 = (v[half + half // 2 - 1] + v[half + half // 2]) / 2
+    f = Fig(-1.5, 32, -6.4, 7.6, w)
+    yl = 2.0
+    _numline(f, 0, 30, yl)
+    seen = {}
+    for i, x in enumerate(v):
+        k = seen.get(x, 0); seen[x] = k + 1
+        col = NAVY if i < half else GRN
+        f.dot((x, yl + 0.45 + 0.5 * k), col, 4.2)
+    # 前半・後半のかっこ
+    def brace(x1, x2, y, t, col):
+        f.line((x1, y), (x2, y), col, 1.6); f.line((x1, y), (x1, y - 0.25), col, 1.6); f.line((x2, y), (x2, y - 0.25), col, 1.6)
+        f.text(((x1 + x2) / 2, y + 0.45), t, 0, 0, col, 12, True)
+    brace(v[0], v[half - 1], 3.6, "前半 6個", NAVY)
+    brace(v[half], v[-1], 3.6, "後半 6個", GRN)
+    # 四分位数のしるし
+    for x, col, lines, pos in [(q1, NAVY, ["第1四分位数 7.75", "(6.8＋8.7)÷2"], (5.0, 6.3)),
+                              (md, RED, ["中央値 18.3", "(16.8＋19.8)÷2"], (16.0, 6.3)),
+                              (q3, GRN, ["第3四分位数 25.25", "(23.8＋26.7)÷2"], (27.0, 6.3))]:
+        f.poly([(x, yl + 0.05), (x - 0.35, yl - 0.55), (x + 0.35, yl - 0.55)], fill=col)
+        callout(f, (x, yl + 0.35), pos, lines, col, 10.5)
+    # 下の箱ひげ図
+    yb = -4.2
+    for x in (v[0], q1, md, q3, v[-1]):
+        f.line((x, yl - 1.25), (x, yb + 0.9), "#999", 1, "3,3")
+    f.line((v[0], yb), (q1, yb), NAVY, 2); f.line((q3, yb), (v[-1], yb), NAVY, 2)
+    for x in (v[0], v[-1]):
+        f.line((x, yb - 0.45), (x, yb + 0.45), NAVY, 2)
+    f.poly([(q1, yb - 0.8), (q3, yb - 0.8), (q3, yb + 0.8), (q1, yb + 0.8)], fill="#fff", col=NAVY, w=2)
+    f.line((md, yb - 0.8), (md, yb + 0.8), RED, 3.2)
+    for x, t in [(v[0], "最小値"), (v[-1], "最大値")]:
+        f.text((x, yb - 1.4), t, 0, 0, K, 11.5, True)
+    return f.svg()
+
+def fig_iqr(v5, w=150):
+    """箱ひげ図に、範囲（最大−最小）と四分位範囲（箱の横の長さ）をかっこで示す"""
+    mn, q1, md, q3, mx = v5
+    f = Fig(-1.5, 32, -6.2, 4.0, w)
+    _numline(f, 0, 30, -2.0)
+    y = 0.6
+    f.line((mn, y), (q1, y), NAVY, 2); f.line((q3, y), (mx, y), NAVY, 2)
+    for x in (mn, mx):
+        f.line((x, y - 0.45), (x, y + 0.45), NAVY, 2)
+    f.poly([(q1, y - 0.8), (q3, y - 0.8), (q3, y + 0.8), (q1, y + 0.8)], fill="#EEF4FB", col=NAVY, w=2)
+    f.line((md, y - 0.8), (md, y + 0.8), RED, 3.2)
+    for x, t, dy in [(mn, "最小値", 1.6), (q1, "第1四分位数", 2.6), (md, "中央値", 1.6), (q3, "第3四分位数", 2.6), (mx, "最大値", 1.6)]:
+        f.text((x, y + dy), t, 0, 0, K, 11, True)
+        f.line((x, y + 0.85), (x, y + dy - 0.35), "#bbb", 0.8)
+    def dim(x1, x2, yy, t, col):
+        f.line((x1, yy), (x2, yy), col, 1.6)
+        for x in (x1, x2):
+            f.line((x, yy - 0.3), (x, yy + 0.3), col, 1.6)
+            f.line((x, yy + 0.3), (x, y - 0.8), col, 0.7, "2,3")
+        f.text(((x1 + x2) / 2, yy - 0.6), t, 0, 0, col, 11.5, True)
+    dim(q1, q3, -3.6, "四分位範囲＝25.25−7.75＝17.5（箱の横の長さ）", PUR)
+    dim(mn, mx, -5.2, "範囲＝29.4−5.7＝23.7（ひげの左はしから右はしまで）", "#B5651D")
+    return f.svg()
+
+def fig_quart_odd(w=96):
+    """データが奇数個（7個）のときの分け方"""
+    vals = [2, 3, 5, 6, 8, 9, 10]
+    f = Fig(-0.3, 7.3, -2.5, 1.9, w)
+    for i, v in enumerate(vals):
+        hl = i == 3
+        f.poly([(i + 0.05, 0), (i + 0.95, 0), (i + 0.95, 0.9), (i + 0.05, 0.9)], fill="#FFF0F0" if hl else "#fff", col=RED if hl else "#7A8699", w=2.2 if hl else 1)
+        f.text((i + 0.5, 0.45), str(v), 0, 0, RED if hl else K, 12, True)
+        f.text((i + 0.5, 1.15), str(i + 1), 0, 0, GRAY, 10)
+    f.line((0.05, 1.55), (2.95, 1.55), NAVY, 2); f.text((1.5, 1.78), "前半3個", 0, 0, NAVY, 11, True)
+    f.line((4.05, 1.55), (6.95, 1.55), GRN, 2); f.text((5.5, 1.78), "後半3個", 0, 0, GRN, 11, True)
+    for i, col, t in [(1, NAVY, "第1四分位数"), (3, RED, "中央値"), (5, GRN, "第3四分位数")]:
+        f.poly([(i + 0.05, 0), (i + 0.95, 0), (i + 0.95, 0.9), (i + 0.05, 0.9)], fill="none", col=col, w=2.4)
+        arrow(f, (i + 0.5, -1.0), (i + 0.5, -0.05), col, 1.3, 6)
+        f.text((i + 0.5, -1.35), t, 0, 0, col, 11, True)
+    f.text((3.5, -2.15), "まん中の1個（中央値）は、前半にも後半にも入れない", 0, 0, K, 10.5)
+    return f.svg()
+
+# ---- 2026-1 Ⅳ 放物線 y＝½x² と直線 y＝x＋4（ステップごとの図）
+def _iv_base(f, parab=True, line=True, pc=NAVY, lc=K, pw=2, lw=1.6):
+    f.line((-4.8, 0), (6.2, 0), K, 1.1); f.line((0, -1.2), (0, 10.0), K, 1.1)
+    f.text((6.2, 0), "x", -2, 14, K, 14, True); f.text((0, 10.0), "y", 11, 6, K, 14, True)
+    f.text((0, 0), "O", -10, 12, K, 14, True)
+    if parab:
+        pts = [(x / 20, 0.5 * (x / 20) ** 2) for x in range(-90, 91)]
+        pts = [q for q in pts if q[1] <= 9.6]
+        for a, b in zip(pts, pts[1:]):
+            f.line(a, b, pc, pw)
+    if line:
+        f.line((-4.8, -0.8), (5.6, 9.6), lc, lw)
+
+def fig_iv_step(mode, w=62):
+    f = Fig(-5.0, 6.6, -1.6, 10.2, w)
+    A, B, D, O = (-2, 2), (4, 8), (0, 4), (0, 0)
+    if mode == "a_line":       # A は直線の上 → x＝−2 を入れて y
+        _iv_base(f, parab=True, line=True, pc="#BBB", lc=RED, lw=2.4)
+        f.line((-2, 0), A, K, 1.2, "4,3"); f.line(A, (0, 2), K, 1.2, "4,3")
+        f.dot((-2, 0), K, 3); f.text((-2, 0), "−2", 0, 13, K, 13, True); f.text((0, 2), "2", 9, 0, RED, 13, True, "start")
+        f.dot(A, RED, 4); lab(f, A, "A", -12, -6, RED, 14)
+        callout(f, (-1.9, 2.2), (-2.4, 6.6), ["y＝x＋4 に", "x＝−2 → y＝2"], RED, 10.5)
+        f.text((5.0, 8.4), "y＝x＋4", 0, 0, RED, 12, True, "end")
+    elif mode == "a_parab":    # A は放物線の上 → y＝ax² に入れる
+        _iv_base(f, parab=True, line=True, pc=RED, lc="#BBB", pw=2.6)
+        f.dot(A, RED, 4); lab(f, A, "A(−2，2)", -30, -8, RED, 13)
+        callout(f, (-2.1, 2.2), (-2.3, 6.6), ["y＝ax² に", "x＝−2、y＝2"], RED, 10.5)
+        f.text((3.4, 8.4), "y＝ax²", 0, 0, RED, 12, True, "end")
+    elif mode == "b":          # 交点 B
+        _iv_base(f, pc=NAVY, lc=K)
+        f.line((4, 0), B, K, 1.2, "4,3")
+        f.dot((4, 0), K, 3); f.text((4, 0), "4", 0, 13, K, 13, True)
+        f.dot(A, K, 3.5); lab(f, A, "A", -12, -6, K, 14)
+        f.dot(B, RED, 4.2); lab(f, B, "B", -12, -4, RED, 14)
+        callout(f, (3.9, 8.0), (-2.5, 8.7), ["x＝4 を y＝x＋4 に", "y＝4＋4＝8"], RED, 10.5)
+        callout(f, (-2.0, 0.0), (-3.0, -0.95), ["x＝−2 は A"], GRAY, 10)
+    elif mode == "d":          # D（直線と y 軸の交点）
+        _iv_base(f, pc="#BBB", lc=K)
+        f.line(O, D, RED, 3.4)
+        f.dot(D, RED, 4); lab(f, D, "D", -12, -6, RED, 14)
+        f.dot(A, K, 3.5); lab(f, A, "A", -12, -6, K, 14); f.dot(B, K, 3.5); lab(f, B, "B", -12, -4, K, 14)
+        callout(f, (0.1, 4.0), (3.6, 2.4), ["y＝x＋4 の切片", "D(0，4)　OD＝4"], RED, 10.5)
+    elif mode in ("oad", "obd"):
+        _iv_base(f, pc="#DDD", lc="#999")
+        P_ = A if mode == "oad" else B
+        f.poly([O, P_, D], fill="#FFE08A", col=K, w=1.6)
+        f.line(O, D, RED, 3.2)
+        f.line(P_, (0, P_[1]), NAVY, 1.8, "4,3")
+        f.text((P_[0] / 2, P_[1]), str(abs(P_[0])), 0, -11 if mode == "obd" else 13, NAVY, 14, True)
+        f.text((0, 2), "4", 10, 0, RED, 14, True, "start") if mode == "oad" else f.text((0, 2), "4", -10, 0, RED, 14, True, "end")
+        f.dot(P_, K, 3.5); lab(f, P_, "A" if mode == "oad" else "B", -12, -6, K, 14)
+        lab(f, D, "D", -12 if mode == "obd" else 10, -6, K, 14)
+        if mode == "oad":
+            callout(f, (-1.0, 2.0), (-2.9, 6.6), ["高さ＝2", "A の x 座標", "−2 の大きさ"], NAVY, 10)
+        else:
+            callout(f, (1.5, 8.0), (-2.6, 6.4), ["高さ＝4", "B の x 座標"], NAVY, 10)
+    elif mode == "oh":         # AB を底辺にした高さ OH
+        _iv_base(f, pc="#DDD", lc=K)
+        f.poly([O, A, B], fill="#E4ECF7", col=K, w=1.6)
+        f.line(A, B, NAVY, 3); f.line(O, A, RED, 3)
+        rmark(f, A, O, B, 0.5, RED)
+        f.dot(A, K, 3.5); lab(f, A, "A＝H", -26, -8, K, 13); f.dot(B, K, 3.5); lab(f, B, "B", -12, -4, K, 14)
+        f.text((1.0, 5.6), "6√2", 0, 0, NAVY, 13, True, "end")
+        callout(f, (-1.0, 1.0), (2.9, 2.0), ["OH（高さ）", "＝?"], RED, 10.5)
+    return f.svg()
+
+def fig_iv_tri(w=40):
+    """直角三角形 ACB だけをぬき出す"""
+    f = Fig(-0.8, 7.6, -1.2, 7.2, w)
+    A, C, B = (0, 0), (6, 0), (6, 6)
+    f.poly([A, C, B], fill="#EEF4FB", col=K, w=1.6)
+    f.line(A, B, RED, 3); rmark(f, C, A, B, 0.6)
+    lab(f, A, "A", -10, 4, K, 14); lab(f, C, "C", 10, 6, K, 14); lab(f, B, "B", 10, -4, K, 14)
+    f.text((3, 0), "6", 0, 13, NAVY, 14, True); f.text((6, 3), "6", 11, 0, NAVY, 14, True)
+    f.text((2.6, 3.6), "?", 0, 0, RED, 16, True)
+    return f.svg()
+
+# ---- 2026-1 Ⅴ 平面の図（立体と同じ向き）
+def fig_flat(face, w=34, ask=None):
+    """立体の面を、立体と同じ向きで平らにかく。face: AEF / DHG / AEHD / EFGH / AFGD / DCGH"""
+    f = Fig(-1.6, 7.4, -1.4, 6.8, w)
+    if face in ("AEF", "DHG", "DCGH"):
+        a, b, c = ((0, 5), (0, 0), (4, 0))
+        names = {"AEF": ("A", "E", "F"), "DHG": ("D", "H", "G"), "DCGH": ("D", "H", "G")}[face]
+        f.poly([a, b, c], fill="#FFE08A", col=K, w=1.6)
+        f.line(a, c, RED, 3); rmark(f, b, a, c, 0.5)
+        lab(f, a, names[0], -10, -4, K, 14); lab(f, b, names[1], -10, 6, K, 14); lab(f, c, names[2], 10, 6, K, 14)
+        f.text((0, 2.5), "5", -10, 0, NAVY, 14, True); f.text((2, 0), "4", 0, 13, NAVY, 14, True)
+        f.text((2.0, 2.9), ask or "√41", 12, -4, RED, 14, True, "start")
+    elif face == "AEHD":
+        pts = [(0, 5), (0, 0), (4, 0), (4, 5)]
+        f.poly(pts, fill="#FFE08A", col=K, w=1.6)
+        for p, t, dx, dy in zip(pts, "AEHD", (-10, -10, 10, 10), (-4, 6, 6, -4)):
+            lab(f, p, t, dx, dy, K, 14)
+        f.text((0, 2.5), "5", -10, 0, NAVY, 14, True); f.text((2, 0), "4", 0, 13, NAVY, 14, True)
+    elif face == "EFGH":
+        pts = [(0, 0), (4, 0), (5.6, 2.3), (1.6, 2.3)]
+        f.poly(pts, fill="#FFE08A", col=K, w=1.6)
+        for p, t, dx, dy in zip(pts, "EFGH", (-10, 8, 10, -10), (6, 8, -4, -6)):
+            lab(f, p, t, dx, dy, K, 14)
+        f.text((2, 0), "4", 0, 13, NAVY, 14, True); f.text((4.8, 1.15), "4", 11, 0, NAVY, 14, True)
+    elif face == "AFGD":
+        A_ = (0, 5.4); F_ = (3.94, 5.4 - 5.04); D_ = (3.15, 5.4 + 2.46); G_ = (F_[0] + 3.15, F_[1] + 2.46)
+        f = Fig(-1.6, 8.4, -0.4, 8.6, w)
+        f.poly([A_, F_, G_, D_], fill="#FFE08A", col=K, w=1.6)
+        f.line(A_, F_, RED, 3)
+        for p, t, dx, dy in [(A_, "A", -10, 0), (F_, "F", 0, 13), (G_, "G", 11, 2), (D_, "D", -4, -11)]:
+            lab(f, p, t, dx, dy, K, 14)
+        f.text(_mid(A_, F_), "√41", -14, 2, RED, 14, True, "end"); f.text(_mid(F_, G_), "4", 10, 6, NAVY, 14, True)
+        rmark(f, A_, F_, D_, 0.5)
+    return f.svg()
+
+def fig_cuboid2(mode, w=52):
+    """直方体（fig_cuboid と同じ向き）。mode: sec（切り口を色）/ dcgh（奥の面 DCGH と DG）/ cut（切ってできた三角柱）"""
+    P = _p3v
+    ab, ad, ae = 4, 4, 5
+    E, F, G, H = P(0, 0, 0), P(ab, 0, 0), P(ab, ad, 0), P(0, ad, 0)
+    A, B, C, D = P(0, 0, ae), P(ab, 0, ae), P(ab, ad, ae), P(0, ad, ae)
+    f = Fig(-1.2, ab + 0.5 * ad + 1.4, -1.0, ae + 0.5 * ad * 0.574 + 1.0, w)
+    if mode == "sec":
+        f.poly([A, F, G, D], fill="#FFE08A", op=0.85)
+    if mode == "dcgh":
+        f.poly([D, C, G, H], fill="#FFE08A", op=0.85)
+    if mode == "cut":
+        f.poly([A, E, F], fill="#D6E4F7"); f.poly([A, F, G, D], fill="#FFE08A", op=0.8)
+    for p, q in [(A, B), (B, C), (C, D), (D, A), (A, E), (B, F), (C, G), (E, F), (F, G)]:
+        f.line(p, q, K if mode != "cut" else "#AAA", 1.4)
+    for p, q in [(E, H), (H, G), (D, H)]:
+        f.line(p, q, K, 1.1, "5,4")
+    if mode == "sec":
+        for p, q in [(A, F), (F, G), (G, D), (D, A)]:
+            f.line(p, q, RED, 2.6)
+    if mode == "dcgh":
+        f.line(D, G, RED, 3)
+        seglab(f, D, H, "5", -10, 0, NAVY); seglab(f, H, G, "4", 0, -9, NAVY)
+    if mode == "cut":
+        for p, q in [(A, E), (E, F), (A, F), (F, G), (G, D), (D, A)]:
+            f.line(p, q, K, 1.8)
+    for p, t, dx, dy in [(A, "A", -12, -4), (B, "B", 4, -12), (C, "C", 12, -6), (D, "D", -4, -12), (E, "E", -12, 8), (F, "F", 6, 13), (G, "G", 13, 4), (H, "H", -13, -4)]:
         lab(f, p, t, dx, dy, K, 14)
     return f.svg()
