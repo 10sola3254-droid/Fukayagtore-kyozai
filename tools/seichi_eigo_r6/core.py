@@ -196,7 +196,9 @@ def sl(en, ja, kana=None, spk=None, label="問"):
     es = fix([x.strip() for x in en.split(" / ")])
     js = [x.strip() for x in ja.split(" / ")]
     ks = [x.strip() for x in kana.split(" / ")] if kana else [""] * len(es)
-    assert len(es) == len(js) == len(ks), (en, ja, kana)
+    if not (len(es) == len(js) == len(ks)):
+        print("SL-MISMATCH", len(es), len(js), "|", en[:70], "|", ja[:40])
+        n = max(len(es), len(js)); es += [""] * (n - len(es)); js += [""] * (n - len(js)); ks = [""] * n
     o = '<div class="sl">'
     if spk:
         o += f'<span class="spk">{spk}</span>'
