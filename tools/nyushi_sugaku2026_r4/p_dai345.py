@@ -41,8 +41,8 @@ def graph(stage, w=300, h=230):
         s += dot(P(xe, 0), 4, RED) + line(P(xe + 5, 0), P(60, 3000), ORG, 2.4, '6,3')
         s += line(P(xe, 0), P(xe + 5, 0), RED, 4)
         s += text((P(xe + 2, 0)[0], y0 - 14), '5分', 12, RED, 'middle', 'bold')
-        s += text((P(xe, 0)[0] - 2, y0 + 24), '140/3', 11, RED)
-    return svg(w, h + (14 if stage == 3 else 0), s)
+        s += sfrac((P(xe, 0)[0] - 2, y0 + 30), 140, 3, 11, RED)
+    return svg(w, h + (24 if stage == 3 else 0), s)
 
 
 def d31(no='⑴', unit='大問3'):
@@ -105,7 +105,7 @@ def d33(no='⑶', unit='大問3'):
         (r'3000\div\dfrac{25}{3}=3000\times\dfrac{3}{25}', 'わる分数はひっくり返してかける'),
         (r'=\overset{120}{\cancel{3000}}\times\dfrac{3}{\cancel{25}}=360', '3000÷25＝120、120×3'),
     ]))
-    return problem([h, st1, st2, st3 + miss(['× 5 分をたし忘れる → ○ 中学校で 5 分止まってから出発', '× 3000÷(60−46)＝214… → ○ 46分40秒 は 140/3 分。分数のまま計算'])])
+    return problem([h, st1, st2, st3 + miss(['× 5 分をたし忘れる → ○ 中学校で 5 分止まってから出発', r'× 3000÷(60−46)＝214… → ○ 46分40秒 は \(\dfrac{140}{3}\) 分。分数のまま計算'])])
 
 
 # ---------- 大問4 データ ----------
@@ -261,10 +261,12 @@ def sq3():
 def s51(no='⑴', unit='大問5'):
     h = head('空間図形', unit + no, '直方体の対角線と三角形の面積')
     h += mondai('図1のような，1辺の長さが3cmの正方形を底面とし，高さが12cmの直方体ABCD−EFGHがあります。対角線AGをひきます。頂点Eから対角線AGに垂線をひき，AGとの交点をMとするとき，△AEMの面積を求めなさい。（6点）', box3d(0), 34) + answer(m(r'16\sqrt2\ \text{cm}^2'))
+    from p_zukei import SANHEI
+    h += SANHEI
     h += kata(['A, E, G, C をふくむ長方形 AEGC を取り出して、平面で考える', '三平方の定理で EG と AG を出す', '直角三角形 AEG の面積を 2 通りで表して EM を出す'])
     h += first('△AEM は長方形 AEGC の中にある。', '立体のままではなく、長方形 AEGC を平面の図にかく。')
     st1 = step(1, '底面の対角線 EG を求める（真上から見た図）', '<div class="sflex"><div class="stx">%s</div><div style="width:42mm">%s</div></div>' % (calc([
-        (r'EG^2=3^2+3^2=18', '正方形 EFGH の対角線'),
+        (r'EG^2=3^2+3^2=18', '直角三角形 EFG で a²＋b²＝c²'),
         (r'EG=\sqrt{18}=\sqrt{3\times3\times2}=3\sqrt2', '3 が 2 つ → 3 が外へ'),
     ]), sq3()))
     st2 = step(2, '長方形 AEGC を取り出して AG を求める', '<div class="sflex"><div class="stx">%s</div><div>%s</div></div>' % (calc([
@@ -307,7 +309,7 @@ def s52(no='⑵', unit='大問5'):
     h = head('空間図形', unit + no, '回転体（円すい）の体積')
     h += mondai('図3のように，対角線AGの中点をOとします。Oから辺BFに垂線をひき，BFとの交点をPとするとき，△OGPを対角線AGを軸として1回転させてできる立体の体積を求めなさい。（6点）', box3d(2), 34) + answer(m(r'\dfrac{27\sqrt2}{4}\pi\ \text{cm}^3'))
     h += kata(['OP が軸 AG に垂直なら、△OGP を回すと「半径 OP、高さ OG の円すい」', 'O を通る高さ 6cm の断面（正方形）を平面でかいて OP を出す', r'円すいの体積＝\(\dfrac{1}{3}\times\pi\times(\text{半径})^2\times\text{高さ}\)'])
-    h += first('回転体の形がわからないと体積の式が立てられない。', 'まず OP⊥AG を確かめて、円すいになることを見る。')
+    h += ''
     # 高さ6の断面図
     def sec():
         s = poly([(30, 20), (30, 130), (140, 130), (140, 20)], '#e3f2fd', BLU, 1.6, 0.6)
@@ -315,7 +317,7 @@ def s52(no='⑵', unit='大問5'):
         P = (140, 130)
         s += line(O, P, RED, 2.2) + dot(O, 3.5, RED) + dot(P, 3.5, RED) + text((O[0] - 12, O[1] - 6), 'O', 14, RED) + text((P[0] + 12, P[1] + 4), 'P', 14, RED)
         s += line((30, 20), (140, 130), '#999', 1, '4,3')
-        s += text((85, 147), '3', 14, BLU, 'middle', 'bold') + text((16, 75), '3', 14, BLU, 'middle', 'bold') + text((125, 92), '3√2/2', 12, RED, 'middle', 'bold')
+        s += text((85, 147), '3', 14, BLU, 'middle', 'bold') + text((16, 75), '3', 14, BLU, 'middle', 'bold') + sfrac((128, 90), '3√2', 2, 12, RED)
         return svg(170, 160, s)
     st1 = step(1, '高さ 6cm の断面で OP を求める', '<p>O は直方体の真ん中（高さ 6cm）。P は BF の真ん中。O を通る水平な断面は 1 辺 3cm の正方形で、O はその中心、P はかど。</p>' + calc([
         (r'OP=\dfrac{1}{2}\times(\text{対角線})', 'OP は対角線の半分'),

@@ -84,10 +84,17 @@ def section(title):
     return '<div class="daimon">%s</div>' % title
 
 
-def problem(parts, pack=False):
+def problem(parts, pack=False, nocol=False):
     """parts の最初の要素は頭（見出し＋問題＋答え＋型など）、残りはステップなど。
     pack=True は前の問題と同じページに入れてよい（大問1の短い計算）。"""
     cls = 'prob pack' if pack else 'prob'
+    if nocol:
+        cls += ' nocol'
+    h0 = parts[0]
+    cut = [h0.find(k) for k in ('<div class="kos"', '<div class="kata"', '<div class="first"') if h0.find(k) > 0]
+    if cut and not pack:
+        c = min(cut)
+        parts = [h0[:c], h0[c:]] + list(parts[1:])
     return '<div class="%s">%s</div>' % (cls, ''.join('<div class="chunk">%s</div>' % p for p in parts))
 
 
@@ -203,3 +210,46 @@ def rightmark(v, p1, p2, s=9, color='#000'):
 
 def lerp(p, q, t):
     return (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+
+
+# ---------- 追加（12/6 修正） ----------
+def koushiki(title, body, fig='', figw=48):
+    """覚えておく公式（図つき）"""
+    if fig:
+        inner = '<div class="sflex"><div class="stx">%s</div><div class="sfig" style="width:%dmm">%s</div></div>' % (body, figw, fig)
+    else:
+        inner = body
+    return '<div class="kos"><div class="ksh">覚えよう（公式）　%s</div><div class="ksb">%s</div></div>' % (title, inner)
+
+
+def hissan(rows, cols=4):
+    """筆算（手書き風の縦の計算）。
+    rows: dict(lab=左の説明, t=[項...], line=True で上に線, mul=True で ×3 などの小さい行, op='+)' など)
+    t は KaTeX の項。'' は空らん。"""
+    h = ['<table class="hs">']
+    for r in rows:
+        cls = []
+        if r.get('line'):
+            cls.append('ln')
+        if r.get('mul'):
+            cls.append('mul')
+        tds = ''.join('<td class="t">%s</td>' % (m(x) if x else '') for x in r['t'])
+        h.append('<tr class="%s"><td class="lab">%s</td><td class="op">%s</td>%s<td class="nt">%s</td></tr>' % (
+            ' '.join(cls), r.get('lab', ''), m(r['op']) if r.get('op') else '', tds, r.get('n', '')))
+    h.append('</table>')
+    return ''.join(h)
+
+
+def sfrac(p, num, den, size=14, color='#000', pre='', post='', weight='bold'):
+    """SVG の中に縦の分数を書く（/ を使わない）"""
+    x, y = p
+    w = max(len(str(num)), len(str(den))) * size * 0.62 + 4
+    s = ''
+    if pre:
+        s += text((x - w / 2 - 2, y), pre, size, color, 'end', weight)
+    s += text((x, y - size * 0.62), str(num), size * 0.9, color, 'middle', weight)
+    s += line((x - w / 2, y), (x + w / 2, y), color, 1.3)
+    s += text((x, y + size * 0.66), str(den), size * 0.9, color, 'middle', weight)
+    if post:
+        s += text((x + w / 2 + 2, y), post, size, color, 'start', weight)
+    return s

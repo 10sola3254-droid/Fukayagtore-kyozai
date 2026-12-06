@@ -6,3 +6,8 @@
 
 作り方: node_modules（puppeteer-core, katex, @fontsource/biz-udpgothic）を /home/claude/build に入れ、
 `./mk.sh gakuryoku out.pdf` / `./mk.sh sentaku out.pdf`（lib.py の NM でパスを変更可）。
+
+## r5（2026-12-06 ひろの修正）
+連立方程式は筆算（hissan）、変化の割合は a×(x₁＋x₂)、円周角の定理・二等辺三角形の底角・三平方の定理の「覚えよう（公式）」枠、
+因数分解は 1×〇… の組さがし表、⒁は見取図と同じ向き、分数は / を使わない（SVG は sfrac）、ピザはステップごとに図。
+2ページ以上になる問題は build.py の JS が2段組みで1ページに入るか試し、入らない・はみ出すときは元の1段のまま（problem(nocol=True) で2段にしない：作図・確率）。

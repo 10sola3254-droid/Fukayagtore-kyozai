@@ -72,6 +72,38 @@ table.grid td.gr { color: #999; }
 .pf .rs { color: #1f6fb5; }
 .pf .no { color: #c00000; font-weight: bold; }
 .tri2 { display: flex; gap: 6mm; justify-content: center; align-items: flex-end; }
+.kos { border: 2px solid #6a1b9a; border-radius: 2mm; margin-bottom: 2.5mm; overflow: hidden; }
+.kos .ksh { background: #f3e5f5; color: #6a1b9a; font-weight: bold; padding: 0.8mm 3mm; }
+.kos .ksb { padding: 1.5mm 4mm; }
+.kos .ksb p { margin: 0.5mm 0; }
+table.hs { border-collapse: collapse; margin: 1.5mm 0 1.5mm 2mm; font-size: 12pt; }
+table.hs td { padding: 0.8mm 1.6mm; text-align: right; white-space: nowrap; }
+table.hs td.t .katex { font-size: 1.3em; }
+table.hs td.lab { text-align: left; color: #1f6fb5; font-size: 10.5pt; font-weight: bold; padding-right: 3mm; }
+table.hs td.op { color: #c00000; font-weight: bold; }
+table.hs tr.ln td.t, table.hs tr.ln td.op { border-top: 2.2px solid #000; }
+table.hs tr.mul td { color: #1f6fb5; padding-top: 0; padding-bottom: 0; }
+table.hs tr.mul td.t .katex { font-size: 0.95em; color: #1f6fb5; }
+table.hs td.nt { text-align: left; color: #2e7d32; font-size: 10.5pt; padding-left: 4mm; white-space: normal; }
+.tc { column-count: 2; column-gap: 4mm; }
+.tc .chunk { break-inside: avoid; }
+.tc .step, .tc .miss, .tc .toan { break-inside: avoid; }
+.tc .sflex { flex-direction: column; align-items: flex-start; gap: 1mm; }
+.tc .sfig { align-self: center; max-width: 100%; width: auto !important; max-width: 50mm; min-width: 36mm; }
+.tc .ksb .sfig { max-width: 46mm; min-width: 38mm; }
+.tc table.calc td.f .katex { font-size: 1.12em; }
+.tc table.calc td.n { font-size: 10pt; }
+.tc .sb { padding: 1.2mm 3mm; }
+.tc table.hs td.t .katex { font-size: 1.12em; }
+.tc table.hs td { padding: 0.5mm 1mm; }
+.tc table.calc td { padding: 0.3mm 0; }
+.tc table.calc tr { display: block; margin-bottom: 0.6mm; }
+.tc table.calc td.f { display: block; }
+.tc table.calc td.n { display: block; padding-left: 5mm; line-height: 1.3; }
+.sn { white-space: nowrap; }
+.tc .sh { font-size: 12pt; padding: 0.6mm 2.5mm; }
+.tc .step, .tc .kos, .tc .kata, .tc .miss { margin-bottom: 1.8mm; }
+.tc p { margin: 0.4mm 0; }
 .note { font-size: 9pt; color: #333; margin-top: 3mm; }
 .hl { background: #fff59d; }
 '''
@@ -94,10 +126,31 @@ JS = r"""
       }
       body=newPage();
     }
+    const startBody=body; const startPages=book.children.length;
     ch.forEach(c=>{
       body.appendChild(c);
       if(over() && body.children.length>1){ c.remove(); body=newPage(); body.appendChild(c); }
     });
+    if(book.children.length>startPages && ch.length>2 && !pr.classList.contains('nocol')){
+      // 2ページ以上 → 2段組みで1ページに入るか試す
+      const extra=[...book.children].slice(startPages);
+      const pg=startBody.closest('.page');
+      ch.forEach(c=>c.remove());
+      const tc=document.createElement('div'); tc.className='tc';
+      startBody.appendChild(ch[0]); startBody.appendChild(tc);
+      ch.slice(1).forEach(c=>tc.appendChild(c));
+      body=startBody;
+      let ok=!over(); const why=[]; if(!ok) why.push('H'+(body.scrollHeight-body.clientHeight));
+      if(ok){ tc.querySelectorAll('.step,.miss,.toan,.kos').forEach(b=>{ if(b.scrollWidth>b.clientWidth+2){ ok=false; why.push('W:'+b.className+':'+(b.textContent||'').slice(0,20)); } });
+              tc.querySelectorAll('table,svg,.katex').forEach(t=>{ const bx=t.closest('.step,.miss,.toan,.kos'); if(bx && t.getBoundingClientRect().right>bx.getBoundingClientRect().right+2){ ok=false; why.push('T:'+(t.textContent||'').slice(0,20)); } }); }
+      console.log('TC '+(ch[0].querySelector('.ht')||{textContent:''}).textContent.slice(0,24)+' ok='+ok+' '+why.slice(0,3).join(' ; '));
+      if(ok){ extra.forEach(p=>{ if(!p.querySelector('.body').children.length) p.remove(); }); window.__tc=(window.__tc||0)+1; }
+      else {
+        ch.forEach(c=>c.remove()); tc.remove();
+        body=startBody;
+        ch.forEach(c=>{ body.appendChild(c); if(over() && body.children.length>1){ c.remove(); const nx=body.closest('.page').nextElementSibling; body = nx? nx.querySelector('.body') : newPage(); body.appendChild(c);} });
+      }
+    }
   });
   const ps=[...document.querySelectorAll('#book .page')];
   ps.forEach((p,k)=>{p.querySelector('.pn').textContent='- '+(k+1)+' -';});

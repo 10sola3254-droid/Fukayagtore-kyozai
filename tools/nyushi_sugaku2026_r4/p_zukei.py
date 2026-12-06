@@ -6,6 +6,62 @@ from lib import *
 U1 = '大問1'
 
 
+def _circ_pts(cx, cy, r, deg):
+    return (cx + r * math.cos(math.radians(deg)), cy - r * math.sin(math.radians(deg)))
+
+
+
+
+# ---------- 公式の図 ----------
+def fig_enshu():
+    cx, cy, r = 110, 110, 85
+    O = (cx, cy)
+    B = _circ_pts(cx, cy, r, 215)
+    C = _circ_pts(cx, cy, r, 325)
+    A1 = _circ_pts(cx, cy, r, 100)
+    A2 = _circ_pts(cx, cy, r, 140)
+    s = circle(O, r) + arcpath(O, r, 215, 325, RED, 4)
+    s += line(A1, B) + line(A1, C) + line(A2, B, '#777', 1.3) + line(A2, C, '#777', 1.3)
+    s += line(O, B, BLU, 2) + line(O, C, BLU, 2)
+    s += angmark(A1, B, C, 20, ORG, 1.8, fill='#ffcc80', label='●', lsize=11, lcolor=ORG, ldist=30)
+    s += angmark(A2, B, C, 20, ORG, 1.8, fill='#ffcc80', label='●', lsize=11, lcolor=ORG, ldist=30)
+    s += angmark(O, B, C, 16, BLU, 1.8, fill='#90caf9', label='●●', lsize=11, lcolor=BLU, ldist=-24)
+    s += dot(O) + text((O[0] + 4, O[1] - 12), 'O') + text((cx, cy + r + 14), '弧BC', 12, RED, 'middle', 'bold')
+    s += text((B[0] - 12, B[1] + 4), 'B') + text((C[0] + 12, C[1] + 4), 'C')
+    return svg(220, 220, s)
+
+
+def fig_niton():
+    A, B, C = (90, 20), (25, 140), (155, 140)
+    s = poly([A, B, C], '#fff', '#000', 1.8) + tick(A, B, 1, RED) + tick(A, C, 1, RED)
+    s += angmark(B, A, C, 22, ORG, 1.8, fill='#ffcc80') + angmark(C, A, B, 22, ORG, 1.8, fill='#ffcc80')
+    s += text((B[0] + 40, B[1] - 8), '底角', 11, ORG, 'middle', 'bold') + text((C[0] - 40, C[1] - 8), '底角', 11, ORG, 'middle', 'bold')
+    s += text((A[0], A[1] - 10), '頂角', 11)
+    return svg(180, 160, s)
+
+
+ENSHU = koushiki('円周角の定理',
+                 '<p>① 1 つの弧に対する<b>円周角</b>（●）は、その弧に対する<b>中心角</b>（●●）の<span class="r">半分</span>。</p>'
+                 '<p>　→ 中心角 ＝ 円周角 × 2</p><p>② 同じ弧に対する円周角は、どこにあっても<span class="r">等しい</span>。</p>', fig_enshu(), 44)
+NITON = koushiki('二等辺三角形の底角',
+                 '<p>2 つの辺が等しい三角形（二等辺三角形）では、<b>底角</b>（下の 2 つの角）が<span class="r">等しい</span>。</p>'
+                 '<p>円の中で、中心 O と円周上の 2 点を結ぶと、2 辺とも<b>半径</b>なので二等辺三角形になる。</p>', fig_niton(), 36)
+
+
+def fig_sanhei():
+    C, A, B = (30, 130), (30, 30), (180, 130)
+    s = poly([A, B, C], '#e3f2fd', '#000', 1.8, 0.6) + rightmark(C, A, B, 11)
+    s += text((16, 80), 'a', 16, BLU, 'middle', 'bold') + text((105, 146), 'b', 16, BLU, 'middle', 'bold') + text((118, 70), 'c', 18, RED, 'middle', 'bold')
+    s += text((140, 52), '斜辺', 12, RED, 'middle', 'bold')
+    return svg(200, 160, s)
+
+
+SANHEI = koushiki('三平方の定理',
+                  '<p>直角三角形で、直角をはさむ 2 辺を \\(a,\\ b\\)、いちばん長い辺（<b>斜辺</b>：直角の向かい側）を \\(c\\) とすると</p>'
+                  '<p style="font-size:15pt;text-align:center">\\(a^2+b^2=c^2\\)</p>'
+                  '<p class="g">短い 2 辺をそれぞれ 2 乗してたすと、斜辺の 2 乗になる。</p>', fig_sanhei(), 46)
+
+
 # ---------- ⑽ 円周角 ----------
 def _circ_pts(cx, cy, r, deg):
     return (cx + r * math.cos(math.radians(deg)), cy - r * math.sin(math.radians(deg)))
@@ -38,13 +94,13 @@ def fig10(stage):
 def p10(no='⑽'):
     h = head('円', U1 + no, '円周角と中心角・二等辺三角形')
     h += mondai(r'右の図のように，円Oの周上に3点A，B，Cがあります。∠BAC＝74°のとき，∠OBC の大きさ \(x\) を求めなさい。（4点）', fig10(0), 52) + answer('16°')
-    h += kata(['中心角は円周角の 2 倍', 'OB と OC は半径 → △OBC は二等辺三角形（底角が等しい）'])
-    h += first('∠OBC は △OBC の中にある。△OBC の角を 1 つでも知りたい。', '弧BC の円周角 74° から、中心角 ∠BOC を先に求める。')
-    st1 = step(1, '中心角 ∠BOC を求める', calc([(r'\angle BOC=74^\circ\times2=148^\circ', '中心角＝円周角×2')]) + why('∠BAC と ∠BOC は、同じ弧BC を見ている。'), fig10(1), 58)
+    h += ENSHU + NITON
+    h += ''
+    st1 = step(1, '中心角 ∠BOC を求める', calc([(r'\angle BOC=74^\circ\times2=148^\circ', '中心角＝円周角×2')]), fig10(1), 58)
     st2 = step(2, '二等辺三角形の底角を求める', calc([
         (r'180^\circ-148^\circ=32^\circ', '三角形の内角の和 180° からひく'),
         (r'x=32^\circ\div2=16^\circ', '残りを 2 つの底角で半分ずつ'),
-    ]) + why('OB＝OC（どちらも半径）なので、∠OBC＝∠OCB。'), fig10(2), 58)
+    ]) + '<p class="g">OB＝OC（半径）→ 底角 ∠OBC＝∠OCB</p>', fig10(2), 58)
     return problem([h, st1, st2 + miss(['× 37°（74°÷2 とした） → ○ 中心角は円周角の 2 倍', '× 148°÷2＝74° → ○ 180° からひいてから 2 でわる'])])
 
 
@@ -85,11 +141,13 @@ def p12(no='⑿'):
         (r'n^2-2n=255', '本来の方が 255 大きい'),
         (r'n^2-2n-255=0', '255 を左へ移項'),
     ]))
-    st2 = step(2, 'かけて −255、たして −2 になる 2 数をさがす', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (
-        ladder(255, [3, 5]), calc([
-            (r'255=3\times5\times17', '左のはしご算'),
-            (r'=15\times17', '3×5＝15'),
-            (r'(-17)\times15=-255,\quad(-17)+15=-2', '−17 と ＋15'),
+    pairs = '<table class="grid"><tr><th>かけて 255</th><th>2 数の差</th></tr>' + ''.join(
+        '<tr><td class="%s">%s</td><td class="%s">%s</td></tr>' % ('y' if d == 2 else '', p, 'y' if d == 2 else '', ('%d ← これ！' % d) if d == 2 else d)
+        for p, d in [('1 × 255', 254), ('3 × 85', 82), ('5 × 51', 46), ('15 × 17', 2)]) + '</table>'
+    st2 = step(2, 'かけて −255、たして −2 になる 2 数をさがす', '<p>255 を 1×〇、3×〇、5×〇… と順にさがす。たして −2 → <b>差が 2</b> の組。</p><div style="display:flex;gap:8mm;align-items:center">%s%s</div>%s' % (
+        ladder(255, [3, 5]), pairs, calc([
+            (r'15\times17\ \to\ (-17)\times15=-255', ''),
+            (r'(-17)+15=-2', '大きい方に −'),
             (r'(n-17)(n+15)=0', ''),
         ])))
     st3 = step(3, '4回かけて確かめ、n を決める', calc([
@@ -179,7 +237,7 @@ def prob_cards(no, nH, pts, unit_no):
         ((r'\dfrac{%d}{%d}=%s' % (diff, total, ans)) if g > 1 else (r'\text{確率}=\dfrac{%d}{%d}' % (diff, total)), '約分する' if g > 1 else '○の数 ÷ 全部の数（これ以上約分できない）'),
     ]))
     return problem([h, st1, st2, st3 + miss(['× ♥1→♥2 と ♥2→♥1 を 2 回数える → ○ 同時に取り出すときは 1 回だけ',
-                                              '× ○の数ではなく×の数を使った → ○ 聞かれているのは「異なるマーク」'])])
+                                              '× ○の数ではなく×の数を使った → ○ 聞かれているのは「異なるマーク」'])], nocol=True)
 
 
 def p13(no='⒀'):
@@ -234,18 +292,17 @@ def fig14(stage):
 
 
 def fig14b():
-    # 底面△ABC（真上から）と高さBF（横から）
-    s = ''
-    A, B, C = (30, 30), (30, 170), (170, 170)
-    s += poly([A, B, C], '#ffe082', ORG, 2, 0.8) + rightmark(B, A, C)
-    s += text((A[0] - 12, A[1]), 'A') + text((B[0] - 12, B[1] + 8), 'B') + text((C[0] + 12, C[1] + 6), 'C')
-    s += text((18, 100), '6', 15, BLU, 'middle', 'bold') + text((100, 188), '6', 15, BLU, 'middle', 'bold')
-    s += text((100, 210), '底面 △ABC（上から見た）', 13)
-    # 高さ
-    B2, F2 = (240, 30), (240, 170)
-    s += line(B2, F2, RED, 3) + dot(B2) + dot(F2) + text((228, 30), 'B') + text((228, 170), 'F') + text((258, 100), '6', 15, RED, 'middle', 'bold')
-    s += text((240, 210), '高さ BF', 13)
-    return svg(290, 222, s)
+    # 見取図と同じ向きで、三角すい B−ACF だけをぬき出す
+    P = cube_pts((20, 215), 140, 62, -50)
+    A, B, C, F = P['A'], P['B'], P['C'], P['F']
+    s = poly([A, B, C], '#ffe082', ORG, 2, 0.9)
+    s += line(A, F, '#999', 1.3) + line(C, F, '#999', 1.3) + line(B, F, RED, 3)
+    s += rightmark(B, A, C, 10) + rightmark(B, A, F, 10) 
+    s += text((A[0] - 12, A[1]), 'A') + text((B[0] + 6, B[1] + 14), 'B') + text((C[0] + 12, C[1]), 'C') + text((F[0] + 12, F[1] + 4), 'F')
+    s += text(((A[0] + B[0]) / 2, A[1] - 12), '6', 15, BLU, 'middle', 'bold') + text(((B[0] + C[0]) / 2 + 12, (B[1] + C[1]) / 2 + 8), '6', 15, BLU, 'middle', 'bold')
+    s += text((B[0] - 14, (B[1] + F[1]) / 2), '6', 15, RED, 'middle', 'bold')
+    s += text((110, 230), '黄色＝底面 △ABC　赤＝高さ BF', 12)
+    return svg(250, 240, s)
 
 
 def p14(no='⒁'):
@@ -255,15 +312,16 @@ def p14(no='⒁'):
     h += first('切り口は △ACF。B をふくむ側は、頂点が A, B, C, F の 4 つだけ。', '三角すい B−ACF と見て、底面を △ABC、高さを BF にする。')
     st1 = step(1, 'B をふくむ立体の形をつかむ', '<p>切り口 △ACF の B 側は、<b>三角すい</b>（頂点 A, B, C, F）。</p>'
                '<p>B に集まる 3 本の辺 BA, BC, BF はどれも 6cm で、たがいに垂直。</p>', fig14(1), 60)
-    st2 = step(2, '平面の図にして、底面積と高さを決める', calc([
-        (r'\text{底面積}=\triangle ABC=\dfrac{1}{2}\times6\times6=18', '直角をはさむ 2 辺が 6 と 6'),
-        (r'\text{高さ}=BF=6', 'BF は底面 ABC に垂直'),
-    ]), fig14b(), 66)
+    st2 = step(2, '見取図と同じ向きで、底面積と高さを決める', calc([
+        (r'\text{底面積}=\triangle ABC=\dfrac{1}{2}\times AB\times BC', '∠B＝90°'),
+        (r'=\dfrac{1}{2}\times6\times6=18', 'AB＝BC＝6'),
+        (r'\text{高さ}=BF=6', 'BF⊥底面'),
+    ]), fig14b(), 58)
     st3 = step(3, '体積を求める', calc([
         (r'\dfrac{1}{3}\times18\times6', ''),
         (r'=\dfrac{1}{\cancel{3}}\times\overset{6}{\cancel{18}}\times6', '18÷3＝6'),
         (r'=36\ (\text{cm}^3)', '6×6'),
-    ]) + why('確かめ：立方体は 6×6×6＝216。36 はその 1/6 で、小さい方として合う。'))
+    ]) + why('確かめ：立方体は 6×6×6＝216。36 はその \\(\\dfrac{1}{6}\\) で、小さい方として合う。'))
     return problem([h, st1, st2, st3 + miss([r'× 108（\(\dfrac{1}{3}\) をかけ忘れ） → ○ すいの体積は柱の \(\dfrac{1}{3}\)', '× 72（底面を正方形 6×6 にした） → ○ 底面は三角形'])])
 
 
@@ -315,10 +373,12 @@ def fig15sim():
 def p15(no='⒂'):
     h = head('相似・三平方', U1 + no, '直角三角形の中の正方形')
     h += mondai('下の図のような，AB＝17cm，AC＝8cm，∠ACB＝90°の直角三角形ABCがあります。辺AB上に点Dをとり，Dから辺BC，ACにそれぞれ垂線をひき，辺BC，ACとの交点をそれぞれE，Fとします。四角形DECFが正方形となるとき，DEの長さを求めなさい。（4点）', fig15(0), 62) + answer(m(r'\dfrac{120}{23}\ \text{cm}'))
+    h += SANHEI
     h += kata(['三平方の定理で BC を出す', '正方形の 1 辺を x とおき、まわりの長さを x で表す', '相似な三角形の辺の比で方程式をつくる'])
     h += first('正方形の 1 辺 DE がわからない。でも DF∥BC なので、小さい △AFD と大きい △ACB が相似。', '比の式をつくるために、まず BC の長さを出す。')
     st1 = step(1, '三平方の定理で BC を求める', '<div class="sflex"><div class="stx">%s</div><div>%s</div></div>' % (calc([
-        (r'BC^2=17^2-8^2', '斜辺は AB'),
+        (r'8^2+BC^2=17^2', 'a²＋b²＝c²。斜辺 c は AB＝17'),
+        (r'BC^2=17^2-8^2', '8² を右へ移項'),
         (r'=289-64=225', ''),
         (r'BC=\sqrt{225}=\sqrt{3\times3\times5\times5}', '右のはしご算'),
         (r'=3\times5=15', '3 が 2 つ、5 が 2 つ → 3 と 5 が外へ'),
@@ -341,45 +401,69 @@ def p15(no='⒂'):
 
 
 # ---------- ⒃ ピザ（説明） ----------
-def fig16():
+def piece(kind, w=170, h=130):
     s = ''
-    c1, c2, c3 = (55, 70), (175, 85), (300, 95)
-    r = 40
-    s += circle(c1, r, '#000', 1.6, '#ffe0b2') + line(c1, (c1[0] + r, c1[1]), RED, 2) + text((c1[0] + 20, c1[1] - 10), 'r', 15, RED)
-    r2 = r * 1.5
-    s += '<path d="M%.1f %.1f A%.1f %.1f 0 0 1 %.1f %.1f Z" fill="#ffe0b2" stroke="#000" stroke-width="1.6"/>' % (c2[0] - r2, c2[1], r2, r2, c2[0] + r2, c2[1])
-    s += line(c2, (c2[0] + r2, c2[1]), RED, 2) + text((c2[0] + 30, c2[1] + 12), '3/2 r', 13, RED)
-    r3 = r * 1.8
-    p1 = (c3[0] + r3 * math.cos(math.radians(30)), c3[1] - r3 * math.sin(math.radians(30)))
-    p2 = (c3[0] + r3 * math.cos(math.radians(150)), c3[1] - r3 * math.sin(math.radians(150)))
-    s += '<path d="M%.1f %.1f L%.1f %.1f A%.1f %.1f 0 0 0 %.1f %.1f Z" fill="#ffe0b2" stroke="#000" stroke-width="1.6"/>' % (c3[0], c3[1], p1[0], p1[1], r3, r3, p2[0], p2[1])
-    s += line(c3, p1, RED, 2) + text((c3[0] + 38, c3[1] - 6), '9/5 r', 13, RED)
-    s += text((c1[0], 135), 'ア 360°', 14, '#000', 'middle', 'bold') + text((c2[0], 135), 'イ 180°', 14, '#000', 'middle', 'bold') + text((c3[0], 135), 'ウ 120°', 14, '#000', 'middle', 'bold')
-    return svg(380, 150, s)
+    if kind == 'a':
+        c, r = (85, 65), 50
+        s += circle(c, r, '#000', 1.6, '#ffe0b2') + line(c, (c[0] + r, c[1]), RED, 2.4) + text((c[0] + 24, c[1] - 11), 'r', 16, RED, 'middle', 'bold')
+        s += text((85, 124), 'ア：円（360°）', 12, '#000', 'middle', 'bold')
+    if kind == 'i':
+        c, r = (85, 95), 72
+        s += '<path d="M%.1f %.1f A%.1f %.1f 0 0 1 %.1f %.1f Z" fill="#ffe0b2" stroke="#000" stroke-width="1.6"/>' % (c[0] - r, c[1], r, r, c[0] + r, c[1])
+        s += line(c, (c[0] + r, c[1]), RED, 2.4) + sfrac((c[0] + 32, c[1] + 18), 3, 2, 13, RED, '', 'r')
+        s += angmark(c, (c[0] + r, c[1]), (c[0], c[1] - r), 14, BLU, 1.4)
+        s += text((50, 124), 'イ：180°', 12, '#000', 'middle', 'bold')
+    if kind == 'u':
+        c, r = (85, 108), 86
+        p1 = (c[0] + r * math.cos(math.radians(30)), c[1] - r * math.sin(math.radians(30)))
+        p2 = (c[0] + r * math.cos(math.radians(150)), c[1] - r * math.sin(math.radians(150)))
+        s += '<path d="M%.1f %.1f L%.1f %.1f A%.1f %.1f 0 0 0 %.1f %.1f Z" fill="#ffe0b2" stroke="#000" stroke-width="1.6"/>' % (c[0], c[1], p1[0], p1[1], r, r, p2[0], p2[1])
+        s += line(c, p1, RED, 2.4) + sfrac((c[0] + 52, c[1] - 6), 9, 5, 13, RED, '', 'r')
+        s += angmark(c, p1, p2, 16, BLU, 1.4, label='120°', lsize=11, lcolor=BLU, ldist=30)
+        s += text((85, 124), 'ウ：120°', 12, '#000', 'middle', 'bold')
+    return svg(w, h, s)
+
+
+def bars():
+    vals = [('ア', 200), ('ウ', 216), ('イ', 225)]
+    s = ''
+    for i, (nm, v) in enumerate(vals):
+        y = 22 + i * 36
+        L = v * 1.25
+        s += text((20, y + 10), nm, 15, '#000', 'middle', 'bold')
+        s += '<rect x="40" y="%d" width="%.1f" height="22" fill="%s" stroke="#000" stroke-width="1"/>' % (y, L, '#ffcc80' if nm == 'イ' else '#ffe0b2')
+        s += sfrac((40 + L + 30, y + 11), v, 200, 16, RED if nm == 'イ' else '#000')
+    s += line((40 + 200 * 1.25, 12), (40 + 200 * 1.25, 125), '#999', 1, '4,3') + text((40 + 200 * 1.25, 8), 'ア（1 つ分）', 10, '#666')
+    return svg(380, 130, s, maxw=430)
 
 
 def p16(no='⒃'):
     h = head('おうぎ形', U1 + no, 'ピザの面積をくらべる（説明）')
     h += mondai('Sサイズのピザをア（円），Mサイズのピザを2等分した一切れをイ，Lサイズのピザを3等分した一切れをウとします（イ，ウはおうぎ形）。アの半径を \\(r\\) cmとすると，中心角と半径は次の表のとおりです。<br>'
-                '<table class="grid" style="font-size:11pt"><tr><th></th><th>ア</th><th>イ</th><th>ウ</th></tr><tr><th>中心角（度）</th><td>360</td><td>180</td><td>120</td></tr><tr><th>半径（cm）</th><td>\\(r\\)</td><td>\\(\\frac{3}{2}r\\)</td><td>\\(\\frac{9}{5}r\\)</td></tr></table>'
+                '<table class="grid" style="font-size:11pt"><tr><th></th><th>ア</th><th>イ</th><th>ウ</th></tr><tr><th>中心角（度）</th><td>360</td><td>180</td><td>120</td></tr><tr><th>半径（cm）</th><td>\\(r\\)</td><td>\\(\\dfrac{3}{2}r\\)</td><td>\\(\\dfrac{9}{5}r\\)</td></tr></table>'
                 'ア〜ウの面積の大小関係を，途中の説明も書きながら，不等号を使って表しなさい。また，面積が最も大きいピザをア〜ウの中から一つ選び，その記号を書きなさい。（5点）') + answer('ア＜ウ＜イ　最も大きいピザ：イ')
     h += kata([r'おうぎ形の面積＝\(\pi\times(\text{半径})^2\times\dfrac{\text{中心角}}{360}\)', r'3 つとも「□\(\pi r^2\)」の形にして、□ の数だけくらべる', '分数をくらべるときは、分母を 1 にしてから通分'])
-    st0 = step(1, '3 つのピザを図で見る', fig16())
-    st1 = step(2, 'それぞれの面積を r で表す', calc([
-        (r'\text{ア}=\pi r^2', '円'),
-        (r'\text{イ}=\pi\times\left(\dfrac{3}{2}r\right)^2\times\dfrac{180}{360}=\pi\times\dfrac{9}{4}r^2\times\dfrac{1}{2}=\dfrac{9}{8}\pi r^2', '(3/2)²＝9/4、180/360＝1/2'),
-        (r'\text{ウ}=\pi\times\left(\dfrac{9}{5}r\right)^2\times\dfrac{120}{360}=\pi\times\dfrac{81}{25}r^2\times\dfrac{1}{3}=\dfrac{27}{25}\pi r^2', '(9/5)²＝81/25、81÷3＝27'),
-    ], 'sm'))
-    st2 = step(3, '□ の数 1、9/8、27/25 をくらべる', calc([
+    sa = step(1, 'アの面積（円）', calc([(r'\text{ア}=\pi\times r^2=\pi r^2', '円の面積＝π×半径×半径'), (r'\square=1', 'πr² が 1 つ分')]), piece('a'), 46)
+    si = step(2, 'イの面積（半径 \\(\\dfrac{3}{2}r\\)、中心角 180°）', calc([
+        (r'\text{イ}=\pi\times\left(\dfrac{3}{2}r\right)^2\times\dfrac{180}{360}', ''),
+        (r'=\pi\times\dfrac{9}{4}r^2\times\dfrac{1}{2}', r'\(\left(\dfrac{3}{2}\right)^2=\dfrac{9}{4}\)、\(\dfrac{180}{360}=\dfrac{1}{2}\)'),
+        (r'=\dfrac{9}{8}\pi r^2', ''),
+    ]), piece('i'), 46)
+    su = step(3, 'ウの面積（半径 \\(\\dfrac{9}{5}r\\)、中心角 120°）', calc([
+        (r'\text{ウ}=\pi\times\left(\dfrac{9}{5}r\right)^2\times\dfrac{120}{360}', ''),
+        (r'=\pi\times\dfrac{81}{25}r^2\times\dfrac{1}{3}', r'\(\left(\dfrac{9}{5}\right)^2=\dfrac{81}{25}\)、\(\dfrac{120}{360}=\dfrac{1}{3}\)'),
+        (r'=\dfrac{27}{25}\pi r^2', '81÷3＝27'),
+    ]), piece('u'), 46)
+    sc = step(4, '□ の数をくらべる（通分）', calc([
         (r'1=\dfrac{1}{1}', '1 は分母を 1 にする'),
-        (r'\dfrac{1}{1},\ \dfrac{9}{8},\ \dfrac{27}{25}\ \to\ \dfrac{200}{200},\ \dfrac{225}{200},\ \dfrac{216}{200}', '分母を 1, 8, 25 の最小公倍数 200 に通分'),
-        (r'\dfrac{200}{200}<\dfrac{216}{200}<\dfrac{225}{200}', '分子の大きさでくらべる'),
-    ]) + '<p>よって　<span class="r">ア＜ウ＜イ</span>　いちばん大きいのは <span class="r">イ</span></p>')
-    t = toan(['アの面積は \\(\\pi r^2\\)，', 'イの面積は \\(\\pi\\times\\left(\\frac{3}{2}r\\right)^2\\times\\frac{180}{360}=\\frac{9}{8}\\pi r^2\\)，',
-              'ウの面積は \\(\\pi\\times\\left(\\frac{9}{5}r\\right)^2\\times\\frac{120}{360}=\\frac{27}{25}\\pi r^2\\)',
-              '\\(1=\\frac{200}{200},\\ \\frac{9}{8}=\\frac{225}{200},\\ \\frac{27}{25}=\\frac{216}{200}\\) だから　\\(\\pi r^2<\\frac{27}{25}\\pi r^2<\\frac{9}{8}\\pi r^2\\)',
+        (r'\dfrac{1}{1},\ \dfrac{9}{8},\ \dfrac{27}{25}\ \to\ \dfrac{200}{200},\ \dfrac{225}{200},\ \dfrac{216}{200}', '1, 8, 25 の最小公倍数 200 に通分'),
+    ]) + bars() + '<p>よって　<span class="r">ア＜ウ＜イ</span>　いちばん大きいのは <span class="r">イ</span></p>')
+    t = toan(['アの面積は \\(\\pi r^2\\)，', 'イの面積は \\(\\pi\\times\\left(\\dfrac{3}{2}r\\right)^2\\times\\dfrac{180}{360}=\\dfrac{9}{8}\\pi r^2\\)，',
+              'ウの面積は \\(\\pi\\times\\left(\\dfrac{9}{5}r\\right)^2\\times\\dfrac{120}{360}=\\dfrac{27}{25}\\pi r^2\\)',
+              '\\(1=\\dfrac{200}{200},\\ \\dfrac{9}{8}=\\dfrac{225}{200},\\ \\dfrac{27}{25}=\\dfrac{216}{200}\\) だから　\\(\\pi r^2<\\dfrac{27}{25}\\pi r^2<\\dfrac{9}{8}\\pi r^2\\)',
               'よって　<b>ア＜ウ＜イ</b>　　面積が最も大きいピザは <b>イ</b>'], '5')
-    return problem([h, st0, st1, st2, miss(['× 半径がいちばん大きいウがいちばん大きい → ○ 中心角も考えて面積でくらべる', '× (3/2 r)² を 3/2 r² とした → ○ 3/2 も 2 乗して 9/4']) + t])
+    return problem([h, sa, si, su, sc, miss(['× 半径がいちばん大きいウがいちばん大きい → ○ 中心角も考えて面積でくらべる',
+                                             r'× \(\left(\dfrac{3}{2}r\right)^2\) を \(\dfrac{3}{2}r^2\) とした → ○ \(\dfrac{3}{2}\) も 2 乗して \(\dfrac{9}{4}\)']) + t])
 
 
 # ---------- 学校選択 ⑺ ----------
@@ -412,8 +496,8 @@ def figs7(stage):
 def s7(no='⑺'):
     h = head('円', U1 + no, '円周角と中心角')
     h += mondai('右の図のように，円Oの周上に4点A，B，C，Dがあります。∠BAD＝74°，∠BOC＝82°のとき，∠CBD の大きさ \\(x\\) を求めなさい。（5点）', figs7(0), 52) + answer('33°')
-    h += kata(['中心角は円周角の 2 倍', '同じ弧に対する円周角は、中心角の半分'])
-    h += first('∠CBD は弧CD に対する円周角。弧CD の中心角 ∠COD がわかればよい。', '∠BAD から弧BD の中心角 ∠BOD を出し、∠BOC をひく。')
+    h += ENSHU
+    h += ''
     st1 = step(1, '弧BD の中心角を求める', calc([(r'\angle BOD=74^\circ\times2=148^\circ', '弧BD の円周角は ∠BAD')]), figs7(1), 58)
     st2 = step(2, '弧CD の中心角を求める', calc([(r'\angle COD=148^\circ-82^\circ=66^\circ', '∠BOD から ∠BOC をひく')]))
     st3 = step(3, '弧CD の円周角を求める', calc([(r'x=\angle CBD=66^\circ\div2=33^\circ', '円周角は中心角の半分')]), figs7(2), 58)
@@ -459,7 +543,7 @@ def s9(no='⑼'):
     h = head('空間図形', U1 + no, '立方体の切断と体積')
     h += mondai('右の図のような，1辺の長さが6cmの立方体ABCD−EFGHがあり，辺AB，BC上にそれぞれ中点M，Nをとります。4点M，N，G，Eを通る平面でこの立方体を切ったとき，頂点Bを含む立体の体積を求めなさい。（5点）', figs9(0), 50) + answer(m(r'63\ \text{cm}^3'))
     h += kata(['B をふくむ立体は、上が小さい三角形、下が大きい三角形の「すい台」', 'ME、NG、BF をのばして 1 点 P で交わらせ、大きい三角すい − 小さい三角すい', '横から見た平面の図で、相似から長さを出す'])
-    h += first('この立体は、そのままでは体積の公式が使えない形。', '辺をのばして三角すいを作り、大きい三角すいから小さい三角すいをひく。')
+    h += ''
     st1 = step(1, 'B をふくむ立体の形を見る', '<p>上の面は △MBN（直角をはさむ辺 3cm）、下の面は △EFG（直角をはさむ辺 6cm）。</p><p>上と下が平行で形が同じ（相似）→ 三角すいの先を切った形。</p>', figs9(1), 58)
     st2 = step(2, '辺をのばして P をつくる（横から見た図）', calc([
         (r'BM:FE=3:6=1:2', 'MB∥EF なので △PBM ∽ △PFE'),
