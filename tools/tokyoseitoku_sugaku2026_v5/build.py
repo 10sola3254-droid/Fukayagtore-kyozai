@@ -182,13 +182,15 @@ def build(title, probs, cover):
 <script src="%s/katex/dist/contrib/auto-render.min.js"></script>
 </head><body>%s<div id="book"></div><div id="flow" class="page"><div class="body" style="height:auto"></div>%s</div>
 <script>
-renderMathInElement(document.getElementById('flow'), {delimiters:[{left:"\\\\(",right:"\\\\)",display:false}], trust:true, strict:false, throwOnError:false});
+renderMathInElement(document.getElementById('flow'), {delimiters:[{left:"\\\\(",right:"\\\\)",display:false}], trust:true, strict:false, throwOnError:false, macros:{"\\\\hl":"\\\\htmlStyle{background-color:rgb(255,245,157)}{#1}","\\\\ac":"\\\\textcolor{rgb(192,0,0)}{#1}"}});
 document.fonts.ready.then(()=>{%s; window.__done=true;});
 </script></body></html>""" % (title, NM, NM, NM, CSS, NM, NM, tpl, flow, JS)
 
 
 if __name__ == '__main__':
     out = sys.argv[1]
-    import c2026 as G
+    year = sys.argv[2] if len(sys.argv) > 2 else '2026'
+    import importlib
+    G = importlib.import_module('c2026' if year == '2026' else 'ny' + year)
     html = build(G.TITLE, G.PROBS, G.COVER)
     open(out, 'w').write(html)
