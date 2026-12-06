@@ -113,9 +113,9 @@ def ladder(n, divs):
 FONT = "font-family:'BIZ UDPGothic';"
 
 
-def svg(w, h, body, maxw=None):
+def svg(w, h, body, maxw=None, cls='fig'):
     st = FONT + ('max-width:%dpx;' % maxw if maxw else '')
-    return '<svg class="fig" viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" style="%s">%s</svg>' % (w, h, st, body)
+    return '<svg class="%s" viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" style="%s">%s</svg>' % (cls, w, h, st, body)
 
 
 def line(p, q, color='#000', w=1.6, dash=None):
@@ -160,7 +160,7 @@ def arcpath(c, r, a1, a2, stroke='#000', w=1.5, dash=None):
         s[0], s[1], r, r, large, e[0], e[1], stroke, w, d)
 
 
-def angmark(v, p1, p2, r=20, color='#000', w=1.4, fill='none', label=None, lsize=14, lcolor='#000', ldist=None):
+def angmark(v, p1, p2, r=20, color='#000', w=1.4, fill='none', label=None, lsize=14, lcolor='#000', ldist=None, at=None):
     a1 = math.atan2(p1[1] - v[1], p1[0] - v[0])
     a2 = math.atan2(p2[1] - v[1], p2[0] - v[0])
     da = (a2 - a1) % (2 * math.pi)
@@ -174,10 +174,36 @@ def angmark(v, p1, p2, r=20, color='#000', w=1.4, fill='none', label=None, lsize
     else:
         d = 'M%.1f %.1f A%d %d 0 0 1 %.1f %.1f' % (s[0], s[1], r, r, e[0], e[1])
     out = '<path d="%s" stroke="%s" stroke-width="%s" fill="%s" fill-opacity="0.45"/>' % (d, color, w, fill)
-    if label:
+    if label and at is not None:
+        am = a1 + da / 2
+        tip = (v[0] + r * 0.75 * math.cos(am), v[1] + r * 0.75 * math.sin(am))
+        out += arrow_label(at, tip, label, lsize, lcolor)
+    elif label:
         am = a1 + da / 2
         ld = ldist or (r + 13)
         out += text((v[0] + ld * math.cos(am), v[1] + ld * math.sin(am)), label, lsize, lcolor)
+    return out
+
+
+def arrow_label(at, tip, label, lsize=14, color='#000'):
+    """ラベル（角度の数字）を at に白い枠つきで置き、tip（角の印）まで矢印をひく"""
+    n = sum(2 if ord(ch) > 255 else 1 for ch in label)
+    bw, bh = max(n * lsize * 0.56 + 10, lsize + 8), lsize + 8
+    dx, dy = tip[0] - at[0], tip[1] - at[1]
+    L = math.hypot(dx, dy) or 1
+    ux, uy = dx / L, dy / L
+    # 枠のふちから出す
+    t = min(bw / 2 / abs(ux) if ux else 1e9, bh / 2 / abs(uy) if uy else 1e9)
+    st = (at[0] + ux * (t + 2), at[1] + uy * (t + 2))
+    hl = 9
+    base = (tip[0] - ux * hl, tip[1] - uy * hl)
+    nx, ny = -uy, ux
+    out = line(st, base, color, 1.6)
+    out += '<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s"/>' % (
+        tip[0], tip[1], base[0] + nx * 4.5, base[1] + ny * 4.5, base[0] - nx * 4.5, base[1] - ny * 4.5, color)
+    out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" fill="#fff" stroke="%s" stroke-width="1.4"/>' % (
+        at[0] - bw / 2, at[1] - bh / 2, bw, bh, color)
+    out += text(at, label, lsize, color, 'middle', 'bold')
     return out
 
 

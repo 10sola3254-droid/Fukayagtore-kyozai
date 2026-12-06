@@ -68,7 +68,7 @@ def _circ_pts(cx, cy, r, deg):
 
 
 def fig10(stage):
-    cx, cy, r = 130, 125, 95
+    cx, cy, r = 175, 125, 95
     A = _circ_pts(cx, cy, r, 112)
     B = _circ_pts(cx, cy, r, 196)
     C = _circ_pts(cx, cy, r, 344)
@@ -77,23 +77,23 @@ def fig10(stage):
     s += line(A, B) + line(A, C) + line(B, C)
     if stage >= 1:
         s += line(O, B, BLU, 2.2) + line(O, C, BLU, 2.2)
-        s += angmark(O, B, C, 18, BLU, 1.6, label='148°' if stage >= 1 else None, lsize=15, lcolor=BLU, ldist=-26)
+        s += angmark(O, B, C, 18, BLU, 1.6, label='148°', lsize=17, lcolor=BLU, at=(cx, 262))
     else:
         s += line(O, B) + line(O, C)
-    s += angmark(A, B, C, 22, RED, 1.6, label='74°', lsize=14, lcolor=RED)
+    s += angmark(A, B, C, 22, RED, 1.6, label='74°', lsize=17, lcolor=RED, at=(52, 34))
     if stage >= 2:
         s += tick(O, B, 1, ORG) + tick(O, C, 1, ORG)
-        s += angmark(B, O, C, 26, GRN, 1.8, fill='#a5d6a7', label='16°', lsize=14, lcolor=GRN, ldist=40)
-        s += angmark(C, O, B, 26, GRN, 1.8, fill='#a5d6a7', label='16°', lsize=14, lcolor=GRN, ldist=40)
+        s += angmark(B, O, C, 44, GRN, 1.8, fill='#a5d6a7', label='16°', lsize=17, lcolor=GRN, at=(78, 236))
+        s += angmark(C, O, B, 44, GRN, 1.8, fill='#a5d6a7', label='16°', lsize=17, lcolor=GRN, at=(272, 236))
     else:
-        s += angmark(B, O, C, 26, '#000', 1.4, label='x', lsize=15, ldist=38)
+        s += angmark(B, O, C, 44, '#000', 1.4, label='x', lsize=18, at=(78, 236))
     s += dot(O) + text((O[0] + 10, O[1] - 12), 'O') + text((A[0] - 4, A[1] - 13), 'A') + text((B[0] - 13, B[1] + 4), 'B') + text((C[0] + 13, C[1] + 4), 'C')
-    return svg(260, 235, s)
+    return svg(350, 280, s, cls='fig angfig')
 
 
 def p10(no='⑽'):
     h = head('円', U1 + no, '円周角と中心角・二等辺三角形')
-    h += mondai(r'右の図のように，円Oの周上に3点A，B，Cがあります。∠BAC＝74°のとき，∠OBC の大きさ \(x\) を求めなさい。（4点）', fig10(0), 52) + answer('16°')
+    h += mondai(r'右の図のように，円Oの周上に3点A，B，Cがあります。∠BAC＝74°のとき，∠OBC の大きさ \(x\) を求めなさい。（4点）', fig10(0), 66) + answer('16°')
     h += ENSHU + NITON
     h += ''
     st1 = step(1, '中心角 ∠BOC を求める', calc([(r'\angle BOC=74^\circ\times2=148^\circ', '中心角＝円周角×2')]), fig10(1), 58)
@@ -468,34 +468,33 @@ def p16(no='⒃'):
 
 # ---------- 学校選択 ⑺ ----------
 def figs7(stage):
-    cx, cy, r = 130, 125, 95
+    cx, cy, r = 175, 125, 95
     A = _circ_pts(cx, cy, r, 110)
     B = _circ_pts(cx, cy, r, 218)
     C = _circ_pts(cx, cy, r, 300)
     D = _circ_pts(cx, cy, r, 6)
-    # ∠BAD は弧BD（A をふくまない側）に対する円周角。B=218°, D=366°→148°
     O = (cx, cy)
     s = circle(O, r) + line(A, B) + line(A, D)
-    s += angmark(A, B, D, 22, RED, 1.6, label='74°', lsize=13, lcolor=RED)
+    s += angmark(A, B, D, 22, RED, 1.6, label='74°', lsize=17, lcolor=RED, at=(55, 34))
     if stage == 0:
         s += line(O, B) + line(O, C) + line(B, D)
-        s += angmark(O, B, C, 18, '#000', 1.4, label='82°', lsize=13, ldist=30)
-        s += angmark(B, C, D, 26, '#000', 1.4, label='x', lsize=15, ldist=38) + line(B, C)
+        s += angmark(O, B, C, 22, '#000', 1.4, label='82°', lsize=17, at=(38, 118))
+        s += angmark(B, C, D, 50, '#000', 1.4, label='x', lsize=18, at=(55, 250)) + line(B, C)
     if stage >= 1:
         s += line(O, B, BLU, 2) + line(O, D, BLU, 2) + line(O, C, '#000', 1.5)
-        s += angmark(O, B, C, 18, '#000', 1.4, label='82°', lsize=13, ldist=30)
-        s += angmark(O, C, D, 26, GRN, 1.8, fill='#a5d6a7', label='66°', lsize=13, lcolor=GRN, ldist=40)
+        s += angmark(O, B, C, 22, '#000', 1.4, label='82°', lsize=17, at=(38, 118))
+        s += angmark(O, C, D, 30, GRN, 1.8, fill='#a5d6a7', label='66°', lsize=17, lcolor=GRN, at=(312, 205))
     if stage >= 2:
         s += line(B, D, '#000', 1.5) + line(B, C, '#000', 1.5)
-        s += angmark(B, C, D, 34, ORG, 1.8, fill='#ffcc80', label='33°', lsize=13, lcolor=ORG, ldist=50)
+        s += angmark(B, C, D, 50, ORG, 1.8, fill='#ffcc80', label='33°', lsize=17, lcolor=ORG, at=(55, 250))
     s += dot(O) + text((O[0] - 4, O[1] - 13), 'O')
     s += text((A[0] - 2, A[1] - 13), 'A') + text((B[0] - 13, B[1] + 6), 'B') + text((C[0] + 8, C[1] + 12), 'C') + text((D[0] + 13, D[1]), 'D')
-    return svg(260, 235, s)
+    return svg(350, 275, s, cls='fig angfig')
 
 
 def s7(no='⑺'):
     h = head('円', U1 + no, '円周角と中心角')
-    h += mondai('右の図のように，円Oの周上に4点A，B，C，Dがあります。∠BAD＝74°，∠BOC＝82°のとき，∠CBD の大きさ \\(x\\) を求めなさい。（5点）', figs7(0), 52) + answer('33°')
+    h += mondai('右の図のように，円Oの周上に4点A，B，C，Dがあります。∠BAD＝74°，∠BOC＝82°のとき，∠CBD の大きさ \\(x\\) を求めなさい。（5点）', figs7(0), 66) + answer('33°')
     h += ENSHU
     h += ''
     st1 = step(1, '弧BD の中心角を求める', calc([(r'\angle BOD=74^\circ\times2=148^\circ', '弧BD の円周角は ∠BAD')]), figs7(1), 58)

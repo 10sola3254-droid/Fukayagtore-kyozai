@@ -91,6 +91,7 @@ table.hs td.nt { text-align: left; color: #2e7d32; font-size: 10.5pt; padding-le
 .tc .sflex { flex-direction: column; align-items: flex-start; gap: 1mm; }
 .tc .sfig { align-self: center; max-width: 100%; width: auto !important; max-width: 50mm; min-width: 36mm; }
 .tc .ksb .sfig { max-width: 46mm; min-width: 38mm; }
+.tc .sfig:has(svg.angfig) { max-width: 72mm; min-width: 62mm; }
 .tc table.calc td.f .katex { font-size: 1.12em; }
 .tc table.calc td.n { font-size: 10pt; }
 .tc .sb { padding: 1.2mm 3mm; }
