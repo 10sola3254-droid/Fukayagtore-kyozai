@@ -382,3 +382,240 @@ def fig_parab_line(w=56):
     f.text((0, -9), "−9", -14, -9, RED, 13, True)
     f.text((2.9, -5.0), "y＝−x²", 0, 0, NAVY, 13, True)
     return f.svg()
+
+# ================================================================ r5.1 追加：吹き出し・番号つきの角
+def _tw(t, size):
+    return sum(size * (0.58 if ord(c) < 0x2000 else 1.0) for c in t)
+
+def callout(f, target, pos, lines, col=RED, size=11.5, bg="#FFFFFF"):
+    """pos（数学座標）に吹き出し（角丸の枠＋文）。target へ矢印。lines は1行か複数行"""
+    if isinstance(lines, str):
+        lines = [lines]
+    cx, cy = f.P(*pos)
+    w = max(_tw(t, size) for t in lines) + 10
+    h = len(lines) * size * 1.3 + 6
+    x0, y0 = cx - w / 2, cy - h / 2
+    # 矢印（枠のふちから）
+    tx_, ty_ = f.P(*target)
+    dx, dy = tx_ - cx, ty_ - cy
+    d = math.hypot(dx, dy) or 1
+    k = min((w / 2) / abs(dx) if dx else 1e9, (h / 2) / abs(dy) if dy else 1e9)
+    sx, sy = cx + dx * k, cy + dy * k
+    start = ((sx - f.p) / f.s + f.xmin, f.ymin + (f.H - f.p - sy) / f.s)
+    arrow(f, start, target, col, 1.2, 7, 1)
+    f.items.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{w:.1f}" height="{h:.1f}" rx="5" fill="{bg}" stroke="{col}" stroke-width="1.3"/>')
+    for i, t in enumerate(lines):
+        yy = y0 + 3 + size * 1.3 * (i + 0.5) + size * 0.35
+        f.items.append(f'<text x="{x0 + 5:.1f}" y="{yy:.1f}" font-size="{size}" fill="{col}" {FONT_} font-weight="bold">{t}</text>')
+
+FONT_ = 'font-family="BIZ UDPGothic, IPAGothic"'
+
+# 2026-1 Ⅰ(ix)：見つけた順に ①〜⑥
+IX_ANG = {
+    # id: (頂点, 辺1, 辺2, 半径, ラベル, 吹き出し位置, 吹き出しの文, 色, 塗り)
+    1: ("A", "B", "C", 0.13, ["① 90°", "直径BCの円周角"], (-1.25, 1.55), RED, "#FBD5D5"),
+    2: ("B", "A", "F", 0.42, ["② 26°", "弧AFの円周角", "＝∠AEF"], (-2.05, 0.95), NAVY, "#D6E4F7"),
+    3: ("A", "C", "F", 0.30, ["③ 13°", "弧CFの円周角", "＝∠CBF"], (1.25, 1.5), GRN, "#D7EFD8"),
+    4: ("B", "C", "A", 0.30, ["④ 39°", "②＋13°＝26°＋13°"], (-1.85, 0.95), NAVY, "#D6E4F7"),
+    5: ("A", "B", "D", 0.20, ["⑤ 103°", "①＋③＝90°＋13°"], (0.9, 1.55), RED, "#FBD5D5"),
+    6: ("D", "B", "A", 0.32, ["⑥ x＝38°", "180°−④−⑤", "＝180°−39°−103°"], (2.05, -0.9), K, "#EEEEEE"),
+}
+
+def fig_ix6(ids, w=88, given=True):
+    O, A, B, C, D, E, F = _ix_pts()
+    pts = dict(O=O, A=A, B=B, C=C, D=D, E=E, F=F)
+    f = Fig(-2.85, 2.95, -1.35, 1.95, w)
+    if 4 in ids or 5 in ids or 6 in ids:
+        f.poly([A, B, D], fill="#FFF3C4")
+    f.circle(O, 1, K, 1.5)
+    f.line(B, D, K, 1.5)
+    for p, q in [(A, B), (A, D), (B, F), (E, A), (E, F), (A, C)]:
+        f.line(p, q, K, 1.5)
+    f.dot(O)
+    if 1 in ids:
+        f.line(B, C, RED, 2.6)
+    if given:
+        angtag(f, E, A, F, 0.26, "26°", (0.55, -1.2), NAVY, fill="#D6E4F7")
+        if not (4 in ids):
+            angtag(f, B, C, F, 0.62, "13°", (-1.0, -0.6), GRN, fill="#D7EFD8")
+    for i in ids:
+        v, p1, p2, r, lines, pos, col, fill = IX_ANG[i]
+        V = pts[v]
+        if i == 1:
+            rmark(f, A, B, C, 0.11, RED); m = (A[0] - 0.02, A[1] - 0.13)
+        else:
+            m = angarc(f, V, pts[p1], pts[p2], r, col, 2, fill)
+        callout(f, m, pos, lines, col, 11)
+    for p, t, dx, dy in [(A, "A", -4, -12), (B, "B", -13, 0), (C, "C", 4, 13), (F, "F", 12, -6), (E, "E", 0, 13), (O, "O", -10, 12), (D, "D", 6, 13)]:
+        lab(f, p, t, dx, dy, K, 14)
+    if 6 not in ids:
+        angtag(f, D, B, A, 0.32, "x", (2.0, 0.45), K)
+    return f.svg()
+
+# 2026-1 Ⅱ：中心角に番号と吹き出し
+def fig_ii45b(w=66):
+    h = 3
+    f = Fig(-h - 1.0, h + 4.2, -h - 1.2, 1.0, w)
+    A, B, H, O = (-h, 0), (h, 0), (0, 0), (0, -h)
+    f.poly([A, B, O], fill="#EEF4FB")
+    f.line(A, B, K, 3); f.line(A, O, RED, 2.4); f.line(B, O, NAVY, 1.6); f.line(H, O, K, 1.2, "5,4")
+    rmark(f, O, A, B, 0.4, RED); rmark(f, H, B, O, 0.3)
+    callout(f, (0.15, -h + 0.45), (4.6, -2.2), ["① ∠AOB＝90°", "45°×2（中心角）"], RED, 11)
+    lab(f, A, "A", -10, -8, K, 14); lab(f, B, "B", 10, -8, K, 14); lab(f, H, "H", 0, -12, K, 14); lab(f, O, "O", 0, 14, K, 14)
+    seglab(f, A, H, "3", 0, -12, NAVY); seglab(f, H, B, "3", 0, -12, NAVY)
+    f.text((-2.3, -1.6), "半径", 0, 0, RED, 13, True)
+    return f.svg()
+
+def fig_ii60b(w=66):
+    h = 3; oh = h / math.sqrt(3)
+    f = Fig(-h - 1.0, h + 6.2, -oh - 2.6, 1.0, w)
+    A, B, H, O = (-h, 0), (h, 0), (0, 0), (0, -oh)
+    f.poly([A, H, O], fill="#EEF4FB")
+    f.line(A, B, K, 3); f.line(A, O, RED, 2.4); f.line(B, O, NAVY, 1.6); f.line(H, O, K, 1.6)
+    rmark(f, H, A, O, 0.3)
+    m2 = angarc(f, O, A, B, 0.7, NAVY, 1.6)
+    m3 = angarc(f, O, A, H, 0.42, RED, 2, fill="#FBD5D5")
+    callout(f, m2, (5.6, -0.9), ["② ∠AO'B＝120°", "60°×2（中心角）"], NAVY, 11)
+    callout(f, m3, (3.2, -3.0), ["③ ∠AO'H＝60°", "②÷2"], RED, 11)
+    lab(f, A, "A", -10, -8, K, 14); lab(f, B, "B", 10, -8, K, 14); lab(f, H, "H", 0, -12, K, 14); lab(f, O, "O'", -6, 15, K, 14)
+    seglab(f, A, H, "3", 0, -12, NAVY)
+    f.text((-2.2, -1.2), "半径", 0, 0, RED, 13, True)
+    return f.svg()
+
+# ================================================================ データ：四分位数の求め方
+def fig_quart(vals, w=150, unit=""):
+    """小さい順の値を箱にならべ、前半・後半に分け、どこの平均が Q1・中央値・Q3 かを矢印で示す"""
+    n = len(vals)
+    f = Fig(-0.3, n + 0.3, -2.8, 1.9, w)
+    half = n // 2
+    for i, v in enumerate(vals):
+        x = i
+        f.poly([(x + 0.05, 0), (x + 0.95, 0), (x + 0.95, 0.9), (x + 0.05, 0.9)], fill="#FFFFFF", col="#7A8699", w=1)
+        f.text((x + 0.5, 0.45), str(v), 0, 0, K, 12, True)
+        f.text((x + 0.5, 1.15), f"{i+1}", 0, 0, GRAY, 10)
+    # 前半・後半
+    f.line((0.05, 1.55), (half - 0.05, 1.55), NAVY, 2); f.text((half / 2, 1.78), "前半", 0, 0, NAVY, 12, True)
+    s2 = n - half if n % 2 == 0 else half + 1
+    f.line((s2 + 0.05, 1.55), (n - 0.05, 1.55), NAVY, 2); f.text(((s2 + n) / 2, 1.78), "後半", 0, 0, NAVY, 12, True)
+    def pair(i, j, y, t, col):
+        for k in (i, j):
+            f.poly([(k + 0.05, 0), (k + 0.95, 0), (k + 0.95, 0.9), (k + 0.05, 0.9)], fill="none", col=col, w=2.4)
+        cx = (i + j + 1) / 2
+        f.line((i + 0.5, -0.05), (cx, y + 0.4), col, 1.3); f.line((j + 0.5, -0.05), (cx, y + 0.4), col, 1.3)
+        f.text((cx, y), t, 0, 0, col, 12, True)
+    def mid(a):
+        k = len(a)
+        return (k // 2 - 1, k // 2) if k % 2 == 0 else (k // 2, k // 2)
+    if n % 2 == 0:
+        i, j = mid(vals); pair(i, j, -1.3, "中央値（第2四分位数）", RED)
+        a, b = mid(vals[:half]); pair(a, b, -2.4, "第1四分位数", NAVY)
+        a, b = mid(vals[half:]); pair(a + half, b + half, -2.4, "第3四分位数", GRN)
+    return f.svg()
+
+def fig_median15(vals, w=150):
+    n = len(vals)
+    f = Fig(-0.3, n + 0.3, -1.8, 1.6, w)
+    for i, v in enumerate(vals):
+        hl = (i == n // 2)
+        f.poly([(i + 0.05, 0), (i + 0.95, 0), (i + 0.95, 0.9), (i + 0.05, 0.9)], fill="#FFF0F0" if hl else "#FFFFFF", col=RED if hl else "#7A8699", w=2.2 if hl else 1)
+        f.text((i + 0.5, 0.45), str(v), 0, 0, RED if hl else K, 12, True)
+        f.text((i + 0.5, 1.15), f"{i+1}", 0, 0, GRAY, 10)
+    f.line((0.05, -0.25), (n // 2 - 0.05, -0.25), NAVY, 1.6); f.text((n // 4, -0.6), "7個", 0, 0, NAVY, 12, True)
+    f.line((n // 2 + 1.05, -0.25), (n - 0.05, -0.25), NAVY, 1.6); f.text(((n // 2 + 1 + n) / 2, -0.6), "7個", 0, 0, NAVY, 12, True)
+    f.text((n // 2 + 0.5, -1.2), "まん中＝中央値", 0, 0, RED, 12, True)
+    return f.svg()
+
+# ================================================================ 2026-1 Ⅴ 三角柱 AEF-DHG（面ごと）
+def fig_prism_face(face="AEF", w=50):
+    P = _p3v
+    ab, ad, ae = 4, 4, 5
+    E, F, G, H = P(0, 0, 0), P(ab, 0, 0), P(ab, ad, 0), P(0, ad, 0)
+    A, D = P(0, 0, ae), P(0, ad, ae)
+    f = Fig(-1.2, ab + 0.5 * ad + 1.4, -1.0, ae + 0.5 * ad * 0.574 + 1.0, w)
+    faces = {"AEF": [A, E, F], "DHG": [D, H, G], "AEHD": [A, E, H, D], "EFGH": [E, F, G, H], "AFGD": [A, F, G, D]}
+    f.poly(faces[face], fill="#FFE08A")
+    for p, q in [(A, E), (E, F), (A, F), (A, D), (F, G), (D, G)]:
+        f.line(p, q, K, 1.5)
+    for p, q in [(E, H), (H, G), (D, H)]:
+        f.line(p, q, K, 1.2, "5,4")
+    for p, t, dx, dy in [(A, "A", -11, -4), (D, "D", -4, -12), (E, "E", -11, 8), (F, "F", 6, 13), (G, "G", 12, 4), (H, "H", -12, -4)]:
+        lab(f, p, t, dx, dy, K, 14)
+    dims = {"AEF": [(A, E, "5", -11, 0), (E, F, "4", 0, 14)], "DHG": [(D, H, "5", -11, 0), (H, G, "4", 0, -10)],
+            "AEHD": [(A, E, "5", -11, 0), (E, H, "4", -10, -4)], "EFGH": [(E, F, "4", 0, 14), (F, G, "4", 12, 6)],
+            "AFGD": [(A, F, "√41", 16, -4), (F, G, "4", 12, 6)]}
+    for a, b, t, dx, dy in dims[face]:
+        seglab(f, a, b, t, dx, dy, RED)
+    return f.svg()
+
+def _p3v(x, y, z, k=0.5, deg=35):
+    a = math.radians(deg)
+    return (x + k * y * math.cos(a), z + k * y * math.sin(a))
+
+def fig_cuboid(mode, w=52):
+    """直方体 ABCD-EFGH。mode: ad_fg（AD・FG）/ af_dg（AF・DG）/ dap（∠DAF＝90°）"""
+    P = _p3v
+    ab, ad, ae = 4, 4, 5
+    E, F, G, H = P(0, 0, 0), P(ab, 0, 0), P(ab, ad, 0), P(0, ad, 0)
+    A, B, C, D = P(0, 0, ae), P(ab, 0, ae), P(ab, ad, ae), P(0, ad, ae)
+    f = Fig(-1.2, ab + 0.5 * ad + 1.4, -1.0, ae + 0.5 * ad * 0.574 + 1.0, w)
+    if mode == "dap":
+        f.poly([A, B, F, E], fill="#D6E4F7")
+    for p, q in [(A, B), (B, C), (C, D), (D, A), (A, E), (B, F), (C, G), (E, F), (F, G)]:
+        f.line(p, q, K, 1.4)
+    for p, q in [(E, H), (H, G), (D, H)]:
+        f.line(p, q, K, 1.1, "5,4")
+    if mode == "ad_fg":
+        f.line(A, D, RED, 3.2); f.line(F, G, RED, 3.2)
+        seglab(f, A, D, "4", -8, -10, RED); seglab(f, F, G, "4", 12, 6, RED)
+    if mode == "af_dg":
+        f.line(A, F, RED, 3); f.line(D, G, RED, 3, "7,4")
+        seglab(f, A, F, "√41", -18, 8, RED)
+    if mode == "dap":
+        f.line(A, D, RED, 3); f.line(A, F, RED, 3)
+        rmark(f, A, D, F, 0.35, RED)
+        f.text((2.0, 3.9), "面ABFE", 0, 0, NAVY, 12, True)
+    for p, t, dx, dy in [(A, "A", -12, -4), (B, "B", 4, -12), (C, "C", 12, -6), (D, "D", -4, -12), (E, "E", -12, 8), (F, "F", 6, 13), (G, "G", 13, 4), (H, "H", -13, -4)]:
+        lab(f, p, t, dx, dy, K, 14)
+    return f.svg()
+
+# ================================================================ 2026-2 Ⅴ 正四角錐の追加の図
+def fig_sq_h(w=44):
+    """底面を真上から：H は AC の真ん中、AH＝3√2"""
+    f = Fig(-1.0, 7.0, -1.0, 7.0, w)
+    A, B, C, D, H = (0, 0), (6, 0), (6, 6), (0, 6), (3, 3)
+    f.poly([A, B, C, D], fill="none", col=K, w=1.5)
+    f.line(A, C, NAVY, 1.6); f.line(B, D, GRAY, 1, "4,3")
+    f.line(A, H, RED, 3.2)
+    f.dot(H, K, 3)
+    for p, t, dx, dy in [(A, "A", -10, 8), (B, "B", 10, 8), (C, "C", 10, -6), (D, "D", -10, -6), (H, "H", 12, 2)]:
+        lab(f, p, t, dx, dy, K, 14)
+    f.text((1.0, 2.2), "3√2", 0, 0, RED, 14, True)
+    f.text((4.9, 4.2), "3√2", 0, 0, NAVY, 13, True)
+    return f.svg()
+
+def fig_pyr2(mode, w=62):
+    """正四角錐（fig_pyr と同じ向き）。mode: vol（底面＋高さ）/ path（O→BC→A の糸）"""
+    s, hh = 6, math.sqrt(7)
+    A, B, C, D = _p3(0, 0, 0), _p3(s, 0, 0), _p3(s, s, 0), _p3(0, s, 0)
+    H = _p3(s / 2, s / 2, 0); O = _p3(s / 2, s / 2, hh)
+    f = Fig(-1.2, s + 0.45 * s * math.cos(math.radians(28)) + 1.2, -1.0, hh + 0.45 * s * 0.47 + 1.0, w)
+    if mode == "vol":
+        f.poly([A, B, C, D], fill="#FFE08A")
+    if mode == "path":
+        f.poly([O, B, C], fill="#D6E4F7")
+        f.poly([A, B, C, D], fill="#FFF3C4")
+    for p, q in [(A, B), (B, C), (O, A), (O, B), (O, C)]:
+        f.line(p, q, K, 1.5)
+    for p, q in [(C, D), (D, A), (O, D)]:
+        f.line(p, q, K, 1.1, "5,4")
+    if mode == "vol":
+        f.line(O, H, RED, 2.8); rmark(f, H, A, O, 0.35, RED)
+        f.text(_mid(O, H), "√7", 14, 0, RED, 14, True)
+        f.text((2.6, 0.6), "36", 0, 0, NAVY, 13, True)
+    if mode == "path":
+        Q = _p3(s, s * 0.42, 0)
+        f.line(O, Q, RED, 2.6); f.line(Q, A, RED, 2.6); f.dot(Q, RED, 3)
+        f.text(Q, "辺BCの上", 18, 26, RED, 11, True)
+    for p, t, dx, dy in [(A, "A", -10, 8), (B, "B", 6, 13), (C, "C", 12, 2), (D, "D", -10, -6), (O, "O", 0, -12), (H, "H", 4, 13)]:
+        lab(f, p, t, dx, dy, K, 14)
+    return f.svg()

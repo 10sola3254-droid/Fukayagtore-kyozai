@@ -71,6 +71,10 @@ def tx(s):
 def P(s, cls=""):
     return f'<p class="tx {cls}">{tx(s)}</p>'
 
+def H(s):
+    """途中式の中の小見出し"""
+    return f'<p class="tx cap2">{tx(s)}</p>'
+
 def G(s):
     """緑の説明（なぜ？・書きこみ）"""
     return f'<p class="tx g">{tx(s)}</p>'
@@ -182,6 +186,10 @@ def ORDER(items, title="計算する順番"):
 def KATA(items):
     return ORDER(items, "この問題で使う型")
 
+def CALC(*parts, title="途中式"):
+    """大問Ⅰの基本計算：ステップに分けず、途中式を1つの箱にまとめる"""
+    return BOX("calc", title, *parts)
+
 def FORMULA(title, *parts):
     return BOX("formula", "覚えよう（公式）　" + title, *parts)
 
@@ -239,6 +247,10 @@ body { font-family: "BIZ UDPGothic", "IPAGothic", sans-serif; font-size: 10.5pt;
 .box .bt { font-weight: bold; padding: 1.5mm 3mm 0.5mm; }
 .box .bb { padding: 0.5mm 3mm 2mm; }
 .box.order { border: 1.8px solid #1F3F73; }
+.box.calc { border: 1.2px solid #9DB3D3; }
+.box.calc .bt { background: #E4ECF7; color: #1F3F73; border-radius: 5px 5px 0 0; padding-bottom: 1.2mm; }
+.box.calc .bb { padding-top: 1.5mm; }
+.box.calc p.cap2 { color: #1F3F73; font-weight: bold; margin-top: 1.5mm; }
 .box.order .oi { padding-left: 1.2em; text-indent: -1.2em; }
 .box.formula { border: 1.8px solid #8E44AD; }
 .box.formula .bt { background: #F3E8F8; color: #6C2C8C; border-radius: 5px 5px 0 0; padding-bottom: 1.2mm; }
