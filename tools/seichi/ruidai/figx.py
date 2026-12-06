@@ -365,3 +365,55 @@ def bus_win(D, tr, st, first, ta, tb, w=110, walk=None, marks=(), ticks=()):
         f.dot((X(t), d * kk), RED, 3.6)
         if s: f.text((X(t), d * kk), s, 0, -11, RED, 12, True)
     return f.svg()
+
+def sq_arc(w=60, a_lab="a", r_lab="r", mode="plain", ang=False):
+    """正方形 ABCD（A 左下）と、A 中心・半径 AC の弧 CE（E は AB の延長上）。mode: plain / tri（△ABC）/ sector / triACE / shade"""
+    a = 4.0; r = a * math.sqrt(2)
+    A, B, C, D, E = (0, 0), (a, 0), (a, a), (0, a), (r, 0)
+    f = Fig(-1.0, r + 0.9, -0.9, a + 0.8, w)
+    if mode == "tri": f.poly([A, B, C], fill="#FFF3C4")
+    if mode == "sector": f.arc(A, r, 0, 45, NAVY, 1.4, fill="#D6E4F7")
+    if mode == "triACE": f.poly([A, C, E], fill="#FFF3C4")
+    if mode in ("plain", "shade"):
+        ps = [(r * math.cos(math.radians(t)), r * math.sin(math.radians(t))) for t in [45 - 45 * i / 30 for i in range(31)]]
+        f.poly(ps, fill="#F4B6B6")
+    f.poly([A, B, C, D], fill="none", col=K, w=1.5)
+    f.line(B, E, K, 1.5); f.line(A, C, K, 1.3); f.line(C, E, K, 1.4)
+    f.arc(A, r, 0, 45, K, 1.5)
+    if mode == "triACE": f.line(C, B, RED, 2.2, "5,3"); rmark(f, B, E, C, 0.3)
+    if mode == "tri": f.line(A, C, RED, 2.6); rmark(f, B, A, C, 0.3)
+    for p, t, dx, dy in [(A, "A", -10, 8), (B, "B", 0, 14), (C, "C", 0, -10), (D, "D", -10, -6), (E, "E", 6, 14)]:
+        lab(f, p, t, dx, dy, K, 14)
+    seglab(f, A, D, a_lab, -12, 0, NAVY)
+    f.text(_mid(A, C), r_lab, -8, -10, RED, 14, True)
+    if ang:
+        f.arc(A, 0.9, 0, 45, RED, 1.4); f.text((1.2, 0.45), "45°", 10, 0, RED, 12, True)
+    return f.svg()
+
+def cube_pyr(w=46, s_lab="4", oa_lab="√17", mode="plain", water=None):
+    """容器：立方体 ABCD-EFGH の下の面 ABCD に、正四角すい O-ABCD（O が下）をつけた図。
+    mode: plain / oh（△OAH）/ vol。water=水面の高さ（O からの、立方体部分の割合 0〜1 で ABCD より上）"""
+    s, hp = 4.0, 3.0
+    def P(x, y, z): return _p3(x, y, z)
+    A, B, C, D = P(0, 0, hp), P(s, 0, hp), P(s, s, hp), P(0, s, hp)
+    E, F, G, H_ = P(0, 0, hp + s), P(s, 0, hp + s), P(s, s, hp + s), P(0, s, hp + s)
+    O = P(s / 2, s / 2, 0); Hc = P(s / 2, s / 2, hp)
+    f = Fig(-1.4, s + 0.45 * s * math.cos(math.radians(28)) + 1.4, -1.0, hp + s + 0.45 * s * 0.47 + 0.8, w)
+    if water is not None:
+        z = hp + s * water
+        f.poly([O, A, B], fill="#CFE6FA"); f.poly([O, B, C], fill="#BFDDF7")
+        f.poly([A, B, P(s, 0, z), P(0, 0, z)], fill="#CFE6FA"); f.poly([B, C, P(s, s, z), P(s, 0, z)], fill="#BFDDF7")
+        f.poly([P(0, 0, z), P(s, 0, z), P(s, s, z), P(0, s, z)], fill="#A9D0F2", col="#4A90D9", w=1.2)
+    if mode == "oh": f.poly([O, A, Hc], fill="#FFF3C4")
+    for p, q in [(A, B), (B, C), (O, A), (O, B), (O, C), (E, F), (F, G), (G, H_), (H_, E), (A, E), (B, F), (C, G)]:
+        f.line(p, q, K, 1.5)
+    for p, q in [(C, D), (D, A), (O, D), (D, H_)]:
+        f.line(p, q, K, 1.1, "5,4")
+    if mode == "oh":
+        f.line(O, Hc, RED, 2.6); f.line(A, Hc, NAVY, 2.2); f.line(A, C, GRAY, 1, "3,3")
+    if mode == "vol":
+        f.line(O, Hc, RED, 2.6, "5,3")
+    seglab(f, E, F, s_lab, 0, -10); seglab(f, O, A, oa_lab, -16, 4, NAVY)
+    for p, t, dx, dy in [(A, "A", -12, 4), (B, "B", 8, 12), (C, "C", 12, 2), (D, "D", -10, -8), (E, "E", -12, 0), (F, "F", 8, 10), (G, "G", 10, -4), (H_, "H", -8, -10), (O, "O", 0, 14)] + ([(Hc, "I", 8, -6)] if mode == "oh" else []):
+        lab(f, p, t, dx, dy, K, 13)
+    return f.svg()
