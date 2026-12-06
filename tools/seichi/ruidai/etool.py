@@ -84,9 +84,13 @@ def order(words):
         f'<div style="font-size:8.5pt;color:#888">{i + 1}番目</div>{w}</td>' for i, w in enumerate(words))
     return f'<table style="border-collapse:collapse;font-size:12pt;text-align:center;margin:1mm 0"><tr>{cells}</tr></table>'
 
-def MC(unit, no, title, stem, opts, a, why, reasons, miss=None, cont=False, cols=4, steps=None):
+def MC(unit, no, title, stem, opts, a, why, reasons, miss=None, cont=False, cols=4, steps=None, pos=None):
     """4択の1問：問題ページ用の (no, 問題文) と、答えページ PG を返す。
     a は正解の番号（1〜）、reasons = [(意味, 理由), ...]（選択肢の順）"""
+    if pos:  # 正解を pos 番目に移す（ほかの選択肢の順はそのまま）
+        i = a - 1
+        o = [x for k, x in enumerate(opts) if k != i]; r = [x for k, x in enumerate(reasons) if k != i]
+        o.insert(pos - 1, opts[i]); r.insert(pos - 1, reasons[i]); opts, reasons, a = o, r, pos
     q = (no, stem + CH(*opts, cols=cols))
     prob = stem + "　" + "　".join(f"{NUM[i]} {o}" for i, o in enumerate(opts))
     rows = [(NUM[i], f"{opts[i]}　{m}" if m else opts[i], i + 1 == a, r) for i, (m, r) in enumerate(reasons)]
@@ -96,7 +100,7 @@ def MC(unit, no, title, stem, opts, a, why, reasons, miss=None, cont=False, cols
 def READ(unit, meta_title, lead_html, items, jp, answers, kind="本番と同じ形"):
     """長文の B 類題：items = [MC(...), ...]（MC の no は "(1)" など）、jp = 段落ごとの訳、answers = 答えの一覧の文字列"""
     qb = QB(meta_title, lead_html, [q for q, _ in items], space=4, kind=kind)
-    auto = "　".join(f"{q[0]} {b['ans'][0]}" for q, b in items)
+    auto = "　".join(f"{q[0]} {b['ans'].split('　')[0]}" for q, b in items)
     if answers and answers != auto:
         raise SystemExit(f"答えの一覧がちがう: {answers} / {auto}")
     answers = auto
@@ -106,7 +110,7 @@ def READ(unit, meta_title, lead_html, items, jp, answers, kind="本番と同じ�
     pages[1]["cont"] = False
     return [("q", qb)] + [("a", p) for p in pages]
 
-def RQ(unit, no, title, stem, opts, a, where, reasons, miss=None, cols=1, cont=True):
+def RQ(unit, no, title, stem, opts, a, where, reasons, miss=None, cols=1, cont=True, pos=None):
     """長文の設問1つ。where＝本文のどこを見るか（根拠）"""
-    return MC(unit, no, title, stem, opts, a, None, reasons, miss=miss, cont=cont, cols=cols,
+    return MC(unit, no, title, stem, opts, a, None, reasons, miss=miss, cont=cont, cols=cols, pos=pos,
               steps=[("本文のどこを見るか", where)])
