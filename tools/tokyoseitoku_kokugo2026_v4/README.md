@@ -11,7 +11,7 @@
 
     python3 prep.py /mnt/project-files/tokyoseitoku-mondai/東京成徳大学2026.pdf   # rot/ に回転したページ
     python3 mkshots.py                                                           # img/ に切り出し
-    python3 build.py tokyoseitoku-2026-kokugo-kaisetsu-v5.pdf                    # out/ にPDF
+    python3 build.py tokyoseitoku-2026-kokugo-kaisetsu-v6.pdf                    # out/ にPDF
 
 フォントは BIZ UDPゴシック（~/.fonts）。
 
