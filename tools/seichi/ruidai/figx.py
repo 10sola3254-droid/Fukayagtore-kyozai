@@ -159,3 +159,209 @@ def net_obc(w=62, s_lab="12", h_lab="8", half="6", step=3):
     for p, t, dx, dy in [(A, "A", -10, 8), (B, "B", 0, 15), (C, "C", 0, -10), (D, "D", -10, -6), (O2, "O'", 12, 0)]:
         lab(f, p, t, dx, dy, K, 14)
     return f.svg()
+
+# ---------------------------------------------------------------- 円すい・おうぎ形
+def _ell(f, c, rx, ry, a0, a1, col=K, w=1.4, dash=None, n=60):
+    ps = [(c[0] + rx * math.cos(math.radians(a0 + (a1 - a0) * i / n)), c[1] + ry * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+    for p, q in zip(ps, ps[1:]):
+        f.line(p, q, col, w, dash)
+
+def cone(w=40, r_lab="4", l_lab="12", mode="plain"):
+    """円すい。mode: plain / circ（底面の円周を赤）/ path（A から1周する糸）"""
+    R, H = 3.0, 6.5
+    f = Fig(-4.2, 4.2, -1.8, H + 0.8, w)
+    O = (0, H); L_, Rr = (-R, 0), (R, 0)
+    f.poly([O, L_, Rr], fill="#FFF8E1")
+    _ell(f, (0, 0), R, 0.9, 180, 360, RED if mode == "circ" else K, 2.4 if mode == "circ" else 1.4)
+    _ell(f, (0, 0), R, 0.9, 0, 180, RED if mode == "circ" else K, 1.6 if mode == "circ" else 1.1, "5,4")
+    f.line(O, L_, K, 1.5); f.line(O, Rr, NAVY, 2.2)
+    f.line((0, 0), Rr, GRAY, 1.2, "4,3"); f.dot((0, 0), K, 2.2)
+    f.text(((0 + R) / 2, 0), r_lab, 0, -8, K, 13, True)
+    f.text(_mid(O, Rr), l_lab, 14, 0, NAVY, 13, True)
+    if mode == "path":
+        A = (R * math.cos(math.radians(250)), 0.9 * math.sin(math.radians(250)))
+        ps = []
+        for i in range(41):
+            t = i / 40; a = 250 + 360 * t; z = 2.2 * math.sin(math.pi * t)
+            rr = R * (1 - z / H)
+            ps.append((rr * math.cos(math.radians(a)), 0.9 * (1 - z / H) * math.sin(math.radians(a)) + z))
+        for p, q in zip(ps, ps[1:]):
+            front = math.sin(math.radians(math.degrees(math.atan2(p[1], p[0])))) < 0
+            f.line(p, q, RED, 2.2, None if p[1] < 1.4 or p[0] < 0 else "4,3")
+        f.dot(A, RED, 3); lab(f, A, "A", -6, 12, RED, 13)
+    return f.svg()
+
+def sector(deg, w=44, r_lab="12", arc_lab="8π", chord=False, tri=False, show_deg=True):
+    """側面のおうぎ形（中心 O が上、左右対称）。chord で A と A' を結ぶ、tri で 30°-60°-90° の三角形"""
+    r = 5.0; a1 = 270 - deg / 2; a2 = 270 + deg / 2
+    O = (0, 0)
+    P1 = (r * math.cos(math.radians(a1)), r * math.sin(math.radians(a1))); P2 = (r * math.cos(math.radians(a2)), r * math.sin(math.radians(a2)))
+    xs = [P1[0], P2[0], -r * (1 if deg > 180 else 0), r * (1 if deg > 180 else 0)]
+    f = Fig(min(xs + [-1]) - 1.4, max(xs + [1]) + 1.4, -r - 1.2, 1.4 if deg <= 180 else r + 1.0, w)
+    f.arc(O, r, a1, a2, K, 1.5, fill="#FFF8E1")
+    f.arc(O, r, a1, a2, NAVY, 2.4)
+    f.arc(O, 0.9, a1, a2, RED, 1.4)
+    if show_deg:
+        f.text((0, -1.5), f"{deg}°" if isinstance(deg, int) else "?", 0, 0, RED, 13, True)
+    f.text(_mid(O, P1), r_lab, -12, 0, K, 13, True)
+    f.text((0, -r), arc_lab, 0, 14, NAVY, 13, True)
+    lab(f, O, "O", 0, -12, K, 14)
+    if chord or tri:
+        f.line(P1, P2, RED, 2.6)
+        lab(f, P1, "A", -10, 6, K, 14); lab(f, P2, "A'", 12, 6, K, 14)
+    if tri:
+        M = ((P1[0] + P2[0]) / 2, (P1[1] + P2[1]) / 2)
+        f.line(O, M, GRAY, 1.4, "5,3"); rmark(f, M, P2, O, 0.35); lab(f, M, "M", 0, 14, K, 13)
+    return f.svg()
+
+# ---------------------------------------------------------------- さいころの表（6×6）
+def dice_table(shade, w=38, size=10, hits=()):
+    """shade(i, j) が真のマスを灰色。hits=[(i,j)] は赤丸"""
+    f = Fig(-1, 6, -6, 1, w)
+    for j in range(6):
+        f.text((j + 0.5, 0.5), str(j + 1), 0, 0, K, size, True)
+    for i in range(6):
+        f.text((-0.5, -i - 0.5), str(i + 1), 0, 0, K, size, True)
+        for j in range(6):
+            f.poly([(j, -i), (j + 1, -i), (j + 1, -i - 1), (j, -i - 1)], fill="#555" if shade(i + 1, j + 1) else "#fff", col="#888", w=0.8)
+            if (i + 1, j + 1) in hits:
+                f.circle((j + 0.5, -i - 0.5), 0.36, RED, 1.8)
+    return f.svg()
+
+# ---------------------------------------------------------------- 箱ひげ図の選択肢
+def boxplots(items, lo, hi, w=110, step=1):
+    """items=[("⓪", (mn,q1,md,q3,mx)), ...] を上から並べ、下に目もり"""
+    n = len(items)
+    f = Fig(lo - 1.6, hi + 0.6, -1.6, n * 1.4, w)
+    for k, (lb, (mn, q1, md, q3, mx)) in enumerate(items):
+        y = (n - 1 - k) * 1.4 + 0.6
+        f.text((lo - 0.9, y), lb, 0, 0, K, 13, True)
+        f.line((mn, y), (q1, y), NAVY, 1.6); f.line((q3, y), (mx, y), NAVY, 1.6)
+        for x in (mn, mx): f.line((x, y - 0.3), (x, y + 0.3), NAVY, 1.6)
+        f.poly([(q1, y - 0.45), (q3, y - 0.45), (q3, y + 0.45), (q1, y + 0.45)], fill="#EEF4FB", col=NAVY, w=1.6)
+        f.line((md, y - 0.45), (md, y + 0.45), RED, 2.2)
+    f.line((lo, -0.3), (hi, -0.3), GRAY, 1)
+    for v in range(lo, hi + 1, step):
+        f.line((v, -0.3), (v, -0.45), GRAY, 1); f.text((v, -0.95), str(v), 0, 0, "#444", 11)
+    return f.svg()
+
+# ---------------------------------------------------------------- 道のりと時間のグラフ（往復するバス）
+def bus_graph(D, tr, st, first, tmax, walk=None, w=110, marks=(), xt=None, dlab=None, ylab="（m）", hl=()):
+    """バス：first 分に図書館（上）を出発、tr 分で駅（下）へ、st 分停車、もどって st 分停車…。
+    walk=[(t0, d0, t1, d1, col)] 人の線。marks=[(t, d, "文字")]"""
+    k = tmax * 0.55 / D
+    _f = Fig(-tmax * 0.12, tmax * 1.06, -D * k * 0.16, D * k * 1.16, w)
+    class _S:
+        def line(self, a, b, *x): _f.line((a[0], a[1] * k), (b[0], b[1] * k), *x)
+        def text(self, c, *x, **y): _f.text((c[0], c[1] * k), *x, **y)
+        def dot(self, c, *x): _f.dot((c[0], c[1] * k), *x)
+        def svg(self): return _f.svg()
+    f = _S()
+    sx = tmax; sy = D
+    f.line((0, 0), (tmax, 0), K, 1.1); f.line((0, 0), (0, D * 1.1), K, 1.1)
+    f.text((tmax, 0), "（分）", 0, 14, K, 11)
+    f.text((0, D * 1.1), ylab, -14, 0, K, 11)
+    ps = [(0, D), (first, D)]
+    t = first
+    while t < tmax:
+        ps += [(t + tr, 0), (t + tr + st, 0), (t + 2 * tr + st, D), (t + 2 * tr + 2 * st, D)]
+        t += 2 * (tr + st)
+    ps = [(min(x, tmax), y) for x, y in ps]
+    for p, q in zip(ps, ps[1:]):
+        if p[0] < tmax:
+            f.line(p, q, NAVY, 1.8)
+    f.line((0, D), (tmax, D), "#bbb", 0.8, "3,3")
+    f.text((0, D), dlab or str(D), -16, 0, K, 11)
+    for x in (xt or []):
+        f.line((x, 0), (x, -D * 0.02), K, 1); f.text((x, 0), str(x), 0, 13, K, 10.5)
+    for (t0, d0, t1, d1, col) in (walk or []):
+        f.line((t0, d0), (t1, d1), col, 2.4)
+    for (t, d, s) in marks:
+        f.dot((t, d), RED, 3.4)
+        if s: f.text((t, d), s, 0, -10, RED, 12, True)
+    return f.svg()
+
+def quart_row(vals, w=130):
+    """小さい順の値を箱で並べ、前半・後半に分けて、第1四分位数・中央値・第3四分位数をしめす（偶数個・奇数個どちらも）"""
+    v = sorted(vals); n = len(v); h = n // 2
+    lo = v[:h]; hi = v[h + (n % 2):]
+    def med_idx(a, off):
+        m = len(a)
+        return (off + m // 2 - 1, off + m // 2) if m % 2 == 0 else (off + m // 2,)
+    q1i = med_idx(lo, 0); q3i = med_idx(hi, h + (n % 2)); mi = (h - 1, h) if n % 2 == 0 else (h,)
+    val = lambda ix: sum(v[i] for i in ix) / len(ix)
+    fmt = lambda x: str(int(x)) if x == int(x) else str(x)
+    f = Fig(-0.3, n + 0.3, -3.2, 2.6, w)
+    cols = {}
+    for ix, c in ((q1i, NAVY), (mi, RED), (q3i, GRN)):
+        for i in ix: cols[i] = c
+    for i, x in enumerate(v):
+        c = cols.get(i)
+        f.poly([(i + 0.05, 0), (i + 0.95, 0), (i + 0.95, 0.9), (i + 0.05, 0.9)], fill="#FFF8F0" if c else "#fff", col=c or "#7A8699", w=2.2 if c else 1)
+        f.text((i + 0.5, 0.45), fmt(x), 0, 0, c or K, 12, True)
+    def brace(a, b, t, c):
+        f.line((a + 0.05, 1.3), (b - 0.05, 1.3), c, 1.5); f.line((a + 0.05, 1.3), (a + 0.05, 1.1), c, 1.5); f.line((b - 0.05, 1.3), (b - 0.05, 1.1), c, 1.5)
+        f.text(((a + b) / 2, 1.85), t, 0, 0, c, 11.5, True)
+    brace(0, h, f"前半 {h}個", NAVY); brace(h + (n % 2), n, f"後半 {len(hi)}個", GRN)
+    for ix, c, name, xo in ((q1i, NAVY, "第1四分位数", 0), (mi, RED, "中央値", 0), (q3i, GRN, "第3四分位数", 0)):
+        cx = (min(ix) + max(ix) + 1) / 2
+        f.line((cx, -0.05), (cx, -0.7), c, 1.4)
+        expr = f"({fmt(v[ix[0]])}＋{fmt(v[ix[1]])})÷2＝{fmt(val(ix))}" if len(ix) == 2 else fmt(val(ix))
+        f.text((cx, -1.1), name, 0, 0, c, 11, True); f.text((cx, -1.75), expr, 0, 0, c, 11, True)
+    return f.svg()
+
+def tree3(levels=(("1", "6"), ("2", "5"), ("3", "4")), w=90, sums=False, hit=None):
+    """3段の樹形図（各段から1つずつ選ぶ）。sums で右に和、hit(和) が真なら赤"""
+    a, b, c = levels
+    f = Fig(-0.5, 10.5 if sums else 8, -8.6, 0.6, w)
+    y = 0; leaves = []
+    for i, x in enumerate(a):
+        ya = -2 - i * 4.2
+        f.text((0.3, ya), x, 0, 0, NAVY, 14, True)
+        for j, yv in enumerate(b):
+            yb = ya + 1 - j * 2.1 + 0.05
+            f.line((0.7, ya), (2.3, yb), GRAY, 1.1); f.text((2.7, yb), yv, 0, 0, NAVY, 14, True)
+            for k, z in enumerate(c):
+                yc = yb + 0.5 - k * 1.0
+                s = int(x) + int(yv) + int(z)
+                h = hit and hit(s)
+                f.line((3.1, yb), (4.7, yc), RED if h else GRAY, 1.8 if h else 1.0); f.text((5.1, yc), z, 0, 0, RED if h else K, 13, True)
+                f.text((6.9, yc), f"{x}・{yv}・{z}", 0, 0, RED if h else "#555", 11.5, bool(h))
+                if sums:
+                    f.text((9.2, yc), f"和 {s}", 0, 0, RED if h else "#555", 11.5, bool(h))
+    return f.svg()
+
+def bus_win(D, tr, st, first, ta, tb, w=110, walk=None, marks=(), ticks=()):
+    """bus_graph の時間 ta〜tb の部分。ticks=[(t, "文字")]"""
+    per = 2 * (tr + st)
+    def pos(t):
+        if t < first: return D
+        p = (t - first) % per
+        if p <= tr: return D - D * p / tr
+        if p <= tr + st: return 0
+        if p <= 2 * tr + st: return D * (p - tr - st) / tr
+        return D
+    bps = {ta, tb}
+    k = 0
+    while first + k * per <= tb:
+        for d in (0, tr, tr + st, 2 * tr + st, per):
+            t = first + k * per + d
+            if ta < t < tb: bps.add(t)
+        k += 1
+    ts = sorted(bps)
+    L = tb - ta; kk = L * 0.55 / D
+    f = Fig(-L * 0.12, L * 1.06, -D * kk * 0.2, D * kk * 1.16, w)
+    X = lambda t: t - ta
+    f.line((0, 0), (L, 0), K, 1.1); f.line((0, 0), (0, D * kk * 1.1), K, 1.1)
+    f.text((0, D * kk), "図書館", -20, 0, K, 10.5); f.text((0, 0), "駅", -12, 0, K, 10.5)
+    f.line((0, D * kk), (L, D * kk), "#bbb", 0.8, "3,3")
+    for a, b in zip(ts, ts[1:]):
+        f.line((X(a), pos(a) * kk), (X(b), pos(b) * kk), NAVY, 1.8)
+    for t, s in ticks:
+        f.line((X(t), 0), (X(t), -D * kk * 0.02), K, 1); f.text((X(t), 0), s, 0, 13, K, 10)
+    for (t0, d0, t1, d1, col) in (walk or []):
+        f.line((X(t0), d0 * kk), (X(t1), d1 * kk), col, 2.4)
+    for (t, d, s) in marks:
+        f.dot((X(t), d * kk), RED, 3.6)
+        if s: f.text((X(t), d * kk), s, 0, -11, RED, 12, True)
+    return f.svg()
