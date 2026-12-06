@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from core import *
+from common import *
 
 ASK7 = asklist([
     (1, "これは昨日壊された窓です。", "名詞 ＋ 過去分詞（～された）"),

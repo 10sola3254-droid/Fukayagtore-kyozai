@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from core import *
+from common import *
 
 ASK4 = asklist([
     (1, "A small piece of rubber … pencil or pen marks", "ゴム ＋ 消す"),

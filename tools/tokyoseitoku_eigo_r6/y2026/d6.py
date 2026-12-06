@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from core import *
+from common import *
 
 ASK6 = asklist([
     (1, "You（　）help your father tomorrow.", "tomorrow ＋ will のあとの形"),

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from core import *
+from common import *
 
 ASK2 = asklist([
     (1, "( ① ) members（　）various clubs", "「人」と「クラブ」をつなぐ語"),

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from core import *
+from common import *
 
 ASK5 = asklist([
     (1, "play baseball well → are（　）baseball players", "「上手に」→「上手な」"),

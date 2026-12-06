@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from core import *
+from common import *
 
 ASK3 = asklist([
     (1, "What are Fumi and Shunta planning to do?（何をする予定？）", "We should ～（～しよう）の発言"),
