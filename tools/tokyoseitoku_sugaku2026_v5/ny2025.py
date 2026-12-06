@@ -315,5 +315,65 @@ def o11(d, pr):
     return problem([h, s1, s2 + miss(['× −54÷(−9)＝−6 とする → ○ マイナス ÷ マイナス はプラス'])], pack=True)
 
 
-OV = {'1（1）': o11, '5（1）': o51, '5（2）': o52, '1（2）': o12, '1（8）': o18, '2（3）': o23, '3（1）': o31, '3（2）': o32, '4（1）': o41, '4（2）': o42}
+
+LAY = {1: (0, 2), 2: (0, 4), 3: (2, 6), 4: (4, 8)}
+LCOL = {1: '#ffcc80', 2: '#90caf9', 3: '#a5d6a7', 4: '#f48fb1'}
+
+
+def fig_rot(hl=(1, 2, 3, 4), labels=True):
+    q = 30
+    ax = 20 + 4 * q
+    s = ''
+    cells = [(1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4)]
+    for r, c in cells:
+        x = ax - c * q; y = 20 + (r - 1) * q
+        s += poly([(x, y), (x + q, y), (x + q, y + q), (x, y + q)], LCOL[r] if r in hl else '#f2f2f2', '#111', 1.5)
+    s += line((ax, 8), (ax, 4 * q + 32), NAVY, 2.2, '8,4') + text((ax + 10, 12), 'ℓ', 18, NAVY)
+    if labels:
+        for r in range(1, 5):
+            if r in hl:
+                s += text((6, 20 + (r - 0.5) * q), '%d段' % r, 13, '#333', 'start', 'bold')
+    s += text((ax + 40, 4 * q / 2 + 20), '→', 28, '#555', 'middle', 'bold')
+    cx, u, k = 290, 10, 0.3
+    top = 24
+    H = 2 * u * 1.5
+    for r in (4, 3, 2, 1):
+        r1, r2 = LAY[r]
+        R = r2 * u
+        yt = top + (r - 1) * H
+        yb = yt + H
+        on = r in hl
+        fc = LCOL[r] if on else '#f2f2f2'
+        st = '#111' if on else '#aaa'
+        s += '<path d="M %.1f %.1f L %.1f %.1f A %.1f %.1f 0 0 0 %.1f %.1f L %.1f %.1f Z" fill="%s" stroke="%s" stroke-width="1.5"/>' % (
+            cx - R, yt, cx - R, yb, R, R * k, cx + R, yb, cx + R, yt, fc, st)
+        s += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s" stroke="%s" stroke-width="1.5"/>' % (cx, yt, R, R * k, fc, st)
+        if r1 and on:
+            ri = r1 * u
+            s += line((cx - ri, yt), (cx - ri, yb), RED, 1.4, '4,3') + line((cx + ri, yt), (cx + ri, yb), RED, 1.4, '4,3')
+            s += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="none" stroke="%s" stroke-width="1.4" stroke-dasharray="4,3"/>' % (cx, yb, ri, ri * k, RED)
+    s += line((cx, 6), (cx, top + 4 * H + 30), NAVY, 1.6, '8,4')
+    return svg(400, top + 4 * H + 40, s)
+
+
+def o17(d, pr):
+    h = H(d, pr) + kata(['横 1 段ずつ回転させる。軸にくっつく段は円柱、すき間がある段はドーナツ形（穴あき円柱）', 'どの段も高さは 2cm', '円柱 ＝ 半径 × 半径 × π × 高さ、ドーナツ ＝ 外の円柱 − 穴の円柱'])
+    s1 = step(1, '段ごとに回転させた形を見る', '<p>左の図を ℓ のまわりに回すと、右の立体になる。<br>同じ色の段どうしが対応。赤の点線は穴（ドーナツ形の段）。</p>' + fig_rot())
+    s2 = step(2, '1 段目・2 段目：軸にくっつく → 円柱', '<p>1 段目：半径 2（正方形 1 枚）<br>2 段目：半径 4（正方形 2 枚）</p>' + calc([
+        (r'1\text{段目}=2\times2\times\pi\times2=8\pi', '半径 × 半径 × π × 高さ'),
+        (r'2\text{段目}=4\times4\times\pi\times2=32\pi', ''),
+    ]), fig_rot((1, 2), False), 74)
+    s3 = step(3, '3 段目：軸から 2〜6 → ドーナツ形', '<p>軸のとなり（0〜2）は空いている → 半径 2 の穴。</p>' + calc([
+        (r'6\times6\times\pi\times2-2\times2\times\pi\times2', '外の円柱 − 穴の円柱'),
+        (r'=72\pi-8\pi=64\pi', ''),
+    ]), fig_rot((3,), False), 74)
+    s4 = step(4, '4 段目：軸から 4〜8 → ドーナツ形', '<p>軸から 0〜4 が空いている → 半径 4 の穴。</p>' + calc([
+        (r'8\times8\times\pi\times2-4\times4\times\pi\times2', '外の円柱 − 穴の円柱'),
+        (r'=128\pi-32\pi=96\pi', ''),
+    ]), fig_rot((4,), False), 74)
+    s5 = step(5, '合計する', calc([(r'8\pi+32\pi+64\pi+96\pi=200\pi', 'cm³')]))
+    return problem([h, s1, s2, s3, s4, s5 + miss(['× 3 段目を半径 6 の円柱とする → ○ 軸のとなりが空いている（穴がある）'])], nocol=True)
+
+
+OV = {'1（1）': o11, '1（7）': o17, '5（1）': o51, '5（2）': o52, '1（2）': o12, '1（8）': o18, '2（3）': o23, '3（1）': o31, '3（2）': o32, '4（1）': o41, '4（2）': o42}
 TITLE, PROBS, COVER = make(2025, OV)

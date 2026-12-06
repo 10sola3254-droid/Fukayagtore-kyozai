@@ -225,3 +225,21 @@ def pair(t1, t2, n1, n2, angs=(), sides=(), sym='∽', fills=('#ffe082', '#bbdef
     s += text((half - 4, H / 2), sym, 28, '#000', 'middle', 'bold')
     return svg(W, H, s)
 circ_pts = _circ_pts
+
+
+def val_table(corner, val, ok):
+    """6×6 の表。各マスに val(a,b) を書き、ok のマスは数字に赤○"""
+    h = ['<table class="grid" style="font-size:12pt"><tr><th>%s</th>' % corner + ''.join('<th>%d</th>' % b for b in range(1, 7)) + '</tr>']
+    cnt = 0
+    for a in range(1, 7):
+        row = '<tr><th>%d</th>' % a
+        for b in range(1, 7):
+            v = val(a, b)
+            if ok(a, b):
+                cnt += 1
+                row += '<td><span style="display:inline-block;border:2.2px solid #c00000;border-radius:50%%;width:1.7em;line-height:1.6em;color:#c00000;font-weight:bold">%s</span></td>' % v
+            else:
+                row += '<td style="color:#555">%s</td>' % v
+        h.append(row + '</tr>')
+    h.append('</table>')
+    return ''.join(h), cnt
