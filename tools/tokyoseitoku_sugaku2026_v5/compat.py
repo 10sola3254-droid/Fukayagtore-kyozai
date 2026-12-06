@@ -87,6 +87,9 @@ def zen(no):
     return no.replace('（', '(').replace('）', ')')
 
 
+STYLE2 = False
+
+
 def convert(pr, daimon=None, nocol=False, extra=None, fig=None):
     unit, _, title = pr.title.partition('｜')
     if not title:
@@ -96,18 +99,23 @@ def convert(pr, daimon=None, nocol=False, extra=None, fig=None):
     h += mondai(M(pr.q), f, 58 if f else None) + answer(M(pr.ans))
     if pr.focus:
         if pr.no.startswith('1（') and pr.kind in ('計算', '文字式', '方程式', '因数分解', '式の値'):
-            h += junban([M(f) for f in pr.focus])
+            if not STYLE2:
+                h += junban([M(f) for f in pr.focus])
         else:
             h += kata([M(f) for f in pr.focus])
     parts = [h]
     for i, s in enumerate(pr.steps, 1):
         parts.append(step(i, M(s['h']), s['b'] + ((extra or {}).get(i, ''))))
     a = pr.after
+    calc1 = pr.no.startswith('1（') and pr.kind in ('計算', '文字式', '方程式', '因数分解', '式の値', '数と式')
+    if STYLE2 and calc1:
+        a = None
     if isinstance(a, _Warn):
         parts[-1] += miss(a.items)
     elif a:
         parts[-1] += a
-    return problem(parts, nocol=nocol)
+    calc1 = pr.no.startswith('1（') and pr.kind in ('計算', '文字式', '方程式', '因数分解', '式の値', '数と式')
+    return problem(parts, nocol=nocol, pack=STYLE2 and calc1)
 
 
 def groups(G):

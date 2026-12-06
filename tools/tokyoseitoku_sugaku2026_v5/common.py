@@ -243,3 +243,105 @@ def val_table(corner, val, ok):
         h.append(row + '</tr>')
     h.append('</table>')
     return ''.join(h), cnt
+
+
+def _w(ch, fs):
+    if ch in '()':
+        return fs * 0.45
+    if ch == '−':
+        return fs * 0.75
+    if 'a' <= ch <= 'z':
+        return fs * 0.66
+    return fs * (1.0 if ord(ch) > 0x2200 else 0.6)
+
+
+def bunpai(tokens, fs=24, cols=None):
+    """分配法則の矢印。tokens: (文字, キー)。キー 'c1' がかける数、't1' がかけられる項（同じ番号どうし）。"""
+    cols = cols or {'1': RED, '2': BLU, '3': GRN}
+    x = 10
+    pos = []
+    for s_, k in tokens:
+        w = sum(_w(c, fs) for c in s_)
+        pos.append((x, x + w, s_, k))
+        x += w + (1 if s_ in '()' else 4)
+    W = x + 10
+    base = 92
+    out = ''
+    for x0, x1, s_, k in pos:
+        italic = any('a' <= c <= 'z' for c in s_)
+        col = cols.get(k[1:], '#000') if k.startswith('c') else '#000'
+        out += '<text x="%.1f" y="%d" font-size="%d" fill="%s" font-weight="%s" %s>%s</text>' % (
+            x0, base, fs, col, 'bold' if k.startswith('c') else 'normal', 'font-style="italic"' if italic else '', s_)
+    lvl = {}
+    for x0, x1, s_, k in pos:
+        if not k.startswith('c'):
+            continue
+        n = k[1:]
+        cx = (x0 + x1) / 2
+        col = cols.get(n, RED)
+        tg = [(a + b) / 2 for a, b, _, kk in pos if kk == 't' + n]
+        for j, tx in enumerate(tg):
+            h = 22 + 14 * j
+            y0 = base - fs + 2
+            d = 'M %.1f %.1f Q %.1f %.1f %.1f %.1f' % (cx, y0, (cx + tx) / 2, y0 - 2 * h, tx, y0)
+            out += '<path d="%s" fill="none" stroke="%s" stroke-width="2.2"/>' % (d, col)
+            a = math.atan2(y0 - (y0 - 2 * h), tx - (cx + tx) / 2)
+            out += poly([(tx, y0), (tx - 9 * math.cos(a - 0.45), y0 - 9 * math.sin(a - 0.45)), (tx - 9 * math.cos(a + 0.45), y0 - 9 * math.sin(a + 0.45))], col, col, 1)
+            out += text(((cx + tx) / 2, y0 - h - 8), '×', 16, col, 'middle', 'bold')
+    return '<div style="margin:1mm 0">' + svg(int(W), base + 12, out, maxw=int(W * 1.1)) + '</div>'
+
+
+def ladder_pair(n, divs, fs=22):
+    """はしご算（割り算の形）。同じ数 2 つを 1 つの○でくくり、左に外へ出る整数をのせる。"""
+    rh = 34
+    s = ''
+    cur = n
+    xd, xv = 62, 116
+    for i, d in enumerate(divs):
+        y = 26 + i * rh
+        s += text((xd, y), str(d), fs, BLU, 'middle', 'bold') + text((xv, y), str(cur), fs, '#000', 'middle')
+        s += line((xd + 18, y - rh / 2 + 2), (xd + 18, y + rh / 2 - 2), '#000', 2) + line((xd + 18, y + rh / 2 - 2), (xv + 34, y + rh / 2 - 2), '#000', 2)
+        cur //= d
+    y = 26 + len(divs) * rh
+    s += text((xv, y), str(cur), fs, '#000', 'middle', 'bold')
+    i = 0
+    while i + 1 < len(divs):
+        if divs[i] == divs[i + 1]:
+            yc = 26 + (i + 0.5) * rh
+            s += '<ellipse cx="%d" cy="%.1f" rx="16" ry="%.1f" fill="none" stroke="%s" stroke-width="2.4"/>' % (xd, yc, rh * 0.95, RED)
+            s += text((xd - 34, yc), str(divs[i]), fs, RED, 'middle', 'bold') + text((xd - 18, yc), '←', 14, RED, 'middle', 'bold')
+            i += 2
+        else:
+            i += 1
+    return '<div style="width:34mm">%s</div>' % svg(165, int(y + 20), s)
+
+
+def grid_table(rows, cols, corner, val, ok, fs=13):
+    """rows×cols の表。各マスに val(r,c) を書き、ok のマスは数字に赤○"""
+    h = ['<table class="grid" style="font-size:%dpt"><tr><th>%s</th>' % (fs, corner) + ''.join('<th>%s</th>' % c for c in cols) + '</tr>']
+    cnt = 0
+    for r in rows:
+        row = '<tr><th>%s</th>' % r
+        for c in cols:
+            v = val(r, c)
+            if ok(r, c):
+                cnt += 1
+                row += '<td><span style="display:inline-block;border:2.2px solid #c00000;border-radius:50%%;min-width:1.9em;line-height:1.7em;color:#c00000;font-weight:bold">%s</span></td>' % v
+            else:
+                row += '<td style="color:#444">%s</td>' % v
+        h.append(row + '</tr>')
+    h.append('</table>')
+    return ''.join(h), cnt
+
+
+def fig_bags(a_items, b_items, la='袋 A', lb='袋 B', sa='', sb=''):
+    s = ''
+    for k, (items, lab, sub, x0) in enumerate(((a_items, la, sa, 10), (b_items, lb, sb, 190))):
+        w = 30 + 34 * len(items)
+        s += '<path d="M %d 40 Q %d 30 %d 40 L %d 100 Q %d 112 %d 100 Z" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/>' % (
+            x0, x0 + w / 2, x0 + w, x0 + w, x0 + w / 2, x0)
+        s += text((x0 + w / 2, 20), lab, 17, '#000', 'middle', 'bold') + text((x0 + w / 2, 128), sub, 14, BLU, 'middle', 'bold')
+        for i, it in enumerate(items):
+            cx = x0 + 32 + 34 * i
+            s += circle((cx, 72), 14, '#333', 1.6, '#fff') + text((cx, 72), str(it), 17, '#000', 'middle', 'bold')
+    return svg(400, 140, s, maxw=420)

@@ -2,28 +2,42 @@
 from yearbase import *
 from common import *
 import v3_y2023 as V
+from figs import Plane
+
+
+def junban(items):
+    return ''
 
 
 def o12(d, pr):
-    h = H(d, pr) + junban(['かけ算を先にする（√8×√12＝√96）', '√96、√24 をはしご算で a√6 の形にする', '√6 の数どうしをひく'])
+    h = H(d, pr)
     s1 = step(1, 'かけ算をする', calc([(r'\sqrt8\times\sqrt{12}-\sqrt{24}=\sqrt{96}-\sqrt{24}', '8×12＝96')]))
     s2 = step(2, 'はしご算で √ の中を小さくする', '<div class="sflex"><div>%s</div><div class="stx">%s</div><div>%s</div><div class="stx">%s</div></div>' % (
-        ladder(96, [2, 2, 2, 2]), calc([(r'96=2\times2\times2\times2\times6', ''), (r'\sqrt{96}=2\times2\sqrt6=4\sqrt6', '')]),
-        ladder(24, [2, 2]), calc([(r'24=2\times2\times6', ''), (r'\sqrt{24}=2\sqrt6', '')]))) + '<p class="g">同じ数が 2 つで 1 つ外に出る（2×2 → 外に 2）</p>'
+        ladder_pair(96, [2, 2, 2, 2]), calc([(r'\sqrt{96}=2\times2\sqrt6=4\sqrt6', '')]),
+        ladder_pair(24, [2, 2]), calc([(r'\sqrt{24}=2\sqrt6', '')])) + '<p class="g">同じ数 2 つを○でくくると、1 つが √ の外に出る（左の赤い数）</p>')
     s3 = step(3, 'ひく', calc([(r'4\sqrt6-2\sqrt6=(4-2)\sqrt6=2\sqrt6', '√6 を文字のように考える')]))
-    return problem([h, s1, s2, s3 + miss([r'× \(\sqrt{96}-\sqrt{24}=\sqrt{72}\) → ○ √ の中どうしはひけない'])], pack=True)
+    return problem([h, s1, s2, s3], pack=True)
+
+
+def o14(d, pr):
+    h = H(d, pr)
+    s1 = step(1, 'かっこの前の数を、中のそれぞれにかける（分配法則）', bunpai([('3', 'c1'), ('(', ''), ('2a', 't1'), ('−b', 't1'), (')', ''), ('−2', 'c2'), ('(', ''), ('a', 't2'), ('−3b', 't2'), (')', '')]) + calc([
+        (r'=\textcolor{#c00000}{3}\times2a+\textcolor{#c00000}{3}\times(-b)+\textcolor{#1565c0}{(-2)}\times a+\textcolor{#1565c0}{(-2)}\times(-3b)', ''),
+        (r'=6a-3b-2a+6b', '(−2)×(−3b)＝＋6b'),
+    ]))
+    s2 = step(2, 'a どうし、b どうしをまとめる', calc([(r'=6a-2a-3b+6b=4a+3b', '')]))
+    return problem([h, s1, s2], pack=True)
 
 
 def o15(d, pr):
-    h = H(d, pr) + junban(['√75 をはしご算で a√3 の形にする', r'\(\dfrac{9}{\sqrt3}\) は分母と分子に √3 をかける（有理化）', '√3 の数どうしをたす'])
+    h = H(d, pr)
     s1 = step(1, '√75 を小さくする', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (
-        ladder(75, [5, 5]), calc([(r'75=5\times5\times3', '左のはしご算（割り算の逆）'), (r'\sqrt{75}=5\sqrt3', '5 が 2 つで外に 5')])))
+        ladder_pair(75, [5, 5]), calc([(r'\sqrt{75}=5\sqrt3', '5 を○でくくって外へ')])))
     s2 = step(2, '有理化する', calc([
-        (r'\dfrac{9}{\sqrt3}=\dfrac{9\times\sqrt3}{\sqrt3\times\sqrt3}', '分母と分子に √3 をかける'),
-        (r'=\dfrac{9\sqrt3}{3}=3\sqrt3', '√3×√3＝3、9 と 3 を約分'),
+        (r'\dfrac{9}{\sqrt3}=\dfrac{9\times\sqrt3}{\sqrt3\times\sqrt3}=\dfrac{9\sqrt3}{3}=3\sqrt3', '分母と分子に √3 をかける'),
     ]))
-    s3 = step(3, 'たす', calc([(r'5\sqrt3+3\sqrt3=(5+3)\sqrt3=8\sqrt3', '')]))
-    return problem([h, s1, s2, s3 + miss([r'× \(\dfrac{9}{\sqrt3}=3\)（√3 を 3 と思う） → ○ 分母と分子に √3 をかけて有理化する'])])
+    s3 = step(3, 'たす', calc([(r'5\sqrt3+3\sqrt3=8\sqrt3', '')]))
+    return problem([h, s1, s2, s3], pack=True)
 
 
 def o16(d, pr):
@@ -49,11 +63,11 @@ def o16(d, pr):
         (r'3y=4-10=-6', '10 を右へ移項'),
         (r'y=\dfrac{-6}{3}=-2', '両辺を 3 でわる'),
     ]))
-    return problem([h, s1, s2, s3 + miss(['× ②×3 のとき右辺の 10 に 3 をかけ忘れる → ○ 全部の項にかける'])])
+    return problem([h, s1, s2, s3], pack=True)
 
 
 def o17(d, pr):
-    return convert(pr, d, extra={1: '<p>( )( ) にできるか：かけて 5、たして −7 の組</p>' + pairs(5, -7, [(1, 5), (-1, -5)]) + '<p>→ ない → 解の公式</p>'})
+    return convert(pr, d, nocol=False, extra={1: '<p>( )( ) にできるか：かけて 5、たして −7 の組</p>' + pairs(5, -7, [(1, 5), (-1, -5)]) + '<p>→ ない → 解の公式</p>'})
 
 
 def fig_e(stage=0):
@@ -112,28 +126,29 @@ def o19(d, pr):
 
 
 def o31(d, pr):
-    h = H(d, pr) + kata(['袋 A（十の位）→ 袋 B（一の位）の樹形図を全部かく', '3 の倍数は 1 つずつ 3 でわり切れるか確かめる'])
-    tr, cnt, tot = tree([1, 2, 3], lambda a: [1, 2, 3, 4, 5], lambda a, b: (10 * a + b) % 3 == 0, cols=3, leaf=lambda a, b: '→ %d' % (10 * a + b), lab=('袋A', '袋B'))
-    assert (cnt, tot) == (5, 15)
-    s1 = step(1, '樹形図を全部かく（○＝3 の倍数）', tr)
-    s2 = step(2, '数える', calc([
-        (r'\text{(ア)}\ 3\times5=15\ \text{通り}', '樹形図の枝の数'),
-        (r'\text{3 の倍数}=5\ \text{通り}', '12、15、21、24、33'),
-        (r'\text{(イ)}\ \dfrac{5}{15}=\dfrac{1}{3}', '5 で約分'),
-    ]))
-    return problem([h, s1, s2 + miss(['× 33 を見落とす → ○ 樹形図の全部の数を 1 つずつ確かめる'])], nocol=True)
+    h = H(d, pr) + kata(['袋 A の玉が十の位、袋 B の玉が一の位', '表のたてに袋 A、横に袋 B。マスに 2 けたの整数を書く', '3 の倍数のマスの数字に赤○'])
+    s1 = step(1, '袋の中を図で見る', fig_bags([1, 2, 3], [1, 2, 3, 4, 5], sa='十の位', sb='一の位'))
+    tb, cnt = grid_table([1, 2, 3], [1, 2, 3, 4, 5], 'A＼B', lambda a, b: 10 * a + b, lambda a, b: (10 * a + b) % 3 == 0)
+    assert cnt == 5
+    s2 = step(2, '表のマスに整数を書き、3 の倍数に赤○', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (tb, calc([
+        (r'\text{(ア)}\ 3\times5=15\ \text{通り}', 'マスの数'),
+        (r'\text{赤○}=5\ \text{通り}', '12、15、21、24、33'),
+    ])) + '<p class="g">3 の倍数か調べるには、3 でわってみる（例：12＝3×4）</p>')
+    s3 = step(3, '確率', calc([(r'\text{(イ)}\ \dfrac{5}{15}=\dfrac{1}{3}', '5 で約分')]))
+    return problem([h, s1, s2, s3 + miss(['× 33 を見落とす → ○ 表のマスを 1 つずつ確かめる'])], nocol=True)
 
 
 def o32(d, pr):
-    h = H(d, pr) + kata([r'√ がはずれて整数になるのは、中が 1、4、9、16 …（2 乗の数）のとき', '樹形図を全部かいて、ab を書きこむ'])
-    tr, cnt, tot = tree([1, 2, 3], lambda a: [1, 2, 3, 4, 5], lambda a, b: a * b in (1, 4, 9, 16), cols=3, leaf=lambda a, b: 'ab＝%d' % (a * b), lab=('a', 'b'))
-    assert (cnt, tot) == (4, 15)
-    s1 = step(1, '樹形図に ab を書く（○＝2 乗の数）', tr)
-    s2 = step(2, '数える', calc([
-        (r'ab=1,\ 4,\ 4,\ 9\ \to\ 4\ \text{通り}', '(1,1)(1,4)(2,2)(3,3)'),
-        (r'\dfrac{4}{15}', 'これ以上約分できない'),
-    ]))
-    return problem([h, s1, s2 + miss([r'× ab＝2 も \(\sqrt2\) で整数と思う → ○ 2 乗の数（1、4、9）だけ'])], nocol=True)
+    h = H(d, pr) + kata([r'√ がはずれて整数になるのは、中が 1、4、9、16 …（同じ数を 2 回かけた数）のとき', '表のマスに a×b を書き、1、4、9 に赤○'])
+    s1 = step(1, '袋の中を図で見る', fig_bags([1, 2, 3], [1, 2, 3, 4, 5], 'a（袋 A）', 'b（袋 B）'))
+    tb, cnt = grid_table([1, 2, 3], [1, 2, 3, 4, 5], 'a＼b', lambda a, b: a * b, lambda a, b: a * b in (1, 4, 9, 16))
+    assert cnt == 4
+    s2 = step(2, '表のマスに a×b を書き、1、4、9 に赤○', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (tb, calc([
+        (r'\sqrt1=1,\ \sqrt4=2,\ \sqrt9=3', '整数になる'),
+        (r'\text{赤○}=4\ \text{通り}', ''),
+    ])))
+    s3 = step(3, '確率', calc([(r'\dfrac{4}{15}', '全部は 3×5＝15 通り。これ以上約分できない')]))
+    return problem([h, s1, s2, s3 + miss([r'× ab＝2 も \(\sqrt2\) で整数と思う → ○ 1、4、9 だけ'])], nocol=True)
 
 
 def o4(d, pr):
@@ -152,5 +167,143 @@ def o4(d, pr):
     return problem([h, s1, s2, s3 + miss(['× ア を 180°−2∠x とする → ○ それは ∠BAC。∠CAD はその外側（外角）'])])
 
 
-OV = {'1（2）': o12, '1（5）': o15, '1（6）': o16, '1（7）': o17, '1（8）': o18, '1（9）': o19, '3（1）': o31, '3（2）': o32, '4': o4}
-TITLE, PROBS, COVER = make(2023, OV)
+
+def fig_road(stage):
+    k = 32
+    X = lambda m: 20 + m * k
+    s = line((10, 70), (400, 70), '#111', 2)
+    s += poly([(X(11), 40), (X(11) + 14, 40), (X(11) + 14, 70), (X(11), 70)], '#888', '#111', 1.5) + text((X(11) + 7, 30), '障害物', 13, '#333')
+    pts = {'A': 0, 'B': 4, 'C': 10.4}
+    if stage == 'g':
+        pts = {'A': 0, 'B': 4, 'C': 10.4}
+    for nm, m in pts.items():
+        s += line((X(m), 62), (X(m), 78), '#111', 2) + text((X(m), 94), nm, 17, '#000', 'middle', 'bold')
+    def seg(a, b, col, lab, y=56):
+        return line((X(a), y), (X(b), y), col, 5) + text(((X(a) + X(b)) / 2, y - 14), lab, 15, col, 'middle', 'bold')
+    if stage == 'g':
+        s += seg(0, 4, RED, '速さ x × 0.5 秒') + seg(4, 10.4, BLU, 'ブレーキ（BC 間）')
+    if stage == 1:
+        s += seg(0, 4, RED, '8×0.5＝4 m')
+    if stage == 2:
+        s += seg(0, 4, '#bbb', '4 m') + seg(4, 10.4, BLU, '6.4 m')
+    if stage == 3:
+        s += seg(0, 4, '#bbb', '4 m') + seg(4, 10.4, '#bbb', '6.4 m') + seg(10.4, 11, RED, '?', 56)
+        s += line((X(0), 112), (X(11), 112), GRN, 2) + line((X(0), 104), (X(0), 120), GRN, 2) + line((X(11), 104), (X(11), 120), GRN, 2)
+        s += text(((X(0) + X(11)) / 2, 128), 'A から障害物まで 11 m', 14, GRN, 'middle', 'bold')
+    return svg(410, 140, s)
+
+
+def fig_y05():
+    pl = Plane(220, 200, -1, 10, -0.8, 6)
+    pl.seg((0, 0), (10, 5), RED, 2.6)
+    pl.lab((7, 3.5), 'y＝0.5x', -10, -16, 18, RED, bold=True)
+    pl.lab((6.5, 1.2), '原点を通る', 0, 0, 15, '#333', bold=True)
+    pl.lab((6.5, 0.5), '右上がりの直線', 0, 0, 15, '#333', bold=True)
+    return pl.svg()
+
+
+def fig_y10(stage):
+    pl = Plane(240, 220, -1, 9, -0.8, 7.5)
+    pl.curve(lambda x: x * x / 10, 0, 8.3, BLU if stage else '#111')
+    pl.seg((5, 0), (5, 2.5), RED, 1.4, '4,3'); pl.seg((0, 2.5), (5, 2.5), RED, 1.4, '4,3')
+    pl.pt((5, 2.5), '', 0, 0, RED, 16, 5)
+    pl.lab((5, 0), 'x＝5', 0, 16, 16, RED, bold=True); pl.lab((0, 2.5), 'y＝2.5', -4, -12, 16, RED, 'end', bold=True)
+    pl.lab((6.5, 6.3), 'y＝ax²', -10, 0, 18, BLU, bold=True)
+    return pl.svg()
+
+
+def o21(d, pr):
+    h = H(d, pr) + kata(['グラフを見る前に、きょり ＝ 速さ × 時間 で式にする。時間はいつも 0.5 秒'])
+    s1 = step(1, '関係を図で確かめる', '<p>A から B までは、気づいてからブレーキまでの 0.5 秒に進むきょり。</p>' + fig_road('g'))
+    s2 = step(2, '式にする', '<p>A 地点の速さを秒速 x m、AB 間のきょりを y m とする。</p>' + calc([(r'y=x\times0.5=0.5x', '速さ × 時間')]))
+    s3 = step(3, '式の形からグラフを決める', '<p>y＝0.5x は<b>比例</b>。原点を通る直線で、0.5 はプラスなので右上がり。→ <b class="r">イ</b></p>', fig_y05(), 56)
+    return problem([h, s1, s2, s3], nocol=True)
+
+
+def o22(d, pr):
+    h = H(d, pr) + kata(['「2 乗に比例」→ 式は y＝ax²', 'わかっている組（x＝5、y＝2.5）を入れて a を求める'])
+    s1 = step(1, 'y＝ax² のグラフの上の点 (5, 2.5)', '<p>B の速さ 5 のとき、BC 間 2.5 m → グラフは点 (5, 2.5) を通る。</p>', fig_y10(1), 48)
+    s2 = step(2, 'x＝5、y＝2.5 を入れて a を求める', calc([
+        (r'2.5=a\times5^2', ''),
+        (r'2.5=25a', ''),
+        (r'a=\dfrac{2.5}{25}=\dfrac{25}{250}=\dfrac{1}{10}', '分母と分子を 10 倍して小数をなくす'),
+    ]))
+    return problem([h, s1, s2 + miss(['× y＝ax として a＝0.5 にする → ○「2 乗に比例」は y＝ax²'])], nocol=True)
+
+
+def o23(d, pr):
+    h = H(d, pr) + kata(['止まるまでのきょりは AB 間 ＋ BC 間。図に区間ごとに書きこむ', 'A から B までは速さが変わらない → B での速さも秒速 8m'])
+    s1 = step(1, 'AB 間のきょり', calc([(r'8\times0.5=4\ \text{m}', '速さ × 時間')]) + fig_road(1))
+    s2 = step(2, 'BC 間のきょり（(2) の式）', calc([(r'y=\dfrac{1}{10}\times8^2=\dfrac{64}{10}=6.4\ \text{m}', 'x＝8 を入れる')]) + fig_road(2))
+    s3 = step(3, '障害物までの残り', calc([(r'AC=4+6.4=10.4\ \text{m}', ''), (r'11-10.4=0.6\ \text{m}', '')]) + fig_road(3))
+    return problem([h, s1, s2, s3 + miss(['× BC 間の 6.4m だけで 11−6.4 とする → ○ AB 間の 4m もたす'])], nocol=True)
+
+
+def fig5(stage):
+    pl = Plane(290, 290, -1, 13.5, -1, 13.5)
+    pl.curve(lambda x: x * x / 3, 0, 6.4, '#1f3a5f')
+    A, B, C, D = (6, 12), (3, 3), (9, 0), (12, 9)
+    if stage == 'a':
+        pl.seg(A, (6, 0), RED, 1.4, '4,3'); pl.seg(A, (0, 12), RED, 1.4, '4,3')
+        pl.lab((6, 0), 'x＝6', 0, 16, 17, RED, bold=True); pl.lab((0, 12), 'y＝12', 8, -12, 17, RED, 'start', bold=True)
+        pl.pt(A, 'A(6, 12)', 34, 4, RED, 17, 5); pl.pt(B, 'B(3, 3)', 36, 4, '#111', 16)
+        return pl.svg()
+    def arrow(p, q, col, lab):
+        x1, y1, x2, y2 = pl.X(p[0]), pl.Y(p[1]), pl.X(q[0]), pl.Y(q[1])
+        a = math.atan2(y2 - y1, x2 - x1)
+        pl.add(line((x1, y1), (x2, y2), col, 3) + poly([(x2, y2), (x2 - 11 * math.cos(a - 0.4), y2 - 11 * math.sin(a - 0.4)), (x2 - 11 * math.cos(a + 0.4), y2 - 11 * math.sin(a + 0.4))], col, col, 1))
+        pl.lab(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), lab, 0, -16, 16, col, bold=True)
+    if stage in (2, 3):
+        pl.add(poly([(pl.X(p[0]), pl.Y(p[1])) for p in (A, B, C, D)], 'none', '#999', 1.6, 1, '5,4'))
+    if stage == 1:
+        arrow(A, D, RED, '右 6・下 3')
+        pl.pt(D, 'D(12, 9)', -8, 20, '#111', 16)
+    if stage == 2:
+        arrow(A, D, '#bbb', '')
+        arrow(B, C, RED, '右 6・下 3')
+        pl.pt(C, 'C(9, 0)', 0, 18, RED, 17, 5); pl.pt(D, 'D', 10, -10, '#111', 16)
+    if stage == 3:
+        pl.add(poly([(pl.X(p[0]), pl.Y(p[1])) for p in (A, B, C)], '#ffe082', '#111', 1.6, 0.7))
+        pl.seg(A, C, RED, 2.4)
+        pl.lab((7.2, 4.5), '半分', 0, 0, 17, RED, bold=True)
+        pl.pt(C, 'C', 0, 16, '#111', 16); pl.pt(D, 'D', 10, -10, '#111', 16)
+    if stage in (4, 5):
+        pl.add(poly([(pl.X(p[0]), pl.Y(p[1])) for p in (A, B, C, D)], 'none', '#999', 1.6, 1, '5,4'))
+        P = (5, 2)
+        pl.add(poly([(pl.X(p[0]), pl.Y(p[1])) for p in (A, B, P)], '#bbdefb', '#111', 1.6, 0.8))
+        for t in (1, 2):
+            q = (3 + 2 * t, 3 - t)
+            pl.pt(q, '', 0, 0, '#111', 14, 3)
+        pl.lab((4, 2.5), '1', 0, 14, 16, RED, bold=True); pl.lab((6, 1.5), '1', 0, 14, 16, '#555', bold=True); pl.lab((8, 0.5), '1', 0, 14, 16, '#555', bold=True)
+        pl.pt(P, 'P(5, 2)', 6, -14, RED, 17, 5); pl.pt(C, 'C', 0, 16, '#111', 16)
+        if stage == 5:
+            pl.curve(lambda x: 2 * x * x / 25, 0, 10, RED, 2, dash='6,4')
+            pl.lab((10, 8), 'y＝bx²', 0, 0, 17, RED, bold=True)
+    pl.pt(A, 'A', -12, -6, '#111', 16); pl.pt(B, 'B', -14, -4, '#111', 16)
+    return pl.svg()
+
+
+def o51(d, pr):
+    h = H(d, pr, fig=V.fig_pg(0, 0.8), figw=50) + kata(['グラフ上の点 A の x、y を y＝ax² にそのまま入れる'])
+    s1 = step(1, 'A の x と y を読む', '<p>A(6, 12) → <span class="r">x＝6、y＝12</span></p>', fig5('a'), 52)
+    s2 = step(2, 'y＝ax² に入れる', calc([(r'12=a\times6^2', ''), (r'12=36a', ''), (r'a=\dfrac{12}{36}=\dfrac{1}{3}', '12 で約分')]) + why('確かめ：B(3, 3) も　\\(\\dfrac13\\times3^2=3\\) → OK'))
+    return problem([h, s1, s2], nocol=True)
+
+
+def o52(d, pr):
+    h = H(d, pr) + kata(['平行四辺形では、A→D の動きと B→C の動きが同じ（向かい合う辺は平行で長さが等しい）'])
+    s1 = step(1, 'A から D への動きを調べる', calc([(r'x:\ 12-6=+6', '右へ 6'), (r'y:\ 9-12=-3', '下へ 3')]), fig5(1), 54)
+    s2 = step(2, 'B から同じだけ動かす', calc([(r'C=(3+6,\ 3-3)=(9,\ 0)', '')]) + '<p>y 座標が 0 → C は x 軸上。問題の条件に合う。</p>', fig5(2), 54)
+    return problem([h, s1, s2 + miss(['× A→B の動きを D から動かす → ○ 向かい合う辺 AD と BC で考える'])], nocol=True)
+
+
+def o53(d, pr):
+    h = H(d, pr) + kata(['平行四辺形は対角線 AC で半分ずつに分かれる', '△ABP と △ABC は頂点 A が同じ → 面積の比 ＝ BP：BC'])
+    s1 = step(1, '△ABC は平行四辺形の半分', calc([(r'\text{平行四辺形}:\triangle ABC=6:3', '半分'), (r'\triangle ABC:\triangle ABP=3:1', '')]), fig5(3), 54)
+    s2 = step(2, 'BC を 3 等分して P を決める', '<p>BP：BC＝1：3（高さが同じなので底辺の比）。<br>B(3, 3) から C(9, 0) へは、右へ 6、下へ 3。その 1 つ分は右へ 2、下へ 1。</p>' + calc([(r'P=(3+2,\ 3-1)=(5,\ 2)', '')]), fig5(4), 54)
+    s3 = step(3, 'P(5, 2) を y＝bx² に入れる', calc([(r'2=b\times5^2=25b', ''), (r'b=\dfrac{2}{25}', '')]), fig5(5), 54)
+    return problem([h, s1, s2, s3], nocol=True)
+
+
+OV = {'1（4）': o14, '2（1）': o21, '2（2）': o22, '2（3）': o23, '5（1）': o51, '5（2）': o52, '5（3）': o53, '1（2）': o12, '1（5）': o15, '1（6）': o16, '1（7）': o17, '1（8）': o18, '1（9）': o19, '3（1）': o31, '3（2）': o32, '4': o4}
+TITLE, PROBS, COVER = make(2023, OV, style2=True)
