@@ -67,8 +67,8 @@ B.append(PG("連立方程式", "B 類題(viii)", "加減法", r"$\begin{cases}x+
 B.append(PG("円周角", "B 類題(ix)", "直径の円周角と、同じ弧に立つ角", "AB は直径、∠CAB＝28°", "$62°$", ans_note="（カ 6　キ 2）",
   blocks=[F_ENSHU(),
           ST("① ② 三角形 ABC で ∠ABC", SIDE(L((r"①\ \angle ACB=90^\circ", "直径 AB の円周角"), (r"②\ \angle ABC=180^\circ-90^\circ-28^\circ=62^\circ", "三角形の内角の和")),
-                                          FIG(circ(2, 74)), "56%")),
-          ST("③ x は ∠ABC と同じ弧 AC に立つ", SIDE(L((r"x=\angle ABC=62^\circ", "弧 AC に対する円周角は等しい")), FIG(circ(3, 74)), "56%")),
+                                          FIG(circ(2, 62)), "52%")),
+          ST("③ x は ∠ABC と同じ弧 AC に立つ", SIDE(L((r"x=\angle ABC=62^\circ", "弧 AC に対する円周角は等しい")), FIG(circ(3, 62)), "52%")),
           MISS(("x を 28° にする", "28° は弧 BC に立つ角。x は弧 AC に立つ"))]))
 DP, NP = DICE(lambda a, b: (a + b) % 6 == 0, "1回目", "2回目", val=lambda a, b: str(a + b))
 DQ, NQ = DICE(lambda a, b: a + b >= 10, "1回目", "2回目", val=lambda a, b: str(a + b))

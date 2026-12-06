@@ -100,7 +100,7 @@ def pyr(mode="base", w=60, s_lab="12", e_lab="10", h_lab="2√7", ah_lab="6√2"
         lab(f, p, t, dx, dy, K, 14)
     return f.svg()
 
-def sq_top(w=40, s_lab="12", mode="ac", ah_lab="6√2"):
+def sq_top(w=40, s_lab="12", mode="ac", ah_lab="6√2", hname="H"):
     """底面を真上から（A 左下、B 右下、C 右上、D 左上）。mode: ac（直角三角形 ABC）/ ah（AH は AC の半分）"""
     f = Fig(-1.0, 7.0, -1.0, 7.0, w)
     A, B, C, D, H = (0, 0), (6, 0), (6, 6), (0, 6), (3, 3)
@@ -113,7 +113,7 @@ def sq_top(w=40, s_lab="12", mode="ac", ah_lab="6√2"):
     else:
         f.line(A, C, NAVY, 1.6); f.line(B, D, GRAY, 1, "4,3"); f.line(A, H, RED, 3.2); f.dot(H, K, 3)
         f.text((1.0, 2.2), ah_lab, 0, 0, RED, 13, True); f.text((4.9, 4.2), ah_lab, 0, 0, NAVY, 13, True)
-        lab(f, H, "H", 12, 2, K, 14)
+        lab(f, H, hname, 12, 2, K, 14)
     for p, t, dx, dy in [(A, "A", -10, 8), (B, "B", 10, 8), (C, "C", 10, -6), (D, "D", -10, -6)]:
         lab(f, p, t, dx, dy, K, 14)
     return f.svg()
