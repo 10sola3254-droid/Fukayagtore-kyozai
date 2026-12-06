@@ -3,3 +3,4 @@ Thumbs.db
 node_modules/
 .wrangler/
 __pycache__/
+tools/seichi/ruidai/out/
