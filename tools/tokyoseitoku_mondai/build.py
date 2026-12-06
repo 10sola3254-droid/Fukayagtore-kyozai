@@ -34,18 +34,49 @@ def erase_finger(a):
     a = a.copy(); a[paint] = 255
     return a, int(red.sum())
 
+def enhance(gray, white=0.88, black=0.55, gamma=1.6):
+    """場所ごとの紙の明るさ（影・明るさのむら）で割ってから、うすい・ぼやけた文字を濃くする。
+    r=文字の濃さ/紙の明るさ。white 以上は白（裏写りも消える）、black 以下は黒、間は gamma でうすい所を濃く。"""
+    H, W = gray.shape; s = 4
+    bg = ndimage.grey_closing(gray[::s, ::s], size=(13, 13))   # 文字をうめた「紙の明るさ」
+    bg = ndimage.uniform_filter(bg, 9)
+    bg = np.array(Image.fromarray(bg.astype('float32'), 'F').resize((W, H), Image.BILINEAR))
+    r = np.clip(gray / np.maximum(bg, 1), 0, 1.2)
+    r = r + 0.8 * (r - ndimage.gaussian_filter(r, 1.2))         # ふちをくっきり
+    t = np.clip((white - r) / (white - black), 0, 1) ** (1 / gamma)
+    return 255 * (1 - t)
+
+def clear_edges(out):
+    """ふちにさわっている大きな黒いかたまり（紙のはし・となりのページ・影）だけ白くする。
+    ふちぎりぎりの文字（小さいかたまり）は残す。"""
+    H, W = out.shape
+    lab, n = ndimage.label(out < 140)
+    if n == 0: return out
+    sl = ndimage.find_objects(lab)
+    # ふちに沿って長くのびているもの（上下のふち→横に15%超、左右のふち→縦に15%超）だけ消す。
+    # 「2026年度」の黒い見出しのように、ふちにさわっていても短いものは残す。
+    tb = set(np.unique(np.concatenate([lab[0], lab[-1]]))) - {0}
+    lr = set(np.unique(np.concatenate([lab[:, 0], lab[:, -1]]))) - {0}
+    kill = [k for k in tb if (sl[k-1][1].stop - sl[k-1][1].start) > W * 0.15] + \
+           [k for k in lr if (sl[k-1][0].stop - sl[k-1][0].start) > H * 0.15]
+    # ふちの近く（8%以内）にある細長い黒い帯（紙のはしの影）。枠線は四角につながっているので幅があり、残る
+    for k, (sy, sx) in enumerate(sl, 1):
+        h, w = sy.stop - sy.start, sx.stop - sx.start
+        if h > H * 0.25 and w < W * 0.025 and (sx.stop < W * 0.08 or sx.start > W * 0.92): kill.append(k)
+        if w > W * 0.25 and h < H * 0.012 and (sy.stop < H * 0.05 or sy.start > H * 0.95): kill.append(k)
+    if kill:
+        m = np.isin(lab, kill); m = ndimage.binary_dilation(m, iterations=6)
+        out[m] = 255
+    e = 4; out[:e, :] = 255; out[-e:, :] = 255; out[:, :e] = 255; out[:, -e:] = 255
+    return out
+
 def clean(im, rotate):
     a = np.array(im.convert('RGB')).astype(int)
     a, n = erase_finger(a)
-    gray = a.mean(axis=2)
-    # 背景・裏写りを白に、文字を濃く（白点185・黒点60）
-    out = np.clip((gray - 60) * 255.0 / (185 - 60), 0, 255)
-    out[gray >= 185] = 255
-    H, W = out.shape; e = int(min(H, W) * 0.018)
-    out[:e, :] = 255; out[-e:, :] = 255; out[:, :e] = 255; out[:, -e:] = 255
+    out = enhance(a.mean(axis=2))
+    out = clear_edges(out)
     g = Image.fromarray(out.astype('uint8'), 'L')
     if rotate: g = g.rotate(270, expand=True)
-    g = g.resize((round(g.width * 0.75), round(g.height * 0.75)), Image.LANCZOS)  # 266→約200dpi（軽くする）
     return g, n
 
 def build(src, outdir, year):
@@ -59,7 +90,7 @@ def build(src, outdir, year):
             im = Image.open(io.BytesIO(d.extract_image(xref)['image']))
             g, n = clean(im, rotate=(subj == 'kokugo'))
             if n: print(f'{year} p{p}: 指を消した（{n}px）')
-            buf = io.BytesIO(); g.save(buf, 'JPEG', quality=70, dpi=(200, 200)); imgs.append(buf.getvalue())
+            buf = io.BytesIO(); g.save(buf, 'JPEG', quality=60, dpi=(266, 266)); imgs.append(buf.getvalue())
         out = f'{outdir}/tokyoseitoku-{year}-{subj}-mondai.pdf'
         with open(out, 'wb') as f:
             f.write(img2pdf.convert(imgs))
