@@ -124,7 +124,7 @@ def p12(no='⑿'):
         (r'AC^2=6^2+6^2=72', '△ABC で三平方の定理'),
         (r'AC=\sqrt{72}=6\sqrt2', '72＝2×2×2×3×3（はしご算）'),
         (r'AH=6\sqrt2\div2=3\sqrt2', 'H は AC の真ん中'),
-    ]) + pair(sq_flat(), 40, fig12(1), 52))
+    ]) + rladder(72) + pair(sq_flat(), 40, fig12(1), 52))
     st2 = step(2, '△OAH を平らにして高さ OH を求める', calc([
         (r'OH^2+AH^2=OA^2', '△OAH は ∠H＝90° の直角三角形'),
         (r'OH^2+(3\sqrt2)^2=12^2', ''),
@@ -133,7 +133,7 @@ def p12(no='⑿'):
         (r'OH=\sqrt{126}=3\sqrt{14}', '126＝2×3×3×7 → 3 が 2 つで外へ'),
     ]) + '<div style="display:flex;gap:6mm;justify-content:center;align-items:flex-end">%s%s%s</div>' % (
         figbox(rtri((3 * 1.414, 11.22), ('O', 'H', 'A'), '', BLU, '#bbdefb', k=14, labs=('3√2', 'OH')), 38),
-        ladder(126, [2, 3, 3]), figbox(fig12(2), 50)))
+        rladder(126, eq=False), figbox(fig12(2), 50)))
     st3 = step(3, '体積を求める', calc([
         (r'\text{底面積}=6\times6=36', '正方形'),
         (r'\dfrac{1}{3}\times36\times3\sqrt{14}', ''),

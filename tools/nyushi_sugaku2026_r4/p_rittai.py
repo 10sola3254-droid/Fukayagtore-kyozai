@@ -238,27 +238,27 @@ def s51(no='⑴', unit='大問5'):
     st2 = step(2, '底面の対角線 EG を求める（真上から見た図）', calc([
         (r'EG^2=3^2+3^2=18', '直角三角形 EFG で a²＋b²＝c²'),
         (r'EG=\sqrt{18}=\sqrt{3\times3\times2}=3\sqrt2', '3 が 2 つ → 3 が外へ'),
-    ]) + row((30, box5('EFG')), (40, sq3())))
-    st3 = step(3, '直角三角形 AEG で AG を求める', '<div class="sflex"><div class="stx">%s</div><div class="sfig" style="width:28mm">%s</div></div>' % (calc([
+    ]) + rladder(18) + row((30, box5('EFG')), (40, sq3())))
+    st3 = step(3, '直角三角形 AEG で AG を求める', '<div class="sflex"><div class="stx">%s</div><div class="sfig" style="width:38mm">%s</div></div>' % (calc([
         (r'AG^2=AE^2+EG^2', '直角三角形 AEG で三平方'),
         (r'=12^2+(3\sqrt2)^2', ''),
         (r'=144+18=162', '(3√2)²＝3×3×2＝18'),
         (r'AG=\sqrt{162}=\sqrt{3\times3\times3\times3\times2}', '右のはしご算'),
         (r'=3\times3\sqrt2=9\sqrt2', '3 のペアが 2 組 → 3×3 が外へ'),
-    ]), ladder(162, [2, 3, 3, 3, 3])) + row((56, aeg('AG'))))
+    ]), rladder(162, eq=False)) + row((56, aeg('AG'))))
     st4 = step(4, '△AEG の面積を 2 通りで表して EM を求める', '<p>同じ △AEG の面積を、底辺を変えて 2 通りに表す。</p>' + row((56, aeg('area1')), (12, svg(40, 40, text((20, 20), '＝', 30, '#000', 'middle', 'bold'))), (56, aeg('area2'))) + calc([
         (r'\dfrac{1}{2}\times3\sqrt2\times12=\dfrac{1}{2}\times9\sqrt2\times EM', '左の図 ＝ 右の図'),
         (r'3\sqrt2\times12=9\sqrt2\times EM', '両辺を 2 倍'),
         (r'36\sqrt2=9\sqrt2\times EM', ''),
         (r'EM=\dfrac{36\sqrt2}{9\sqrt2}=4', '√2 が消える。36÷9＝4'),
     ]))
-    st5 = step(5, '直角三角形 AEM で AM を求める', '<div class="sflex"><div class="stx">%s</div><div class="sfig" style="width:28mm">%s</div></div>' % (calc([
+    st5 = step(5, '直角三角形 AEM で AM を求める', '<div class="sflex"><div class="stx">%s</div><div class="sfig" style="width:38mm">%s</div></div>' % (calc([
         (r'AM^2+EM^2=AE^2', '直角は M。斜辺は AE'),
         (r'AM^2=12^2-4^2=144-16=128', ''),
         (r'AM=\sqrt{128}', '右のはしご算'),
         (r'=\sqrt{2\times2\times2\times2\times2\times2\times2}', ''),
         (r'=2\times2\times2\sqrt2=8\sqrt2', '2 のペアが 3 組'),
-    ]), ladder(128, [2, 2, 2, 2, 2, 2])) + row((56, aeg('AM'))))
+    ]), rladder(128, eq=False)) + row((56, aeg('AM'))))
     st6 = step(6, '△AEM の面積を求める', '<div class="sflex"><div class="stx">%s</div><div class="sfig" style="width:80mm">%s</div></div>' % (calc([
         (r'\triangle AEM=\dfrac{1}{2}\times AM\times EM', '直角をはさむ 2 辺'),
         (r'=\dfrac{1}{2}\times8\sqrt2\times4', ''),

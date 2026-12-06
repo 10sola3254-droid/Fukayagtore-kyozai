@@ -72,7 +72,7 @@ def p5(no='⑸'):
         (r'=3\sqrt5', '15÷5＝3'),
     ]))
     s2 = step(2, r'\(\sqrt{20}\) を簡単にする', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (
-        ladder(20, [2, 2]), calc([
+        rladder(20, eq=False), calc([
             (r'20=2\times2\times5', '左のはしご算（割り算の逆）'),
             (r'\sqrt{20}=\sqrt{2\times2\times5}', ''),
             (r'=2\sqrt5', '2 が 2 つで、√ の外に 2 が 1 つ出る'),
@@ -214,7 +214,7 @@ def s3(no='⑶'):
         (r'=\dfrac{5\pm\sqrt{25+24}}{6}', ''),
         (r'=\dfrac{5\pm\sqrt{49}}{6}=\dfrac{5\pm7}{6}', '右のはしご算で 49＝7×7'),
         (r'A=\dfrac{12}{6}=2,\quad A=\dfrac{-2}{6}=-\dfrac{1}{3}', '＋のときと −のとき'),
-    ]), ladder(49, [7])))
+    ]), rladder(49, eq=False)))
     st3 = step(3, 'x にもどす', calc([
         (r'x+1=2\ \text{より}\ x=2-1=1', ''),
         (r'x+1=-\dfrac{1}{3}\ \text{より}\ x=-\dfrac{1}{3}-1', '1 を右へ移項'),

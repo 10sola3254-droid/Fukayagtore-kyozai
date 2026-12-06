@@ -340,7 +340,7 @@ def s52(no='⑵', unit='大問5'):
     st1 = step(2, 'AF：△AEF で三平方', calc([
         (r'AF^2=12^2+6^2=180', '黄色の直角三角形'),
         (r'AF=\sqrt{180}=6\sqrt5', '180＝6×6×5'),
-    ]), f45('aef'), 50)
+    ]) + rladder(180), f45('aef'), 50)
     st2 = step(3, 'AP：45° の直角三角形 AFP', calc([
         (r'AP=FP=\dfrac{AF}{\sqrt2}=\dfrac{6\sqrt5}{\sqrt2}', '1：1：√2'),
         (r'=\dfrac{6\sqrt5\times\sqrt2}{\sqrt2\times\sqrt2}=\dfrac{6\sqrt{10}}{2}=3\sqrt{10}', '有理化'),

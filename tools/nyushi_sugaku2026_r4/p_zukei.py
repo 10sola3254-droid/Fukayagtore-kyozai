@@ -382,7 +382,7 @@ def p15(no='⒂'):
         (r'=289-64=225', ''),
         (r'BC=\sqrt{225}=\sqrt{3\times3\times5\times5}', '右のはしご算'),
         (r'=3\times5=15', '3 が 2 つ、5 が 2 つ → 3 と 5 が外へ'),
-    ]), ladder(225, [3, 3, 5])))
+    ]), rladder(225, eq=False)))
     st2 = step(2, '正方形の 1 辺を x とおく', calc([
         (r'DE=DF=FC=CE=x', '正方形の 4 辺は等しい'),
         (r'AF=AC-FC=8-x', ''),

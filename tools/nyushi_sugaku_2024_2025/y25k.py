@@ -66,7 +66,7 @@ def p5(no='⑸'):
         (r'=3\sqrt7', '21÷7＝3'),
     ]))
     s2 = step(2, r'\(\sqrt{28}\) を簡単にする', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (
-        ladder(28, [2, 2]), calc([
+        rladder(28, eq=False), calc([
             (r'28=2\times2\times7', '左のはしご算（割り算の逆）'),
             (r'\sqrt{28}=\sqrt{2\times2\times7}', ''),
             (r'=2\sqrt7', '2 が 2 つで、√ の外に 2 が 1 つ出る'),

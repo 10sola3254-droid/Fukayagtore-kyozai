@@ -60,7 +60,7 @@ def p5(no='⑸'):
     h += mondai(r'\(\sqrt{12}+\sqrt3\) を計算しなさい。（4点）') + answer(m(r'3\sqrt3'))
     h += junban([r'\(\sqrt{12}\) をはしご算で素因数分解。2 が 2 つあるから √ の外へ出す', r'\(\sqrt3\) の数どうしをたす'])
     s1 = step(1, r'\(\sqrt{12}\) を簡単にする', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (
-        ladder(12, [2, 2]), calc([
+        rladder(12, eq=False), calc([
             (r'12=2\times2\times3', '左のはしご算（割り算の逆）'),
             (r'\sqrt{12}=\sqrt{2\times2\times3}=2\sqrt3', '2 が 2 つで、√ の外に 2 が 1 つ出る'),
         ])))

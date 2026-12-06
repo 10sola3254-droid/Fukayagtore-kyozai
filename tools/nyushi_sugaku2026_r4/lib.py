@@ -292,3 +292,55 @@ def sfrac(p, num, den, size=14, color='#000', pre='', post='', weight='bold'):
 def bigfig(fig, w=105):
     """図を本文の下に大きく置く"""
     return '<div class="bigfig" style="width:%dmm;margin:1mm auto 0">%s</div>' % (w, fig)
+
+
+# ---------- √ の素因数分解（ひろの指示 2026-12-06：同じ数 2 つを赤い○でくくり、1 つが外へ） ----------
+def _pairs(n):
+    outs, rows, r, p = [], [], n, 2
+    while p * p <= r:
+        while r % (p * p) == 0:
+            rows += [p, p]
+            outs.append(p)
+            r //= p * p
+        p += 1
+    return rows, outs, r
+
+
+def rladder(n, eq=True, note=True):
+    rows, outs, r = _pairs(n)
+    rh, top = 32, 8
+    s = ''
+    cur = n
+    for i, p in enumerate(rows):
+        y = top + i * rh
+        s += text((58, y + rh / 2), str(p), 20, BLU, 'middle', 'bold')
+        s += line((72, y + 2), (72, y + rh), '#000', 2) + line((72, y + rh), (150, y + rh), '#000', 2)
+        s += text((110, y + rh / 2), str(cur), 20, '#000')
+        cur //= p
+        if i % 2 == 0:
+            cy = y + rh
+            s += '<ellipse cx="58" cy="%.1f" rx="14" ry="%.1f" fill="none" stroke="%s" stroke-width="2.2"/>' % (cy, rh - 2, RED)
+            s += text((18, cy), str(p), 20, RED, 'middle', 'bold') + text((34, cy), '←', 12, RED, 'middle', 'bold')
+    yb = top + len(rows) * rh + rh / 2
+    s += text((110, yb), str(cur), 20, '#000', 'middle', 'bold')
+    H = int(yb + 18)
+    fig = '<div style="width:%dmm;flex:none">%s</div>' % (max(26, int(160 * 0.19)), svg(160, H, s))
+    body = fig
+    if eq:
+        prod = 1
+        for o in outs:
+            prod *= o
+        mid = r'\times'.join(str(o) for o in outs)
+        rt = (r'\sqrt{%d}' % r) if r > 1 else ''
+        if len(outs) == 1:
+            ex = r'\sqrt{%d}=%s%s' % (n, outs[0], rt)
+        else:
+            res = '%d%s' % (prod, rt)
+            ex = r'\sqrt{%d}=%s%s=%s' % (n, mid, rt, res)
+        body += '<div style="font-size:14pt">\\(%s\\)</div>' % ex
+    out = '<div style="display:flex;gap:5mm;align-items:center;margin:1mm 0">%s</div>' % body
+    if note:
+        out += '<p style="color:%s;margin:0.5mm 0">同じ数 2 つを○でくくると、1 つが √ の外に出る（左の赤い数）</p>' % GRN
+    if not eq:
+        return '<div class="rlad" style="width:36mm;flex:none">%s</div>' % out
+    return '<div class="rlad">%s</div>' % out

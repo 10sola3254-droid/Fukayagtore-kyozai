@@ -270,13 +270,13 @@ def s51(no='⑴', unit='大問5'):
     st1 = step(1, '底面の対角線 EG を求める（真上から見た図）', '<div class="sflex"><div class="stx">%s</div><div style="width:42mm">%s</div></div>' % (calc([
         (r'EG^2=3^2+3^2=18', '直角三角形 EFG で a²＋b²＝c²'),
         (r'EG=\sqrt{18}=\sqrt{3\times3\times2}=3\sqrt2', '3 が 2 つ → 3 が外へ'),
-    ]), sq3()))
+    ]) + rladder(18), sq3()))
     st2 = step(2, '長方形 AEGC を取り出して AG を求める', '<div class="sflex"><div class="stx">%s</div><div>%s</div></div>' % (calc([
         (r'AG^2=12^2+(3\sqrt2)^2', '直角三角形 AEG で三平方'),
         (r'=144+18=162', '(3√2)²＝9×2＝18'),
         (r'AG=\sqrt{162}=\sqrt{3\times3\times3\times3\times2}', '右のはしご算'),
         (r'=3\times3\sqrt2=9\sqrt2', '3 のペアが 2 組'),
-    ]), ladder(162, [2, 3, 3, 3, 3])))
+    ]), rladder(162, eq=False)))
     st3 = step(3, '面積を 2 通りで表して EM を求める', calc([
         (r'\dfrac{1}{2}\times AE\times EG=\dfrac{1}{2}\times AG\times EM', '△AEG の面積（底辺を変える）'),
         (r'12\times3\sqrt2=9\sqrt2\times EM', '両辺を 2 倍'),
@@ -287,7 +287,7 @@ def s51(no='⑴', unit='大問5'):
         (r'AM=\sqrt{128}=\sqrt{2\times2\times2\times2\times2\times2\times2}', '右のはしご算'),
         (r'=2\times2\times2\sqrt2=8\sqrt2', '2 のペアが 3 組'),
         (r'\triangle AEM=\dfrac{1}{2}\times8\sqrt2\times4=16\sqrt2', ''),
-    ]), ladder(128, [2, 2, 2, 2, 2, 2])))
+    ]), rladder(128, eq=False)))
     return problem([h, st1, st2, st3, st4 + miss(['× EG＝3 にした → ○ 正方形の対角線は 3√2', '× △AEG の面積を答えた → ○ 聞かれているのは △AEM'])])
 
 

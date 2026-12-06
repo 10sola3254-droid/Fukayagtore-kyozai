@@ -159,7 +159,7 @@ def s7(no='⑺'):
         (r'OH^2=6^2-(2\sqrt3)^2=36-12=24', ''),
         (r'OH=\sqrt{24}=2\sqrt6', '24＝2×2×6'),
         (r'\text{全体}=\dfrac{1}{3}\times9\sqrt3\times2\sqrt6=6\sqrt{18}=18\sqrt2', '√3×√6＝√18＝3√2'),
-    ]), figbox(rtri((2 * 1.732, 2 * 2.449), ('O', 'H', 'A'), '', BLU, '#bbdefb', k=24, labs=('2√3', 'OH')), 40), 40)
+    ]) + rladder(24) + rladder(18, note=False), figbox(rtri((2 * 1.732, 2 * 2.449), ('O', 'H', 'A'), '', BLU, '#bbdefb', k=24, labs=('2√3', 'OH')), 40), 40)
     st3 = step(3, '切り取られる三角すい A−OPQ は全体の ¼'.replace('¼', '4 分の 1'), calc([
         (r'\triangle OPQ=\dfrac{1}{4}\triangle OBC', 'P, Q は中点 → △OBC を 4 等分した 1 つ'),
         (r'\text{A−OPQ}=\dfrac{1}{4}\times18\sqrt2=\dfrac{9\sqrt2}{2}', '頂点 A からの高さは同じ → 体積も ¼'.replace('¼', '4 分の 1')),

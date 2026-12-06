@@ -291,11 +291,11 @@ def d42(no='⑵', unit='大問4'):
     st1 = step(1, 'AF：△AEF で三平方', calc([
         (r'AF^2=12^2+6^2=144+36=180', '黄色の直角三角形'),
         (r'AF=\sqrt{180}=6\sqrt5', '180＝6×6×5'),
-    ]), sfig('aef'), 50)
+    ]) + rladder(180), sfig('aef'), 50)
     st2 = step(2, 'BJ：△ABJ で三平方', calc([
         (r'BJ^2=6^2+3^2=36+9=45', '赤の直角三角形（AJ＝3 は⑴）'),
         (r'BJ=\sqrt{45}=3\sqrt5', '45＝3×3×5'),
-    ]), sfig('abj'), 50)
+    ]) + rladder(45), sfig('abj'), 50)
     st3 = step(3, '△ABJ の面積を 2 通りで見て AI', calc([
         (r'\triangle ABJ=\dfrac{1}{2}\times6\times3=9', '底辺 AB・高さ AJ（⑴）'),
         (r'\dfrac{1}{2}\times3\sqrt5\times AI=9', '底辺 BJ・高さ AI（紫）で見ても同じ 9'),
