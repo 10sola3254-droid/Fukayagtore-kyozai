@@ -849,3 +849,270 @@ def fig_cuboid2(mode, w=52):
     for p, t, dx, dy in [(A, "A", -12, -4), (B, "B", 4, -12), (C, "C", 12, -6), (D, "D", -4, -12), (E, "E", -12, 8), (F, "F", 6, 13), (G, "G", 13, 4), (H, "H", -13, -4)]:
         lab(f, p, t, dx, dy, K, 14)
     return f.svg()
+
+# ================================================================ r5.3 汎用の図（残りの年度用）
+def _fmt(v):
+    s = f"{v:.4f}".rstrip("0").rstrip(".")
+    return s.replace("-", "−")
+
+def graph(xr, yr, w=60, lines=(), parabs=(), pts=(), polys=(), guides=(), segs=(), calls=(), texts=(), grid=False, axes=True):
+    """座標平面の図。
+    lines  = [(m, b, col, width, label, label_x)]  y=mx+b（縦線は m="v", b=x）
+    parabs = [(a, col, width, label, label_x)]
+    pts    = [((x,y), "A", dx, dy, col)]
+    polys  = [([(x,y)...], fill, edgecol)]
+    guides = [((x1,y1),(x2,y2))]  点線
+    segs   = [((x1,y1),(x2,y2), col, width)]
+    calls  = [((tx,ty), (px,py), [lines], col)]
+    texts  = [((x,y), "t", col, size)]"""
+    x0, x1 = xr; y0, y1 = yr
+    f = Fig(x0, x1, y0, y1, w)
+    for ps, fill, ec in polys:
+        f.poly(ps, fill=fill, col=ec or "none", w=1.4)
+    if grid:
+        for gx in range(math.ceil(x0), int(x1) + 1):
+            f.line((gx, y0), (gx, y1), "#EEE", 0.6)
+        for gy in range(math.ceil(y0), int(y1) + 1):
+            f.line((x0, gy), (x1, gy), "#EEE", 0.6)
+    if axes:
+        f.line((x0, 0), (x1, 0), K, 1.1); f.line((0, y0), (0, y1), K, 1.1)
+        f.text((x1, 0), "x", -4, 13, K, 13, True); f.text((0, y1), "y", 10, 6, K, 13, True)
+        f.text((0, 0), "O", -9, 11, K, 13, True)
+    def clip(p, q):
+        # 線分 p-q を枠に切る（簡易：点を細かく）
+        return p, q
+    for a, col, wd, label, lx in parabs:
+        ps = [(x0 + (x1 - x0) * i / 300, 0) for i in range(301)]
+        ps = [(x, a * x * x) for x, _ in ps]
+        ps = [p for p in ps if y0 - 0.01 <= p[1] <= y1]
+        for p, q in zip(ps, ps[1:]):
+            if abs(p[0] - q[0]) < (x1 - x0) / 100:
+                f.line(p, q, col, wd)
+        if label:
+            f.text((lx, a * lx * lx), label, 4, -4, col, 12, True, "start")
+    for m, b, col, wd, label, lx in lines:
+        if m == "v":
+            f.line((b, y0), (b, y1), col, wd); continue
+        ps = [(x0 + (x1 - x0) * i / 200, 0) for i in range(201)]
+        ps = [(x, m * x + b) for x, _ in ps if y0 <= m * x + b <= y1]
+        if len(ps) > 1:
+            f.line(ps[0], ps[-1], col, wd)
+        if label:
+            f.text((lx, m * lx + b), label, 4, -6, col, 12, True, "start")
+    for p, q in guides:
+        f.line(p, q, "#555", 1, "4,3")
+    for p, q, col, wd in segs:
+        f.line(p, q, col, wd)
+    for p, t, dx, dy, col in pts:
+        f.dot(p, col or K, 3.2)
+        if t:
+            f.text(p, t, dx, dy, col or K, 13, True)
+    for p, t, col, size in texts:
+        f.text(p, t, 0, 0, col, size, True)
+    for target, pos, ls, col in calls:
+        callout(f, target, pos, ls, col, 10.5)
+    return f.svg()
+
+def solid(V, edges, hidden=(), w=52, faces=(), red=(), dashred=(), labels=(), dims=(), rmarks=(), calls=(), rng=None, k=0.5, deg=35, extra=()):
+    """立体の図（見取図）。V = {"A": (x,y,z)}。
+    faces = [(["A","B","C"], fill)]  red = [("A","B")] 赤い太線
+    labels = [("A", dx, dy)]  dims = [("A","E","5", dx, dy, col)]  rmarks = [("E","A","F")]"""
+    P = {n: _p3v(*p, k=k, deg=deg) for n, p in V.items()}
+    xs = [p[0] for p in P.values()]; ys = [p[1] for p in P.values()]
+    if rng is None:
+        rng = (min(xs) - 1.2, max(xs) + 1.2, min(ys) - 1.0, max(ys) + 1.0)
+    f = Fig(*rng, w)
+    for ns, fill in faces:
+        f.poly([P[n] for n in ns], fill=fill, op=0.85)
+    for a, b in edges:
+        f.line(P[a], P[b], K, 1.4)
+    for a, b in hidden:
+        f.line(P[a], P[b], K, 1.1, "5,4")
+    for a, b in red:
+        f.line(P[a], P[b], RED, 3)
+    for a, b in dashred:
+        f.line(P[a], P[b], RED, 2.6, "6,4")
+    for v, a, b in rmarks:
+        rmark(f, P[v], P[a], P[b], 0.4)
+    for fn in extra:
+        fn(f, P)
+    for n, dx, dy in labels:
+        lab(f, P[n], n, dx, dy, K, 14)
+    for a, b, t, dx, dy, col in dims:
+        seglab(f, P[a], P[b], t, dx, dy, col)
+    for target, pos, ls, col in calls:
+        tp = P[target] if isinstance(target, str) else target
+        callout(f, tp, pos, ls, col, 10.5)
+    return f.svg()
+
+def flat(V, polys, w=36, red=(), labels=(), dims=(), rmarks=(), fill=YEL, rng=None, extra=(), calls=()):
+    """平面の図。V = {"A": (x,y)}、polys = [["A","B","C"]]"""
+    xs = [p[0] for p in V.values()]; ys = [p[1] for p in V.values()]
+    if rng is None:
+        rng = (min(xs) - 1.3, max(xs) + 1.3, min(ys) - 1.1, max(ys) + 1.1)
+    f = Fig(*rng, w)
+    for i, ns in enumerate(polys):
+        f.poly([V[n] for n in ns], fill=fill if i == 0 else "none", col=K, w=1.6)
+    for a, b in red:
+        f.line(V[a], V[b], RED, 3)
+    for v, a, b in rmarks:
+        rmark(f, V[v], V[a], V[b], 0.45)
+    for fn in extra:
+        fn(f, V)
+    for n, dx, dy in labels:
+        lab(f, V[n], n, dx, dy, K, 14)
+    for a, b, t, dx, dy, col in dims:
+        seglab(f, V[a], V[b], t, dx, dy, col)
+    for target, pos, ls, col in calls:
+        tp = V[target] if isinstance(target, str) else target
+        callout(f, tp, pos, ls, col, 10.5)
+    return f.svg()
+
+def angfig(V, segs, angs, rng, w=80, labels=(), given=(), polys=(), circles=(), extra=()):
+    """角度の図。angs = [(頂点, 辺1, 辺2, 半径, ["① 90°", "理由"], 吹き出し位置, 色)]（わかった順）
+    given = [(頂点, 辺1, 辺2, 半径, "26°", 文字の位置, 色)]"""
+    f = Fig(*rng, w)
+    fills = {RED: "#FBD5D5", NAVY: "#D6E4F7", GRN: "#D7EFD8", K: "#EEEEEE", PUR: "#EBDDF3"}
+    for ns, fill in polys:
+        f.poly([V[n] for n in ns], fill=fill)
+    for c, r in circles:
+        f.circle(V[c] if isinstance(c, str) else c, r, K, 1.5)
+    for a, b in segs:
+        f.line(V[a] if isinstance(a, str) else a, V[b] if isinstance(b, str) else b, K, 1.5)
+    for fn in extra:
+        fn(f, V)
+    for v, a, b, r, t, pos, col in given:
+        angtag(f, V[v], V[a], V[b], r, t, pos, col, fill=fills.get(col))
+    for v, a, b, r, ls, pos, col in angs:
+        if r == "R":
+            rmark(f, V[v], V[a], V[b], 0.3, col); m = V[v]
+        else:
+            m = angarc(f, V[v], V[a], V[b], r, col, 2, fills.get(col))
+        callout(f, m, pos, ls, col, 10.5)
+    for n, dx, dy in labels:
+        lab(f, V[n], n, dx, dy, K, 14)
+    return f.svg()
+
+def fig_dots_box_g(vals, lo, hi, step=5, w=160, unit=""):
+    """fig_dots_box の汎用版（偶数個・奇数個どちらも）"""
+    v = sorted(vals); n = len(v); h = n // 2
+    def med(a):
+        k = len(a)
+        return (a[k // 2 - 1] + a[k // 2]) / 2 if k % 2 == 0 else a[k // 2]
+    def medtxt(a):
+        k = len(a)
+        return f"({_fmt(a[k//2-1])}＋{_fmt(a[k//2])})÷2" if k % 2 == 0 else f"{k//2+1}番目の数"
+    front, back = v[:h], v[h + (n % 2):]
+    q1, md, q3 = med(front), med(v), med(back)
+    sc = (hi - lo) / 30
+    f = Fig(lo - 1.5 * sc, hi + 2 * sc, -6.4 * sc, 7.6 * sc, w)
+    yl = 2.0 * sc
+    f.line((lo, yl), (hi, yl), GRAY, 1.2)
+    for t in range(0, int(round((hi - lo) / step)) + 1):
+        x = lo + t * step
+        f.line((x, yl), (x, yl - 0.35 * sc), GRAY, 1); f.text((x, yl - 0.85 * sc), _fmt(x), 0, 0, "#444", 12)
+    seen = {}
+    for i, x in enumerate(v):
+        kk = seen.get(x, 0); seen[x] = kk + 1
+        col = NAVY if i < h else (RED if (n % 2 and i == h) else GRN)
+        f.dot((x, yl + (0.45 + 0.5 * kk) * sc), col, 4.2)
+    def brace(x1, x2, y, t, col):
+        f.line((x1, y), (x2, y), col, 1.6); f.line((x1, y), (x1, y - 0.25 * sc), col, 1.6); f.line((x2, y), (x2, y - 0.25 * sc), col, 1.6)
+        f.text(((x1 + x2) / 2, y + 0.45 * sc), t, 0, 0, col, 12, True)
+    by = yl + (0.9 + 0.5 * max(seen.values())) * sc
+    brace(front[0], front[-1], by, f"前半 {len(front)}個", NAVY)
+    brace(back[0], back[-1], by, f"後半 {len(back)}個", GRN)
+    cy = by + 2.4 * sc
+    for x, col, ls, px in [(q1, NAVY, [f"第1四分位数 {_fmt(q1)}", medtxt(front)], lo + 0.17 * (hi - lo)),
+                          (md, RED, [f"中央値 {_fmt(md)}", medtxt(v)], lo + 0.5 * (hi - lo)),
+                          (q3, GRN, [f"第3四分位数 {_fmt(q3)}", medtxt(back)], lo + 0.85 * (hi - lo))]:
+        f.poly([(x, yl + 0.05 * sc), (x - 0.35 * sc, yl - 0.55 * sc), (x + 0.35 * sc, yl - 0.55 * sc)], fill=col)
+        callout(f, (x, yl + 0.35 * sc), (px, cy), ls, col, 10.5)
+    yb = -4.2 * sc
+    for x in (v[0], q1, md, q3, v[-1]):
+        f.line((x, yl - 1.25 * sc), (x, yb + 0.9 * sc), "#999", 1, "3,3")
+    f.line((v[0], yb), (q1, yb), NAVY, 2); f.line((q3, yb), (v[-1], yb), NAVY, 2)
+    for x in (v[0], v[-1]):
+        f.line((x, yb - 0.45 * sc), (x, yb + 0.45 * sc), NAVY, 2)
+    f.poly([(q1, yb - 0.8 * sc), (q3, yb - 0.8 * sc), (q3, yb + 0.8 * sc), (q1, yb + 0.8 * sc)], fill="#fff", col=NAVY, w=2)
+    f.line((md, yb - 0.8 * sc), (md, yb + 0.8 * sc), RED, 3.2)
+    f.text((v[0], yb - 1.4 * sc), "最小値", 0, 0, K, 11.5, True); f.text((v[-1], yb - 1.4 * sc), "最大値", 0, 0, K, 11.5, True)
+    return f.svg(), (v[0], q1, md, q3, v[-1])
+
+def fig_iqr_g(v5, lo, hi, step=5, w=150):
+    mn, q1, md, q3, mx = v5
+    sc = (hi - lo) / 30
+    f = Fig(lo - 1.5 * sc, hi + 2 * sc, -6.2 * sc, 4.0 * sc, w)
+    yl = -2.0 * sc
+    f.line((lo, yl), (hi, yl), GRAY, 1.2)
+    for t in range(0, int(round((hi - lo) / step)) + 1):
+        x = lo + t * step
+        f.line((x, yl), (x, yl - 0.35 * sc), GRAY, 1); f.text((x, yl - 0.85 * sc), _fmt(x), 0, 0, "#444", 12)
+    y = 0.6 * sc
+    f.line((mn, y), (q1, y), NAVY, 2); f.line((q3, y), (mx, y), NAVY, 2)
+    for x in (mn, mx):
+        f.line((x, y - 0.45 * sc), (x, y + 0.45 * sc), NAVY, 2)
+    f.poly([(q1, y - 0.8 * sc), (q3, y - 0.8 * sc), (q3, y + 0.8 * sc), (q1, y + 0.8 * sc)], fill="#EEF4FB", col=NAVY, w=2)
+    f.line((md, y - 0.8 * sc), (md, y + 0.8 * sc), RED, 3.2)
+    for x, t, dy in [(mn, "最小値", 1.6), (q1, "第1四分位数", 2.6), (md, "中央値", 1.6), (q3, "第3四分位数", 2.6), (mx, "最大値", 1.6)]:
+        f.text((x, y + dy * sc), t, 0, 0, K, 11, True)
+    def dim(x1, x2, yy, t, col):
+        f.line((x1, yy), (x2, yy), col, 1.6)
+        for x in (x1, x2):
+            f.line((x, yy - 0.3 * sc), (x, yy + 0.3 * sc), col, 1.6); f.line((x, yy + 0.3 * sc), (x, y - 0.8 * sc), col, 0.7, "2,3")
+        f.text(((x1 + x2) / 2, yy - 0.6 * sc), t, 0, 0, col, 11.5, True)
+    dim(q1, q3, -3.6 * sc, f"四分位範囲＝{_fmt(q3)}−{_fmt(q1)}＝{_fmt(q3 - q1)}（箱の横の長さ）", PUR)
+    dim(mn, mx, -5.2 * sc, f"範囲＝{_fmt(mx)}−{_fmt(mn)}＝{_fmt(mx - mn)}", "#B5651D")
+    return f.svg()
+
+def fig_cone(mode="base", r=3, slant=12, w=34):
+    """円すい（見取図）。mode: base（底面の円周を赤）/ slant（母線）/ string（側面を1周する糸）"""
+    h = math.sqrt(slant ** 2 - r ** 2)
+    ry = r * 0.32
+    f = Fig(-r - 2.2, r + 2.6, -ry - 1.6, h + 1.4, w)
+    O, C = (0, h), (0, 0)
+    pts = [(r * math.cos(math.radians(t)), ry * math.sin(math.radians(t))) for t in range(0, 361, 6)]
+    front = [p for p in pts if p[1] <= 0.001]; back = [p for p in pts if p[1] >= -0.001]
+    col = RED if mode == "base" else K
+    for a, b in zip(pts, pts[1:]):
+        if a[1] <= 0.001 and b[1] <= 0.001:
+            f.line(a, b, col, 2.6 if mode == "base" else 1.5)
+        else:
+            f.line(a, b, col, 1.6 if mode == "base" else 1.1, "4,3")
+    f.line(O, (-r, 0), K, 1.5); f.line(O, (r, 0), K, 1.5)
+    f.line(C, (r, 0), NAVY, 1.4, "3,2"); f.dot(C, K, 2.4)
+    f.text((r / 2, 0), str(r), 0, -9, NAVY, 13, True)
+    lab(f, O, "O", 0, -11, K, 14)
+    if mode == "slant":
+        f.line(O, (r, 0), RED, 3); f.text(((r) / 2, h / 2), str(slant), 12, 0, RED, 14, True, "start")
+    if mode == "string":
+        A = (r * math.cos(math.radians(-60)), ry * math.sin(math.radians(-60)))
+        f.dot(A, RED, 3.4); lab(f, A, "A", 4, 12, RED, 14)
+        # 糸：A から側面をまわって A へ（側面上の曲線のイメージ）
+        ps = []
+        for i in range(0, 61):
+            t = -60 + 360 * i / 60
+            k = 1 - 0.45 * math.sin(math.pi * i / 60)
+            ps.append((k * r * math.cos(math.radians(t)), (1 - k) * h + k * ry * math.sin(math.radians(t))))
+        for a, b in zip(ps, ps[1:]):
+            vis = (a[1] - (1 - (a[1] / h)) * 0) <= h
+            f.line(a, b, RED, 2.2, None if (math.sin(math.radians(-60 + 360 * ps.index(a) / 60)) <= 0) else "4,3")
+    if mode == "base":
+        f.text((0, -ry), "円周", 0, 13, RED, 12, True)
+    return f.svg()
+
+def fig_row(vals, hl=(), label="", w=110, col=RED):
+    """小さい順に並べた値を箱で並べ、hl の番号（0始まり）を赤でかこみ、下に矢印と説明"""
+    n = len(vals)
+    f = Fig(-0.3, n + 0.3, -1.6, 1.5, w)
+    for i, v in enumerate(vals):
+        on = i in hl
+        f.poly([(i + 0.05, 0), (i + 0.95, 0), (i + 0.95, 0.9), (i + 0.05, 0.9)], fill="#FFF0F0" if on else "#fff", col=col if on else "#7A8699", w=2.2 if on else 1)
+        f.text((i + 0.5, 0.45), str(v), 0, 0, col if on else K, 12, True)
+        f.text((i + 0.5, 1.2), f"{i+1}", 0, 0, GRAY, 10)
+    if hl:
+        cx = (min(hl) + max(hl) + 1) / 2
+        for i in hl:
+            f.line((i + 0.5, -0.05), (cx, -0.75), col, 1.3)
+        f.text((cx, -1.15), label, 0, 0, col, 12, True)
+    return f.svg()

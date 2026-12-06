@@ -166,7 +166,7 @@ def LADDER(n, note=True, root=True):
 def LADDERS(*ns):
     return '<div class="ladders">' + "".join(LADDER(n) for n in ns) + "</div>"
 
-def DICE(cond, rowlab="A", collab="B", mark="○", val=None):
+def DICE(cond, rowlab="A", collab="B", mark="○", val=None, ng=None):
     """さいころ2つの表（1〜6）。val(a, b) があれば各マスにその数（TeX）を入れ、cond が真のマスは数に赤丸。
     val が無ければ cond が真のマスに○"""
     corner = f'<th class="c"><span class="cb">{collab}→</span><span class="ca">{rowlab}↓</span></th>'
@@ -175,6 +175,8 @@ def DICE(cond, rowlab="A", collab="B", mark="○", val=None):
     for a in range(1, 7):
         h += f"<tr><th>{a}</th>"
         for b in range(1, 7):
+            if ng and ng(a, b):
+                h += '<td class="x"></td>'; continue
             ok = cond(a, b)
             n += 1 if ok else 0
             if val:
@@ -373,6 +375,7 @@ table.dice th, table.dice td { width: 8mm; height: 6.5mm; border: 1px solid #7A8
 table.dice th { background: #E8EDF5; }
 table.dice th.c { font-size: 8pt; }
 table.dice td.o { color: #CC0000; font-weight: bold; }
+table.dice td.x { background: #9AA3B0; }
 .ladders { display: flex; gap: 9mm; margin: 1mm 0 1mm 2mm; align-items: flex-start; }
 div.ladder { display: inline-block; text-align: left; }
 div.ladder svg { display: block; }
