@@ -1099,7 +1099,34 @@ def fig_cone(mode="base", r=3, slant=12, w=34):
             f.line(a, b, RED, 2.2, None if (math.sin(math.radians(-60 + 360 * ps.index(a) / 60)) <= 0) else "4,3")
     if mode == "base":
         f.text((0, -ry), "円周", 0, 13, RED, 12, True)
+    if mode in ("oh", "vol"):
+        if mode == "oh":
+            f.poly([O, C, (r, 0)], fill="#FFE08A", op=0.8); f.line(O, (r, 0), K, 1.5)
+            f.text((r / 2, h / 2), str(slant), 12, 0, NAVY, 13, True, "start")
+            rmark(f, C, O, (r, 0), 0.35 * r / 3)
+        else:
+            f.poly([(p[0], p[1]) for p in pts], fill="#D6E4F7", op=0.7)
+        f.line(O, C, RED, 3)
+        f.text((0, h / 2), "?" if mode == "oh" else "12", -10, 0, RED, 14, True, "end")
+        lab(f, C, "H", -8, 10, K, 13); lab(f, (r, 0), "A", 10, 4, K, 13)
     return f.svg()
+
+def fig_tri_ext(ea, eb, ids, w=80):
+    """直線ℓ上の2点 L、R と下の頂点 V。L・R の外側の角 ea、eb から x を出す（わかった順に①②③）"""
+    Lp, Rp = (0, 2), (3.2, 2)
+    a_, b_ = math.radians(180 - ea), math.radians(180 - eb)
+    t_ = (Rp[0] - Lp[0]) / (math.cos(a_) + math.sin(a_) * math.cos(b_) / math.sin(b_))
+    Vp = (Lp[0] + t_ * math.cos(a_), Lp[1] - t_ * math.sin(a_))
+    ex = lambda P, Q, k: (P[0] + (P[0] - Q[0]) * k, P[1] + (P[1] - Q[1]) * k)
+    V = dict(L=Lp, R=Rp, V=Vp, l0=(-1.3, 2), l1=(4.5, 2), Le=ex(Lp, Vp, 0.45), Re=ex(Rp, Vp, 0.45))
+    ia, ib = 180 - ea, 180 - eb
+    A = {1: ("L", "R", "V", 0.36, [f"① ∠VLR＝{ia}°", f"180°−{ea}°"], (-1.2, 0.6), RED),
+         2: ("R", "L", "V", 0.36, [f"② ∠VRL＝{ib}°", f"180°−{eb}°"], (4.6, 0.6), NAVY),
+         3: ("V", "L", "R", 0.32, ["③ x＝180°−①−②", f"＝180°−{ia}°−{ib}°＝{180 - ia - ib}°"], (3.4, Vp[1] - 0.75), K)}
+    return angfig(V, [("l0", "l1"), ("Le", "V"), ("Re", "V")], [A[i] for i in ids], (-2.6, 6.4, Vp[1] - (1.3 if 3 in ids else 0.6), 3.1), w,
+                  labels=[("L", -4, -12), ("R", 4, -12), ("V", 0, 14)],
+                  given=[("L", "l0", "V", 0.24, f"{ea}°", (-0.9, 1.55), K), ("R", "l1", "V", 0.24, f"{eb}°", (4.2, 1.55), K)],
+                  polys=[(["L", "R", "V"], "#EEF1F6")], extra=[lambda f, V: f.text(V["l1"], "ℓ", 8, -10, K, 14, True)])
 
 def fig_row(vals, hl=(), label="", w=110, col=RED):
     """小さい順に並べた値を箱で並べ、hl の番号（0始まり）を赤でかこみ、下に矢印と説明"""
@@ -1115,4 +1142,72 @@ def fig_row(vals, hl=(), label="", w=110, col=RED):
         for i in hl:
             f.line((i + 0.5, -0.05), (cx, -0.75), col, 1.3)
         f.text((cx, -1.15), label, 0, 0, col, 12, True)
+    return f.svg()
+
+def _ell(f, cx, cy, rx, ry, col=K, wd=1.4, fill=None, front_only=False, back_dash=True):
+    pts = [(cx + rx * math.cos(math.radians(t)), cy + ry * math.sin(math.radians(t))) for t in range(0, 361, 6)]
+    if fill:
+        f.poly(pts, fill=fill, op=0.8)
+    for a, b in zip(pts, pts[1:]):
+        if a[1] <= cy + 0.001 and b[1] <= cy + 0.001:
+            f.line(a, b, col, wd)
+        elif not front_only:
+            f.line(a, b, col, wd * 0.8, "4,3" if back_dash else None)
+
+def fig_rot_step(mode, w=54):
+    """2023-1 Ⅳ(iii) △BOC を y 軸で回す。mode: tri / big / small / diff"""
+    B, O, C, C2, Hb = (0, 3), (0, 0), (-2, -1), (2, -1), (0, -1)
+    ry = 0.45
+    f = Fig(-3.2, 3.4, -2.0, 4.1, w)
+    f.line((-3.0, 0), (3.2, 0), K, 1.0); f.line((0, -1.9), (0, 4.0), K, 1.0)
+    f.text((3.2, 0), "x", -2, 14, K, 14, True); f.text((0, 4.0), "y", 12, 6, K, 14, True)
+    if mode == "tri":
+        f.poly([B, O, C], fill="#F6C9C9", col=RED, w=2.4)
+        f.line(C, Hb, NAVY, 1.4, "4,3"); f.text((-1, -1), "2", 0, 16, NAVY, 14, True)
+        f.arc((0, 3.55), 0.5, 200, 520, PUR, 1.6)
+        f.text((0.6, 3.6), "1回転", 0, 0, PUR, 12, True, "start")
+    else:
+        if mode in ("big", "diff"):
+            f.poly([B, C, C2], fill="#D6E4F7", col=NAVY, w=1.6)
+            _ell(f, 0, -1, 2, ry, NAVY, 1.6, "#D6E4F7")
+        if mode in ("small", "diff"):
+            f.poly([O, C, C2], fill="#FFFFFF" if mode == "diff" else "#FFE08A", col=GRN if mode == "small" else GRAY, w=1.6)
+            _ell(f, 0, -1, 2, ry, GRN if mode == "small" else GRAY, 1.4, None if mode == "diff" else "#FFE08A")
+        if mode == "small":
+            f.poly([B, C, C2], fill="none", col="#BBB", w=1)
+        f.line(Hb, C2, K, 1.2, "3,2"); f.text((1, -1), "2", 0, 15, K, 13, True)
+        if mode == "big":
+            f.line(B, Hb, RED, 2.6); f.text((0, 1), "4", -9, 0, RED, 14, True, "end")
+        if mode == "small":
+            f.line(O, Hb, RED, 2.6); f.text((0, -0.5), "1", -9, 4, RED, 14, True, "end")
+        if mode == "diff":
+            f.poly([B, O, C], fill="#d9d9d9", col=RED, w=2.2)
+            f.text((-3.0, 3.0), "大−小", 0, 0, RED, 13, True, "start")
+    for p, t_, dx, dy in [(B, "B", 12, -4), (O, "O", 12, 4), (C, "C", -12, 8)]:
+        f.dot(p, K, 3.2); lab(f, p, t_, dx, dy, K, 13)
+    return f.svg()
+
+def fig_cut_step(mode, w=46):
+    """円すいを高さの半分で切る。mode: cut / top / bottom"""
+    h, r = 4.0, 2.4; ry = r * 0.3
+    O = (0, h)
+    f = Fig(-r - 1.6, r + 1.8, -ry - 0.8, h + 0.7, w)
+    if mode == "bottom":
+        f.poly([(-r / 2, h / 2), (-r, 0), (r, 0), (r / 2, h / 2)], fill="#D6E4F7")
+        _ell(f, 0, 0, r, ry, NAVY, 1, "#D6E4F7")
+    if mode in ("top", "cut"):
+        f.poly([O, (-r / 2, h / 2), (r / 2, h / 2)], fill="#FFE08A" if mode == "top" else "#d9d9d9")
+    f.line(O, (-r, 0), K, 1.5); f.line(O, (r, 0), K, 1.5)
+    _ell(f, 0, 0, r, ry, K, 1.4)
+    _ell(f, 0, h / 2, r / 2, ry / 2, RED, 2.0)
+    f.line(O, (0, 0), GRAY, 1, "3,3")
+    lab(f, O, "O", 0, -10, K, 13)
+    if mode == "cut":
+        f.text((0, h * 0.75), "1", 10, 4, NAVY, 13, True, "start"); f.text((0, h * 0.25), "1", 10, 4, NAVY, 13, True, "start")
+        f.text((-r - 0.2, h / 2), "切る", 0, 0, RED, 12, True, "end")
+    if mode == "top":
+        f.text((r / 2 + 0.3, h * 0.78), "上：高さ 1", 0, 0, K, 12, True, "start")
+        f.text((r + 0.1, h * 0.25), "全体：高さ 2", 0, 0, K, 12, True, "start")
+    if mode == "bottom":
+        f.text((r + 0.1, h * 0.3), "下 ＝ 8 − 1", 0, 0, NAVY, 12, True, "start")
     return f.svg()
