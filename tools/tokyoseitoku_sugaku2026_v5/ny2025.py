@@ -73,29 +73,98 @@ def o23(d, pr):
     return problem([h, s1, s2, s3, s4 + miss(['× ①×4 で右辺の 430 に 4 をかけ忘れる → ○ 全部の項にかける'])])
 
 
+from figs import Plane
+
+RC = (185, 104); RX, RY = 95, 62
+RPOS = {'A': -90, 'B': 0, 'C': 90, 'D': 180}
+
+
+def _rp(deg, k=1.0):
+    t = math.radians(deg)
+    return (RC[0] + RX * k * math.cos(t), RC[1] + RY * k * math.sin(t))
+
+
+def _arc_arrow(d1, d2, color, w=2.2, k=1.0):
+    n = 16
+    pts = [_rp(d1 + (d2 - d1) * i / n, k) for i in range(n + 1)]
+    s = pline(pts, color, w)
+    (x1, y1), (x2, y2) = pts[-2], pts[-1]
+    a = math.atan2(y2 - y1, x2 - x1)
+    h1 = (x2 - 9 * math.cos(a - 0.45), y2 - 9 * math.sin(a - 0.45))
+    h2 = (x2 - 9 * math.cos(a + 0.45), y2 - 9 * math.sin(a + 0.45))
+    return s + poly([(x2, y2), h1, h2], color, color, 1)
+
+
+def fig_ring2(labels, hi=None, hinum=None, arrows=True, title=None):
+    """labels: {'A': '4、8', ...} マスの横に書く数。hi: 色をつけるマス"""
+    s = '<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="none" stroke="#bbb" stroke-width="1.5"/>' % (RC[0], RC[1], RX, RY)
+    if arrows:
+        for k, d in RPOS.items():
+            s += _arc_arrow(d + 18, d + 72, BLU, 2)
+    lp = {'A': ((185, 16), 'middle'), 'B': ((302, 104), 'start'), 'C': ((185, 194), 'middle'), 'D': ((68, 104), 'end')}
+    for k, d in RPOS.items():
+        x, y = _rp(d)
+        on = (k == hi)
+        s += poly([(x - 17, y - 17), (x + 17, y - 17), (x + 17, y + 17), (x - 17, y + 17)], '#ffcdd2' if on else '#fff', RED if on else '#111', 2.4 if on else 1.8)
+        s += text((x, y), k, 21, '#000', 'middle', 'bold')
+        if k in labels:
+            (lx, ly), an = lp[k]
+            s += text((lx, ly), labels[k], 21, RED if on else '#333', an, 'bold' if on else 'normal')
+    if title:
+        s += text((185, 104), title, 13, '#555')
+    return svg(400, 210, s)
+
+
+def ring_val(m, n, val, ok):
+    h = ['<table class="grid" style="font-size:12pt"><tr><th>%s</th>' % m + ''.join('<th>%d</th>' % b for b in range(1, 7)) + '</tr>']
+    cnt = 0
+    for a in range(1, 7):
+        row = '<tr><th>%d</th>' % a
+        for b in range(1, 7):
+            v = val(a, b)
+            if ok(a, b):
+                cnt += 1
+                row += '<td><span style="display:inline-block;border:2.2px solid #c00000;border-radius:50%%;width:1.7em;line-height:1.6em;color:#c00000;font-weight:bold">%s</span></td>' % v
+            else:
+                row += '<td style="color:#555">%s</td>' % v
+        h.append(row + '</tr>')
+    h.append('</table>')
+    return ''.join(h), cnt
+
+
 def o31(d, pr):
     h = H(d, pr, fig=V.fig_ring(), figw=50)
-    h += kata(['4 マス進むと 1 周して同じマスにもどる', '「進んだマスの数」で考える', 'さいころ 2 回は 6×6 の表で数える'])
-    s1 = step(1, 'ア：B に止まる進み方', '<p>B は 1 マス目。1 周（4 マス）してからさらに 1 マス → 5 マス目も B。→ <b>ア＝5</b></p>')
-    s2 = step(2, 'イ：ちょうど 2 周', calc([(r'4\times2=8', '8 マス進めば A にもどる → イ＝8')]))
-    tb, tot = dice_table(lambda a, b: a + b == 8)
-    assert tot == 5
-    s3 = step(3, 'ウ：和が 8 になる目を表で数える', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (tb, calc([
-        (r'\text{○}=5\ \text{通り}', '(2,6)(3,5)(4,4)(5,3)(6,2)'),
+    h += kata(['A を 0 として、何マス進んだらどこに止まるかを図にかく（4 マスで 1 周）', 'さいころ 2 回は 6×6 の表。マスに「和」を書く'])
+    s1 = step(1, '進んだ数を図にかく（1 周目）', '<p>右回りに 1 マスずつ進む。<br>B＝1、C＝2、D＝3、A＝4（ここで 1 周）</p>',
+              fig_ring2({'A': '4', 'B': '1', 'C': '2', 'D': '3'}), 72)
+    s2 = step(2, 'ア：もう 1 周すると、4 ずつ大きくなる', '<p>同じマスには 4 ふえるごとにもどってくる。<br>B は 1、<b class="r">5</b>、9 …<br>1 から 6 の目で B に止まるのは <b class="r">5</b> → ア＝5</p>',
+              fig_ring2({'A': '4、8', 'B': '1、5', 'C': '2、6', 'D': '3、7'}, hi='B'), 72)
+    s3 = step(3, 'イ：ちょうど 2 周して A にもどる', '<p>A は 4（1 周）、<b class="r">8</b>（2 周）。<br>→ 和が <b class="r">8</b> → イ＝8</p>',
+              fig_ring2({'A': '4、8', 'B': '1、5', 'C': '2、6', 'D': '3、7'}, hi='A'), 72)
+    tb, cnt = ring_val('1回目＼2回目', 0, lambda a, b: a + b, lambda a, b: a + b == 8)
+    assert cnt == 5
+    s4 = step(4, 'ウ：表のマスに「和」を書き、8 に赤○', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (tb, calc([
+        (r'\text{赤○}=5\ \text{通り}', ''),
         (r'\text{全部}=6\times6=36\ \text{通り}', ''),
         (r'\text{ウ}=\dfrac{5}{36}', ''),
-    ])) + '<p class="g">表の左が 1 回目の目 m、上が 2 回目の目 n。</p>')
-    return problem([h, s1, s2, s3 + miss(['× 和が 8 の組を (2,6) と (6,2) で 1 つと数える → ○ 1 回目と 2 回目はちがう出方'])], nocol=True)
+    ])) + '<p class="g">左が 1 回目の目、上が 2 回目の目。マスの数 ＝ 2 つの目の和。</p>')
+    return problem([h, s1, s2, s3, s4 + miss(['× (2,6) と (6,2) を 1 つと数える → ○ 1 回目と 2 回目はちがう出方'])], nocol=True)
 
 
 def o32(d, pr):
-    h = H(d, pr) + kata(['右に a マス、左に b マス → 結局 a−b マスだけ右に進む', 'a−b が 0、4、−4 なら A にもどる', '6×6 の表で数える'])
-    tb, tot = dice_table(lambda a, b: (a - b) % 4 == 0)
-    assert tot == 10
-    s1 = step(1, 'A にもどる条件', '<p>4 マスで 1 周。右に進んだ分と左に進んだ分の<b>差が 0 か 4 か −4</b> なら A。</p>')
-    s2 = step(2, '6×6 の表で ○ をつける', '<div class="sflex"><div>%s</div><div class="stx"><p class="g">差 0：(1,1)〜(6,6) の 6 通り</p><p class="g">差 4：(5,1)(6,2)</p><p class="g">差 −4：(1,5)(2,6)</p></div></div>' % tb)
-    s3 = step(3, '確率', calc([(r'\dfrac{6+4}{36}=\dfrac{10}{36}=\dfrac{5}{18}', '2 で約分')]))
-    return problem([h, s1, s2, s3 + miss(['× 同じ目の 6 通りだけを数える → ○ 差が 4 のときも 1 周して A にもどる'])], nocol=True)
+    h = H(d, pr) + kata(['右に a マス、左に b マス → 結局「a−b」マス右に進んだのと同じ', '図で、A に止まるのは「進んだ数」が 0、4、−4 のとき', '表のマスに「a−b」を書き、0、4、−4 に赤○'])
+    s1 = step(1, '右と左は打ち消し合う', '<p>例：右に 5、左に 1 → 5−1＝4 マス右に進んだのと同じ。<br>例：右に 2、左に 6 → 2−6＝−4（左に 4）。</p>')
+    s2 = step(2, 'A に止まる「進んだ数」を図にかく', '<p>右に進むと＋、左に進むと−。<br>A は 0、4、−4（1 周で 4）。<br>B は 1、5、−3 …</p>',
+              fig_ring2({'A': '0、4、−4', 'B': '1、5、−3', 'C': '2、−2', 'D': '3、−1'}, hi='A', arrows=False), 72)
+    tb, cnt = ring_val('a＼b', 0, lambda a, b: str(a - b).replace('-', '−'), lambda a, b: (a - b) % 4 == 0)
+    assert cnt == 10
+    s3 = step(3, '表のマスに「a−b」を書き、0、4、−4 に赤○', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (tb, calc([
+        (r'0\ \text{が}\ 6\ \text{通り}', '同じ目'),
+        (r'4\ \text{と}\ -4\ \text{が}\ 4\ \text{通り}', ''),
+        (r'\dfrac{6+4}{36}=\dfrac{10}{36}=\dfrac{5}{18}', '2 で約分'),
+    ])) + '<p class="g">左が 1 回目（右へ a）、上が 2 回目（左へ b）。</p>')
+    return problem([h, s1, s2, s3 + miss(['× 0（同じ目）の 6 通りだけを数える → ○ 4 と −4 も 1 周して A にもどる'])], nocol=True)
+
 
 
 SA, SB, SC, SD, SE = (95, 25), (25, 180), (205, 180), (85, 180), (245, 125)
@@ -106,6 +175,8 @@ def fig_s(stage=0):
     s = ''
     if stage == 1:
         s += poly([A, B, C], '#ffe082', 'none', 0, 0.6) + poly([A, D, E], '#bbdefb', 'none', 0, 0.6)
+    if stage == 3:
+        s += poly([A, B, D], '#ffe0b2', 'none', 0, 0.9)
     s += poly([A, B, C]) + line(A, D) + line(A, E) + line(D, E) + line(C, E)
     for p, nm, dx, dy in [(A, 'A', 0, -13), (B, 'B', -10, 10), (C, 'C', 4, 15), (D, 'D', 0, 15), (E, 'E', 12, 0)]:
         s += text((p[0] + dx, p[1] + dy), nm, 16, '#000', 'middle', 'bold')
@@ -113,6 +184,17 @@ def fig_s(stage=0):
         s += angmark(D, E, C, 22, RED, 2, label='35°', at=(D[0] + 70, D[1] - 70), lcolor=RED)
         s += angmark(B, A, C, 22, ORG, 1.8, fill='#ffcc80') + angmark(D, A, E, 22, ORG, 1.8, fill='#ffcc80')
         s += text((B[0] + 30, B[1] - 12), '●', 10, ORG) + text((D[0] + 12, D[1] - 32), '●', 10, ORG)
+    if stage == 3:
+        s += angmark(B, A, D, 22, ORG, 1.8, fill='#ffcc80') + text((B[0] + 30, B[1] - 12), '●', 10, ORG)
+        s += angmark(A, B, D, 30, RED, 2.2, label='?', at=(A[0] - 40, A[1] + 40), lcolor=RED)
+        s += angmark(D, A, C, 18, BLU, 2.4, label='∠ADC', at=(D[0] + 70, D[1] - 28), lcolor=BLU)
+    if stage == 4:
+        s += angmark(D, A, E, 26, ORG, 1.8, fill='#ffcc80') + text((D[0] + 12, D[1] - 32), '●', 10, ORG)
+        s += angmark(D, E, C, 20, RED, 2, label='35°', at=(D[0] + 70, D[1] - 70), lcolor=RED)
+        s += angmark(D, A, C, 40, BLU, 1.6, dash=None) if False else ''
+    if stage == 5:
+        s += angmark(A, B, D, 30, RED, 2.2, label='35°', at=(A[0] - 44, A[1] + 40), lcolor=RED)
+        s += angmark(D, E, C, 20, RED, 2, label='35°', at=(D[0] + 70, D[1] - 70), lcolor=RED)
     return svg(270, 205, s)
 
 
@@ -139,21 +221,88 @@ def o41(d, pr):
 
 
 def o42(d, pr):
-    h = H(d, pr) + kata(['△ABC∽△ADE から ∠ABC＝∠ADE（●）', '∠ADC を 2 通りで表す', '同じ ● を消す'])
-    s1 = step(1, '等しい角に印をつける', '<p>△ABC∽△ADE で B と D が対応 → ∠ABC＝∠ADE（●）</p><p>∠EDC＝35°（矢印の角）</p>', fig_s(2), 62)
-    s2 = step(2, '∠ADC を 2 通りで表す', calc([
-        (r'\angle ADC=\angle ABD+\angle BAD', '△ABD の外角 ＝ となりにない 2 つの内角の和'),
-        (r'\angle ADC=\angle ADE+\angle EDC', 'D のところで 2 つに分ける'),
+    h = H(d, pr) + kata(['△ABC∽△ADE から ∠ABC＝∠ADE（●）', '∠ADC を 2 通りで表す（図で色の部分を見る）', '同じ ● を消す'])
+    s1 = step(1, 'わかっている角に印をつける', '<p>△ABC∽△ADE で B と D が対応<br>→ ∠ABC＝∠ADE（<span style="color:#e67e22">●</span>）</p><p><span class="r">∠EDC＝35°</span>（問題の角）</p>', fig_s(2), 58)
+    s2 = step(2, '∠ADC を △ABD の外角で表す', '<p>色の三角形 ABD で、D の外側の角 <b class="b">∠ADC</b> は、となりにない 2 つの内角の和。<br>求めたい <b class="r">?</b>＝∠BAD</p>' + calc([
+        (r'\angle ADC=\bullet+\textcolor{#c00000}{?}', '外角 ＝ となりにない 2 つの内角の和'),
+    ]), fig_s(3), 58)
+    s3 = step(3, '∠ADC を D のところで 2 つに分ける', '<p>D の角 ∠ADC は、∠ADE（<span style="color:#e67e22">●</span>）と ∠EDC（35°）に分かれる。</p>' + calc([
+        (r'\angle ADC=\bullet+35^\circ', ''),
+    ]), fig_s(4), 58)
+    s4 = step(4, '2 つの式をくらべて ● を消す', calc([
+        (r'\bullet+\textcolor{#c00000}{?}=\bullet+35^\circ', 'どちらも ∠ADC'),
+        (r'\textcolor{#c00000}{?}=\angle BAD=35^\circ', '両方から ● をひく'),
+    ]), fig_s(5), 58)
+    return problem([h, s1, s2, s3, s4 + miss(['× ∠BAD＝180°−35° とする → ○ 外角の性質と相似の角を組み合わせる'])], nocol=True)
+
+
+def fig_q(stage):
+    pl = Plane(300, 300, -4.6, 8.4, -1.2, 13.6)
+    pl.curve(lambda x: x * x / 3, -4.4, 6.5)
+    A, B, C, D = (-3, 3), (6, 3), (6, 12), (-3, 12)
+    if stage == 'a':
+        pl.seg(A, (-3, 0), RED, 1.6, '4,3'); pl.seg(A, (0, 3), RED, 1.6, '4,3')
+        pl.lab((-3, 0), 'x＝−3', 0, 20, 20, RED, bold=True); pl.lab((0, 3), 'y＝3', 34, 0, 20, RED, bold=True)
+        pl.pt(A, 'A(−3, 3)', -6, -16, RED, 20, 5)
+        pl.lab((4.2, 9), 'y＝ax²', 0, 0, 20, BLU, bold=True)
+        return pl.svg()
+    if stage >= 1:
+        pl.seg(A, B, RED if stage == 1 else '#111', 3 if stage == 1 else 2)
+    if stage >= 2:
+        pl.seg(B, C, RED if stage == 2 else '#111', 3 if stage == 2 else 2)
+    if stage >= 4:
+        pl.seg(C, D, '#111', 2); pl.seg(D, A, '#111', 2)
+        pl.add('<polygon points="%s" fill="#bbdefb" fill-opacity="0.5" stroke="none"/>' % ' '.join('%.1f,%.1f' % (pl.X(p[0]), pl.Y(p[1])) for p in (A, B, C, D)))
+    pl.pt(A, 'A(−3, 3)', -2, 18, '#111', 20)
+    if stage >= 1:
+        pl.pt(B, 'B(t, 3)' if stage < 4 else 'B(6, 3)', 4, 18, '#111', 20)
+        pl.seg(B, (6, 0), '#999', 1.2, '4,3'); pl.lab((6, 0), 't' if stage < 4 else '6', 0, 20, 20, BLU, bold=True)
+    if stage == 1:
+        pl.lab((1.5, 3), 't＋3', 0, -14, 20, RED, bold=True)
+    if stage == 2:
+        pl.lab((1.5, 3), 't＋3', 0, -14, 20, '#111', bold=True)
+        pl.lab((6, 7.5), 't＋3', 8, 0, 20, RED, 'start', bold=True)
+        pl.pt(C, 'C(t, t＋6)', -34, -6, RED, 20, 5)
+    if stage == 3:
+        pl.seg(B, C, '#111', 2)
+        pl.pt(C, 'C(t, t＋6)', -34, -6, RED, 20, 5)
+        pl.lab((2.6, 10.3), 'グラフ上の点', 0, 0, 18, RED, bold=True)
+        pl.curve(lambda x: x * x / 3, 4.6, 6.5, RED, 3.5)
+    if stage == 4:
+        pl.pt(C, 'C(6, 12)', -28, -6, RED, 20, 5); pl.lab(D, 'D', -12, -8, 15)
+        pl.lab((1.5, 3), '9', 0, -12, 20, BLU, bold=True); pl.lab((6, 7.5), '9', 10, 0, 20, BLU, 'start', bold=True)
+    return pl.svg()
+
+
+def o51(d, pr):
+    h = H(d, pr, fig=V.fig_sq(0, 0.8), figw=50) + kata(['わかっている点 A の x と y を、y＝ax² にそのまま入れる'])
+    s1 = step(1, 'A の x と y を読む', '<p>A(−3, 3) → <span class="r">x＝−3、y＝3</span></p>', fig_q('a'), 52)
+    s2 = step(2, 'y＝ax² に入れる', calc([
+        (r'3=a\times(-3)^2', 'x に −3、y に 3'),
+        (r'3=9a', '(−3)×(−3)＝9'),
+        (r'a=\dfrac{3}{9}=\dfrac{1}{3}', '3 で約分'),
     ]))
-    s3 = step(3, '● を消して ∠BAD を求める', calc([
-        (r'\bullet+\angle BAD=\bullet+35^\circ', '∠ABD と ∠ADE は同じ ●'),
-        (r'\angle BAD=35^\circ', '両方から ● をひく'),
-    ]))
-    return problem([h, s1, s2, s3 + miss(['× ∠BAD＝180°−35° とする → ○ 外角の性質と相似の角を組み合わせる'])])
+    return problem([h, s1, s2], pack=True)
 
 
 def o52(d, pr):
-    return convert(pr, d, extra={3: '<p>( )( ) の組さがし（かけて −18、たして −3）</p>' + pairs(-18, -3, [(1, -18), (2, -9), (3, -6)])})
+    h = H(d, pr) + kata(['わからない C の x 座標を t とおく', 'B は A と同じ高さ、C は B の真上（図で 1 つずつ）', '正方形なので AB＝BC', 'C はグラフ上 → 式を作る'])
+    s1 = step(1, 'B を t で表し、AB の長さを出す', '<p>B は A と同じ高さ（y＝3）、C の真下（x＝t）。<br>→ <b>B(t, 3)</b></p>' + calc([(r'AB=t-(-3)=t+3', '右の x − 左の x')]), fig_q(1), 54)
+    s2 = step(2, '正方形なので BC＝AB → C を t で表す', calc([
+        (r'BC=AB=t+3', '正方形の辺はみな等しい'),
+        (r'C\ \text{の}\ y=3+(t+3)=t+6', 'B の高さ 3 に BC をたす'),
+    ]) + '<p>→ <b class="r">C(t, t＋6)</b></p>', fig_q(2), 54)
+    s3 = step(3, 'C はグラフ上 → 式に入れる', calc([
+        (r't+6=\dfrac{1}{3}t^2', r'\(y=\dfrac13x^2\) の x に t、y に t＋6'),
+        (r'3t+18=t^2', '両辺に 3 をかける'),
+        (r't^2-3t-18=0', '左右を入れかえて移項'),
+    ]), fig_q(3), 54)
+    s4 = step(4, '解いて C を求める', pairs(-18, -3, [(1, -18), (2, -9), (3, -6)]) + calc([
+        (r'(t-6)(t+3)=0', 'かけて −18、たして −3 → 3 と −6'),
+        (r't=6', 't＞0（C の x 座標は正）'),
+        (r'C=(6,\ 6+6)=(6,\ 12)', ''),
+    ]), fig_q(4), 54)
+    return problem([h, s1, s2, s3, s4 + miss(['× BC を 3 とする → ○ BC＝AB＝t＋3（正方形）'])])
 
 
 def o11(d, pr):
@@ -166,5 +315,5 @@ def o11(d, pr):
     return problem([h, s1, s2 + miss(['× −54÷(−9)＝−6 とする → ○ マイナス ÷ マイナス はプラス'])], pack=True)
 
 
-OV = {'1（1）': o11, '5（2）': o52, '1（2）': o12, '1（8）': o18, '2（3）': o23, '3（1）': o31, '3（2）': o32, '4（1）': o41, '4（2）': o42}
+OV = {'1（1）': o11, '5（1）': o51, '5（2）': o52, '1（2）': o12, '1（8）': o18, '2（3）': o23, '3（1）': o31, '3（2）': o32, '4（1）': o41, '4（2）': o42}
 TITLE, PROBS, COVER = make(2025, OV)
