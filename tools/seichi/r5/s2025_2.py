@@ -161,10 +161,10 @@ TRI = flat(dict(A=(0, 0), M=(4.24, 0), O=(4.24, -3)), [["A", "M", "O"]], 34, red
            dims=[("A", "M", "3√2", 0, -10, NAVY), ("A", "O", "3√3", -16, 8, NAVY), ("M", "O", "?", 12, 0, RED)])
 R["大問Ⅴ(i)"] = PG("空間図形・三平方の定理", "大問Ⅴ(i)", "四角すいの高さ",
   "1辺 6cm の立方体の底面 ABCD に、OA＝OB＝OC＝OD＝$3\\sqrt{3}$ cm の四角すい O-ABCD をつなげた容器がある（図1）。<br>(i) O から面 ABCD に下ろした垂線の長さは［52］cm である。" + SMALL,
-  "$3$ cm", ans_note="（［52］3）", probfig=IM("v.png", 70), pfw="42%",
+  "$3$ cm", ans_note="（［52］3）", probfig=IM("v.png", 56), pfw="38%",
   blocks=[F_SANHEI(),
    ST("垂線 OM を立体の中で見る",
-      SIDE(FIG(cont("oam")), P("O から面 ABCD に下ろした垂線の足を **M** とする（立方体の頂点 H と区別）。")
+      SIDE(FIG(cont("oam", w=42)), P("O から面 ABCD に下ろした垂線の足を **M** とする（立方体の頂点 H と区別）。")
            + P("M は正方形 ABCD の**対角線の交点**（まん中）。") + P("直角三角形 **OAM**（黄色）で考える。"), "48%")),
    ST("底面 ABCD を真上から見て、AM",
       SIDE(FIG(SQ), L((r"AC=6\sqrt{2}", "正方形の対角線＝1辺×√2"), (r"AM=\dfrac{6\sqrt{2}}{2}=3\sqrt{2}", "対角線の半分")), "36%")),
@@ -192,3 +192,8 @@ R["大問Ⅴ(iii)"] = PG("空間図形", "大問Ⅴ(iii)", "水を入れたと�
    MISS((r"$108\div36=3$", "形が変わる所で分けて、下から順に考える"))])
 
 META, PAGES = assemble("s2025_2", R)
+
+from kaisetsu5 import addfig
+import fig6
+addfig(PAGES, "大問Ⅲ", 0, fig6.placebox([("X", "t", "u", "10t＋u"), ("入れかえ", "u", "t", "10u＋t")], w=84), "50%", "十の位の数は「10 が何こ」")
+addfig(PAGES, "大問Ⅲ", 1, fig6.placebox([("X", "t", "u", "4×(t＋u)")], w=84), "50%", "和の4倍が X")

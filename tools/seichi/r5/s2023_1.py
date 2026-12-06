@@ -154,3 +154,12 @@ R["大問Ⅵ(iii)"] = PG("空間図形", "大問Ⅵ(iii)", "高さの半分で�
    MISS(("1：8 と答える", "8 は全体。下の立体は 8−1＝7"))])
 
 META, PAGES = assemble("s2023_1", R)
+
+from kaisetsu5 import addfig
+import fig6
+addfig(PAGES, "大問Ⅱ", 0, fig6.tape([("6段ずつ", [(6, "1回目", fig6.C2), (6, "2回目", fig6.C2), (6, "3回目", fig6.C2)])], w=90, label_w=3, marks=[(18, "18段")]), "52%")
+addfig(PAGES, "大問Ⅱ", 2, fig6.tape([("A", [(6, "1", fig6.C2), (6, "2", fig6.C2), (3, "3", fig6.C3), (3, "4", fig6.C3)]), ("B", [(6, "1", fig6.C2), (6, "2", fig6.C2)]), ("C", [(3, "3", fig6.C3)])],
+                                    w=90, label_w=1.4, marks=[(18, "18段")]), "40%", "数字は何回目に上ったか（青：6段、赤：グーで3段）")
+addfig(PAGES, "大問Ⅲ", 0, fig6.tape([("①", [(1, "A", fig6.C3), (1, "A", fig6.C3), (1, "A", fig6.C3), (1, "B", fig6.C2), (1, "B", fig6.C2)]), ("②", [(1, "A", fig6.C3), (1, "A", fig6.C3), (1, "B", fig6.C2), (1, "B", fig6.C2), (1, "B", fig6.C2)])],
+                                    w=70, label_w=1.2, braces=[(0, 0, 5, "1660円", "u", NAVY), (1, 0, 5, "1690円", "d", NAVY)]), "44%")
+addfig(PAGES, "大問Ⅲ", 1, fig6.tape([("①＋②", [(1, "A", fig6.C3)] * 5 + [(1, "B", fig6.C2)] * 5)], w=84, label_w=2, braces=[(0, 0, 10, "3350円 → A＋B は 5 組", "d", RED)]), "48%")

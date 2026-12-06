@@ -266,6 +266,8 @@ def BOX(kind, title, *parts):
     return f'<div class="box {kind}"><div class="bt">{tx(title)}</div><div class="bb">{body}</div></div>'
 
 def ORDER(items, title="計算する順番"):
+    # 2026-12-06 ひろさん：「計算する順番」の箱は全部消す（順番は途中式の①②…で見せる）
+    return ""
     nums = "①②③④⑤⑥⑦⑧"
     return BOX("order", title, "".join(f'<div class="oi">{nums[i]} {tx(s)}</div>' for i, s in enumerate(items)))
 
@@ -302,7 +304,13 @@ def PG(unit, no, title, prob, ans, blocks, probfig=None, split=None, pfw="40%", 
                 pfw=pfw, ans_note=ans_note, cont=cont)
 
 # ------------------------------------------------------------------ CSS
+FS = 1.18   # 2026-12-06 ひろさん：文字を大きく（本文の pt をまとめて拡大）
 def css(footer):
+    c = _css(footer)
+    i = c.index("* { box-sizing")
+    body = re.sub(r"(\d+(?:\.\d+)?)pt", lambda m: f"{float(m.group(1)) * FS:.2f}pt", c[i:])
+    return c[:i] + body
+def _css(footer):
     return """
 @page { size: A4; margin: 11mm 12mm 13mm 12mm;
   @bottom-left { content: "© 2026 学習空間 深谷上柴教室　無断転載・複製・配布を禁じます"; font-family: "BIZ UDPGothic"; font-size: 7pt; color: #888; }
@@ -349,6 +357,9 @@ body { font-family: "BIZ UDPGothic", "IPAGothic", sans-serif; font-size: 10.5pt;
 .box.write .bt { background: #CC0000; color: #fff; border-radius: 4px 4px 0 0; padding-bottom: 1.2mm; }
 .first { background: #FFF4E3; border-left: 4px solid #E3A24A; padding: 1.5mm 3mm; margin-bottom: 2.5mm; font-size: 10pt; break-inside: avoid; }
 .step { border: 1.2px solid #9DB3D3; }
+.step.big { break-inside: auto; }
+.step .sh { break-after: avoid; }
+.sb > table, .sb > .side, table.eqs tr { break-inside: avoid; }
 .step .sh { background: #E4ECF7; border-radius: 5px 5px 0 0; padding: 1.2mm 2.5mm; font-weight: bold; color: #1F3F73; display: flex; align-items: center; gap: 2.5mm; }
 .step .sh .sn { background: #1F3F73; color: #fff; border-radius: 3px; padding: 0.3mm 2mm; font-size: 9.5pt; white-space: nowrap; }
 .step .sb { padding: 1.5mm 3mm 2mm; }
@@ -371,7 +382,7 @@ table.tb th, table.tb td { border: 1px solid #7A8699; padding: 0.8mm 2.2mm; text
 table.tb th { background: #E8EDF5; }
 table.tb tr.hr td { background: #FFF0F0; color: #CC0000; font-weight: bold; }
 table.dice { border-collapse: collapse; margin: 1mm 0; }
-table.dice th, table.dice td { width: 8mm; height: 6.5mm; border: 1px solid #7A8699; text-align: center; font-size: 10.5pt; padding: 0; }
+table.dice th, table.dice td { width: 9mm; height: 7.6mm; border: 1px solid #7A8699; text-align: center; font-size: 10.5pt; padding: 0; }
 table.dice th { background: #E8EDF5; }
 table.dice th.c { font-size: 8pt; }
 table.dice td.o { color: #CC0000; font-weight: bold; }
@@ -411,7 +422,7 @@ def _blocks_html(blocks, sn):
         if isinstance(b, _Step):
             sn[0] += 1
             body = "".join(b.parts)
-            out.append(f'<div class="step"><div class="sh"><span class="sn">ステップ{sn[0]}</span><span>{tx(b.title)}</span></div><div class="sb">{body}</div></div>')
+            out.append(f'<div class="step{" big" if getattr(b, "big", False) else ""}"><div class="sh"><span class="sn">ステップ{sn[0]}</span><span>{tx(b.title)}</span></div><div class="sb">{body}</div></div>')
         else:
             out.append(b)
     return out
@@ -427,15 +438,102 @@ def page_html(q, pre="", first=False):
     pf = f'<div class="pf" style="flex:0 0 {q["pfw"]}">{q["probfig"]}</div>' if q["probfig"] else ""
     an = f'<span class="an">{tx(q["ans_note"])}</span>' if q["ans_note"] else ""
     cls = "pg cont" if q.get("cont") else ("pg pg0" if first else "pg")
-    return (f'<section class="{cls}">{pre}<div class="hd"><span class="tag">中3 数学</span><span class="tt"><span class="u">{q["unit"]}</span>'
+    zs = f' style="zoom:{q["zoom"]}"' if q.get("zoom") else ""
+    mk = f'<span style="font-size:1px;color:#fff">§{q.get("_i", 0)}§</span>'
+    return (f'<section class="{cls}"{zs}>{mk}{pre}<div class="hd"><span class="tag">中3 数学</span><span class="tt"><span class="u">{q["unit"]}</span>'
             f'{q["no"]}　{tx(q["title"])}</span></div>'
             f'<div class="prob"><div class="pt">{tx(q["prob"])}</div>{pf}</div>'
             f'<div class="ans"><span class="at">答え</span><span class="av">{tx(q["ans"])}</span>{an}</div>'
             f'{body}</section>')
 
-def build(meta, pages, out_pdf, keep_html=None):
+FIGUNITS = ("確率", "関数 y＝ax²", "1次関数", "空間図形", "規則性")
+def _hasfig(b):
+    return any(("<svg" in p or "<img" in p or 'class="fig"' in p or 'class="dice"' in p) for p in b.parts)
+def merge_nofig(pages):
+    """大問Ⅱ以降（と大問Ⅰの確率・関数・空間図形）で、図のないステップを、すぐ前の図のあるステップに入れる。
+    2026-12-06 ひろさん：ステップごとに図。計算だけのステップは前の図の続きとして見せる。"""
+    for q in pages:
+        if q["no"].startswith("大問Ⅰ") and not any(u in q["unit"] for u in FIGUNITS):
+            continue
+        out = []
+        for b in q["blocks"]:
+            if isinstance(b, _Step) and not _hasfig(b) and out and isinstance(out[-1], _Step) and _hasfig(out[-1]):
+                out[-1] = _Step(out[-1].title, list(out[-1].parts) + [H(b.title)] + list(b.parts)); out[-1].big = True
+            else:
+                out.append(b)
+        # 先頭の図のないステップは、すぐ後の図のあるステップにまとめる
+        res = []
+        i = 0
+        while i < len(out):
+            b = out[i]
+            if isinstance(b, _Step) and not _hasfig(b) and i + 1 < len(out) and isinstance(out[i + 1], _Step) and _hasfig(out[i + 1]):
+                n = out[i + 1]
+                res.append(_Step(b.title, list(b.parts) + [H(n.title)] + list(n.parts))); res[-1].big = True
+                i += 2
+            else:
+                res.append(b); i += 1
+        q["blocks"] = res
+    return pages
+
+def addfig(pages, no, idx, svg, rw="42%", cap=None):
+    """no の問題の idx 番目のステップ（0から）の右に図を置く"""
+    for q in pages:
+        if q["no"] == no:
+            sts = [b for b in q["blocks"] if isinstance(b, _Step)]
+            st = sts[idx]
+            st.parts = [SIDE("".join(st.parts), FIG(svg, cap), rw)]
+            return
+    raise KeyError(no)
+
+def addfig_below(pages, no, idx, svg, cap=None):
+    for q in pages:
+        if q["no"] == no:
+            st = [b for b in q["blocks"] if isinstance(b, _Step)][idx]
+            st.parts = list(st.parts) + [FIG(svg, cap)]
+            return
+    raise KeyError(no)
+
+def build(meta, pages, out_pdf, keep_html=None, fit=True):
+    """fit：1問が次のページに少しだけはみ出したら、その問題だけ少し縮めて1ページに収める（最大3回）"""
+    pages = merge_nofig(pages)
+    for i, q in enumerate(pages):
+        q["_i"] = i
+    for _ in range(4):
+        _build(meta, pages, out_pdf, keep_html)
+        if not fit:
+            return out_pdf
+        bad = _spill(out_pdf)
+        give = [i for i in bad if pages[i].get("zoom", 1) <= 0.8]
+        bad = [i for i in bad if pages[i].get("zoom", 1) > 0.8]
+        if not bad:
+            if give:   # 縮めても入らない → 元の大きさにもどして2ページに分ける
+                for i in give:
+                    pages[i]["zoom"] = None
+                _build(meta, pages, out_pdf, keep_html)
+            return out_pdf
+        for i in bad:
+            pages[i]["zoom"] = round(pages[i].get("zoom", 1) - 0.06, 2)
+    return out_pdf
+
+def _spill(pdf):
+    """前の問題が少しだけはみ出したページ（問題の印がなく、上 35%% しか使っていない）→ その問題の番号"""
+    import pymupdf
+    d = pymupdf.open(pdf)
+    last, bad = None, []
+    for p in d:
+        t = p.get_text()
+        ms = re.findall(r"§(\d+)§", t)
+        if not ms and last is not None:
+            ymax = max((b[3] for b in p.get_text("blocks") if b[3] < p.rect.height - 40), default=0)
+            if ymax < p.rect.height * 0.35:
+                bad.append(last)
+        if ms:
+            last = int(ms[-1])
+    return sorted(set(bad))
+
+def _build(meta, pages, out_pdf, keep_html=None):
     footer = meta["footer"]
-    intro = (f'<h1>{meta["title"]}</h1>'
+    intro = "" if not meta.get("intro") else (f'<h1>{meta["title"]}</h1>'
              f'<div class="cover"><b>使い方</b>　① 問題を読んで、まず自分で解く。② 答えを見て、合っていたら「間違えやすい！」だけ読む。'
              f'③ まちがえたら、途中式やステップを1つずつ読んで、式をノートに写す。緑の「←」は、その式で何をしたかの説明。<br>'
              f'<span style="font-size:9pt;color:#555">［ ］の番号は本番のマークシートの番号。点の名前は説明のためにつけたものがある。'

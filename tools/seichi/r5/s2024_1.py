@@ -160,3 +160,10 @@ R["大問Ⅵ(iii)"] = PG("空間図形", "大問Ⅵ(iii)", "立体 PRSTUQ（正�
    MISS(("底面積を $6\\times6=36$", "RSTU の1辺は 6 ではない（6 は対角線）"))])
 
 META, PAGES = assemble("s2024_1", R)
+
+from kaisetsu5 import addfig
+import fig6
+addfig(PAGES, "大問Ⅱ", 0, fig6.divpairs(6, [1, 2, 3, 6], w=50) + "<br>" + fig6.divpairs(9, [1, 3, 9], w=40), "42%", "9 は 3×3 が同じ数 → 1つしか数えない")
+addfig(PAGES, "大問Ⅱ", 1, fig6.divpairs(625, [1, 5, 25, 125, 625], w=62), "46%", "25×25 が同じ数 → 5 個（奇数）")
+addfig(PAGES, "大問Ⅲ", 0, fig6.tape([("5年前", [(4, "男子 x", fig6.C2), (3, "女子 700−x", fig6.C3)]), ("今年", [(3, "男子×0.75", fig6.C2), (3.3, "女子×1.1", fig6.C3)])],
+                                    w=96, label_w=2.2, braces=[(0, 0, 7, "700人", "u", NAVY), (1, 0, 6.3, "700×0.9＝630人", "d", RED)]), "48%")

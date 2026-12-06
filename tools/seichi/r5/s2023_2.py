@@ -200,3 +200,11 @@ R["大問Ⅵ(iii)"] = PG("空間図形", "大問Ⅵ(iii)", "垂線 AP の長さ�
    MISS(("AP を直接求めようとして止まる", "垂線の長さは「体積を2通りで表す」"))])
 
 META, PAGES = assemble("s2023_2", R)
+
+from kaisetsu5 import addfig
+import fig6
+addfig(PAGES, "大問Ⅱ", 0, fig6.candles(1, w=50, rests=("1−t/4", "1−t/7"), burnt=("t/4", "t/7")), "34%", "長さを 1 とする。灰色が t 時間で燃えた長さ")
+addfig(PAGES, "大問Ⅱ", 1, fig6.candles(7 / 3, w=50), "34%", "残りの長さの比 A：B＝5：8")
+addfig(PAGES, "大問Ⅱ", 3, fig6.tape([("時刻", [(6, "2時間", fig6.C2), (1, "20分", fig6.C1)])], w=70, label_w=1.6, braces=[(0, 0, 7, "19時 → 21時20分", "d", RED)]), "44%")
+addfig(PAGES, "大問Ⅲ", 0, fig6.tape([("①", [(3.5, "リンゴ 7こ", fig6.C3), (4, "みかん 8こ", fig6.C1), (1.6, "箱50", "#DDD")]), ("②", [(1.5, "リ3", fig6.C3), (5.5, "みかん 11こ", fig6.C1), (1.6, "箱50", "#DDD")])],
+                                    w=96, label_w=1.2, braces=[(0, 0, 9.1, "662円", "u", NAVY), (1, 0, 8.6, "547円", "d", NAVY)]), "50%", "箱代 50 円を先にひく")

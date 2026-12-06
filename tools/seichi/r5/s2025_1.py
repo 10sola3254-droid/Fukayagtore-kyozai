@@ -150,3 +150,15 @@ R["大問Ⅴ(iii)"] = PG("空間図形・三平方の定理", "大問Ⅴ(iii)", 
    MISS(("弧の長さ $6\\pi$ を答える", "弧は曲がった線。いちばん短いのはまっすぐな線"))])
 
 META, PAGES = assemble("s2025_1", R)
+
+# 2026-12-06 ひろさん：大問2以降・確率もステップごとに図
+from kaisetsu5 import addfig
+import fig6
+from fig4 import fig_bus
+addfig(PAGES, "大問Ⅰ(x)", 0, fig6.cells([("A", 30, 13, fig6.C3, 0), ("B", 5, 2, fig6.C2, 0)], w=110), "62%", "ぬったマス＝当てた回数")
+addfig(PAGES, "大問Ⅰ(x)", 1, fig6.cells([("A", 30, 13, fig6.C3, 0), ("B×6", 30, 12, fig6.C2, 5)], w=110), "62%", "B の 5 マスを 6 回ならべると 30 マス中 12")
+addfig(PAGES, "大問Ⅱ(i)", 0, fig6.cube_edges(w=44), "40%", "辺1本 ＝ となり合う2面の組")
+addfig(PAGES, "大問Ⅱ 問題2", 0, fig6.cube_vertex(w=44), "40%", "頂点（●）は 8 つ。上の面「1」は赤い4つの頂点に集まる")
+addfig(PAGES, "大問Ⅲ", 0, fig6.tape([("2枚ずつ", [(7, "2x 枚", fig6.C2), (1.4, "余り4", fig6.C1)]), ("3枚ずつ", [(8.4, "3x−15", fig6.C2), (2.4, "たりない15", "#EEEEEE")])],
+                                    w=96, label_w=2.6, marks=[(8.4, "色紙の数")]), "50%")
+addfig(PAGES, "大問Ⅳ(i)", 0, fig_bus("ii", w=80), "48%", "赤：智子さん　紺：バス")
