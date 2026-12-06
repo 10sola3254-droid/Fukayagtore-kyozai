@@ -109,7 +109,9 @@ def bq(no, q, h, fig='', fw=55):
 def ac(no, q, ans, body='', fig='', fw=50):
     """A の答え1つ分（問題の再掲・答え・ステップ）"""
     b = body
-    if fig:
+    if fig and fw >= 60:
+        b = body + '<div style="width:%dmm;margin:1mm auto 0">%s</div>' % (fw, fig)
+    elif fig:
         b = '<div style="display:flex;gap:3mm;align-items:center"><div style="flex:1;min-width:0">%s</div><div style="width:%dmm;flex:none">%s</div></div>' % (body, fw, fig)
     return ('<div class="ac"><span class="chk">○ △ ×</span><div class="rq"><b>%s</b>　%s</div>%s%s</div>'
             % (no, q, answer(ans), b))
