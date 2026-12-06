@@ -11,6 +11,8 @@
 
     python3 prep.py /mnt/project-files/tokyoseitoku-mondai/東京成徳大学2026.pdf   # rot/ に回転したページ
     python3 mkshots.py                                                           # img/ に切り出し
-    python3 build.py tokyoseitoku-2026-kokugo-kaisetsu-v4.pdf                    # out/ にPDF
+    python3 build.py tokyoseitoku-2026-kokugo-kaisetsu-v5.pdf                    # out/ にPDF
 
 フォントは BIZ UDPゴシック（~/.fonts）。
+
+2026-12-06 ひろの修正（-v5）：表紙（使い方・大問一覧）をやめ、1ページ目はタイトル＋大問一の本文。古文は公立 r7 と同じ形（kobun.py：人物と話の組み立て → 本文 → 1文ずつ原文／現代語訳＋覚えたい古文単語）。

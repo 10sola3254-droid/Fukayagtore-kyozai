@@ -11,6 +11,7 @@ import pymupdf
 from PIL import Image
 from spec import Q
 from shots import piece, marked, join, QTAG
+import kobun
 
 IMG = os.path.join(HERE, 'img')
 OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
@@ -64,7 +65,9 @@ table.t td, table.t th {{ padding: 0.5mm 1.6mm; }}
 .limg {{ text-align:center; }}
 .limg img {{ border: 0.6pt solid #aaa; }}
 .kt td {{ font-size: 10.5pt; padding: 0.7mm 2mm; line-height:1.4; }}
+.title1 {{ font-size: 17pt; color:{NAVY}; font-weight:bold; margin: 0 0 1.5mm; }}
 """
+CSS += kobun.CSS
 
 
 def parse_v3():
@@ -135,6 +138,7 @@ def body_html(q, sp, kobun):
             svg, _ = stroke_svg(ch, total, n, size=17)
             fr.append(f'<div class="f">{svg}<div>完成（{total}画）</div></div>')
             left.append('<div class="stroke">' + ''.join(fr) + '</div>')
+            left.append('<div class="note" style="font-size:8pt">筆順の図は KanjiVG（Ulrich Apel, CC BY-SA 3.0）のデータをもとに作成。</div>')
         elif t == '正解': close_step(); ans = rest
         elif t == '型':
             parts = [x.strip() for x in rest.split(';;')]
@@ -227,23 +231,15 @@ def list_pages():
             im, _ = marked(p, marks, mode='list')
             if xr: im = im.crop((xr[0], 0, xr[1], im.height))
             fn = f'{IMG}/list_{p}.jpg'; im.convert('RGB').resize((im.width*3//4, im.height*3//4)).save(fn, quality=78)
-            w, h = im.size; hh = 152; ww = w / h * hh
+            w, h = im.size; hh = 152 if out else 140; ww = w / h * hh
             if ww > 270: ww = 270; hh = h / w * ww
             sub = f'{dai} 本文（問題用紙 {p+1}ページ{"・続き" if i else ""}）'
-            out.append(f'<div class="land" style="break-before:page"><div class="lhead">{sub}</div>'
+            title = f'<div class="title1">{TITLE}</div>' if not out else ''
+            out.append(f'<div class="land" style="break-before:page">{title}<div class="lhead">{sub}</div>'
                        f'<div class="lsub">色のマーカー＝その問題の答えの根拠。札は問題の番号。赤い枠＝傍線部。<b>まず自分で解いてから</b>答えの場所を確かめよう。　<span class="lgd">{legend}</span></div>'
                        f'<div class="limg"><img src="file://{fn}" style="width:{ww:.1f}mm;height:{hh:.1f}mm"></div></div>')
         if dai == '大問二':
-            rows = []
-            for ln in open(os.path.join(V3, 'content', 'passages', '2026-2.txt'), encoding='utf-8'):
-                if ln.startswith('KO '):
-                    a, b = ln[3:].split('//')
-                    rows.append(f'<tr><td class="ko">{inl(a.strip())}</td><td class="ya">{inl(b.strip())}</td></tr>')
-            out.append('<div style="break-before:page"><div class="lhead">大問二　古文を1文ずつ（左＝古文、右＝現代語訳）</div>'
-                       '<div class="lsub">まず右の現代語訳を読んで、だれが何をしたかをつかもう。</div>'
-                       '<table class="kobun kt"><tr><th>古文</th><th>現代語訳</th></tr>' + ''.join(rows) + '</table>'
-                       '<div class="step-h" style="margin-top:3mm">話の流れ</div>' + flow('狐：肉がほしい → 烏をほめて「歌を聞きたい」 → 烏が歌おうと口を開ける → *肉が落ちて狐が取る') +
-                       '<div class="gloss">覚えたい古文の言葉：まほし＝～したい　侍れ（はべれ）＝～でございます　真（まこと）＝本当のこと　べからず＝～してはいけない　べし＝～するのがよい　慢気（まんき）＝おごり高ぶる心</div></div>')
+            out.append('<div style="break-before:page">' + kobun.sentences() + '</div>')
     return out
 
 
@@ -263,10 +259,10 @@ COVER = f'''<h1>{TITLE}</h1><div class="cover-sub">中学3年　高校入試 過
 
 def main(outname):
     qs = parse_v3()
-    parts = [pdf(COVER, 12)]
+    parts = []
     lp = list_pages()
     order = list(Q.keys())
-    li = {'大問一': lp[0:3], '大問二': lp[3:5], '大問三': lp[5:6]}
+    li = {'大問一': lp[0:3], '大問二': ['<div>' + kobun.intro() + '</div>'] + lp[3:5], '大問三': lp[5:6]}
     done = set(); log = []
     for no in order:
         dai = no.split()[0]

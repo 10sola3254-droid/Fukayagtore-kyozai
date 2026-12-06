@@ -87,9 +87,9 @@ _K4 = "tools/tokyoseitoku_kokugo2026_v4"
 MATERIALS.append(dict(
     id="tokyoseitoku-2026-kokugo", school="東京成徳大深谷", subject="国語", year=2026, kai="", groups=["tokyoseitoku"],
     branch="main", src=["tools/tokyoseitoku_kokugo_v3/content/2026.txt", f"{_K4}/spec.py"], scan=["tools/tokyoseitoku_kokugo_v3/content/2026.txt"],
-    cwd=_K4, build="python3 prep.py && python3 mkshots.py && python3 build.py tokyoseitoku-2026-kokugo-kaisetsu-v4.pdf",
-    out=f"{_K4}/out/tokyoseitoku-2026-kokugo-kaisetsu-v4.pdf",
-    pdf="public/materials/tokyoseitoku-2026-kokugo-kaisetsu-v4.pdf"))
+    cwd=_K4, build="python3 prep.py && python3 mkshots.py && python3 build.py tokyoseitoku-2026-kokugo-kaisetsu-v5.pdf",
+    out=f"{_K4}/out/tokyoseitoku-2026-kokugo-kaisetsu-v5.pdf",
+    pdf="public/materials/tokyoseitoku-2026-kokugo-kaisetsu-v5.pdf"))
 
 BY_ID = {m["id"]: m for m in MATERIALS}
 
