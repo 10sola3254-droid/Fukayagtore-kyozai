@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <title></title>
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+  <meta name='ocr-system' content='tesseract 5.3.4' />
+  <meta name='ocr-capabilities' content='ocr_page ocr_carea ocr_par ocr_line ocrx_word ocrp_wconf'/>
+ </head>
+ <body>
+  <div class='ocr_page' id='page_1' title='image "/tmp/ocrt/p2512_1.png"; bbox 0 0 2027 1354; ppageno 0; scan_res 70 70'>
+   <div class='ocr_carea' id='block_1_1' title="bbox 16 300 34 1354">
+    <p class='ocr_par' id='par_1_1' lang='jpn_vert' title="bbox 16 300 34 1354">
+     <span class='ocr_line' id='line_1_1' title="bbox 24 851 34 1354; baseline 503 -503; x_size 20; x_descenders 5; x_ascenders 5">
+      <span class='ocrx_word' id='word_1_1' title='bbox 24 851 27 853; x_wconf 0'>,</span>
+      <span class='ocrx_word' id='word_1_2' title='bbox 16 1011 44 1023; x_wconf 19'>,&#39;</span>
+      <span class='ocrx_word' id='word_1_3' title='bbox 24 1033 34 1354; x_wconf 0'>itiririkt・iirkkk</span>
+      <span class='ocrx_word' id='word_1_4' title='bbox 16 1276 44 1289; x_wconf 20'>ト</span>
+      <span class='ocrx_word' id='word_1_5' title='bbox 16 1288 44 1310; x_wconf 14'>iri</span>
+     </span>
+     <span class='ocr_line' id='line_1_2' title="bbox 16 300 26 1007; x_size 20; x_descenders 5; x_ascenders 5">
+      <span class='ocrx_word' id='word_1_6' title='bbox 16 300 22 337; x_wconf 8'>rp</span>
+      <span class='ocrx_word' id='word_1_7' title='bbox 16 406 20 408; x_wconf 2'>}</span>
+      <span class='ocrx_word' id='word_1_8' title='bbox 16 482 21 486; x_wconf 28'>=</span>
+      <span class='ocrx_word' id='word_1_9' title='bbox 16 539 22 615; x_wconf 0'>ar</span>
+      <span class='ocrx_word' id='word_1_10' title='bbox 16 639 22 657; x_wconf 0'>=</span>
+      <span class='ocrx_word' id='word_1_11' title='bbox 16 662 22 678; x_wconf 17'>ここ</span>
+      <span class='ocrx_word' id='word_1_12' title='bbox 16 696 22 829; x_wconf 0'>errer</span>
+      <span class='ocrx_word' id='word_1_13' title='bbox 7 801 35 834; x_wconf 21'>ee</span>
+      <span class='ocrx_word' id='word_1_14' title='bbox 16 890 26 896; x_wconf 0'>ト</span>
+      <span class='ocrx_word' id='word_1_15' title='bbox 16 905 18 907; x_wconf 57'>-</span>
+      <span class='ocrx_word' id='word_1_16' title='bbox 16 949 23 1001; x_wconf 28'>Fr</span>
+     </span>
+    </p>
+   </div>
+  </div>
+ </body>
+</html>

@@ -162,6 +162,7 @@ def piece(p, t, marks, extra=2, mode='card', minpx=640):
             if tier_of(p, (r[1] + r[3]) / 2) == t: xs += [r[0], r[2]]
     lo, hi = min(xs), max(xs)
     inside = [i for i, b in enumerate(B) if b[1] >= lo + 5 and b[0] <= hi - 5]
+    if not inside: inside = [min(range(len(B)), key=lambda i: abs((B[i][0] + B[i][1]) / 2 - (lo + hi) / 2))]
     i0, i1 = min(inside), max(inside)       # i0 が右
     i0 = max(0, i0 - extra); i1 = min(len(B) - 1, i1 + extra)
     while B[i0][1] - B[i1][0] < minpx and (i0 > 0 or i1 < len(B) - 1):

@@ -2,9 +2,15 @@
 文字・傍線・点線はそのまま（2値化しない）。出力: clean/pNN.png（グレースケール）"""
 import sys, io, os, numpy as np, cv2, pymupdf
 from PIL import Image
-SRC = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/正智深谷2026.pdf'
-OUT = sys.argv[2] if len(sys.argv) > 2 else 'clean'
-PAGES = list(range(11, 19)) + list(range(43, 51))
+# 使い方: python3 prep.py            … 2026（11〜18, 43〜50 → clean/p11.png …）
+#         python3 prep.py 2025 12-24 47-54 … 2025 → clean/p2512.png …（年の下2けた×100＋ページ）
+OUT = 'clean'
+if len(sys.argv) > 1:
+    Y = int(sys.argv[1]); SRC = f'/mnt/project-files/正智深谷{Y}.pdf'; OFF = (Y % 100) * 100
+    PAGES = [p for r in sys.argv[2:] for p in range(int(r.split('-')[0]), int(r.split('-')[-1]) + 1)]
+else:
+    SRC = '/mnt/project-files/正智深谷2026.pdf'; OFF = 0
+    PAGES = list(range(11, 19)) + list(range(43, 51))
 os.makedirs(OUT, exist_ok=True)
 
 def erase_finger(a):
@@ -36,6 +42,12 @@ def clean(a):
         frac = (blk < 128).mean(axis=0)
         for x in list(range(0, 160)) + list(range(W - 160, W)):
             if frac[x] > 0.6: out[y0:y0 + 500, max(0, x - 4):x + 5] = 255
+    # 紙のふち（画像の上下左右のはし）にくっついた黒い帯・角の印を白くする
+    n, lab, st, _ = cv2.connectedComponentsWithStats((out < 128).astype('uint8'))
+    for k in range(1, n):
+        x, y, w, h, ar = st[k]
+        if (x <= 3 or y <= 3 or x + w >= W - 3 or y + h >= H - 3) and (w > 40 or h > 40):
+            out[lab == k] = 255
     return out
 
 d = pymupdf.open(SRC)
@@ -43,6 +55,6 @@ for p in PAGES:
     x = [x for x in d[p - 1].get_images() if x[2] > 1000][0][0]
     a = np.array(Image.open(io.BytesIO(d.extract_image(x)['image'])).convert('RGB'))
     a, n = erase_finger(a)
-    if n: print(f'p{p}: 指を消した（{n}px）')
-    Image.fromarray(clean(a)).save(f'{OUT}/p{p}.png')
+    if n: print(f'p{OFF + p}: 指を消した（{n}px）')
+    Image.fromarray(clean(a)).save(f'{OUT}/p{OFF + p}.png')
 print('ok')

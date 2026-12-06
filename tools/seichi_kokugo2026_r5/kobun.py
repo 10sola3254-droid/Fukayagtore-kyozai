@@ -2,6 +2,9 @@
 """古文：人物と話の組み立て → 1文ずつ（原文／現代語訳）＋覚えたい古文単語（公立「国語見本」の大問4と同じ形）"""
 import html
 from kobun_data import DATA
+import glob, os, importlib
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kd20*.py'))):
+    DATA.update(importlib.import_module(os.path.basename(_f)[:-3]).DATA)
 
 CSS_NOTE = 'build.py の CSS に入っている（.kh .ks .kw など）'
 

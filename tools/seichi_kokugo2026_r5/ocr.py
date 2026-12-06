@@ -13,8 +13,9 @@ for p in PAGES:
         y0 = max(0, int(y0) - 4); y1 = int(y1) + 4
         fn = f'/tmp/ocrt/p{p}_{t}.png'; im.crop((0, y0, im.width, y1)).save(fn)
         info[f'{p}_{t}'] = y0; jobs.append((fn, f'ocr/p{p}_{t}'))
+    jobs.append((f'clean/p{p}.png', f'ocr/full_p{p}', '3'))
 def run(j):
-    subprocess.run(['tesseract', j[0], j[1], '-l', 'jpn_vert', '--psm', '5', 'hocr'], capture_output=True,
+    subprocess.run(['tesseract', j[0], j[1], '-l', 'jpn_vert', '--psm', j[2] if len(j) > 2 else '5', 'hocr'], capture_output=True,
                    env=dict(os.environ, OMP_THREAD_LIMIT='1'))
 with ThreadPoolExecutor(8) as ex: list(ex.map(run, jobs))
 old = json.load(open('ocr/tiers.json')) if os.path.exists('ocr/tiers.json') else {}

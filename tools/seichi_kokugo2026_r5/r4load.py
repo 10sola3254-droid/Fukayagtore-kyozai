@@ -3,7 +3,11 @@ import sys, os, importlib
 R4 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'seichi_kokugo_r4')
 sys.path.insert(0, R4)
 import parts
-class EX(tuple): pass
+_orig_ex = parts.ex
+class EX(tuple):
+    def html(self): return _orig_ex(*self)
+    def __add__(self, o): return self.html() + o if isinstance(o, str) else tuple.__add__(self, o)
+    def __radd__(self, o): return o + self.html()
 def _ex(label, text, yaku=None): return EX((label, text, yaku))
 parts.ex = _ex
 

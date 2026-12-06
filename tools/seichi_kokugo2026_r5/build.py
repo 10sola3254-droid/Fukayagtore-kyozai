@@ -272,6 +272,7 @@ def list_image(p, tier, marks, qn_tags, xr=None):
 
 def main(name, outpath):
     spec = importlib.import_module(name)
+    if hasattr(spec, 'PAGENO'): PAGENO.update(spec.PAGENO)
     r4 = r4load.load('k' + name[1:])
     title = spec.TITLE
     log = []; parts = []
@@ -282,6 +283,11 @@ def main(name, outpath):
         r = r4.get((q['dai'], q.get('r4', q['no'])), {})
         q['_r'] = r
         marks = list(q['m'])
+        if q.get('auto', True) and not any(m['k'] == 'bou' for m in marks):
+            pr = re.sub(r'<.+?>', '', q.get('prob') or r.get('prob') or '')
+            for lab, ph in re.findall(r'線部\s*[（(]?([ア-ンA-Za-zａ-ｚＡ-Ｚ0-9０-９①-⑳]?)[）)]?\s*「(.+?)」', pr)[:1]:
+                ph = max(re.split(r'[〜～…]+', ph), key=len)
+                marks.insert(0, api.B(ph, f'傍線{lab}' if lab else '傍線部'))
         if q.get('auto', True) and not any(m['k'] == 'ev' for m in marks):
             k = 0
             for w in (r.get('where') or []):
