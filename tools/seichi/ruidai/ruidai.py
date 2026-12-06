@@ -167,17 +167,15 @@ def _q_html(s, meta, first):
             f'<div class="nx">答えと解説は次のページ。解いてから見ること。</div></section>')
 
 def build_c(meta, seq, out_pdf, keep_html=None):
-    """seq = [("q", dict(label,title,kind,lead,fig,qs,space,kind_a)), ("a", PG), ...]"""
+    """seq = [("q", dict(label,title,kind,lead,fig,qs,space,kind_a)), ("a", PG), ...]
+    はみ出し（ほぼ空のつづきページ）があれば、その問題の番号を表示する（自動で縮めない）"""
     pgs = merge_nofig([x for t, x in seq if t == "a"])
     for i, q in enumerate(pgs):
         q["_i"] = i
-    for _ in range(4):
-        _build_c(meta, seq, out_pdf, keep_html)
-        bad = [i for i in _spill_b(out_pdf) if pgs[i].get("zoom", 1) > 0.8]
-        if not bad:
-            break
-        for i in bad:
-            pgs[i]["zoom"] = round(pgs[i].get("zoom", 1) - 0.06, 2)
+    _build_c(meta, seq, out_pdf, keep_html)
+    bad = _spill_b(out_pdf)
+    if bad:
+        print("⚠ はみ出し:", [pgs[i]["no"] for i in bad if i < len(pgs)])
     return out_pdf
 
 def _build_c(meta, seq, out_pdf, keep_html=None):
