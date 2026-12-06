@@ -116,6 +116,12 @@ table.rt tr.w td { font-size: 10.5pt; color: #1f6fb5; font-weight: bold; border-
 table.rt tr.n td { font-size: 14pt; font-weight: bold; }
 .note { font-size: 9pt; color: #333; margin-top: 3mm; }
 .hl { background: #fff59d; }
+.mk { background: #fff176; font-weight: bold; padding: 0 0.5mm; }
+.mk sup { color:#c00000; font-weight:bold; }
+.fks { display:flex; flex-wrap:wrap; gap:2mm 3mm; margin:2.5mm 0 1.5mm; }
+.fk { position:relative; border:2px solid #f9a825; background:#fffde7; border-radius:3mm; padding:0.8mm 2.5mm; font-size:10.5pt; }
+.fk:before { content:''; position:absolute; top:-9px; left:6mm; border:8px solid transparent; border-bottom-color:#f9a825; border-top:0; }
+.fk b.n { color:#c00000; margin-right:1mm; }
 '''
 
 JS = r"""

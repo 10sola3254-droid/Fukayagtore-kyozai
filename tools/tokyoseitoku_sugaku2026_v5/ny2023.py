@@ -126,16 +126,16 @@ def o19(d, pr):
 
 
 def o31(d, pr):
-    h = H(d, pr) + kata(['袋 A の玉が十の位、袋 B の玉が一の位', '表のたてに袋 A、横に袋 B。マスに 2 けたの整数を書く', '3 の倍数のマスの数字に赤○'])
-    s1 = step(1, '袋の中を図で見る', fig_bags([1, 2, 3], [1, 2, 3, 4, 5], sa='十の位', sb='一の位'))
+    h = H(d, pr) + kata(['袋 A の玉が十の位、袋 B の玉が一の位', '表のマスに 2 けたの整数を書き、3 の倍数に赤○'])
     tb, cnt = grid_table([1, 2, 3], [1, 2, 3, 4, 5], 'A＼B', lambda a, b: 10 * a + b, lambda a, b: (10 * a + b) % 3 == 0)
     assert cnt == 5
+    s1 = step(1, '袋の中を図で見る', '<div style="width:80mm">%s</div>' % fig_bags([1, 2, 3], [1, 2, 3, 4, 5], sa='十の位', sb='一の位'))
     s2 = step(2, '表のマスに整数を書き、3 の倍数に赤○', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (tb, calc([
         (r'\text{(ア)}\ 3\times5=15\ \text{通り}', 'マスの数'),
         (r'\text{赤○}=5\ \text{通り}', '12、15、21、24、33'),
-    ])) + '<p class="g">3 の倍数か調べるには、3 でわってみる（例：12＝3×4）</p>')
-    s3 = step(3, '確率', calc([(r'\text{(イ)}\ \dfrac{5}{15}=\dfrac{1}{3}', '5 で約分')]))
-    return problem([h, s1, s2, s3 + miss(['× 33 を見落とす → ○ 表のマスを 1 つずつ確かめる'])], nocol=True)
+        (r'\text{(イ)}\ \dfrac{5}{15}=\dfrac{1}{3}', '5 で約分'),
+    ])))
+    return problem([h, s1, s2])
 
 
 def o32(d, pr):
@@ -213,11 +213,22 @@ def fig_y10(stage):
 
 
 def o21(d, pr):
-    h = H(d, pr) + kata(['グラフを見る前に、きょり ＝ 速さ × 時間 で式にする。時間はいつも 0.5 秒'])
-    s1 = step(1, '関係を図で確かめる', '<p>A から B までは、気づいてからブレーキまでの 0.5 秒に進むきょり。</p>' + fig_road('g'))
-    s2 = step(2, '式にする', '<p>A 地点の速さを秒速 x m、AB 間のきょりを y m とする。</p>' + calc([(r'y=x\times0.5=0.5x', '速さ × 時間')]))
-    s3 = step(3, '式の形からグラフを決める', '<p>y＝0.5x は<b>比例</b>。原点を通る直線で、0.5 はプラスなので右上がり。→ <b class="r">イ</b></p>', fig_y05(), 56)
-    return problem([h, s1, s2, s3], nocol=True)
+    q = ('自動車の運転手が危険に気づいた地点を A、ブレーキをかけ始めた地点を B、止まった地点を C とします。'
+         + mk('①', 'A から B までは速さが変わらず') + '、' + mk('②', 'かかる時間はいつも 0.5 秒') + 'です。<br>'
+         + mk('③', 'A 地点の速さと AB 間のきょり') + 'の関係を表すグラフはどれですか。<br>ア 縦軸上の点から右下がりの直線　イ 原点を通る右上がりの直線　ウ 横軸に平行な直線　エ 右下がりの曲線')
+    fk = fukidashi([('①', '速さが変わらない → <b>きょり ＝ 速さ × 時間</b> が使える'),
+                    ('②', '時間はいつも同じ <b>0.5</b>'),
+                    ('③', 'x ＝ A 地点の速さ、y ＝ AB 間のきょり → <b class="r">y ＝ x × 0.5</b>')])
+    h = H(d, pr, q=q, after_q=fk)
+    s1 = step(1, '図で AB 間を確かめる', '<p>A で気づいてから B でブレーキをかけるまでの 0.5 秒に進むのが AB 間（赤）。</p>' + '<div style="width:92mm">%s</div>' % fig_road('g'))
+    s2 = step(2, '吹き出しの順に式を作る', calc([
+        (r'\text{きょり}=\text{速さ}\times\text{時間}', '①'),
+        (r'y=x\times0.5', '②③ 速さ x、時間 0.5、きょり y'),
+        (r'y=0.5x', 'x の前に数 → 比例の式'),
+    ]))
+    s3 = step(3, '式の形からグラフを決める', '<p>y＝0.5x は<b>比例</b>。比例のグラフは<b>原点を通る直線</b>。<br>0.5 はプラス → <b>右上がり</b>。→ <b class="r">イ</b></p>'
+              + '<p class="g">ア は y＝−ax＋b、ウ は y＝b、エ は反比例の形。</p>', fig_y05(), 46)
+    return problem([h, s1, s2, s3])
 
 
 def o22(d, pr):
@@ -232,11 +243,19 @@ def o22(d, pr):
 
 
 def o23(d, pr):
-    h = H(d, pr) + kata(['止まるまでのきょりは AB 間 ＋ BC 間。図に区間ごとに書きこむ', 'A から B までは速さが変わらない → B での速さも秒速 8m'])
-    s1 = step(1, 'AB 間のきょり', calc([(r'8\times0.5=4\ \text{m}', '速さ × 時間')]) + fig_road(1))
-    s2 = step(2, 'BC 間のきょり（(2) の式）', calc([(r'y=\dfrac{1}{10}\times8^2=\dfrac{64}{10}=6.4\ \text{m}', 'x＝8 を入れる')]) + fig_road(2))
-    s3 = step(3, '障害物までの残り', calc([(r'AC=4+6.4=10.4\ \text{m}', ''), (r'11-10.4=0.6\ \text{m}', '')]) + fig_road(3))
-    return problem([h, s1, s2, s3 + miss(['× BC 間の 6.4m だけで 11−6.4 とする → ○ AB 間の 4m もたす'])], nocol=True)
+    q = ('自動車の運転手が危険に気づいた地点を A、ブレーキをかけ始めた地点を B、止まった地点を C とします。A から B までは速さが変わらず、かかる時間はいつも 0.5 秒です。<br>'
+         + mk('①', 'A 地点での速さが秒速 8m') + ' の自動車が、障害物の手前の C 地点で止まりました。'
+         + mk('②', 'A 地点から障害物までのきょりが 11m') + ' のとき、' + mk('③', 'C 地点から障害物までのきょり') + 'は何 m ですか。（'
+         + mk('④', 'BC 間は (2) の式') + 'を使います。）')
+    fk = fukidashi([('①', 'AB 間 ＝ 速さ × 時間 ＝ <b>8 × 0.5</b>（B での速さも 8）'),
+                    ('②', 'A から障害物までの全体が <b>11 m</b>'),
+                    ('④', 'BC 間 ＝ <b>8² を 10 でわる</b>（(2) の式の x に 8）'),
+                    ('③', '求めるのは残り：<b class="r">11 −（AB 間 ＋ BC 間）</b>')])
+    h = H(d, pr, q=q, after_q=fk)
+    s1 = step(1, '① AB 間のきょり', calc([(r'8\times0.5=4\ \text{m}', '速さ × 時間')]) + '<div style="width:88mm">%s</div>' % fig_road(1))
+    s2 = step(2, '④ BC 間のきょり（(2) の式）', calc([(r'y=\dfrac{1}{10}\times8^2=\dfrac{64}{10}=6.4\ \text{m}', 'x＝8 を入れる')]) + '<div style="width:88mm">%s</div>' % fig_road(2))
+    s3 = step(3, '②③ 全体 11 m から引く', calc([(r'AC=4+6.4=10.4\ \text{m}', 'A から止まるまで'), (r'11-10.4=0.6\ \text{m}', '')]) + '<div style="width:88mm">%s</div>' % fig_road(3))
+    return problem([h, s1, s2, s3 + miss(['× BC 間の 6.4m だけで 11−6.4 → ○ AB 間の 4m もたす'])])
 
 
 def fig5(stage):
@@ -253,6 +272,10 @@ def fig5(stage):
         a = math.atan2(y2 - y1, x2 - x1)
         pl.add(line((x1, y1), (x2, y2), col, 3) + poly([(x2, y2), (x2 - 11 * math.cos(a - 0.4), y2 - 11 * math.sin(a - 0.4)), (x2 - 11 * math.cos(a + 0.4), y2 - 11 * math.sin(a + 0.4))], col, col, 1))
         pl.lab(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), lab, 0, -16, 16, col, bold=True)
+    if stage == 6:
+        pl.add(poly([(pl.X(p[0]), pl.Y(p[1])) for p in (A, B, C, D)], '#e3f2fd', '#111', 1.6, 0.8))
+        pl.seg(A, D, RED, 3.5); pl.seg(B, C, RED, 3.5); pl.seg(A, B, BLU, 3.5); pl.seg(D, C, BLU, 3.5)
+        pl.pt(C, 'C', 0, 16, '#111', 16); pl.pt(D, 'D', 12, -8, '#111', 16)
     if stage in (2, 3):
         pl.add(poly([(pl.X(p[0]), pl.Y(p[1])) for p in (A, B, C, D)], 'none', '#999', 1.6, 1, '5,4'))
     if stage == 1:
@@ -291,18 +314,23 @@ def o51(d, pr):
 
 
 def o52(d, pr):
-    h = H(d, pr) + kata(['平行四辺形では、A→D の動きと B→C の動きが同じ（向かい合う辺は平行で長さが等しい）'])
-    s1 = step(1, 'A から D への動きを調べる', calc([(r'x:\ 12-6=+6', '右へ 6'), (r'y:\ 9-12=-3', '下へ 3')]), fig5(1), 54)
-    s2 = step(2, 'B から同じだけ動かす', calc([(r'C=(3+6,\ 3-3)=(9,\ 0)', '')]) + '<p>y 座標が 0 → C は x 軸上。問題の条件に合う。</p>', fig5(2), 54)
-    return problem([h, s1, s2 + miss(['× A→B の動きを D から動かす → ○ 向かい合う辺 AD と BC で考える'])], nocol=True)
+    h = H(d, pr) + kata(['平行四辺形では、向かい合う辺が平行で長さが等しい', 'だから A→D の動き と B→C の動き は同じ（同じ矢印）', 'B から同じ矢印で動かすと C'])
+    s1 = step(1, '頂点の順番を確かめる', '<p>平行四辺形 ABCD は A→B→C→D の順に回る。<br>向かい合う辺は <b>AB と DC</b>、<b class="r">AD と BC</b>。<br>AD と BC は平行で長さが同じ → 同じ向き・同じ長さの矢印。</p>', fig5(6), 50)
+    s2 = step(2, 'A から D への動きを調べる', calc([(r'x:\ 12-6=+6', '右へ 6'), (r'y:\ 9-12=-3', '下へ 3')]) + '<p>A→D は「右へ 6、下へ 3」の矢印（赤）。</p>', fig5(1), 50)
+    s3 = step(3, 'B から同じ矢印で動かす', calc([(r'C=(3+6,\ 3-3)=(9,\ 0)', 'x は ＋6、y は −3')]) + '<p>y 座標が 0 → C は x 軸上。問題の条件に合う。</p>', fig5(2), 50)
+    s4 = step(4, '確かめ：A→B と D→C も同じ動き', calc([(r'A\to B:\ \text{左へ 3、下へ 9}', '(6, 12)→(3, 3)'), (r'D\to C:\ \text{左へ 3、下へ 9}', '(12, 9)→(9, 0) → OK')]))
+    return problem([h, s1, s2, s3, s4 + miss(['× A→B の動きを D から動かす → ○ 向かい合う辺 AD と BC の動きが同じ'])], nocol=True)
 
 
 def o53(d, pr):
-    h = H(d, pr) + kata(['平行四辺形は対角線 AC で半分ずつに分かれる', '△ABP と △ABC は頂点 A が同じ → 面積の比 ＝ BP：BC'])
-    s1 = step(1, '△ABC は平行四辺形の半分', calc([(r'\text{平行四辺形}:\triangle ABC=6:3', '半分'), (r'\triangle ABC:\triangle ABP=3:1', '')]), fig5(3), 54)
-    s2 = step(2, 'BC を 3 等分して P を決める', '<p>BP：BC＝1：3（高さが同じなので底辺の比）。<br>B(3, 3) から C(9, 0) へは、右へ 6、下へ 3。その 1 つ分は右へ 2、下へ 1。</p>' + calc([(r'P=(3+2,\ 3-1)=(5,\ 2)', '')]), fig5(4), 54)
-    s3 = step(3, 'P(5, 2) を y＝bx² に入れる', calc([(r'2=b\times5^2=25b', ''), (r'b=\dfrac{2}{25}', '')]), fig5(5), 54)
-    return problem([h, s1, s2, s3], nocol=True)
+    def F(st, w=52):
+        import re as _r
+        return '<div style="width:%dmm;margin:0 auto">%s</div>' % (w, _r.sub(r'<svg width="\d+" height="\d+"', '<svg style="width:100%;height:auto"', fig5(st), 1))
+    h = H(d, pr) + kata(['平行四辺形は対角線 AC で半分ずつ', '△ABP と △ABC は頂点 A が同じ → 面積の比 ＝ BP：BC', 'P を y＝bx² に入れる'])
+    s1 = step(1, '△ABC は平行四辺形の半分', '<p>対角線 AC で 2 つの合同な三角形に分かれる（黄色が △ABC）。</p>' + calc([(r'\text{平行四辺形}:\triangle ABC=6:3', '半分'), (r'\triangle ABC:\triangle ABP=3:1', '')]) + F(3))
+    s2 = step(2, 'BC を 3 等分して P を決める', '<p>△ABP と △ABC は高さが同じ → BP：BC＝1：3。<br>B→C は右へ 6、下へ 3。その 1 つ分は<b>右へ 2、下へ 1</b>。</p>' + calc([(r'P=(3+2,\ 3-1)=(5,\ 2)', '')]) + F(4))
+    s3 = step(3, 'P(5, 2) を y＝bx² に入れる', '<p>y＝bx² のグラフ（赤の点線）が P を通る。</p>' + calc([(r'2=b\times5^2=25b', ''), (r'b=\dfrac{2}{25}', '')]) + F(5))
+    return problem([h, s1, s2, s3])
 
 
 OV = {'1（4）': o14, '2（1）': o21, '2（2）': o22, '2（3）': o23, '5（1）': o51, '5（2）': o52, '5（3）': o53, '1（2）': o12, '1（5）': o15, '1（6）': o16, '1（7）': o17, '1（8）': o18, '1（9）': o19, '3（1）': o31, '3（2）': o32, '4': o4}

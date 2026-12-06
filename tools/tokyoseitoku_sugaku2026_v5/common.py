@@ -345,3 +345,13 @@ def fig_bags(a_items, b_items, la='袋 A', lb='袋 B', sa='', sb=''):
             cx = x0 + 32 + 34 * i
             s += circle((cx, 72), 14, '#333', 1.6, '#fff') + text((cx, 72), str(it), 17, '#000', 'middle', 'bold')
     return svg(400, 140, s, maxw=420)
+
+
+def mk(n, t):
+    """問題文の大切なところ（黄色マーカー＋番号）"""
+    return '<span class="mk"><sup>%s</sup>%s</span>' % (n, t)
+
+
+def fukidashi(items):
+    """マーカーの番号ごとの吹き出し。items: (番号, 説明)"""
+    return '<div class="fks">%s</div>' % ''.join('<div class="fk"><b class="n">%s</b>%s</div>' % (n, t) for n, t in items)

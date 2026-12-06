@@ -25,9 +25,9 @@ def make(year, OV, nocol=(), style2=False):
     return title, probs, cover
 
 
-def H(daimon, pr, title=None, unit=None, fig=None, figw=58, ans=None):
+def H(daimon, pr, title=None, unit=None, fig=None, figw=58, ans=None, q=None, after_q=''):
     """頭（大問見出し＋見出し＋問題＋答え）。v3 の問題文・答えをそのまま使う"""
     u, _, t = pr.title.partition('｜')
     f = pr.fig if fig is None else fig
     h = (section(M(daimon)) if daimon else '') + head(M(unit or u), '大問' + zen(pr.no), M(title or t))
-    return h + mondai(M(pr.q), f, figw if f else None) + answer(M(ans or pr.ans))
+    return h + mondai(M(q or pr.q), f, figw if f else None) + after_q + answer(M(ans or pr.ans))
