@@ -827,7 +827,7 @@
       var p = t.indexOf("問題");
       if (p < k) return null;
     }
-    var m = t.match(/^(.*?)\s*問題\s*$/);
+    var m = t.match(/^(.*?)\s*問題\s*$/) || (!/解説/.test(t) && t.match(/^(.*?)\s*問題\s*[（(]/));
     if (m) return { kind: "q", key: norm(m[1]) };
     // 私立入試対策（東京成徳深谷）の「数学 問題用紙（入試問題）」も問題として扱う（先生の指示：2026-12-06）
     m = t.match(/^(.*?)\s*問題用紙\s*([（(][^（()）]*[)）])?\s*$/);
@@ -852,8 +852,55 @@
       var mine = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === me.kind; });
       if (ones.length === 1 && mine.length === 1) other = ones[0];
     }
+    var otherUnit = r.unit;
+    if (!other) {
+      // 私立入試対策（正智深谷など）：問題と解説が別のフォルダにあるとき（2026-12-06）
+      //   「…/2026年度/問題/数学」⇔「…/2026年度/くわしい解説/数学」のように、フォルダ名が1か所だけ
+      //   「問題」と「…解説…」でちがい、単元名が同じなら、その単元の中の問題／解説とペアにする。
+      var hit = qaOtherFolderTopic(r, me);
+      if (hit) { other = hit.topic; otherUnit = hit.unit; }
+    }
     if (!other) return null;
-    return me.kind === "q" ? { q: r.topic, a: other, now: "q" } : { q: other, a: r.topic, now: "a" };
+    return me.kind === "q"
+      ? { q: r.topic, a: other, qUnit: r.unit, aUnit: otherUnit, now: "q" }
+      : { q: other, a: r.topic, qUnit: otherUnit, aUnit: r.unit, now: "a" };
+  }
+  function qaFolderKind(name) {
+    var n = norm(name);
+    if (n === norm("問題")) return "q";
+    if (/解説/.test(name)) return "a";
+    return "";
+  }
+  function qaOtherFolderTopic(r, me) {
+    var f = r.unit.folder;
+    if (!f) return null;
+    var mine = folderChain(f).map(function (x) { return x.name; });
+    var found = null;
+    (function walk(list, chain) {
+      list.forEach(function (fd) {
+        if (found) return;
+        var c = chain.concat(fd.name);
+        if (c.length === mine.length) {
+          if (fd === f) return;
+          var diff = [];
+          for (var i = 0; i < c.length; i++) if (norm(c[i]) !== norm(mine[i])) diff.push(i);
+          if (diff.length !== 1) return;
+          var a = qaFolderKind(mine[diff[0]]), b = qaFolderKind(c[diff[0]]);
+          if (!a || !b || a === b) return;
+          fd.units.some(function (u) {
+            if (norm(u.name) !== norm(r.unit.name)) return false;
+            var cands = u.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind !== me.kind; });
+            var same = cands.filter(function (t) { return qaKind(t.title).key === me.key; });
+            var pick1 = same.length === 1 ? same[0] : cands.length === 1 ? cands[0] : null;
+            if (pick1) { found = { unit: u, topic: pick1 }; return true; }
+            return false;
+          });
+        } else if (c.length < mine.length) {
+          walk(fd.folders, c);
+        }
+      });
+    })(FOLDERS[r.subject] || [], []);
+    return found;
   }
   function qaSwitchHTML(r) {
     var p = qaPair(r);
@@ -874,7 +921,7 @@
       if (k === p.now) return;
       // 履歴を積まずに入れかえる（「もどる」で一覧にもどれるように）
       var st = history.state || {};
-      history.replaceState({ app: true, depth: st.depth, fromParent: st.fromParent }, "", urlFor(r.subject, r.unit, k === "q" ? p.q : p.a));
+      history.replaceState({ app: true, depth: st.depth, fromParent: st.fromParent }, "", urlFor(r.subject, k === "q" ? p.qUnit : p.aUnit, k === "q" ? p.q : p.a));
       window.scrollTo(0, 0);
       render(true);
     });
