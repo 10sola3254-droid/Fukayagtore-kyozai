@@ -1211,3 +1211,29 @@ def fig_cut_step(mode, w=46):
     if mode == "bottom":
         f.text((r + 0.1, h * 0.3), "下 ＝ 8 − 1", 0, 0, NAVY, 12, True, "start")
     return f.svg()
+
+def fig_rotx(mode, w=56):
+    """2023-2 Ⅳ(iii) △OPQ（O、P(4/3,4/3)、Q(2,0)）を x 軸で回す。mode: tri / solid"""
+    s = 1.5
+    O, P, Q = (0, 0), (4 / 3 * s, 4 / 3 * s), (2 * s, 0)
+    P2 = (P[0], -P[1]); M = (P[0], 0)
+    f = Fig(-0.8, 3.9, -2.6, 2.8, w)
+    f.line((-0.6, 0), (3.7, 0), K, 1.0); f.line((0, -2.4), (0, 2.6), K, 1.0)
+    f.text((3.7, 0), "x", -2, 14, K, 14, True); f.text((0, 2.6), "y", 12, 6, K, 14, True)
+    if mode == "tri":
+        f.poly([O, P, Q], fill="#F6C9C9", col=RED, w=2.2)
+        f.line(P, M, NAVY, 1.4, "4,3")
+        f.arc((3.5, 0), 0.35, 100, 420, PUR, 1.6); f.text((3.3, -0.65), "1回転", 0, 0, PUR, 12, True)
+    else:
+        f.poly([O, P, Q, P2], fill="#D6E4F7", col=NAVY, w=1.6)
+        _vell = [(M[0] + 0.28 * math.cos(math.radians(t)), P[1] * math.sin(math.radians(t))) for t in range(0, 361, 6)]
+        for a, b in zip(_vell, _vell[1:]):
+            f.line(a, b, NAVY, 1.4 if a[0] >= M[0] - 0.001 else 1.0, None if a[0] >= M[0] - 0.001 else "4,3")
+        f.poly([O, P, Q], fill="#d9d9d9", col=RED, w=2)
+        f.line(M, P, RED, 3)
+        f.text((M[0], P[1] / 2), "半径", 8, 0, RED, 12, True, "start")
+        f.text((M[0] / 2, 0), "左の円すい", 0, 30, NAVY, 11, True)
+        f.text(((M[0] + Q[0]) / 2 + 0.25, 0), "右", 0, 30, NAVY, 11, True)
+    for p, t_, dx, dy in [(P, "P", 4, -10), (O, "O", -10, 12), (Q, "Q", 6, 14)]:
+        f.dot(p, K, 3.2); lab(f, p, t_, dx, dy, K, 13)
+    return f.svg()

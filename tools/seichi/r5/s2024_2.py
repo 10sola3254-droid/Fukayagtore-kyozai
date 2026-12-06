@@ -5,7 +5,7 @@ from r4compat import assemble
 from kaisetsu5 import PG, ST, CALC, H, P, G, L, FIG, SIDE, TABLE, LADDER, LADDERS, DICE, PAIRS, RENRITSU, MISS, ARCS
 from common5 import F_SANHEI, F_HEIKOU
 from fig5 import graph, angfig, solid, flat, RED, NAVY, GRN, K, PUR
-from fig4 import fig_iv24
+from fig4 import fig_iv24, fig_star24
 
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "r4", "img", "2024-2")
 def IM(name, w):
@@ -99,7 +99,7 @@ _m = PG("関数 y＝ax²", "大問Ⅴ(i)〜(iv)", "a の値と放物線の形",
   "(iii) $a$ が負の数で、その絶対値が大きくなると、放物線は細くなる。<br>(iv) $a$ がどんな値でも、グラフは必ず放物線になる。" + SMALL,
   "(i) ②　(ii) ①　(iii) ①　(iv) ②", probfig=IM("v.png", 60), pfw="40%",
   blocks=[ST("いろいろな a のグラフをかいてみる",
-      SIDE(FIG(graph((-3, 3), (-6, 6), 56, parabs=[(5, RED, 2, "a＝5", 1.0), (1, NAVY, 2, "a＝1", 2.2), (-1, GRN, 2, "a＝−1", 2.2), (-5, PUR, 2, "a＝−5", 1.0)],
+      SIDE(FIG(graph((-3, 3), (-6, 6), 46, parabs=[(5, RED, 2, "a＝5", 1.0), (1, NAVY, 2, "a＝1", 2.2), (-1, GRN, 2, "a＝−1", 2.2), (-5, PUR, 2, "a＝−5", 1.0)],
                      lines=[(0, 0, "#E08A00", 2.6, "a＝0", 1.8)])),
            P("・$a$ が正 → 上に開く。負 → 下に開く。") + P("・**絶対値**（0 からのはなれ方）が大きいほど**細い**。") + P("・$a=1$ と $a=-1$ は x 軸で上下に折り返した形。")
            + P("・$a=0$ のとき $y=0$ → **x 軸（直線）**。放物線ではない。"), "52%")),
@@ -148,5 +148,17 @@ R["大問Ⅵ(iii)"] = PG("空間図形", "大問Ⅵ(iii)", "正四角すいの�
   blocks=[ST("底面積と高さ", SIDE(FIG(pyr("vol")), P("底面（青）：$2\\times2=4$") + P("高さ OH：$\\sqrt{2}$（(ii)）"), "50%")),
    ST("すいの体積の公式", L((r"V=4\times\sqrt{2}\times\dfrac{1}{3}=\dfrac{4\sqrt{2}}{3}", "底面積×高さ×$\\dfrac{1}{3}$"))),
    MISS((r"$4\sqrt{2}$", "「すい」は必ず $\\dfrac{1}{3}$ をかける"))])
+
+
+R["大問Ⅱ"] = PG("図形", "大問Ⅱ", "6つの印の角の和",
+  "右の図で、印のついた角の大きさの和は［26］［27］［28］°である。", "$360°$", ans_note="（［26］3　［27］6　［28］0）",
+  probfig=IM("ii.png", 40), pfw="30%",
+  blocks=[ST("三角形 TBY の2つの印（赤）", SIDE(P("2本の線が交わる点を Y とし、その角を y とおく。") + P("上の頂点 T と下の頂点 B の印は、△TBY の2つの角。")
+        + L((r"\text{赤の和}=180^\circ-y", "三角形の内角の和")), FIG(fig_star24(1, w=48), "灰色が △TBY"), "44%")),
+   ST("へこんだ五角形の4つの印（紺）", SIDE(P("残りの4つの印は、Y がへこんだ五角形の4つの角。Y の所の内角は $360^\\circ-y$。")
+        + L((r"\text{五角形}=180^\circ\times(5-2)=540^\circ", "n 角形の内角の和"), (r"\text{紺の和}=540^\circ-(360^\circ-y)=180^\circ+y", "")),
+        FIG(fig_star24(2, w=48), "うすい色が五角形"), "44%")),
+   ST("たし算する", L((r"(180^\circ-y)+(180^\circ+y)=360^\circ", "y が消える"))),
+   MISS(("印の角を1つずつ求めようとする", "1つ1つは決まらない。わからない角を文字でおき、たすと消えるように組み合わせる"))])
 
 META, PAGES = assemble("s2024_2", R)
