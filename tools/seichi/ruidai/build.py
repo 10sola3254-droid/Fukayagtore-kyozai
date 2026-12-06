@@ -19,5 +19,9 @@ for name in sys.argv[1:]:
     y, k, d = name[1:].split("_")
     out = os.path.join(HERE, "out"); os.makedirs(out, exist_ok=True)
     pdf = f"{out}/seichi-{y}-{k}-{SUBJ[name[0]]}-ruidai-{d}.pdf"
-    build_c(mod.META, mod.SEQ, pdf, keep_html=pdf.replace(".pdf", ".html"))
+    if name[0] == "k":
+        from kruidai import build_k
+        build_k(mod.META, mod.SETS, pdf, keep_html=pdf.replace(".pdf", ".html"))
+    else:
+        build_c(mod.META, mod.SEQ, pdf, keep_html=pdf.replace(".pdf", ".html"))
     print("ok", pdf)
