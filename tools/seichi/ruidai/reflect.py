@@ -1,7 +1,7 @@
 # 使い方: python3 reflect.py 2026 1 sugaku  … out の ruidai PDF を main に入れ、同じ年・回・教科の tn を置きかえる
 import sys, json, os, shutil, glob, subprocess
 y, k, subj = sys.argv[1:4]
-REPO = "/home/claude/fukayagtore-kyozai"; OUT = "/home/claude/r5/tools/seichi/ruidai/out"
+REPO = "/home/claude/fukayagtore-kyozai"; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 mj = os.path.join(REPO, "public/materials.json")
 d = json.load(open(mj))
 new = sorted(glob.glob(f"{OUT}/seichi-{y}-{k}-{subj}-ruidai-*.pdf"))

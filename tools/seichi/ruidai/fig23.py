@@ -104,7 +104,7 @@ def cone2(r, h, slant, mode="oh", w=36, hl=None):
     lab(f, O, "O", 0, -10, K, 13); lab(f, Hc, "H", -9, 10, K, 13); lab(f, A, "A", 10, 4, K, 13)
     return f.svg()
 
-def cut2(k, mode, w=48):
+def cut2(k, mode, w=58):
     """円すいを頂点から 1：(k−1) のところで切る（上の円すいと全体の相似比 1：k）。mode: cut / top / bottom"""
     h, r = 4.2, 2.4; ry = r * 0.3
     O = (0, h); yc = h - h / k; rc = r / k
@@ -213,7 +213,7 @@ def tri_ext(ea, eb, ids=(), w=80):
     def deco(f, V_):
         f.text(V_["l1"], "ℓ", 8, -10, K, 14, True); f.line(V_["m0"], V_["m1"], K, 1.5); f.text(V_["m1"], "m", 8, -10, K, 14, True)
         if 3 not in ids:
-            f.text(V_["V"], "x", 0, -16, RED, 15, True)
+            f.text(V_["V"], "x", 0, -9, RED, 14, True)
     return angfig(V, [("l0", "l1"), ("Le", "V"), ("Re", "V")], [A[i] for i in ids], (-2.8, 6.6, Vp[1] - (1.3 if 3 in ids else 0.7), 3.1), w,
                   labels=[("L", -4, -12), ("R", 4, -12), ("V", 0, 16)],
                   given=[("L", "l0", "V", 0.24, f"{ea}°", (-0.9, 1.55), K), ("R", "l1", "V", 0.24, f"{eb}°", (4.2, 1.55), K)],
