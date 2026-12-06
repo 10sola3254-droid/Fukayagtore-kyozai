@@ -249,6 +249,10 @@
     return folderChain(f).map(function (x) { return x.name; }).join("　");
   }
 
+  var OLD_FOLDER_NAMES = {};
+  OLD_FOLDER_NAMES[norm("マスタープリント")] = "類題プリント（大問別）";
+  OLD_FOLDER_NAMES[norm("解き直しプリント")] = "類題プリント（大問別）";
+
   function routeFromURL() {
     var q = new URLSearchParams(location.search);
     var r = { subject: null, folder: null, unit: null, topic: null, missing: "" };
@@ -262,6 +266,8 @@
       var fparts = f.split(/[\/／]/).filter(Boolean);
       for (var fi = 0; fi < fparts.length; fi++) {
         cur = findByName(fl, fparts[fi], function (x) { return x.name; });
+        // 名前を変えたフォルダ：前のURL・QRコードでも開けるように（2026-12-06 マスタープリント・解き直しプリント → 類題プリント（大問別））
+        if (!cur && OLD_FOLDER_NAMES[norm(fparts[fi])]) cur = findByName(fl, OLD_FOLDER_NAMES[norm(fparts[fi])], function (x) { return x.name; });
         if (!cur) break;
         fl = cur.folders;
       }
