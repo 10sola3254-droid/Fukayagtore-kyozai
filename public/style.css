@@ -803,3 +803,17 @@ body.ink-hand .pdf-page canvas.ink-layer { pointer-events: none; cursor: auto; }
 .ink-save-go { width: 100%; border: 0; font-size: 17px; cursor: pointer; }
 .ink-save-dl { display: block; margin: 10px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
 .ink-save-tips { margin: 14px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink); text-align: left; }
+
+/* 入試対策：年度×教科の一覧表（2026-12-06） */
+.quick-grid { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 10px 12px; margin: 0 0 22px; }
+.quick-title { margin: 0 4px 4px; font-size: 18px; font-weight: 800; color: var(--c); }
+.quick-note { margin: 0 4px 10px; font-size: 13px; color: var(--ink-soft); font-weight: 700; line-height: 1.5; }
+.quick-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.quick-table th, .quick-table td { border: 1px solid var(--line); padding: 4px 3px; text-align: center; vertical-align: middle; }
+.quick-table thead th { background: var(--c-soft); font-size: 14px; font-weight: 800; padding: 6px 2px; }
+.quick-table tbody th { width: 3.4em; font-size: 14px; font-weight: 800; background: var(--c-soft); }
+.quick-table thead th:first-child { width: 3.4em; }
+.quick-btn { display: block; width: 100%; min-height: 40px; margin: 3px 0; padding: 6px 2px; border: 2px solid var(--c); border-radius: 10px; background: #fff; color: var(--c); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.quick-btn:active, .quick-btn:hover { background: var(--c); color: #fff; }
+.quick-none { color: #b8bec9; }
+.quick-sub { margin: 0 4px 10px; font-size: 15px; font-weight: 800; color: var(--ink-soft); }

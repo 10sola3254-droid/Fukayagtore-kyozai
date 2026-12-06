@@ -512,6 +512,8 @@
     var folders = r.folder ? r.folder.folders : (FOLDERS[r.subject] || []);
     var html = notice + '<h1 class="screen-title">' + esc(r.folder ? (r.folder.parent ? folderLabel(r.folder) : r.subject + "　" + r.folder.name) : r.subject) +
       (folders.length && !units.length ? "：フォルダをえらぼう" : "：単元をえらぼう") + "</h1>";
+    var grid = quickGridHTML(r, folders);
+    if (grid) html += grid + '<h2 class="quick-sub">フォルダから探す</h2>';
     if (folders.length) {
       html += '<ul class="list folder-list">';
       folders.forEach(function (f, fi) {
@@ -529,6 +531,7 @@
       if (!folders.length) html += '<p class="empty">' + (r.folder ? "このフォルダの教材は準備中です。" : "この教科の教材は準備中です。") + "</p>";
       view.innerHTML = html;
       bindFolders();
+      bindQuickGrid(r);
       return;
     }
     // 学年ごとにまとめる
@@ -558,6 +561,7 @@
       b.addEventListener("click", function () { go(r.subject, units[Number(b.getAttribute("data-i"))]); });
     });
     bindFolders();
+    bindQuickGrid(r);
 
     function bindFolders() {
       view.querySelectorAll(".folder-btn").forEach(function (b) {
@@ -568,6 +572,106 @@
         });
       });
     }
+  }
+
+  /* ---------------- 入試対策：年度×教科の一覧表（先生の指示：2026-12-06） ---------------- */
+  // 公立入試対策のトップ、私立入試対策の学校フォルダのトップに、
+  //   行＝年度、列＝教科 の表を出す。マスを押すと「問題」がすぐ開く（問題がなければ解説）。
+  //   解説へは教材画面の［問題｜解説］ボタンで切りかえる。
+  // 対象のフォルダの形：年度（2026入試・2026年度 など）/ 過去問 または くわしい解説 / 教科
+  var GRID_KAKO = ["過去問", "くわしい解説"];
+  var GRID_KYOKA = ["国語", "数学", "英語", "理科", "社会"];
+  var gridTargets = [];
+  function quickGrid(r, folders) {
+    if (r.subject === "公立入試対策") { if (r.folder) return null; }
+    else if (r.subject === "私立入試対策") { if (!r.folder || r.folder.parent) return null; }
+    else return null;
+    var rows = [], cols = {};
+    folders.forEach(function (yf) {
+      var y = String(yf.name).match(/(20\d\d)/);
+      if (!y) return;
+      var row = { year: y[1], label: yf.name, cells: {} };
+      yf.folders.forEach(function (kf) {
+        if (GRID_KAKO.indexOf(norm(kf.name)) < 0) return;
+        kf.folders.forEach(function (sf) {
+          var k = norm(sf.name);
+          if (GRID_KYOKA.indexOf(k) < 0) return;
+          var links = [];
+          sf.units.forEach(function (u) {
+            var q = null, a = null;
+            u.topics.forEach(function (t) {
+              if (!t.url || !resolveMaterial(t.url)) return;
+              var kind = qaKind(t.title);
+              if (!kind) return;
+              if (kind.kind === "q" && !q) q = t;
+              if (kind.kind === "a" && !a) a = t;
+            });
+            var t = q || a;
+            if (t) links.push({ unit: u, topic: t, isQ: !!q });
+          });
+          if (!links.length) return;
+          var rank = function (x) { return /学力検査/.test(x.unit.name) ? 0 : /学校選択/.test(x.unit.name) ? 1 : 2; };
+          links.sort(function (a, b) { return rank(a) - rank(b); });
+          links.forEach(function (x) {
+            var n = x.unit.name, m;
+            if (links.length === 1) x.label = x.isQ ? "問題" : "解説";
+            else if (/学校選択/.test(n)) x.label = "選択";
+            else if (/学力検査/.test(n)) x.label = "学力";
+            else if ((m = n.match(/第\s*([0-9０-９]+)\s*回/))) x.label = "第" + m[1] + "回";
+            else x.label = n;
+          });
+          row.cells[k] = (row.cells[k] || []).concat(links);
+          cols[k] = true;
+        });
+      });
+      if (Object.keys(row.cells).length) rows.push(row);
+    });
+    if (!rows.length) return null;
+    var nQ = 0, nA = 0;
+    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isQ) nQ++; else nA++; }); }); });
+    rows.sort(function (a, b) { return b.year - a.year; });
+    return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA };
+  }
+  function quickGridHTML(r, folders) {
+    var g = quickGrid(r, folders);
+    gridTargets = [];
+    if (!g) return "";
+    var html = '<section class="quick-grid" aria-label="年度と教科からすぐ開く">' +
+      '<h2 class="quick-title">年度と教科からすぐ開く</h2>' +
+      '<p class="quick-note">' + (g.nA === 0 ? "マスを押すと問題が開きます。解説は、開いたあと上の［問題｜解説］で切りかえ。"
+        : g.nQ === 0 ? "マスを押すと、くわしい解説が開きます。"
+        : "マスを押すと問題が開きます（問題がないものは解説）。解説は、開いたあと上の［問題｜解説］で切りかえ。") + "</p>" +
+      '<table class="quick-table"><thead><tr><th scope="col">年度</th>';
+    g.cols.forEach(function (k) { html += '<th scope="col">' + esc(k) + "</th>"; });
+    html += "</tr></thead><tbody>";
+    g.rows.forEach(function (row) {
+      html += '<tr><th scope="row">' + esc(row.year) + "</th>";
+      g.cols.forEach(function (k) {
+        var links = row.cells[k] || [];
+        html += "<td>";
+        if (!links.length) html += '<span class="quick-none">－</span>';
+        links.forEach(function (x) {
+          gridTargets.push(x);
+          html += '<button type="button" class="quick-btn" data-g="' + (gridTargets.length - 1) + '" aria-label="' +
+            esc(row.year + " " + k + " " + x.unit.name + " " + x.topic.title) + '">' + esc(x.label) + "</button>";
+        });
+        html += "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table></section>";
+    return html;
+  }
+  function bindQuickGrid(r) {
+    view.querySelectorAll(".quick-btn[data-g]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var x = gridTargets[Number(b.getAttribute("data-g"))];
+        if (!x) return;
+        // 表から開いたときも「もどる」で表にもどれるように
+        history.pushState({ app: true, depth: depthOf(r.subject, x.unit, x.topic), fromParent: true }, "", urlFor(r.subject, x.unit, x.topic));
+        render(true);
+      });
+    });
   }
 
   function renderTopics(r, notice) {
