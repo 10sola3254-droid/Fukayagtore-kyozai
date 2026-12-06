@@ -46,11 +46,11 @@ AA2 = PG("平行四辺形", "A 型の確認②", "平行四辺形の4つめの�
   ans_note="（ウ 1　エ 3　オ 5　カ 5　キ 3　ク 1）",
   blocks=[P("平行四辺形の向かい合う辺は、平行で長さが同じ → 同じ向きに**同じだけ移動**している。D は「どの点の向かいにくるか」で3通りある。"),
           ST("D① B の向かい（ABCD）",
-             SIDE(L((r"B\rightarrow A:\ x\ -3,\ y\ -1", ""), (r"C\rightarrow D:\ (2-3,\ 4-1)=(-1,\ 3)", "同じだけ移動")), FIG(para_fig(A2, B2, C2, DS2, (-2, 6), (-2, 6), 46, hl=0)), "40%")),
+             SIDE(L((r"B\rightarrow A:\ x\ -3,\ y\ -1", ""), (r"C\rightarrow D:\ (2-3,\ 4-1)=(-1,\ 3)", "同じだけ移動")), FIG(para_fig(A2, B2, C2, DS2, (-2, 6), (-2, 6), 40, hl=0)), "40%")),
           ST("D② A の向かい（ABDC）",
-             SIDE(L((r"A\rightarrow B:\ x\ +3,\ y\ +1", ""), (r"C\rightarrow D:\ (2+3,\ 4+1)=(5,\ 5)", "")), FIG(para_fig(A2, B2, C2, DS2, (-2, 6), (-2, 6), 46, hl=1)), "40%")),
+             SIDE(L((r"A\rightarrow B:\ x\ +3,\ y\ +1", ""), (r"C\rightarrow D:\ (2+3,\ 4+1)=(5,\ 5)", "")), FIG(para_fig(A2, B2, C2, DS2, (-2, 6), (-2, 6), 40, hl=1)), "40%")),
           ST("D③ C の向かい（ADBC）",
-             SIDE(L((r"C\rightarrow A:\ x\ -1,\ y\ -3", ""), (r"B\rightarrow D:\ (4-1,\ 2-3)=(3,\ -1)", "")), FIG(para_fig(A2, B2, C2, DS2, (-2, 6), (-2, 6), 46, hl=2)), "40%")),
+             SIDE(L((r"C\rightarrow A:\ x\ -1,\ y\ -3", ""), (r"B\rightarrow D:\ (4-1,\ 2-3)=(3,\ -1)", "")), FIG(para_fig(A2, B2, C2, DS2, (-2, 6), (-2, 6), 40, hl=2)), "40%")),
           MISS(("D を1つだけ答える", "A、B、C のどの点の向かいに D がくるかで3通り"))])
 
 # ---------------- B 類題
