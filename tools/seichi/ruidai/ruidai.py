@@ -145,3 +145,56 @@ def _build_b(meta, seq, out_pdf, keep_html=None):
     if not os.path.exists(out_pdf):
         raise SystemExit(r.stderr[-2000:])
     return out_pdf
+
+# ================================================================ 形C（ひろさん 2026-12-06 決定）
+# 1大問＝1冊。本番の解説は入れない（くわしい解説にまかせる）。
+# A 型の確認 ①② → B 本番と同じ形の類題1セット。各問題のすぐあと（次のページ）に答えと解説。
+C_CSS = """
+.rqh.a { border-bottom-color: #1F3F73; } .rqh.a .tag { background:#1F3F73; } .rqh.a .tt, .rqh.a .kd { color:#1F3F73; border-color:#1F3F73; }
+.nx { font-size:10pt; color:#555; margin-top: 1mm; }
+"""
+
+def _q_html(s, meta, first):
+    head = (f'<div class="rhead"><div class="t1">{tx(meta.get("title2", meta["title"]))}</div><div class="t2">{tx(meta["top"])}</div></div>') if first else ""
+    qs = "".join(f'<div class="rqq"><span class="no">{no}</span>{tx(t)}'
+                 f'<div class="space" style="height:{s.get("space", 40)}mm"></div></div>' for no, t in s["qs"])
+    fig = f'<div class="rf">{s["fig"]}</div>' if s.get("fig") else ""
+    cls = "a" if s.get("kind_a") else ""
+    return (f'<section class="rq{" rq0" if first else ""}"><span style="font-size:1px;color:#fff">§999§</span>{head}'
+            f'<div class="rqh {cls}"><span class="tag">{s["label"]}</span><span class="tt">{tx(s["title"])}</span>'
+            f'<span class="kd">{s["kind"]}</span></div>'
+            f'<div class="rbody"><div class="rt">{tx(s["lead"])}</div>{fig}</div>{qs}'
+            f'<div class="nx">答えと解説は次のページ。解いてから見ること。</div></section>')
+
+def build_c(meta, seq, out_pdf, keep_html=None):
+    """seq = [("q", dict(label,title,kind,lead,fig,qs,space,kind_a)), ("a", PG), ...]"""
+    pgs = merge_nofig([x for t, x in seq if t == "a"])
+    for i, q in enumerate(pgs):
+        q["_i"] = i
+    for _ in range(4):
+        _build_c(meta, seq, out_pdf, keep_html)
+        bad = [i for i in _spill_b(out_pdf) if pgs[i].get("zoom", 1) > 0.8]
+        if not bad:
+            break
+        for i in bad:
+            pgs[i]["zoom"] = round(pgs[i].get("zoom", 1) - 0.06, 2)
+    return out_pdf
+
+def _build_c(meta, seq, out_pdf, keep_html=None):
+    body = ""
+    for n, (t, x) in enumerate(seq):
+        body += _q_html(x, meta, n == 0) if t == "q" else page_html(x, "", False)
+    links = "".join(f'<link rel="stylesheet" href="file://{FONTCSS}/{w}.css">' for w in ("400", "700"))
+    doc = (f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>{meta["title"]}</title>{links}'
+           f'<style>{css(meta["footer"])}{EXTRA_CSS}{B_CSS}{C_CSS}</style></head><body>{body}</body></html>')
+    doc = _resolve(doc)
+    tmp = keep_html or os.path.join(tempfile.mkdtemp(), "r.html")
+    open(tmp, "w").write(doc)
+    if os.path.exists(out_pdf):
+        os.remove(out_pdf)
+    r = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files",
+                        "--no-pdf-header-footer", "--virtual-time-budget=20000", "--run-all-compositor-stages-before-draw",
+                        f"--print-to-pdf={out_pdf}", f"file://{tmp}"], capture_output=True, text=True, timeout=300)
+    if not os.path.exists(out_pdf):
+        raise SystemExit(r.stderr[-2000:])
+    return out_pdf
