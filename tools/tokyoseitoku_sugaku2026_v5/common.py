@@ -291,31 +291,6 @@ def bunpai(tokens, fs=24, cols=None):
     return '<div style="margin:1mm 0">' + svg(int(W), base + 12, out, maxw=int(W * 1.1)) + '</div>'
 
 
-def ladder_pair(n, divs, fs=22):
-    """はしご算（割り算の形）。同じ数 2 つを 1 つの○でくくり、左に外へ出る整数をのせる。"""
-    rh = 34
-    s = ''
-    cur = n
-    xd, xv = 62, 116
-    for i, d in enumerate(divs):
-        y = 26 + i * rh
-        s += text((xd, y), str(d), fs, BLU, 'middle', 'bold') + text((xv, y), str(cur), fs, '#000', 'middle')
-        s += line((xd + 18, y - rh / 2 + 2), (xd + 18, y + rh / 2 - 2), '#000', 2) + line((xd + 18, y + rh / 2 - 2), (xv + 34, y + rh / 2 - 2), '#000', 2)
-        cur //= d
-    y = 26 + len(divs) * rh
-    s += text((xv, y), str(cur), fs, '#000', 'middle', 'bold')
-    i = 0
-    while i + 1 < len(divs):
-        if divs[i] == divs[i + 1]:
-            yc = 26 + (i + 0.5) * rh
-            s += '<ellipse cx="%d" cy="%.1f" rx="16" ry="%.1f" fill="none" stroke="%s" stroke-width="2.4"/>' % (xd, yc, rh * 0.95, RED)
-            s += text((xd - 34, yc), str(divs[i]), fs, RED, 'middle', 'bold') + text((xd - 18, yc), '←', 14, RED, 'middle', 'bold')
-            i += 2
-        else:
-            i += 1
-    return '<div style="width:34mm">%s</div>' % svg(165, int(y + 20), s)
-
-
 def grid_table(rows, cols, corner, val, ok, fs=13):
     """rows×cols の表。各マスに val(r,c) を書き、ok のマスは数字に赤○"""
     h = ['<table class="grid" style="font-size:%dpt"><tr><th>%s</th>' % (fs, corner) + ''.join('<th>%s</th>' % c for c in cols) + '</tr>']

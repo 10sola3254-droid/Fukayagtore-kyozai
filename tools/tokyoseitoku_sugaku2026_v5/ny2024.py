@@ -2,18 +2,19 @@
 from yearbase import *
 from common import *
 import v3_y2024 as V
+import re
 
 
 def lad2(n1, d1, t1, n2, d2, t2):
     return '<div class="sflex"><div>%s</div><div class="stx">%s</div><div>%s</div><div class="stx">%s</div></div>' % (
-        ladder(n1, d1), calc(t1), ladder(n2, d2), calc(t2))
+        ladder(n1, d1), calc([t for t in t1 if not re.match(r'^\d+=', t[0])]), ladder(n2, d2), calc([t for t in t2 if not re.match(r'^\d+=', t[0])])) + LADDER_NOTE
 
 
 def o12(d, pr):
     h = H(d, pr) + junban(['かけ算を先にする（√6×√3＝√18）', '√32、√18 をはしご算で a√2 の形にする', '√2 の数どうしをたす'])
     s1 = step(1, 'かけ算をする', calc([(r'\sqrt{32}+\sqrt6\times\sqrt3=\sqrt{32}+\sqrt{18}', '√6×√3＝√(6×3)＝√18')]))
     s2 = step(2, 'はしご算で √ の中を小さくする', lad2(32, [2, 2, 2, 2], [(r'32=2\times2\times2\times2\times2', ''), (r'\sqrt{32}=2\times2\sqrt2=4\sqrt2', '')],
-                                                18, [3, 3], [(r'18=3\times3\times2', ''), (r'\sqrt{18}=3\sqrt2', '')]) + '<p class="g">同じ数が 2 つで 1 つ外に出る（2×2 → 外に 2、3×3 → 外に 3）</p>')
+                                                18, [3, 3], [(r'18=3\times3\times2', ''), (r'\sqrt{18}=3\sqrt2', '')]))
     s3 = step(3, 'たす', calc([(r'4\sqrt2+3\sqrt2=(4+3)\sqrt2=7\sqrt2', '√2 を文字のように考える')]))
     return problem([h, s1, s2, s3 + miss([r'× \(\sqrt{32}+\sqrt{18}=\sqrt{50}\) → ○ √ の中どうしはたせない'])], pack=True)
 

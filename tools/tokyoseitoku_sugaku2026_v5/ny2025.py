@@ -8,8 +8,8 @@ def o12(d, pr):
     h = H(d, pr) + junban(['かけ算を先にする（√2×√6＝√12）', '√27、√12 をはしご算で a√3 の形にする', '√3 の数どうしをひく'])
     s1 = step(1, 'かけ算をする', calc([(r'\sqrt{27}-\sqrt2\times\sqrt6=\sqrt{27}-\sqrt{12}', '√2×√6＝√(2×6)＝√12')]))
     s2 = step(2, 'はしご算で √ の中を小さくする', '<div class="sflex"><div>%s</div><div class="stx">%s</div><div>%s</div><div class="stx">%s</div></div>' % (
-        ladder(27, [3, 3]), calc([(r'27=3\times3\times3', ''), (r'\sqrt{27}=3\sqrt3', '3 が 2 つで外に 3')]),
-        ladder(12, [2, 2]), calc([(r'12=2\times2\times3', ''), (r'\sqrt{12}=2\sqrt3', '2 が 2 つで外に 2')])))
+        ladder(27, [3, 3]), calc([(r'\sqrt{27}=3\sqrt3', '')]),
+        ladder(12, [2, 2]), calc([(r'\sqrt{12}=2\sqrt3', '')])) + LADDER_NOTE)
     s3 = step(3, 'ひく', calc([(r'3\sqrt3-2\sqrt3', ''), (r'=(3-2)\sqrt3=\sqrt3', '√3 を文字のように考える。1√3 は √3')]))
     return problem([h, s1, s2, s3 + miss([r'× \(\sqrt{27}-\sqrt{12}=\sqrt{15}\) → ○ √ の中どうしはひけない'])], pack=True)
 

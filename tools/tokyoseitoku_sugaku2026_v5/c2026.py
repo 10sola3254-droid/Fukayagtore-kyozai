@@ -361,11 +361,11 @@ def p5():
     ]))
     s3 = step(3, r'\(\sqrt{24}\) を簡単にして、約分する', '<div class="sflex"><div>%s</div><div class="stx">%s</div></div>' % (
         ladder(24, [2, 2]), calc([
-            (r'\sqrt{24}=\sqrt{2\times2\times6}=2\sqrt6', 'はしご算：2 が 2 つで √ の外に 2'),
+            (r'\sqrt{24}=2\sqrt6', ''),
             (r'x=\dfrac{2\pm2\sqrt6}{2}', ''),
             (r'=\dfrac{2}{2}\pm\dfrac{2\sqrt6}{2}', '分子を 2 つに分ける'),
             (r'=1\pm\sqrt6', '2÷2＝1'),
-        ])))
+        ])) + LADDER_NOTE)
     s4 = ''
     return problem([h, s1, s2, s3 + miss([r'× \(\dfrac{2\pm2\sqrt6}{2}=1\pm2\sqrt6\)（前の 2 だけ約分） → ○ 分子の 2 つの項を両方 2 でわる'])])
 

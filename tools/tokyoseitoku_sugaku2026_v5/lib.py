@@ -98,8 +98,12 @@ def problem(parts, pack=False, nocol=False):
     return '<div class="%s">%s</div>' % (cls, ''.join('<div class="chunk">%s</div>' % p for p in parts))
 
 
-# はしご算（割り算の逆の形）
+# はしご算（割り算の逆の形）→ 先生の指示（2026-12-06）で全年度、同じ数 2 つを○でくくる形 ladder_pair に統一
 def ladder(n, divs):
+    return ladder_pair(n, divs)
+
+
+def ladder_old(n, divs):
     rows = []
     cur = n
     for d in divs:
@@ -279,3 +283,31 @@ def sfrac(p, num, den, size=14, color='#000', pre='', post='', weight='bold'):
     if post:
         s += text((x + w / 2 + 2, y), post, size, color, 'start', weight)
     return s
+
+
+LADDER_NOTE = '<p class="g">同じ数 2 つを○でくくると、1 つが √ の外に出る（左の赤い数）</p>'
+
+
+def ladder_pair(n, divs, fs=22):
+    """はしご算（割り算の形）。同じ数 2 つを 1 つの○でくくり、左に外へ出る整数をのせる。"""
+    rh = 34
+    s = ''
+    cur = n
+    xd, xv = 62, 116
+    for i, d in enumerate(divs):
+        y = 26 + i * rh
+        s += text((xd, y), str(d), fs, BLU, 'middle', 'bold') + text((xv, y), str(cur), fs, '#000', 'middle')
+        s += line((xd + 18, y - rh / 2 + 2), (xd + 18, y + rh / 2 - 2), '#000', 2) + line((xd + 18, y + rh / 2 - 2), (xv + 34, y + rh / 2 - 2), '#000', 2)
+        cur //= d
+    y = 26 + len(divs) * rh
+    s += text((xv, y), str(cur), fs, '#000', 'middle', 'bold')
+    i = 0
+    while i + 1 < len(divs):
+        if divs[i] == divs[i + 1]:
+            yc = 26 + (i + 0.5) * rh
+            s += '<ellipse cx="%d" cy="%.1f" rx="16" ry="%.1f" fill="none" stroke="%s" stroke-width="2.4"/>' % (xd, yc, rh * 0.95, RED)
+            s += text((xd - 34, yc), str(divs[i]), fs, RED, 'middle', 'bold') + text((xd - 18, yc), '←', 14, RED, 'middle', 'bold')
+            i += 2
+        else:
+            i += 1
+    return '<div style="width:34mm">%s</div>' % svg(165, int(y + 20), s)
