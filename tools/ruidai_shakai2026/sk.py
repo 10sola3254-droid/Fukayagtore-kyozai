@@ -59,6 +59,8 @@ def build_doc(M):
         o.append(wrap(pre))
     for i, b in enumerate(M.B):
         o.append(bq('問%d' % (i + 1), b[0], b[1]))
+    for post in getattr(M, 'BPOST', []):
+        o.append(wrap(post))
     o += [BRK, wrap(sec('ans', 'B の答えと解説'))]
     for pre in getattr(M, 'BPRE_ANS', []):
         o.append(wrap(pre))
