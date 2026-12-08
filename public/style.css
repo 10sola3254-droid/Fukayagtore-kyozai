@@ -17,6 +17,7 @@
   --sci: #ea580c;
   --soc: #7c3aed;
   --hok: #0f766e;
+  --tei: #0e7490;
   --nyu: #b45309;
   --shi: #be185d;
 
@@ -33,6 +34,7 @@ body[data-subject="英語"] { --c: var(--eng);  --c-soft: #fdeaea; }
 body[data-subject="国語"] { --c: var(--jpn);  --c-soft: #e5f4ea; }
 body[data-subject="理科"] { --c: var(--sci);  --c-soft: #fdeee3; }
 body[data-subject="社会"] { --c: var(--soc);  --c-soft: #f0eafd; }
+body[data-subject="定期試験対策"] { --c: var(--tei);  --c-soft: #e0f2f7; }
 body[data-subject="北辰対策"] { --c: var(--hok);  --c-soft: #e3f4f1; }
 body[data-subject="公立入試対策"] { --c: var(--nyu);  --c-soft: #fdf1e1; }
 body[data-subject="私立入試対策"] { --c: var(--shi);  --c-soft: #fce7f3; }
@@ -195,6 +197,8 @@ body[data-screen="home"] .back-btn { display: none; }
 .subject-btn[data-s="国語"] { --sc: var(--jpn); }
 .subject-btn[data-s="理科"] { --sc: var(--sci); }
 .subject-btn[data-s="社会"] { --sc: var(--soc); }
+.subject-btn[data-s="定期試験対策"] { --sc: var(--tei); }
+.subject-btn[data-s="定期試験対策"] .subject-name { letter-spacing: 0; font-size: 22px; white-space: nowrap; }
 .subject-btn[data-s="北辰対策"] { --sc: var(--hok); }
 .subject-btn[data-s="北辰対策"] .subject-name { letter-spacing: .02em; }
 .subject-btn[data-s="公立入試対策"] { --sc: var(--nyu); }

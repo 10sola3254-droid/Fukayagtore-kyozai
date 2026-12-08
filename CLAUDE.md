@@ -102,3 +102,10 @@
   ```
   （/home/claude/build に puppeteer-core・katex・@fontsource/biz-udpgothic と render.js が必要。作ったら compress_pdfs.py で軽くする）
 - 割り算は分数の形で書く（「/」「÷」を計算に残さない）。
+
+## 定期試験対策（2026-12-08 追加）
+
+- ホームの「定期試験対策」→ フォルダ「中2 上柴中」など（学校と学年を同時に選ぶ）→ 英語・数学・理科の教材をずらり一覧で表示（`app.js` の `renderTeiki`）。
+- `materials.json`：教科「定期試験対策」、フォルダ「中1 幡羅中」、単元「英語」「数学」「理科」（前の範囲も出る学校は「英語（復習：前の範囲も出る）」など）、細かい単元＝教材名、URL＝各教科と同じPDF。**書いた順に並ぶ**（範囲のスタートから学年の最後まで）。
+- 教材画面の「もどる」は学校・学年の一覧へもどる。
+- 数学の新しい教材の生成ツール：`tools/math_teiki/`（`python3 kuukan_6_01_08.py` など → out/ にPDF）。英語：`tools/english_teiki/build.py g1c g2c`。

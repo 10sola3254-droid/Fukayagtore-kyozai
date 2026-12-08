@@ -13,6 +13,7 @@
     { name: "国語", icon: "国" },
     { name: "理科", icon: "理" },
     { name: "社会", icon: "社" },
+    { name: "定期試験対策", icon: "定" },
     { name: "北辰対策", icon: "北" },
     { name: "公立入試対策", icon: "入" },
     { name: "私立入試対策", icon: "私" }
@@ -118,7 +119,7 @@
       var folderName = String(pick(row, ["フォルダ", "folder"])).trim();
       if (!subject) return;
       if (!bySubject[subject]) {
-        console.warn("materials.json: 知らない教科名です →", subject, "（数学・英語・国語・理科・社会・北辰対策・公立入試対策・私立入試対策のどれかにしてください）");
+        console.warn("materials.json: 知らない教科名です →", subject, "（数学・英語・国語・理科・社会・定期試験対策・北辰対策・公立入試対策・私立入試対策のどれかにしてください）");
         return;
       }
       // フォルダ（例：北辰対策の「11月」「12月」）。単元なしで書くと空のフォルダだけ作れる
@@ -343,7 +344,8 @@
   function goUp() {
     var r = routeFromURL();
     var parent;
-    if (r.topic) parent = soloUnit(r.subject) === r.unit ? [r.subject, null, null, null] : [r.subject, r.unit, null, null];
+    if (r.topic && r.subject === TEIKI) parent = [r.subject, null, null, r.folder];   // 定期試験対策：教材 → 学校・学年の一覧へ
+    else if (r.topic) parent = soloUnit(r.subject) === r.unit ? [r.subject, null, null, null] : [r.subject, r.unit, null, null];
     else if (r.unit) parent = [r.subject, null, null, r.folder];
     else if (r.folder) parent = [r.subject, null, null, r.folder.parent || null];
     else parent = [null, null, null, null];
@@ -526,7 +528,46 @@
     ta.remove();
   }
 
+  /* ---------------- 定期試験対策：学校・学年のフォルダ → 英数理の教材をずらり一覧（先生の指示：2026-12-08） ---------------- */
+  // materials.json：教科「定期試験対策」、フォルダ「中2 上柴中」、単元「英語」「数学」「理科」、細かい単元＝教材名
+  //  （教材のPDFは各教科と同じものを使う。範囲のスタートにあたる単元から学年の最後まで、書いた順に並ぶ）
+  var TEIKI = "定期試験対策";
+  var TEIKI_ORDER = ["英語", "数学", "理科", "社会", "国語"];
+  function renderTeiki(r, notice) {
+    var f = r.folder;
+    var units = f.units.slice().sort(function (a, b) {
+      var ia = TEIKI_ORDER.indexOf(a.name), ib = TEIKI_ORDER.indexOf(b.name);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.order - b.order;
+    });
+    var html = notice + '<h1 class="screen-title">' + esc(f.name) + "：教材をえらぼう</h1>" +
+      '<p class="screen-sub">テスト範囲のスタート（予想）から、学年の最後までの教材です。</p>';
+    units.forEach(function (u, ui) {
+      var topics = u.topics.slice().sort(function (a, b) { return a.order - b.order; });
+      html += '<section class="grade-group"><h2 class="grade-label">' + esc(u.name) + '</h2><ul class="list">';
+      topics.forEach(function (t, ti) {
+        var sp = splitTopic(t.title);
+        var ok = !!resolveMaterial(t.url);
+        html += '<li><button type="button" class="item-btn topic' + (ok ? "" : " is-soon") + '" data-u="' + ui + '" data-t="' + u.topics.indexOf(t) + '"' + (ok ? "" : ' aria-disabled="true"') + ">" +
+          '<span class="item-main">' + (sp.code ? '<span class="topic-code">' + esc(sp.code) + "</span>" : "") +
+          '<span class="item-title">' + esc(sp.text) + "</span></span>" +
+          '<span class="item-right">' + (ok ? '<span class="open-pill">開く<span aria-hidden="true">›</span></span>' : '<span class="chip">準備中</span>') + "</span>" +
+          "</button></li>";
+      });
+      html += "</ul></section>";
+    });
+    if (!units.length) html += '<p class="empty">このフォルダの教材は準備中です。</p>';
+    view.innerHTML = html;
+    view.querySelectorAll(".item-btn[data-u]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.classList.contains("is-soon")) return;
+        var u = units[Number(b.getAttribute("data-u"))];
+        go(r.subject, u, u.topics[Number(b.getAttribute("data-t"))]);
+      });
+    });
+  }
+
   function renderUnits(r, notice) {
+    if (r.subject === TEIKI && r.folder && !r.folder.folders.length) { renderTeiki(r, notice); return; }
     var solo = !r.folder && soloUnit(r.subject);
     if (solo) { renderTopics({ subject: r.subject, unit: solo }, notice, r.subject + "：単元をえらぼう"); return; }
     var units = r.folder ? r.folder.units : DATA[r.subject];
