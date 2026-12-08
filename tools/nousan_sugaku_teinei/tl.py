@@ -193,3 +193,63 @@ def zfig():
     s += text((116, 44), '●', 11, ORG) + text((92, 98), '●', 11, ORG)
     s += text((200, 18), '∥', 15, '#000')
     return svg(215, 140, s)
+
+
+def tbl_mul(heads_r, heads_c, cells, fs=13):
+    """かけ算の表（展開を目で見る）。cells[i][j] は KaTeX"""
+    h = '<table class="t2" style="font-size:%spt"><tr><th>×</th>%s</tr>' % (fs, ''.join('<th>%s</th>' % m(c) for c in heads_c))
+    for i, r in enumerate(heads_r):
+        h += '<tr><th>%s</th>%s</tr>' % (m(r), ''.join('<td class="y">%s</td>' % m(c) for c in cells[i]))
+    return h + '</table>'
+
+
+def tbl(head, rows, fs=12.5, hl=()):
+    """ふつうの表。head: 見出しのリスト、rows: 行のリスト（HTML）。hl: 黄色にする行番号"""
+    h = '<table class="t2" style="font-size:%spt"><tr>%s</tr>' % (fs, ''.join('<th>%s</th>' % x for x in head))
+    for i, r in enumerate(rows):
+        h += '<tr>%s</tr>' % ''.join('<td%s>%s</td>' % (' class="y"' if i in hl else '', x) for x in r)
+    return h + '</table>'
+
+
+def dan(nums, upto):
+    """通分のための「段」の表。nums の段を upto まで書き、共通の数を黄色に"""
+    sets = [set(range(n, upto + 1, n)) for n in nums]
+    common = set.intersection(*sets)
+    h = '<table class="t2" style="font-size:12pt">'
+    for n in nums:
+        h += '<tr><th>%d の段</th>%s</tr>' % (n, ''.join('<td%s>%d</td>' % (' class="y"' if v in common else '', v) for v in range(n, upto + 1, n)))
+    return h + '</table>'
+
+
+def hikaku(a, b, la, lb, lc='同じ形の三角形'):
+    """2 つの比を上下に（言葉と数）"""
+    return ('<table class="t2" style="font-size:13pt"><tr><th>%s</th><td>%s</td><td>：</td><td>%s</td></tr>'
+            '<tr><th>%s</th><td>%s</td><td>：</td><td>%s</td></tr></table>') % (la, a[0], a[1], lb, b[0], b[1])
+
+
+ORDER_SIGN = None  # 予約
+
+
+def d_order(hl=(1, 2, 3)):
+    return dougu('計算の順番と、マイナスのかけ算', p('計算は、いつも<b>この順番</b>でする。') + order_card(hl) + sign_card())
+
+
+def d_sqrt():
+    return dougu('√ の 3 つのきまり',
+                 p(r'<b>A</b>　同じ √ を 2 回かけると √ がとれる：\(\sqrt3\times\sqrt3=3\)')
+                 + p(r'<b>B</b>　√ の中に同じ数が 2 つあれば、1 つにして外へ出す：\(\sqrt{2\times2\times3}=2\sqrt3\)')
+                 + p(r'<b>C</b>　分母に √ があるときは、分母と分子に同じ √ をかけて消す：\(\dfrac{\square}{\sqrt3}=\dfrac{\square\times\sqrt3}{\sqrt3\times\sqrt3}\)'))
+
+
+def d_line():
+    return dougu('直線の式　\\(y=ax+b\\)', p(r'<b class="r">a（傾き）</b>：右へ 1 進むと、上へいくつ進むか（下がるときは −）。\(a=\dfrac{\text{上へ進む数}}{\text{右へ進む数}}\)')
+                  + p(r'<b class="b">b（切片）</b>：直線が y 軸とぶつかるところの y の値'))
+
+
+def d_menseki():
+    return dougu('三角形の面積', calc([(r'\text{面積}=\dfrac{\text{底辺}\times\text{高さ}}{2}', '')], big=True))
+
+
+def d_sanhei(fig=''):
+    return dougu('三平方の定理', p('直角三角形では、直角をはさむ 2 辺をそれぞれ 2 乗してたすと、<b>いちばん長い辺（斜辺）の 2 乗</b>になる。')
+                 + calc([(r'a\times a+b\times b=c\times c', 'c が斜辺（直角の向かい側）')]), fig, 40)
