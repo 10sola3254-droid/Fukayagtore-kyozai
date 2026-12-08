@@ -215,7 +215,7 @@ def check(U):
 
 async def build(mods):
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path=__import__("os").environ.get("CHROME_PATH") or None)  # 環境によってはブラウザの場所を指定
         for U in mods:
             e = check(U)
             if e: print("⚠", U["file"], *e, sep="\n  ")

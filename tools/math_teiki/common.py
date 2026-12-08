@@ -1,5 +1,5 @@
 # 数学Gトレ（基本〜標準）教材をHTML→PDFで作る共通部品（2026-12 定期試験対策で追加）
-import asyncio, re, subprocess
+import asyncio, os, re, subprocess
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -136,7 +136,7 @@ async def build(name, pages_html):
     doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(pages_html)}</body></html>'
     (OUT / (name + ".html")).write_text(doc, encoding="utf-8")
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)  # 環境によってはブラウザの場所を指定
         pg = await b.new_page()
         await pg.set_content(doc, wait_until="networkidle")
         # はみ出しチェック
