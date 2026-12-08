@@ -957,7 +957,7 @@
     var t = String(title).trim();
     if (/問題/.test(t) && /解説/.test(t)) {
       // 「くわしい解説（問題つき）」は解説。「問題＋くわしい解説」は1冊なので対象外
-      var k = t.search(/(くわしい)?解説/);
+      var k = t.search(/(くわしい|とてもていねいな)?解説/);
       var p = t.indexOf("問題");
       if (p < k) return null;
     }
@@ -966,7 +966,7 @@
     // 私立入試対策（東京成徳深谷）の「数学 問題用紙（入試問題）」も問題として扱う（先生の指示：2026-12-06）
     m = t.match(/^(.*?)\s*問題用紙\s*([（(][^（()）]*[)）])?\s*$/);
     if (m) return { kind: "q", key: norm(m[1]) };
-    m = t.match(/^(.*?)\s*(くわしい)?解説/);
+    m = t.match(/^(.*?)\s*(くわしい|とてもていねいな)?解説/);
     if (m) return { kind: "a", key: norm(m[1]) };
     return null;
   }
