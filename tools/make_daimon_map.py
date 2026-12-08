@@ -134,16 +134,22 @@ def map_kaisetsu(doc):
     """解説PDF：ページ上のほうにある「大問N」（N の後ろが 〜・～・, でないもの）を読む。
     「大問N」がないPDFだけ、左はしの「4 会話文の読解」のような見出しを、前の大問＋1 のときだけ採用する。"""
     pat = re.compile(r"大問\s*([1-9１-９]|[一二三四五六七八九]|[A-HＡ-Ｈ])(?![0-9０-９〜～・、,])")
+    # 正智深谷の数学のように、ページ上の大問がローマ数字（Ⅰ・Ⅱ…）だけで書かれた解説（2026-12-09）
+    roman = re.compile(r"(?<![A-Za-zⅠ-Ⅹ])([Ⅰ-Ⅸ])(?![A-Za-zⅠ-Ⅹ])")
     pages = []
     res, cur, found = [], 0, 0
+    rres, rcur, rfound = [], 0, 0
     for page in doc:
         w, h = page.rect.width, page.rect.height
         lines, _ = lines_of(page)
         pages.append((lines, w, h))
-        best = None
+        best = rbest = None
         for t, x, y, size in lines:
             if y > h * 0.35:
                 continue
+            r = roman.search(t)
+            if r and (rbest is None or y < rbest[0]):
+                rbest = (y, "ⅠⅡⅢⅣⅤⅥⅦⅧⅨ".index(r.group(1)) + 1)
             m = pat.search(t)
             if m:
                 v = m.group(1).translate(Z2H)
@@ -160,6 +166,13 @@ def map_kaisetsu(doc):
                 found += 1
             cur = best[1]
         res.append(cur)
+        if rbest:
+            if rbest[1] != rcur:
+                rfound += 1
+            rcur = rbest[1]
+        rres.append(rcur)
+    if found < 2 and rfound >= 2:
+        return rres
     if found >= 2:
         return res
     return follow([heads_by_line([l for l in ls if l[2] < h * 0.5], w, h) for ls, w, h in pages])
@@ -178,6 +191,14 @@ def kind_of(title, url):
 
 
 def run(pdf, kind):
+    out0 = re.sub(r"\.pdf$", ".daimon.json", pdf)
+    if os.path.exists(out0):
+        try:
+            if json.load(open(out0, encoding="utf-8")).get("keep"):
+                print("-", os.path.basename(pdf), "（keep：スキャンの問題用紙などで別に作った地図。作り直さない）")
+                return True
+        except Exception:
+            pass
     doc = fitz.open(pdf)
     pages = map_mondai(doc) if kind == "q" else map_kaisetsu(doc)
     out = re.sub(r"\.pdf$", ".daimon.json", pdf)
