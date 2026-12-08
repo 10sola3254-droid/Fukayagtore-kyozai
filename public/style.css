@@ -695,6 +695,11 @@ body.has-sheet { overflow: hidden; }
 .set-row { flex: 1 0 100%; display: flex; align-items: center; gap: 8px; }
 .set-tabs { flex: 1; min-width: 0; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #eef0f4; }
 .set-tabs[hidden] { display: none; }
+.jump-row { gap: 6px; min-width: 0; max-width: 100%; }
+.unit-jump { flex: 1; min-width: 0; width: 0; min-height: 34px; padding: 0 8px; font: inherit; font-size: 14px; color: inherit;
+  border: 1px solid #d4d8e0; border-radius: 10px; background: #fff; }
+.jump-step { min-width: 40px; font-size: 20px; }
+.jump-step:disabled { opacity: .35; }
 .set-tabs button {
   flex: 1; min-height: 40px; padding: 0 6px; border: 0; border-radius: 10px; background: transparent;
   font-size: 15px; font-weight: 800; color: var(--ink-soft); cursor: pointer; white-space: nowrap;

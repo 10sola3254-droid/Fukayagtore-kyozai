@@ -253,6 +253,14 @@
   OLD_FOLDER_NAMES[norm("マスタープリント")] = "類題プリント（大問別）";
   OLD_FOLDER_NAMES[norm("解き直しプリント")] = "類題プリント（大問別）";
 
+  // 理科は単元が「オリジナル要点と対策」1つだけなので、ホーム→理科で 01～ の一覧をすぐ出す（先生の指示：2026-12-08）
+  var FLAT_SUBJECTS = ["理科"];
+  function soloUnit(subject) {
+    if (!subject || FLAT_SUBJECTS.indexOf(subject) < 0 || !DATA || !DATA[subject]) return null;
+    var us = DATA[subject];
+    return us.length === 1 && !(FOLDERS[subject] || []).length ? us[0] : null;
+  }
+
   function routeFromURL() {
     var q = new URLSearchParams(location.search);
     var r = { subject: null, folder: null, unit: null, topic: null, missing: "" };
@@ -328,14 +336,14 @@
   }
   function depthOf(s, u, t, f) {
     f = f || (u && u.folder);
-    return (s ? 1 : 0) + folderChain(f).length + (u ? 1 : 0) + (t ? 1 : 0);
+    return (s ? 1 : 0) + folderChain(f).length + (u && u !== soloUnit(s) ? 1 : 0) + (t ? 1 : 0);
   }
 
   // 「もどる」ボタン：1つ上の画面へ
   function goUp() {
     var r = routeFromURL();
     var parent;
-    if (r.topic) parent = [r.subject, r.unit, null, null];
+    if (r.topic) parent = soloUnit(r.subject) === r.unit ? [r.subject, null, null, null] : [r.subject, r.unit, null, null];
     else if (r.unit) parent = [r.subject, null, null, r.folder];
     else if (r.folder) parent = [r.subject, null, null, r.folder.parent || null];
     else parent = [null, null, null, null];
@@ -364,7 +372,7 @@
         ? '<li><a href="' + esc(urlFor(r.subject, null, null, f)) + '" data-go="folder" data-fi="' + ci + '">' + esc(f.name) + "</a></li>"
         : '<li aria-current="page">' + esc(f.name) + "</li>");
     });
-    if (r.unit) {
+    if (r.unit && r.unit !== soloUnit(r.subject)) {
       items.push(r.topic
         ? '<li><a href="' + esc(urlFor(r.subject, r.unit)) + '" data-go="unit">' + esc(r.unit.name) + "</a></li>"
         : '<li aria-current="page">' + esc(r.unit.name) + "</li>");
@@ -389,6 +397,11 @@
   function render(fromNav) {
     stopPdf();
     var r = routeFromURL();
+    // 理科の単元一覧（オリジナル要点と対策）の前のURLは、理科の一覧（01～）にする
+    if (r.unit && !r.topic && r.unit === soloUnit(r.subject)) {
+      history.replaceState(history.state, "", urlFor(r.subject));
+      r = routeFromURL();
+    }
     document.body.setAttribute("data-subject", r.subject || "");
     var screen = r.topic ? "viewer" : r.unit ? "topics" : r.subject ? "units" : "home";   // フォルダの中も "units"
     document.body.setAttribute("data-screen", screen);
@@ -514,6 +527,8 @@
   }
 
   function renderUnits(r, notice) {
+    var solo = !r.folder && soloUnit(r.subject);
+    if (solo) { renderTopics({ subject: r.subject, unit: solo }, notice, r.subject + "：単元をえらぼう"); return; }
     var units = r.folder ? r.folder.units : DATA[r.subject];
     var folders = r.folder ? r.folder.folders : (FOLDERS[r.subject] || []);
     var html = notice + '<h1 class="screen-title">' + esc(r.folder ? (r.folder.parent ? folderLabel(r.folder) : r.subject + "　" + r.folder.name) : r.subject) +
@@ -698,8 +713,8 @@
     });
   }
 
-  function renderTopics(r, notice) {
-    var html = notice + '<h1 class="screen-title">' + esc(r.unit.name) + '</h1><p class="screen-sub">開きたい教材をえらぼう</p><ul class="list">';
+  function renderTopics(r, notice, title) {
+    var html = notice + '<h1 class="screen-title">' + esc(title || r.unit.name) + '</h1><p class="screen-sub">開きたい' + (title ? "単元" : "教材") + 'をえらぼう</p><ul class="list">';
     r.unit.topics.forEach(function (t, i) {
       var sp = splitTopic(t.title);
       var ok = !!resolveMaterial(t.url);
@@ -724,7 +739,7 @@
   var BACK_ICON = '<span aria-hidden="true" class="vb-arrow">‹</span>';
   function viewerHeadHTML(r, label, withPage) {
     var f = r.unit && r.unit.folder;
-    var top = (f ? f.name + "｜" : "") + (r.unit ? r.unit.name : "");
+    var top = r.unit && r.unit === soloUnit(r.subject) ? r.subject : (f ? f.name + "｜" : "") + (r.unit ? r.unit.name : "");
     return '<button type="button" class="tool-btn vback-btn" id="vBackBtn" aria-label="もどる">' + BACK_ICON + "<span>もどる</span></button>" +
       '<span class="viewer-title"><span class="vt-top">' + esc(top) + '</span><span class="vt-sub"><span class="vt-name">' + label + "</span>" +
       (withPage ? '<span class="vt-pg" id="pgInfo"></span>' : "") + "</span></span>";
@@ -783,12 +798,14 @@
       '<div class="set-tabs" id="setTabs" role="tablist" aria-label="教材の種類" hidden></div>' +
       '<a class="dl-btn" id="dlBtn" href="' + esc(m.src) + '" download="' + esc(dlName(r.topic.title, "")) + '">' +
       DL_ICON_SVG + "<span>ダウンロード</span></a></div>" +
+      unitJumpHTML(r) +
       "</div>" +
       '<div class="pdf-pages" id="pdfPages"></div>';
     document.getElementById("printBtn").addEventListener("click", openPrintSheet);
     bindViewerHead();
     bindInkBar();
     bindQaSwitch(r);
+    bindUnitJump(r);
 
     var topic = r.topic;
     loadSets(m).then(function (sets) {
@@ -849,6 +866,42 @@
         openPdf(mm, label, r);
         if (currentPdfTask) currentPdfTask.saveName = dlName(topic.title, (set ? set.name + "・" : "") + "書きこみ");
       }
+    });
+  }
+
+  /* ---------------- 理科：教材画面からほかの単元へ（先生の指示：2026-12-08） ---------------- */
+  // 例）01のまとめ → 03のまとめ。もどらずに選べる。まとめ／A問題／B問題の種類はそのまま（ない種類ならまとめ）。
+  function jumpList(r) {
+    var u = soloUnit(r.subject);
+    if (!u || u !== r.unit) return null;
+    var list = u.topics.filter(function (t) { return !!resolveMaterial(t.url); });
+    return list.length > 1 && list.indexOf(r.topic) >= 0 ? list : null;
+  }
+  function unitJumpHTML(r) {
+    var list = jumpList(r);
+    if (!list) return "";
+    var i = list.indexOf(r.topic);
+    return '<div class="set-row jump-row">' +
+      '<button type="button" class="tool-btn jump-step" data-step="-1" aria-label="前の単元"' + (i <= 0 ? " disabled" : "") + ">‹</button>" +
+      '<select class="unit-jump" id="unitJump" aria-label="ほかの単元を開く">' +
+      list.map(function (t, k) {
+        return '<option value="' + k + '"' + (k === i ? " selected" : "") + ">" + esc(t.title) + "</option>";
+      }).join("") + "</select>" +
+      '<button type="button" class="tool-btn jump-step" data-step="1" aria-label="次の単元"' + (i >= list.length - 1 ? " disabled" : "") + ">›</button></div>";
+  }
+  function bindUnitJump(r) {
+    var sel = document.getElementById("unitJump");
+    var list = jumpList(r);
+    if (!sel || !list) return;
+    function jump(t) {
+      if (!t || t === r.topic) return;
+      var set = new URLSearchParams(location.search).get("set");
+      history.replaceState(history.state, "", urlFor(r.subject, r.unit, t) + (set ? "&set=" + encodeURIComponent(set) : ""));
+      render(true);
+    }
+    sel.addEventListener("change", function () { jump(list[Number(sel.value)]); });
+    document.querySelectorAll(".jump-step").forEach(function (b) {
+      b.addEventListener("click", function () { jump(list[list.indexOf(r.topic) + Number(b.getAttribute("data-step"))]); });
     });
   }
 
