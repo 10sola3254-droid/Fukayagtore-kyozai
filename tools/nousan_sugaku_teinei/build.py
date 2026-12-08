@@ -64,6 +64,9 @@ table.calc td.f { padding-right: 5mm; white-space: nowrap; }
 table.calc td.f .katex { font-size: 1.35em; }
 table.calc.big td.f .katex { font-size: 1.6em; }
 table.calc td.n { color: #2e7d32; font-size: 11.5pt; line-height: 1.4; }
+.stb .row table.calc tr { display: block; margin-bottom: 0.8mm; }
+.stb .row table.calc td { display: block; padding: 0.3mm 0; }
+.stb .row table.calc td.n { padding-left: 6mm; }
 .kotae { border: 3px solid #c00000; border-radius: 3mm; margin-bottom: 3mm; display: flex; overflow: hidden; }
 .kotae .kh { background: #c00000; color: #fff; font-weight: bold; font-size: 15pt; writing-mode: vertical-rl; padding: 3mm 2mm; letter-spacing: 2mm; }
 .kotae .kb { padding: 2mm 4mm; flex: 1; }
