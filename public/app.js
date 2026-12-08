@@ -630,13 +630,25 @@
           cols[k] = true;
         });
       });
+      // 類題プリント（大問別）の教科フォルダも同じ表に出す（先生の指示：2026-12-08）
+      yf.folders.forEach(function (rf) {
+        if (!/類題|解き直し|マスター/.test(rf.name)) return;
+        rf.folders.forEach(function (sf) {
+          var k = norm(sf.name);
+          if (GRID_KYOKA.indexOf(k) < 0) return;
+          if (!allUnitsIn([sf]).some(function (u) { return u.topics.some(function (t) { return t.url && resolveMaterial(t.url); }); })) return;
+          row.cells[k] = (row.cells[k] || []).concat([{ folder: sf, label: "類題", isRui: true }]);
+          cols[k] = true;
+        });
+      });
       if (Object.keys(row.cells).length) rows.push(row);
     });
     if (!rows.length) return null;
     var nQ = 0, nA = 0;
-    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isQ) nQ++; else nA++; }); }); });
+    var nR = 0;
+    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isRui) nR++; else if (x.isQ) nQ++; else nA++; }); }); });
     rows.sort(function (a, b) { return b.year - a.year; });
-    return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA };
+    return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA, nR: nR };
   }
   function quickGridHTML(r, folders) {
     var g = quickGrid(r, folders);
@@ -646,7 +658,8 @@
       '<h2 class="quick-title">年度と教科からすぐ開く</h2>' +
       '<p class="quick-note">' + (g.nA === 0 ? "マスを押すと問題が開きます。解説は、開いたあと上の［問題｜解説］で切りかえ。"
         : g.nQ === 0 ? "マスを押すと、くわしい解説が開きます。"
-        : "マスを押すと問題が開きます（問題がないものは解説）。解説は、開いたあと上の［問題｜解説］で切りかえ。") + "</p>" +
+        : "マスを押すと問題が開きます（問題がないものは解説）。解説は、開いたあと上の［問題｜解説］で切りかえ。") +
+        (g.nR ? "「類題」は大問別の類題プリントの一覧が開きます。" : "") + "</p>" +
       '<table class="quick-table"><thead><tr><th scope="col">年度</th>';
     g.cols.forEach(function (k) { html += '<th scope="col">' + esc(k) + "</th>"; });
     html += "</tr></thead><tbody>";
@@ -658,8 +671,8 @@
         if (!links.length) html += '<span class="quick-none">－</span>';
         links.forEach(function (x) {
           gridTargets.push(x);
-          html += '<button type="button" class="quick-btn" data-g="' + (gridTargets.length - 1) + '" aria-label="' +
-            esc(row.year + " " + k + " " + x.unit.name + " " + x.topic.title) + '">' + esc(x.label) + "</button>";
+          html += '<button type="button" class="quick-btn' + (x.isRui ? " rui" : "") + '" data-g="' + (gridTargets.length - 1) + '" aria-label="' +
+            esc(row.year + " " + k + " " + (x.isRui ? folderLabel(x.folder) : x.unit.name + " " + x.topic.title)) + '">' + esc(x.label) + "</button>";
         });
         html += "</td>";
       });
@@ -673,6 +686,11 @@
       b.addEventListener("click", function () {
         var x = gridTargets[Number(b.getAttribute("data-g"))];
         if (!x) return;
+        if (x.isRui) {
+          history.pushState({ app: true, depth: depthOf(r.subject, null, null, x.folder), fromParent: true }, "", urlFor(r.subject, null, null, x.folder));
+          render(true);
+          return;
+        }
         // 表から開いたときも「もどる」で表にもどれるように
         history.pushState({ app: true, depth: depthOf(r.subject, x.unit, x.topic), fromParent: true }, "", urlFor(r.subject, x.unit, x.topic));
         render(true);
@@ -702,6 +720,20 @@
   }
 
   /* ---------------- PDFを表示 ---------------- */
+  // タブレットで上の帯が幅を取らないように、教材画面では「もどる」とタイトルを道具の行（書く・印刷の行）に入れる（2026-12-08）
+  var BACK_ICON = '<span aria-hidden="true" class="vb-arrow">‹</span>';
+  function viewerHeadHTML(r, label, withPage) {
+    var f = r.unit && r.unit.folder;
+    var top = (f ? f.name + "｜" : "") + (r.unit ? r.unit.name : "");
+    return '<button type="button" class="tool-btn vback-btn" id="vBackBtn" aria-label="もどる">' + BACK_ICON + "<span>もどる</span></button>" +
+      '<span class="viewer-title"><span class="vt-top">' + esc(top) + '</span><span class="vt-sub"><span class="vt-name">' + label + "</span>" +
+      (withPage ? '<span class="vt-pg" id="pgInfo"></span>' : "") + "</span></span>";
+  }
+  function bindViewerHead() {
+    var b = document.getElementById("vBackBtn");
+    if (b) b.addEventListener("click", goUp);
+  }
+
   function renderViewer(r) {
     var m = resolveMaterial(r.topic.url);
     var sp = splitTopic(r.topic.title);
@@ -718,31 +750,33 @@
     }
     if (m.type === "drive") {
       view.innerHTML =
-        '<div class="viewer-tools"><span class="viewer-title">' + label + "</span>" +
+        '<div class="viewer-tools">' + viewerHeadHTML(r, label, false) +
         '<a class="tool-btn text" href="' + esc(m.open) + '" target="_blank" rel="noopener">ドライブで開く</a></div>' +
         '<div class="drive-wrap"><iframe class="drive-frame" src="' + esc(m.embed) + '" title="' + label +
         '" allow="autoplay; fullscreen" loading="eager"></iframe></div>';
+      bindViewerHead();
       sizeDriveFrame();
       return;
     }
     if (m.type === "page") {
+      // 音声つきの教材（リスニング台本など）。入試の英語は［問題｜解説｜リスニング］で切りかえ（2026-12-08）
       view.innerHTML =
-        '<div class="viewer-tools"><span class="viewer-title">' + label + "</span>" +
-        '<a class="tool-btn text" href="' + esc(m.open) + '" target="_blank" rel="noopener">別画面</a></div>' +
+        '<div class="viewer-tools">' + viewerHeadHTML(r, label, false) + qaSwitchHTML(r) + "</div>" +
         '<div class="drive-wrap"><iframe class="drive-frame" src="' + esc(m.src) + '" title="' + label +
         '" allow="autoplay" loading="eager"></iframe></div>';
+      bindViewerHead();
+      bindQaSwitch(r);
       sizeDriveFrame();
       return;
     }
     // (a) materials フォルダのPDF → アプリの中でページを表示
     view.innerHTML =
       '<div class="viewer-tools">' +
-      '<span class="viewer-title" id="pgInfo">' + label + "</span>" +
+      viewerHeadHTML(r, label, true) +
       '<button type="button" class="tool-btn" id="zoomOut" aria-label="小さくする">－</button>' +
       '<button type="button" class="tool-btn" id="zoomIn" aria-label="大きくする">＋</button>' +
       '<button type="button" class="tool-btn ink-btn" id="inkBtn" aria-pressed="false" aria-label="ペンで書きこむ">' + PEN_ICON_SVG + "<span>書く</span></button>" +
       '<button type="button" class="tool-btn print-btn" id="printBtn" aria-label="印刷" disabled>' + PRINT_ICON_SVG + "<span>印刷</span></button>" +
-      '<a class="tool-btn text" href="' + esc(m.open) + '" target="_blank" rel="noopener" id="openBtn">別画面</a>' +
       inkBarHTML() +
       qaSwitchHTML(r) +
       '<div class="set-row" id="setRow">' +
@@ -752,6 +786,7 @@
       "</div>" +
       '<div class="pdf-pages" id="pdfPages"></div>';
     document.getElementById("printBtn").addEventListener("click", openPrintSheet);
+    bindViewerHead();
     bindInkBar();
     bindQaSwitch(r);
 
@@ -794,7 +829,6 @@
           dl.setAttribute("download", dlName(topic.title, set ? set.name : ""));
           dl.setAttribute("aria-label", (set ? set.name : "教材") + "をダウンロード");
         }
-        document.getElementById("openBtn").href = mm.open;
         if (fromTap && currentPdfTask && currentPdfTask.material && currentPdfTask.material.src === mm.src) return;
 
         // 前の教材を片づけてから開きなおす
@@ -808,11 +842,11 @@
         var pbtn = document.getElementById("printBtn");
         pbtn.disabled = true;
         pbtn.hidden = !!mm.noPrint;   // B問題は印刷しない（まとめ・A問題だけ印刷できる）
-        document.getElementById("pgInfo").innerHTML = label;
+        document.getElementById("pgInfo").textContent = "";
         document.getElementById("pdfPages").innerHTML =
           '<div class="viewer-msg" id="pdfMsg"><div class="spinner"></div>読みこみ中…</div><div class="pdf-stack" id="pdfStack"></div>';
         if (fromTap) window.scrollTo(0, 0);
-        openPdf(mm, label);
+        openPdf(mm, label, r);
         if (currentPdfTask) currentPdfTask.saveName = dlName(topic.title, (set ? set.name + "・" : "") + "書きこみ");
       }
     });
@@ -842,7 +876,37 @@
     if (m) return { kind: "a", key: norm(m[1]) };
     return null;
   }
+  // 英語のリスニング（音声つきの台本ページ listen/*.html）も同じ単元にあれば［問題｜解説｜リスニング］にする（2026-12-08）
+  function isListening(t) {
+    return !!(t && t.url && /リスニング/.test(t.title) && /\.html?$/i.test(t.url));
+  }
+  function listenIn(unit) {
+    var hit = unit ? unit.topics.filter(isListening) : [];
+    return hit.length === 1 ? hit[0] : null;
+  }
   function qaPair(r) {
+    var p = qaPair2(r);
+    if (!p) {
+      // リスニングの画面：同じ単元の問題・解説とつなぐ
+      if (!r.subject || !r.unit || !isListening(r.topic) || QA_SUBJECTS.indexOf(r.subject) < 0) return null;
+      var q = null, a = null;
+      r.unit.topics.forEach(function (t) {
+        var k = t.url && qaKind(t.title);
+        if (k && k.kind === "q" && !q) q = t;
+        if (k && k.kind === "a" && !a) a = t;
+      });
+      if (!q && !a) return null;
+      p = { q: q, a: a, qUnit: r.unit, aUnit: r.unit, now: "l" };
+      if (q && !a) { var pq = qaPair2({ subject: r.subject, unit: r.unit, topic: q }); if (pq) { p.a = pq.a; p.aUnit = pq.aUnit; } }
+      if (a && !q) { var pa = qaPair2({ subject: r.subject, unit: r.unit, topic: a }); if (pa) { p.q = pa.q; p.qUnit = pa.qUnit; } }
+      p.l = r.topic; p.lUnit = r.unit;
+      return p;
+    }
+    var l = listenIn(p.qUnit) || listenIn(p.aUnit);
+    if (l) { p.l = l; p.lUnit = listenIn(p.qUnit) ? p.qUnit : p.aUnit; }
+    return p;
+  }
+  function qaPair2(r) {
     if (!r.subject || !r.unit || !r.topic || QA_SUBJECTS.indexOf(r.subject) < 0) return null;
     var me = qaKind(r.topic.title);
     if (!me) return null;
@@ -911,26 +975,227 @@
   function qaSwitchHTML(r) {
     var p = qaPair(r);
     if (!p) return "";
-    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題と解説の切りかえ">' +
-      '<button type="button" role="tab" data-qa="q" aria-selected="' + (p.now === "q") + '">問題</button>' +
-      '<button type="button" role="tab" data-qa="a" aria-selected="' + (p.now === "a") + '">解説</button>' +
-      "</div></div>";
+    var list = [["q", "問題"], ["a", "解説"], ["l", "リスニング"]].filter(function (x) { return p[x[0]]; });
+    if (list.length < 2) return "";
+    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題・解説・リスニングの切りかえ">' +
+      list.map(function (x) {
+        return '<button type="button" role="tab" data-qa="' + x[0] + '" aria-selected="' + (p.now === x[0]) + '">' + x[1] + "</button>";
+      }).join("") + "</div></div>";
   }
   function bindQaSwitch(r) {
     var tabs = document.getElementById("qaTabs");
     if (!tabs) return;
     var p = qaPair(r);
+    var me = p.now === "q" ? p.q : p.now === "a" ? p.a : null;
+    if (me) { loadDaimon(me.url); if (p.q && p.a) loadDaimon((p.now === "q" ? p.a : p.q).url); }
+    var busy = false;
     tabs.addEventListener("click", function (e) {
       var b = e.target.closest("[data-qa]");
-      if (!b) return;
+      if (!b || busy) return;
       var k = b.getAttribute("data-qa");
       if (k === p.now) return;
-      // 履歴を積まずに入れかえる（「もどる」で一覧にもどれるように）
-      var st = history.state || {};
-      history.replaceState({ app: true, depth: st.depth, fromParent: st.fromParent }, "", urlFor(r.subject, k === "q" ? p.qUnit : p.aUnit, k === "q" ? p.q : p.a));
-      window.scrollTo(0, 0);
-      render(true);
+      var to = p[k], toUnit = p[k + "Unit"];
+      // 見ていたページの大問と同じ大問のページへジャンプ（先生の指示：2026-12-08）
+      var curPage = currentPdfTask && currentPdfTask.pages.length ? currentPageNum(currentPdfTask) : 0;
+      busy = true;
+      jumpTarget(me, curPage, to, p.now === "l").then(function (page) {
+        busy = false;
+        // 履歴を積まずに入れかえる（「もどる」で一覧にもどれるように）
+        var st = history.state || {};
+        var url = urlFor(r.subject, toUnit, to);
+        if (page > 1) url += (url.indexOf("?") < 0 ? "?" : "&") + "page=" + page;
+        history.replaceState({ app: true, depth: st.depth, fromParent: st.fromParent }, "", url);
+        window.scrollTo(0, 0);
+        render(true);
+      });
     });
+  }
+
+  function jumpToPageParam(task) {
+    var q = new URLSearchParams(location.search);
+    var n = Number(q.get("page"));
+    if (!n) return;
+    q.delete("page");
+    history.replaceState(history.state, "", location.pathname + "?" + q.toString());
+    var p = task.pages.filter(function (x) { return x.num === n; })[0];
+    if (!p) return;
+    requestAnimationFrame(function () {
+      var tools = document.querySelector(".viewer-tools");
+      var off = (tools ? tools.getBoundingClientRect().bottom : 0) + 8;
+      window.scrollTo(0, Math.max(0, p.box.getBoundingClientRect().top + window.scrollY - off));
+    });
+  }
+
+  /* ---------- 英語：解説・問題の画面でリスニングの音声を流す（先生の指示：2026-12-08） ----------
+     同じ単元のリスニング台本ページ（listen/*.html）の音声リスト（var P = [...]）を読み、
+     画面の下に No.1〜 のボタンを出す。解説PDFの「放送台本（No.N）」の横にも ▶ ボタンを置く。 */
+  var listenAudio = null;
+  function setupListenBar(task, r) {
+    var p = qaPair(r);
+    if (!p || !p.l || r.topic === p.l) return;
+    var lm = resolveMaterial(p.l.url);
+    if (!lm || lm.type !== "page") return;
+    var base = lm.src.replace(/[^/]+$/, "");
+    fetch(lm.src, { cache: "no-cache" }).then(function (res) { return res.ok ? res.text() : ""; }).then(function (html) {
+      if (task.cancelled) return;
+      var mm = html.match(/var\s+P\s*=\s*(\[[\s\S]*?\]);\s*var\s+Q\b/) || html.match(/var\s+P\s*=\s*(\[[\s\S]*?\]);/);
+      if (!mm) return;
+      var list;
+      try { list = JSON.parse(mm[1]); } catch (e) { return; }
+      list = list.filter(function (x) { return x && x.audio; }).map(function (x) {
+        var no = String(x.no || "").replace(/^No\.?\s*/i, "");
+        return { no: no, label: "No." + no, src: base + encodeURI(decodeURI(x.audio)) };
+      });
+      if (!list.length) return;
+      buildListenBar(task, list);
+      addListenMarks(task, list);
+    }).catch(function () {});
+  }
+  function buildListenBar(task, list) {
+    var old = document.getElementById("listenBar");
+    if (old) old.remove();
+    if (!listenAudio) { listenAudio = new Audio(); listenAudio.preload = "none"; }
+    var au = listenAudio;
+    au.pause();
+    var bar = document.createElement("div");
+    bar.className = "listen-bar";
+    bar.id = "listenBar";
+    bar.innerHTML = '<button type="button" class="lb-fold" aria-expanded="true" aria-label="音声のボタンをたたむ">🔊<span>音声</span></button>' +
+      '<div class="lb-list">' + list.map(function (x, i) {
+        return '<button type="button" class="lb-no" data-i="' + i + '" aria-pressed="false"><span class="lb-ic" aria-hidden="true">▶</span>' + esc(x.label) + "</button>";
+      }).join("") +
+      '<button type="button" class="lb-rate" aria-label="再生の速さ">1.0倍</button></div>' +
+      '<div class="lb-seek" aria-hidden="true"><i></i></div>';
+    document.body.appendChild(bar);
+    document.body.classList.add("has-listen");
+    var cur = -1, rate = 1;
+    function mark() {
+      document.querySelectorAll(".lb-no, .listen-mark").forEach(function (b) {
+        var on = Number(b.getAttribute("data-i")) === cur && !au.paused;
+        b.setAttribute("aria-pressed", String(on));
+        var ic = b.querySelector(".lb-ic");
+        if (ic) ic.textContent = on ? "❚❚" : "▶";
+      });
+    }
+    task.playListen = function (i) {
+      if (cur === i && !au.paused) { au.pause(); return; }
+      if (cur !== i) { cur = i; au.src = list[i].src; }
+      au.playbackRate = rate;
+      var pr = au.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    };
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest(".lb-no");
+      if (b) { task.playListen(Number(b.getAttribute("data-i"))); return; }
+      if (e.target.closest(".lb-rate")) {
+        rate = rate === 1 ? 0.8 : rate === 0.8 ? 1.2 : 1;
+        au.playbackRate = rate;
+        bar.querySelector(".lb-rate").textContent = rate.toFixed(1) + "倍";
+        return;
+      }
+      if (e.target.closest(".lb-fold")) {
+        var f = bar.classList.toggle("folded");
+        bar.querySelector(".lb-fold").setAttribute("aria-expanded", String(!f));
+      }
+    });
+    var seek = bar.querySelector(".lb-seek i");
+    function onTime() { seek.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%"; }
+    au.addEventListener("play", mark); au.addEventListener("pause", mark); au.addEventListener("ended", mark);
+    au.addEventListener("timeupdate", onTime);
+    au.addEventListener("loadedmetadata", function () { au.playbackRate = rate; });
+    task.observers.push({ disconnect: function () {
+      au.pause();
+      au.removeEventListener("play", mark); au.removeEventListener("pause", mark); au.removeEventListener("ended", mark);
+      au.removeEventListener("timeupdate", onTime);
+      bar.remove();
+      document.body.classList.remove("has-listen");
+    } });
+  }
+  // 解説PDFの「放送台本（No.N）」（なければ見出しの「No.N」）の横に ▶ を置く
+  function addListenMarks(task, list) {
+    var byNo = {};
+    list.forEach(function (x, i) { byNo[x.no] = i; });
+    var done = {};
+    var pages = task.pages.slice(0, 14);
+    var chain = Promise.resolve();
+    var found = [];
+    pages.forEach(function (p) {
+      chain = chain.then(function () {
+        if (task.cancelled) return;
+        return p.page.getTextContent().then(function (tc) {
+          var vp = p.page.getViewport({ scale: 1 });
+          tc.items.forEach(function (it) {
+            var str = it.str || "";
+            var m = str.match(/放送(?:台本|文)[^0-9]{0,6}No\.?\s*([0-9]+)/) || str.match(/^\s*No\.?\s*([0-9]+)\s*$/);
+            if (!m || byNo[m[1]] === undefined) return;
+            var pt = vp.convertToViewportPoint(it.transform[4], it.transform[5]);
+            var h = Math.abs(it.transform[3]) || it.height || 10;
+            found.push({ p: p, no: m[1], strong: /放送/.test(str), x: (pt[0] + it.width) / vp.width, y: (pt[1] - h) / vp.height, h: h / vp.height });
+          });
+        });
+      });
+    });
+    chain.then(function () {
+      if (task.cancelled) return;
+      var useStrong = found.some(function (f) { return f.strong; });
+      found.forEach(function (f) {
+        if (useStrong && !f.strong) return;
+        if (done[f.no]) return;
+        done[f.no] = true;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "listen-mark";
+        b.setAttribute("data-i", String(byNo[f.no]));
+        b.setAttribute("aria-label", "No." + f.no + " の音声を流す");
+        b.innerHTML = '<span class="lb-ic" aria-hidden="true">▶</span>音声';
+        b.style.left = (f.x * 100) + "%";
+        b.style.top = ((f.y + f.h / 2) * 100) + "%";
+        b.addEventListener("click", function () { if (task.playListen) task.playListen(byNo[f.no]); });
+        f.p.box.appendChild(b);
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- 問題 ⇔ 解説：同じ大問のページへ ----------
+     tools/make_daimon_map.py で作った「PDF名.daimon.json」（各ページの大問番号）を使う。
+     どちらかがないときは1ページ目から。 */
+  var daimonCache = {};
+  function loadDaimon(url) {
+    var m = resolveMaterial(url);
+    if (!m || m.type !== "pdf") return Promise.resolve(null);
+    var j = m.src.replace(/\.pdf$/i, ".daimon.json");
+    if (!daimonCache[j]) {
+      daimonCache[j] = fetch(j, { cache: "no-cache" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (d) { return d && d.pages && d.pages.length ? d.pages : null; })
+        .catch(function () { return null; });
+    }
+    return daimonCache[j];
+  }
+  function jumpTarget(from, curPage, to, fromListening) {
+    if (!to || !/\.pdf$/i.test(to.url || "")) return Promise.resolve(0);
+    return Promise.all([from ? loadDaimon(from.url) : Promise.resolve(null), loadDaimon(to.url)]).then(function (mp) {
+      var other = mp[1];
+      if (!other) return 0;
+      var d = fromListening ? 1 : (mp[0] && curPage ? mp[0][curPage - 1] : 0);   // リスニングは大問1
+      if (!d) return 0;
+      for (var i = 0; i < other.length; i++) if (other[i] === d) return i + 1;
+      for (i = 0; i < other.length; i++) if (other[i] > d) return i + 1;
+      return 0;
+    });
+  }
+  // いま画面で見ているページ（道具の帯の下、画面の上から1/3あたりにあるページ）
+  function currentPageNum(task) {
+    var tools = document.querySelector(".viewer-tools");
+    var top = tools ? tools.getBoundingClientRect().bottom : 0;
+    var y = top + (window.innerHeight - top) / 3;
+    var best = task.pages[0], bd = Infinity;
+    task.pages.forEach(function (p) {
+      var rc = p.box.getBoundingClientRect();
+      var dist = y < rc.top ? rc.top - y : y > rc.bottom ? y - rc.bottom : 0;
+      if (dist < bd) { bd = dist; best = p; }
+    });
+    return best ? best.num : 1;
   }
 
   /* ---------------- 理科：まとめ／A問題／B問題 の切りかえとダウンロード ---------------- */
@@ -968,7 +1233,7 @@
     if (currentPdfTask) { currentPdfTask.cancelled = true; currentPdfTask.cleanup(); currentPdfTask = null; }
   }
 
-  function openPdf(m, label) {
+  function openPdf(m, label, r) {
     var task = { cancelled: false, observers: [], doc: null, zoom: 1, pages: [], cleanup: function () {
       if (task.ink) task.ink.destroy();   // 書きこみはここで消える（どこにも保存しない）
       task.observers.forEach(function (o) { o.disconnect(); });
@@ -1014,7 +1279,12 @@
       msg.remove();
       var pb = document.getElementById("printBtn");
       if (pb) pb.disabled = !!m.noPrint;
-      return setupPages(task, doc, stack, info, label).then(function () { setupInk(task); return initQuiz(task, m); });
+      return setupPages(task, doc, stack, info, label).then(function () {
+        setupInk(task);
+        jumpToPageParam(task);
+        if (r) setupListenBar(task, r);
+        return initQuiz(task, m);
+      });
     }).catch(function (e) {
       fail(esc(e && e.message ? e.message : "PDFが読みこめませんでした。"));
     });
@@ -1047,10 +1317,20 @@
           if (!p) return;
           if (en.isIntersecting) { visible.add(p); renderPage(task, p); } else visible.delete(p);
         });
-        // ページ番号表示
-        var nums = Array.from(visible).map(function (p) { return p.num; }).sort(function (a, b) { return a - b; });
-        if (nums.length) info.textContent = nums[0] + " / " + n + " ページ";
+        showPg();
       }, { rootMargin: "600px 0px" });
+      // ページ番号表示（いま見ているページ）
+      var pgRaf = 0;
+      function showPg() {
+        if (pgRaf) return;
+        pgRaf = requestAnimationFrame(function () {
+          pgRaf = 0;
+          if (task.cancelled || !task.pages.length) return;
+          info.textContent = currentPageNum(task) + " / " + n + " ページ";
+        });
+      }
+      window.addEventListener("scroll", showPg, { passive: true });
+      task.observers.push({ disconnect: function () { window.removeEventListener("scroll", showPg); } });
       task.pages.forEach(function (p) { io.observe(p.box); });
       task.observers.push(io);
 
@@ -1059,15 +1339,30 @@
         clearTimeout(zoomTimer);
         zoomTimer = setTimeout(function () { visible.forEach(function (p) { renderPage(task, p); }); }, 150);
       }
-      document.getElementById("zoomIn").addEventListener("click", function () {
-        task.zoom = Math.min(3, Math.round((task.zoom + 0.25) * 100) / 100); applyZoom(task, stack); rerender();
-      });
-      document.getElementById("zoomOut").addEventListener("click", function () {
-        task.zoom = Math.max(1, Math.round((task.zoom - 0.25) * 100) / 100); applyZoom(task, stack); rerender();
-      });
+      // －で縮小・＋で拡大。見ている所（画面のまん中）を中心に大きさを変える（2026-12-08 タブレットで見ている所がずれないように）
+      function zoomTo(z) {
+        z = Math.max(0.5, Math.min(3, Math.round(z * 100) / 100));
+        if (z === task.zoom) return;
+        var wrap = stack.parentElement;
+        var tools = document.querySelector(".viewer-tools");
+        var top = tools ? tools.getBoundingClientRect().bottom : 0;
+        var sr = stack.getBoundingClientRect();
+        var cx = Math.min(window.innerWidth, wrap.getBoundingClientRect().right) / 2;
+        var cy = top + (window.innerHeight - top) / 2;
+        var fx = sr.width ? (cx - sr.left) / sr.width : 0.5;
+        var fy = sr.height ? (cy - sr.top) / sr.height : 0;
+        task.zoom = z;
+        applyZoom(task, stack);
+        var nr = stack.getBoundingClientRect();
+        window.scrollTo(0, window.scrollY + (nr.top + fy * nr.height) - cy);
+        wrap.scrollLeft += (nr.left + fx * nr.width) - cx;
+        rerender();
+      }
+      document.getElementById("zoomIn").addEventListener("click", function () { zoomTo(task.zoom + 0.25); });
+      document.getElementById("zoomOut").addEventListener("click", function () { zoomTo(task.zoom - 0.25); });
       task.onResize = function () { applyZoom(task, stack); rerender(); };
       window.addEventListener("resize", task.onResize);
-      if (!task.pages.length) info.textContent = label;
+      if (!task.pages.length) info.textContent = "";
     });
   }
 
