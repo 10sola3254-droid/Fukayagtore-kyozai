@@ -995,6 +995,11 @@
       var qs = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === "q"; });
       var qq = qs.filter(function (t) { return qaKind(t.title).key === mk.key; })[0] || (qs.length === 1 ? qs[0] : null);
       var pe = qq ? qaPair1({ subject: r.subject, unit: r.unit, topic: qq }) : null;
+      if (!pe && !qq) {
+        // 正智深谷のように問題が別フォルダのとき：同じ単元の「くわしい解説」から問題を探す（2026-12-09）
+        var as = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === "a"; });
+        if (as.length) pe = qaPair1({ subject: r.subject, unit: r.unit, topic: as[0] });
+      }
       if (!pe) { if (!qq) return null; pe = { q: qq, a: null, qUnit: r.unit, aUnit: null }; }
       pe.e = r.topic; pe.eUnit = r.unit; pe.now = "e";
       return pe;
