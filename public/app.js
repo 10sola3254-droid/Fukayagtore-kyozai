@@ -1117,15 +1117,18 @@
       var k = b.getAttribute("data-qa");
       if (k === p.now) return;
       var to = p[k], toUnit = p[k + "Unit"];
-      // 見ていたページの大問と同じ大問のページへジャンプ（先生の指示：2026-12-08）
-      var curPage = currentPdfTask && currentPdfTask.pages.length ? currentPageNum(currentPdfTask) : 0;
+      // 見ていた問題（大問・小問）と同じ所へジャンプ（先生の指示：2026-12-08 大問、2026-12-09 小問）
+      var pos = currentPdfTask && currentPdfTask.pages.length ? currentPos(currentPdfTask) : null;
       busy = true;
-      jumpTarget(me, curPage, to, p.now === "l").then(function (page) {
+      jumpTarget(me, pos, to, p.now === "l").then(function (at) {
         busy = false;
         // 履歴を積まずに入れかえる（「もどる」で一覧にもどれるように）
         var st = history.state || {};
         var url = urlFor(r.subject, toUnit, to);
-        if (page > 1) url += (url.indexOf("?") < 0 ? "?" : "&") + "page=" + page;
+        if (at && (at.page > 1 || at.y > 0.02)) {
+          url += (url.indexOf("?") < 0 ? "?" : "&") + "page=" + at.page;
+          if (at.y > 0.02) url += "&y=" + at.y.toFixed(3);
+        }
         history.replaceState({ app: true, depth: st.depth, fromParent: st.fromParent }, "", url);
         window.scrollTo(0, 0);
         render(true);
@@ -1136,15 +1139,17 @@
   function jumpToPageParam(task) {
     var q = new URLSearchParams(location.search);
     var n = Number(q.get("page"));
+    var yf = Math.max(0, Math.min(1, Number(q.get("y")) || 0));   // ページの上から何割の所（小問の位置）
     if (!n) return;
-    q.delete("page");
+    q.delete("page"); q.delete("y");
     history.replaceState(history.state, "", location.pathname + "?" + q.toString());
     var p = task.pages.filter(function (x) { return x.num === n; })[0];
     if (!p) return;
     requestAnimationFrame(function () {
       var tools = document.querySelector(".viewer-tools");
       var off = (tools ? tools.getBoundingClientRect().bottom : 0) + 8;
-      window.scrollTo(0, Math.max(0, p.box.getBoundingClientRect().top + window.scrollY - off));
+      var rc = p.box.getBoundingClientRect();
+      window.scrollTo(0, Math.max(0, rc.top + rc.height * yf + window.scrollY - off));
     });
   }
 
@@ -1278,9 +1283,10 @@
     }).catch(function () {});
   }
 
-  /* ---------- 問題 ⇔ 解説：同じ大問のページへ ----------
-     tools/make_daimon_map.py で作った「PDF名.daimon.json」（各ページの大問番号）を使う。
-     どちらかがないときは1ページ目から。 */
+  /* ---------- 問題 ⇔ 解説：同じ小問（なければ同じ大問）の所へ ----------
+     「PDF名.daimon.json」の pages（各ページの大問）と marks（[ページ, 上からの位置, 大問, 小問]。小問0は大問の始まり）を使う。
+     marks は tools/make_shomon_map.py で作る（先生の指示：2026-12-09 見ていた問題と同じ問題の解説へ）。
+     どちらもないときは1ページ目から。 */
   var daimonCache = {};
   function loadDaimon(url) {
     var m = resolveMaterial(url);
@@ -1289,22 +1295,74 @@
     if (!daimonCache[j]) {
       daimonCache[j] = fetch(j, { cache: "no-cache" })
         .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (d) { return d && d.pages && d.pages.length ? d.pages : null; })
+        .then(function (d) {
+          if (!d) return null;
+          var pages = d.pages && d.pages.length ? d.pages : null;
+          var marks = d.marks && d.marks.length ? d.marks : null;
+          return pages || marks ? { pages: pages, marks: marks } : null;
+        })
         .catch(function () { return null; });
     }
     return daimonCache[j];
   }
-  function jumpTarget(from, curPage, to, fromListening) {
-    if (!to || !/\.pdf$/i.test(to.url || "")) return Promise.resolve(0);
+  // 見ている所（ページと上からの位置）の大問・小問
+  function whereAt(mp, pos) {
+    if (!mp || !pos || !pos.page) return null;
+    if (mp.marks) {
+      var hit = null;
+      mp.marks.forEach(function (m) {
+        if (m[0] < pos.page || (m[0] === pos.page && m[1] <= pos.y + 0.01)) hit = m;
+      });
+      if (hit) {
+        // 前のページの終わりですでに先の大問に進んでいる（その大問の印が読めなかった）ときは、大問だけ使う
+        var prev = mp.pages && pos.page >= 2 ? mp.pages[pos.page - 2] : 0;
+        if (hit[0] < pos.page && prev > hit[2]) return { d: prev, s: 0 };
+        return { d: hit[2], s: hit[3] };
+      }
+    }
+    var d = mp.pages ? mp.pages[pos.page - 1] : 0;
+    return d ? { d: d, s: 0 } : null;
+  }
+  // 行き先の PDF で、その大問・小問の所 {page, y}
+  function placeOf(mp, w) {
+    if (!mp || !w) return null;
+    if (mp.marks) {
+      var i, m, first = null, start = null;
+      for (i = 0; i < mp.marks.length; i++) {
+        m = mp.marks[i];
+        if (m[2] !== w.d) continue;
+        if (w.s && m[3] === w.s) return { page: m[0], y: m[1] };
+        if (!m[3] && !start) start = m;
+        if (!first) first = m;
+      }
+      m = start || first;
+      if (m) return { page: m[0], y: m[1] };
+    }
+    if (mp.pages) {
+      for (i = 0; i < mp.pages.length; i++) if (mp.pages[i] === w.d) return { page: i + 1, y: 0 };
+      for (i = 0; i < mp.pages.length; i++) if (mp.pages[i] > w.d) return { page: i + 1, y: 0 };
+    }
+    return null;
+  }
+  function jumpTarget(from, pos, to, fromListening) {
+    if (!to || !/\.pdf$/i.test(to.url || "")) return Promise.resolve(null);
     return Promise.all([from ? loadDaimon(from.url) : Promise.resolve(null), loadDaimon(to.url)]).then(function (mp) {
-      var other = mp[1];
-      if (!other) return 0;
-      var d = fromListening ? 1 : (mp[0] && curPage ? mp[0][curPage - 1] : 0);   // リスニングは大問1
-      if (!d) return 0;
-      for (var i = 0; i < other.length; i++) if (other[i] === d) return i + 1;
-      for (i = 0; i < other.length; i++) if (other[i] > d) return i + 1;
-      return 0;
+      if (!mp[1]) return null;
+      var w = fromListening ? { d: 1, s: 0 } : whereAt(mp[0], pos);   // リスニングは大問1
+      return placeOf(mp[1], w);
     });
+  }
+  // いま見ている所：ページ番号と、ページの上から何割の所か（currentPageNum と同じ線で）
+  function currentPos(task) {
+    var n = currentPageNum(task);
+    var p = task.pages.filter(function (x) { return x.num === n; })[0];
+    if (!p) return { page: n, y: 0 };
+    var tools = document.querySelector(".viewer-tools");
+    var top = tools ? tools.getBoundingClientRect().bottom : 0;
+    var line = top + (window.innerHeight - top) / 3;
+    var rc = p.box.getBoundingClientRect();
+    var y = rc.height ? (line - rc.top) / rc.height : 0;
+    return { page: n, y: Math.max(0, Math.min(1, y)) };
   }
   // いま画面で見ているページ（道具の帯の下、画面の上から1/3あたりにあるページ）
   function currentPageNum(task) {
@@ -1462,15 +1520,16 @@
         zoomTimer = setTimeout(function () { visible.forEach(function (p) { renderPage(task, p); }); }, 150);
       }
       // －で縮小・＋で拡大。見ている所（画面のまん中）を中心に大きさを変える（2026-12-08 タブレットで見ている所がずれないように）
-      function zoomTo(z) {
+      // cx, cy を指定すると、その点（2本指のまん中）を中心に大きさを変える（ペンで書くときのピンチ：2026-12-09）
+      function zoomTo(z, px, py) {
         z = Math.max(0.5, Math.min(3, Math.round(z * 100) / 100));
         if (z === task.zoom) return;
         var wrap = stack.parentElement;
         var tools = document.querySelector(".viewer-tools");
         var top = tools ? tools.getBoundingClientRect().bottom : 0;
         var sr = stack.getBoundingClientRect();
-        var cx = Math.min(window.innerWidth, wrap.getBoundingClientRect().right) / 2;
-        var cy = top + (window.innerHeight - top) / 2;
+        var cx = px != null ? px : Math.min(window.innerWidth, wrap.getBoundingClientRect().right) / 2;
+        var cy = py != null ? py : top + (window.innerHeight - top) / 2;
         var fx = sr.width ? (cx - sr.left) / sr.width : 0.5;
         var fy = sr.height ? (cy - sr.top) / sr.height : 0;
         task.zoom = z;
@@ -1480,6 +1539,7 @@
         wrap.scrollLeft += (nr.left + fx * nr.width) - cx;
         rerender();
       }
+      task.zoomTo = zoomTo;
       document.getElementById("zoomIn").addEventListener("click", function () { zoomTo(task.zoom + 0.25); });
       document.getElementById("zoomOut").addEventListener("click", function () { zoomTo(task.zoom - 0.25); });
       task.onResize = function () { applyZoom(task, stack); rerender(); };
@@ -1998,16 +2058,27 @@
         else if (!isPalmTouch(t)) fingers.push(t);
       }
       var penBusy = drawing && drawing.ptype === "pen";
-      if (inkPrefs.finger && !stylus && !penBusy && fingers.length >= 2) {
+      // 2本指：スクロール＋ピンチで拡大・縮小（「書く」のときも大きさを変えられる：先生の希望 2026-12-09）
+      if (!stylus && !penBusy && fingers.length >= 2) {
         e.preventDefault();
         if (drawing) cancelStroke();   // 1本目の指で書きはじめた線は取り消す
         var cpt = center(fingers);
+        var dist = Math.hypot(fingers[0].clientX - fingers[1].clientX, fingers[0].clientY - fingers[1].clientY);
         if (pan) {
-          var scroller = task.pages[0] && task.pages[0].box.closest(".pdf-pages");
-          window.scrollBy(0, pan.y - cpt.y);
-          if (scroller) scroller.scrollLeft += pan.x - cpt.x;
+          if (pan.d > 30 && task.zoomTo) {
+            var z = pan.z * dist / pan.d;
+            if (Math.abs(z - task.zoom) >= 0.03) task.zoomTo(z, cpt.x, cpt.y);
+          }
+          // ブラウザがすでにスクロールしているとき（止められないとき）は二重に動かさない
+          if (e.cancelable !== false) {
+            var scroller = task.pages[0] && task.pages[0].box.closest(".pdf-pages");
+            window.scrollBy(0, pan.y - cpt.y);
+            if (scroller) scroller.scrollLeft += pan.x - cpt.x;
+          }
+          pan.x = cpt.x; pan.y = cpt.y;
+        } else {
+          pan = { x: cpt.x, y: cpt.y, d: dist, z: task.zoom };
         }
-        pan = cpt;
         return;
       }
       if (fingers.length < 2) pan = null;
