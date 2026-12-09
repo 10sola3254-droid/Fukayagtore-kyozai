@@ -51,6 +51,7 @@ def split(segs):
             if abs((r[0] - p[0]) * -uy + (r[1] - p[1]) * ux) < 1.2:
                 cs.add(((r[0] - p[0]) * ux + (r[1] - p[1]) * uy) / L)
         for p2, q2, *_ in segs:
+            if math.hypot(q2[0] - p2[0], q2[1] - p2[1]) < 18: continue   # 等しい印などでは切らない
             dx2, dy2 = q2[0] - p2[0], q2[1] - p2[1]; den = (q[0] - p[0]) * dy2 - (q[1] - p[1]) * dx2
             if abs(den) < 1e-6: continue
             tt = ((p2[0] - p[0]) * dy2 - (p2[1] - p[1]) * dx2) / den
