@@ -1,4 +1,4 @@
-# 使い方: python3 mk.py nd1 out.pdf   （HTML を作って node render.js で PDF に。/home/claude/build に puppeteer-core・katex・@fontsource/biz-udpgothic と render.js）
+# 使い方: python3 mk.py n261_1 out.pdf   （HTML を作って node render.js で PDF に。/home/claude/build に puppeteer-core・katex・@fontsource/biz-udpgothic と render.js）
 import sys, importlib, os, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nc  # noqa
