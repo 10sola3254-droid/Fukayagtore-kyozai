@@ -14,14 +14,14 @@ def rtri(legs, names, area, color, fill, k=22, labs=None, extra=''):
     W = (44 + a * k, 30 + b * k)
     la, lb = labs or ('%g' % a, '%g' % b)
     s = poly([T, R, W], fill, color, 2, 0.8) + rightmark(R, T, W, 10)
-    s += text((T[0] - 14, T[1]), names[0], 15) + text((R[0] - 14, R[1] + 6), names[1], 15) + text((W[0] + 14, W[1] + 6), names[2], 15)
-    s += text((R[0] - 22, (T[1] + R[1]) / 2), lb, 15, BLU, 'middle', 'bold') + text(((R[0] + W[0]) / 2, R[1] + 18), la, 15, BLU, 'middle', 'bold')
+    s += text((T[0] + 2, T[1] - 14), names[0], 15) + text((R[0] - 12, R[1] + 13), names[1], 15) + text((W[0] + 14, W[1] - 4), names[2], 15)
+    s += (dim(R, T, lb, 16, BLU, 14, away=W) if lb else '') + (dim(R, W, la, 16, BLU, 14, away=T) if la else '')
     if isinstance(area, tuple):
         s += sfrac((R[0] + a * k * 0.3, R[1] - b * k * 0.3), area[0], area[1], 15, color)
     elif area:
         s += text((R[0] + a * k * 0.3, R[1] - b * k * 0.3), area, 15, color, 'middle', 'bold')
     s += extra
-    return svg(int(80 + a * k + 20), int(b * k + 60), s)
+    return svg(int(80 + a * k + 20), int(b * k + 66), s)
 
 
 def pair(flat, fw, solid, sw=64):
@@ -196,17 +196,17 @@ def aeg(mode, k=17):
     if mode == 'rect':
         s += line(A, G, RED, 2.2) + B(A, G, '?', RED, 16, -10)
     if mode == 'AG':
-        s += line(A, G, RED, 3) + B(A, E, '12', BLU, -18) + B(E, G, '3√2', BLU, 0, 16) + B(A, G, 'AG？', RED, 30, -10)
+        s += line(A, G, RED, 3) + dim(A, E, '12', 32, BLU, 15, away=G) + dim(E, G, '3√2', 18, BLU, 15, away=A) + B(A, G, 'AG？', RED, 30, -10)
     if mode == 'area1':
         s += line(A, E, RED, 3.4) + line(E, G, BLU, 3.4)
-        s += B(A, E, '高さ', RED, -28, -12) + B(A, E, '12', RED, -28, 10) + B(E, G, '底辺 3√2', BLU, 0, 20)
+        s += dim(A, E, '高さ 12', 32, RED, 14, away=G) + dim(E, G, '底辺 3√2', 18, BLU, 14, away=A)
     if mode == 'area2':
         s += line(A, G, BLU, 3.4) + line(E, M, RED, 3) + rightmark(M, A, E, 8, RED) + dot(M, 3.5, RED)
         s += B(A, G, '底辺', BLU, 40, -22) + B(A, G, '9√2', BLU, 40, 0) + B(E, M, '高さ EM', RED, -30, 16)
     if mode == 'AM':
-        s += line(A, M, RED, 3) + B(A, E, '12', BLU, -18) + B(E, M, '4', BLU, -4, 14) + B(A, M, 'AM？', RED, 30, -6)
+        s += line(A, M, RED, 3) + dim(A, E, '12', 32, BLU, 15, away=G) + dim(E, M, '4', 16, BLU, 15, away=A) + B(A, M, 'AM？', RED, 30, -6)
     if mode == 'ans':
-        s += B(A, M, '8√2', RED, 26, -6) + B(E, M, '4', BLU, -4, 14) + B(A, M, '', RED)
+        s += dim(A, M, '8√2', 16, RED, 15, away=E) + dim(E, M, '4', 16, BLU, 15, away=A)
     if mode in ('area2', 'AM', 'ans'):
         s += text((M[0] + 14, M[1] - 6), 'M', 17, ORG if mode != 'area2' else RED, 'middle', 'bold')
     s += text((A[0] - 12, A[1]), 'A') + text((E[0] - 12, E[1] + 4), 'E') + text((G[0] + 12, G[1] + 4), 'G') + text((C[0] + 12, C[1]), 'C')
@@ -217,9 +217,9 @@ def sq3():
     s = poly([(30, 20), (30, 110), (120, 110), (120, 20)], '#e3f2fd', BLU, 1.6, 0.6)
     s += poly([(30, 110), (120, 110), (120, 20)], '#ffe082', ORG, 1.6, 0.8) + rightmark((120, 110), (30, 110), (120, 20), 9)
     s += line((30, 110), (120, 20), RED, 2.6)
-    s += text((18, 20), 'H') + text((18, 115), 'E') + text((132, 115), 'F') + text((132, 20), 'G')
-    s += text((75, 126), '3', 15, BLU, 'middle', 'bold') + text((136, 65), '3', 15, BLU, 'middle', 'bold') + text((62, 55), 'EG？', 14, RED, 'middle', 'bold')
-    return svg(150, 140, s)
+    s += text((20, 12), 'H') + text((20, 120), 'E') + text((134, 124), 'F') + text((128, 10), 'G')
+    s += dim((30, 110), (120, 110), '3', 14, BLU, 14, side=-1) + dim((120, 110), (120, 20), '3', 14, BLU, 14, side=-1) + text((62, 55), 'EG？', 14, RED, 'middle', 'bold')
+    return svg(160, 140, s)
 
 
 def row(*items):
@@ -273,9 +273,9 @@ def sec():
     P = (150, 130)
     s += line((40, 20), (150, 130), '#999', 1.2, '4,3')
     s += line(O, P, RED, 3) + dot(O, 4, RED) + dot(P, 4, RED) + text((O[0] - 14, O[1] - 6), 'O', 15, RED) + text((P[0] + 12, P[1] + 4), 'P', 15, RED)
-    s += text((95, 147), '3', 15, BLU, 'middle', 'bold') + text((26, 75), '3', 15, BLU, 'middle', 'bold')
+    s += dim((40, 130), (150, 130), '3', 14, BLU, 14, side=-1) + dim((40, 130), (40, 20), '3', 14, BLU, 14, side=1)
     s += text((85, 30), '対角線 3√2', 13, '#666', 'middle', 'bold')
-    return svg(185, 160, s)
+    return svg(185, 165, s)
 
 
 def agline():

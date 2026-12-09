@@ -309,18 +309,18 @@ def f45(hl):
     s += line(A, Pp, '#000', 1.2) + rightmark(Pp, A, R, 8)
     if hl == 'aef':
         s += poly([A, E, F], YEL, ORG, 2, 0.8) + rightmark(E, A, F, 9, ORG)
-        s += L(lerp(A, E, 0.5), '12', -12, -6, 14, ORG, 'bold') + L(lerp(E, F, 0.5), '6', -10, 6, 14, ORG, 'bold') + L(lerp(A, F, 0.5), 'AF', 14, -4, 14, ORG, 'bold')
+        s += dim(A, E, '12', 13, ORG, 14, toward=(-12, -6)) + dim(E, F, '6', 13, ORG, 14, toward=(-10, 6)) + L(lerp(A, F, 0.5), 'AF', 14, -4, 14, ORG, 'bold')
     if hl == 'afp':
         s += poly([A, F, Pp], '#ffcdd2', RED, 2, 0.7) + angmark(F, A, Pp, 30, RED, 1.6, label='45°', lsize=12, ldist=44)
-        s += L(lerp(A, F, 0.5), '6√5', -20, -4, 13, RED, 'bold') + L(lerp(A, Pp, 0.5), 'AP', 14, 0, 13, RED, 'bold') + L(lerp(F, Pp, 0.5), 'FP', 0, 12, 13, RED, 'bold')
+        s += dim(A, F, '6√5', 13, RED, 13, toward=(-20, -4)) + L(lerp(A, Pp, 0.5), 'AP', 14, 0, 13, RED, 'bold') + L(lerp(F, Pp, 0.5), 'FP', 0, 12, 13, RED, 'bold')
     if hl == 'sim':
         s += poly([A, B, Q], '#ffcdd2', RED, 1.8, 0.7) + poly([F, B, R], '#c8e6c9', GRN, 1.8, 0.7)
         s += line(B, R, GRN, 1.6, '4,3') + rightmark(Q, A, B, 7, RED) + rightmark(R, B, F, 7, GRN)
-        s += L(lerp(A, B, 0.5), '6', 8, -6, 13, RED, 'bold') + L(lerp(B, F, 0.5), '12', 10, 6, 13, GRN, 'bold')
+        s += dim(A, B, '6', 13, RED, 13, toward=(8, -6)) + dim(B, F, '12', 13, GRN, 13, toward=(10, 6))
     if hl == 'seg':
         s += line(A, Q, RED, 4) + line(Q, Pp, BLU, 4) + line(F, Pp, ORG, 4) + line(Pp, R, PURPLE, 4) + line(B, R, GRN, 1.6, '4,3') + line(Q, B, BLU, 1.6)
         s += L(lerp(A, Q, 0.5), 'AQ', -16, 0, 13, RED, 'bold') + L(lerp(Q, Pp, 0.5), 'h', -10, 0, 15, BLU, 'bold')
-        s += L(lerp(F, Pp, 0.5), '3√10', 0, 12, 12, ORG, 'bold') + L(lerp(Pp, R, 0.5), 'h/2'.replace('h/2', '½h'), 0, 12, 12, PURPLE, 'bold')
+        s += dim(F, Pp, '3√10', 13, ORG, 12, toward=(0, 12)) + L(lerp(Pp, R, 0.5), 'h/2'.replace('h/2', '½h'), 0, 12, 12, PURPLE, 'bold')
         s += L(lerp(B, R, 0.5), 'h', 8, 0, 14, GRN, 'bold')
     for n, p, d in [('A', A, (-2, -10)), ('B', B, (12, 0)), ('E', E, (-12, 0)), ('F', F, (-4, 12)), ('P', Pp, (6, 12)), ('Q', Q, (-10, -8))]:
         s += L(p, n, d[0], d[1], 13)

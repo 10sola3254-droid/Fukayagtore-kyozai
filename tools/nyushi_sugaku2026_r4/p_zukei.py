@@ -310,9 +310,10 @@ def fig14b():
     s = poly([A, B, C], '#ffe082', ORG, 2, 0.9)
     s += line(A, F, '#999', 1.3) + line(C, F, '#999', 1.3) + line(B, F, RED, 3)
     s += rightmark(B, A, C, 10) + rightmark(B, A, F, 10) 
-    s += text((A[0] - 12, A[1]), 'A') + text((B[0] + 6, B[1] + 14), 'B') + text((C[0] + 12, C[1]), 'C') + text((F[0] + 12, F[1] + 4), 'F')
-    s += text(((A[0] + B[0]) / 2, A[1] - 12), '6', 15, BLU, 'middle', 'bold') + text(((B[0] + C[0]) / 2 + 12, (B[1] + C[1]) / 2 + 8), '6', 15, BLU, 'middle', 'bold')
-    s += text((B[0] - 14, (B[1] + F[1]) / 2), '6', 15, RED, 'middle', 'bold')
+    s += text((A[0] - 12, A[1]), 'A') + text((B[0] + 14, B[1] + 10), 'B') + text((C[0] + 12, C[1]), 'C') + text((F[0] + 12, F[1] + 4), 'F')
+    O = cen(A, B, C)
+    s += dim(A, B, '6', 14, BLU, 14, away=C) + dim(B, C, '6', 14, BLU, 14, away=A)
+    s += dim(B, F, '6', 16, RED, 14, away=C)
     s += text((110, 230), '黄色＝底面 △ABC　赤＝高さ BF', 12)
     return svg(250, 240, s)
 
@@ -339,14 +340,16 @@ def p14(no='⒁'):
 
 # ---------- ⒂ 直角三角形の中の正方形 ----------
 def fig15(stage):
+    # 入試問題の図と同じ向き（B が左、C が右下）
     k = 14
-    C = (30, 150)
-    A = (30, 150 - 8 * k)
-    B = (30 + 15 * k, 150)
+    ox, oy = 248, 150
+    C = (ox, oy)
+    A = (ox, oy - 8 * k)
+    B = (ox - 15 * k, oy)
     x = 120 / 23
-    D = (30 + x * k, 150 - x * k)
-    E = (30 + x * k, 150)
-    F = (30, 150 - x * k)
+    D = (ox - x * k, oy - x * k)
+    E = (ox - x * k, oy)
+    F = (ox, oy - x * k)
     s = ''
     if stage == 2:
         s += poly([A, F, D], '#ffe082', ORG, 2, 0.8)
@@ -354,32 +357,36 @@ def fig15(stage):
     if stage >= 1:
         s += poly([F, D, E, C], '#bbdefb', BLU, 1.8, 0.6)
     s += line(D, E) + line(D, F)
-    s += text((A[0] - 12, A[1]), 'A') + text((B[0] + 10, B[1] + 6), 'B') + text((C[0] - 12, C[1] + 8), 'C') + text((D[0] + 8, D[1] - 10), 'D') + text((E[0], E[1] + 14), 'E') + text((F[0] - 12, F[1] + 6), 'F')
-    s += text((C[0] - 16, (A[1] + C[1]) / 2 - 22), '8', 14, '#000') if stage == 0 else ''
-    s += text(((A[0] + B[0]) / 2 + 14, (A[1] + B[1]) / 2 - 10), '17', 14)
-    if stage >= 1:
-        s += text(((C[0] + E[0]) / 2, C[1] + 14), 'x', 15, BLU, 'middle', 'bold') + text(((F[0] + D[0]) / 2, F[1] - 10), 'x', 15, BLU, 'middle', 'bold')
-        s += text(((E[0] + B[0]) / 2, B[1] + 14), '15 − x', 13) + text((C[0] - 22, (A[1] + F[1]) / 2 + 4), '8−x', 12, ORG, 'middle', 'bold')
+    s += text((A[0] + 12, A[1] - 2), 'A') + text((B[0] - 10, B[1] + 6), 'B') + text((C[0] + 10, C[1] + 10), 'C') + text((D[0] - 8, D[1] - 10), 'D') + text((E[0] - 9, E[1] - 9), 'E', 13) + text((F[0] - 9, F[1] - 9), 'F', 13)
+    # 長さは「どこからどこまで」がわかる寸法線で示す
+    s += dim(A, B, 'AB＝17', 16, '#333', 13, side=-1)
     if stage == 0:
-        s += text(((C[0] + B[0]) / 2, B[1] + 14), '?', 14)
-    return svg(270, 175, s)
+        s += dim(C, A, 'AC＝8', 22, '#333', 13, side=-1)
+        s += dim(C, B, 'CB＝?', 18, '#333', 13, side=1)
+    else:
+        s += dim(A, F, '8−x', 18, ORG, 12, side=1) + dim(F, C, 'x', 18, BLU, 13, side=1)
+        s += dim(A, C, 'AC＝8', 44, '#333', 12, side=1)
+        s += dim(C, E, 'x', 16, BLU, 13, side=1) + dim(E, B, '15−x', 16, '#333', 12, side=1)
+        s += dim(F, D, 'x', 12, BLU, 13, side=-1, ext=False)
+    return svg(320, 200 if stage else 190, s)
 
 
 def fig15sim():
-    # 向きをそろえた △AFD と △ACB
+    # 向きをそろえた △AFD と △ACB（入試の図と同じ向き）
     k = 9
+
     def tri(ox, oy, sc, la, lb, lc, l1, l2, col):
-        A = (ox, oy - 8 * sc * k)
         C = (ox, oy)
-        B = (ox + 15 * sc * k, oy)
+        A = (ox, oy - 8 * sc * k)
+        B = (ox - 15 * sc * k, oy)
         s = poly([A, B, C], col, '#000', 1.8, 0.7) + rightmark(C, A, B)
-        s += text((A[0] - 10, A[1] - 6), la) + text((C[0] - 4, C[1] + 14), lc) + text((B[0] + 10, B[1] + 6), lb)
-        s += text((C[0] - 20, (A[1] + C[1]) / 2 + 6), l1, 13, ORG, 'middle', 'bold') + text(((C[0] + B[0]) / 2, C[1] + 14), l2, 13, BLU, 'middle', 'bold')
+        s += text((A[0] + 10, A[1] - 6), la) + text((C[0] + 8, C[1] + 12), lc) + text((B[0] - 10, B[1] + 6), lb)
+        s += dim(A, C, l1, 14, ORG, 12, side=1) + dim(C, B, l2, 13, BLU, 12, side=1)
         return s
-    s = tri(40, 105, 0.5, 'A', 'D', 'F', '8−x', 'x', '#ffe082')
-    s += tri(175, 105, 0.85, 'A', 'B', 'C', '8', '15', '#e0e0e0')
-    s += text((150, 80), '∽', 22)
-    return svg(310, 130, s)
+    s = tri(100, 100, 0.5, 'A', 'D', 'F', '8−x', 'x', '#ffe082')
+    s += tri(300, 100, 0.85, 'A', 'B', 'C', '8', '15', '#e0e0e0')
+    s += text((143, 75), '∽', 22)
+    return svg(345, 135, s)
 
 
 def p15(no='⒂'):
@@ -544,18 +551,18 @@ def figs9(stage):
 def figs9b():
     # 横から見た図（面ABFE）：P, B, F と M, E
     k = 11
-    F = (40, 215)
-    E = (40 + 6 * k * 2, 215)
-    B = (40, 215 - 6 * k * 1.6)
-    Pp = (40, 215 - 12 * k * 1.6)
-    M = (40 + 3 * k * 2, B[1])
+    F = (52, 215)
+    E = (52 + 6 * k * 2, 215)
+    B = (52, 215 - 6 * k * 1.6)
+    Pp = (52, 215 - 12 * k * 1.6)
+    M = (52 + 3 * k * 2, B[1])
     s = poly([Pp, F, E], '#e3f2fd', BLU, 1.6, 0.6)
     s += poly([Pp, B, M], '#ffe082', ORG, 1.6, 0.9)
     s += line(B, M) + dot(Pp, 3.5, RED)
     s += text((Pp[0] - 12, Pp[1]), 'P', 15, RED) + text((B[0] - 12, B[1]), 'B') + text((F[0] - 12, F[1] + 4), 'F') + text((E[0] + 10, E[1] + 4), 'E') + text((M[0] + 10, M[1] - 8), 'M')
-    s += text((B[0] - 22, (B[1] + F[1]) / 2), '6', 14, RED, 'middle', 'bold') + text((Pp[0] - 22, (Pp[1] + B[1]) / 2), '6', 14, RED, 'middle', 'bold')
-    s += text(((B[0] + M[0]) / 2, B[1] + 13), '3', 14, BLU, 'middle', 'bold') + text(((F[0] + E[0]) / 2, F[1] + 14), '6', 14, BLU, 'middle', 'bold')
-    return svg(230, 235, s)
+    s += dim(B, F, '6', 28, RED, 13, away=E) + dim(Pp, B, '6', 28, RED, 13, away=E)
+    s += dim(B, M, '3', 9, BLU, 13, away=F, ext=False) + dim(F, E, '6', 14, BLU, 13, away=B)
+    return svg(240, 238, s)
 
 
 def s9(no='⑼'):

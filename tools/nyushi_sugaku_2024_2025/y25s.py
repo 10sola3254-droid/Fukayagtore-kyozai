@@ -140,7 +140,7 @@ def eq_tri_flat():
     H = (110, 170 - 156 / 3)
     s = poly([A, B, C], '#fff59d', '#000', 1.8, 0.7) + line(C, M, RED, 1.8, '5,3') + dot(H, 3.5, RED) + rightmark(M, C, B, 8)
     s += L(H, 'H', 12, 0, 13, RED) + L(M, 'M', 0, 12, 13) + L(A, 'B', -10, 4) + L(B, 'C', 10, 4) + L(C, 'A', 0, -8)
-    s += L(lerp(A, M, 0.5), '3', 0, 12, 14, BLU, 'bold') + L(lerp(C, A, 0.5), '6', -10, -4, 14, BLU, 'bold')
+    s += dim(A, M, '3', 13, BLU, 14, toward=(0, 12)) + dim(C, A, '6', 13, BLU, 14, toward=(-10, -4))
     return svg(220, 190, s)
 
 
@@ -222,13 +222,13 @@ def fig_s9(stage):
     s += line((O[0] - 10, C[1]), (C[0] + 40, C[1]), '#000', 1.4)
     s += rightmark(O, A, B, 10)
     if stage >= 1:
-        s += line(C, (C[0], O[1]), RED, 1.6, '4,3') + L(lerp(C, (C[0], O[1]), 0.5), '2√2', 20, 0, 13, RED, 'bold')
+        s += line(C, (C[0], O[1]), RED, 1.6, '4,3') + dim(C, (C[0], O[1]), '2√2', 14, RED, 13, toward=(1, 0))
         s += dot(D, 3.5) + L(D, 'D', -12, 0) + dot(E, 3.5) + L(E, 'E', -2, 14)
-        s += L(lerp(O, D, 0.5), '2√2', -18, 0, 13, RED, 'bold')
+        s += dim(O, D, '2√2', 13, RED, 13, toward=(-18, 0))
     if stage == 3:
-        s += L(lerp(D, B, 0.5), '4−2√2', -28, 0, 12, RED, 'bold')
+        s += dim(D, B, '4−2√2', 13, RED, 12, toward=(-28, 0))
     s += angmark(O, A, C, 36, '#000', 1.2, label='45°', lsize=12, ldist=50)
-    s += L(O, 'O', -10, 8) + L(A, 'A', 8, 10) + L(B, 'B', -10, -6) + L(C, 'C', 10, -8) + L(lerp(O, C, 0.6), '4', -8, -10, 13, BLU, 'bold')
+    s += L(O, 'O', -10, 8) + L(A, 'A', 8, 10) + L(B, 'B', -10, -6) + L(C, 'C', 10, -8) + dim(O, C, '4', 12, BLU, 13, toward=(-8, -10))
     return svg(290, 275, s)
 
 

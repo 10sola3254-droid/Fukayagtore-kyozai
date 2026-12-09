@@ -75,7 +75,7 @@ def fig_s22(stage):
         s += tick(B, E, 1, RED) + tick(E, C, 1, RED) + tick(C, F, 2, BLU) + tick(F, D, 2, BLU)
         s += line(E, F, RED, 2.8) + line(D, B, ORG, 2.8)
     if stage >= 2:
-        s += line(A, D, RED, 2.8) + L(lerp(A, D, 0.5), '1', -10, -8, 14, RED, 'bold') + L(lerp(D, B, 0.5), '2', -10, -8, 14, ORG, 'bold') + L(lerp(E, F, 0.5), '1', 10, 4, 14, RED, 'bold')
+        s += line(A, D, RED, 2.8) + dim(A, D, '1', 13, RED, 14, toward=(-10, -8)) + dim(D, B, '2', 13, ORG, 14, toward=(-10, -8)) + dim(E, F, '1', 13, RED, 14, toward=(10, 4))
     s += L(A, 'A', 0, -12) + L(B, 'B', -10, 8) + L(C, 'C', 10, 8) + L(D, 'D', -12, -4) + L(E, 'E', 0, 15) + L(F, 'F', 12, 0)
     return svg(300, 210, s)
 
@@ -122,8 +122,8 @@ def fig_s42(stage):
         s += line(P(-3.5, 0.75), P(1.3, 7.95), BLU, 1.6) + line(P(4, 12), C, '#000', 1.4) + line(A, O, '#000', 1.4)
         s += poly([O, A, C], '#ffe082', ORG, 1.6, 0.7)
     if stage >= 1:
-        s += poly([O, A, C], '#ffe082', ORG, 1.8, 0.8) + line(A, H, RED, 1.6, '4,3') + L(lerp(A, H, 0.5), '3', -10, 0, 13, RED, 'bold')
-        s += L(lerp(H, O, 0.5), '2', 0, 12, 13, BLU, 'bold') + L(lerp(O, C, 0.5), '12', 0, 12, 13, BLU, 'bold')
+        s += poly([O, A, C], '#ffe082', ORG, 1.8, 0.8) + line(A, H, RED, 1.6, '4,3') + dim(A, H, '3', 13, RED, 13, toward=(-10, 0))
+        s += dim(H, O, '2', 13, BLU, 13, toward=(0, 12)) + dim(O, C, '12', 13, BLU, 13, toward=(0, 12))
     if stage == 2:
         # 回転体（円すい 2 つ）
         rx = 14
@@ -226,7 +226,7 @@ def top_circle():
     c, r = (110, 110), 90
     A, D, F = P2(c, r, 207), P2(c, r, -40), P2(c, r, 140)
     s = circle(c, r) + poly([A, D, F], '#e3f2fd', '#000', 1.8, 0.5) + line(D, F, RED, 2.2) + dot(c, 3, RED) + rightmark(A, D, F, 10)
-    s += L(A, 'A', -12, 4) + L(D, 'D', 10, 8) + L(F, 'F', -6, -12) + L(lerp(A, D, 0.5), '15', 6, 14, 14, ORG, 'bold') + L(lerp(D, F, 0.4), '18', 14, -2, 14, RED, 'bold')
+    s += L(A, 'A', -12, 4) + L(D, 'D', 10, 8) + L(F, 'F', -6, -12) + dim(A, D, '15', 13, ORG, 14, toward=(6, 14)) + dim(D, F, '18', 14, RED, 14, away=A)
     return svg(220, 220, s)
 
 
@@ -258,14 +258,14 @@ def sec_spheres(stage, r=3.25):
     Oc, Pc = P(r, r), P(18 - 2 * r, 15 - 2 * r)
     s += circle(Oc, r * k, BLU, 2, '#e3f2fd') + circle(Pc, 2 * r * k, RED, 2, '#ffebee')
     s += dot(Oc, 3.5, BLU) + dot(Pc, 3.5, RED) + L(Oc, 'O', -10, -6, 13, BLU, 'bold') + L(Pc, 'P', 10, -6, 13, RED, 'bold')
-    s += L(P(9, 0), '18（直径）', 0, 14, 13) + L(P(18, 7.5), '15', 14, 0, 13)
+    s += dim(P(0, 0), P(18, 0), '18（直径）', 16, '#333', 13, toward=(0, 1)) + dim(P(18, 0), P(18, 15), '15', 16, '#333', 13, toward=(1, 0))
     if stage >= 1:
         Cn = (Pc[0], Oc[1])
         s += line(Oc, Pc, PURPLE, 2.2) + line(Oc, Cn, ORG, 2, '5,3') + line(Cn, Pc, GRN, 2, '5,3') + rightmark(Cn, Oc, Pc, 8)
-        s += L(lerp(Oc, Cn, 0.5), '18−3r', 0, 14, 13, ORG, 'bold') + L(lerp(Cn, Pc, 0.5), '15−3r', 26, 0, 13, GRN, 'bold') + L(lerp(Oc, Pc, 0.5), '3r', -12, -8, 14, PURPLE, 'bold')
+        s += dim(Oc, Cn, '18−3r', 13, ORG, 13, toward=(0, 14)) + dim(Cn, Pc, '15−3r', 13, GRN, 13, toward=(26, 0)) + dim(Oc, Pc, '3r', 13, PURPLE, 14, toward=(-12, -8))
         s += line(Oc, (Oc[0], y0), BLU, 1.2, '2,2') + L((Oc[0], (Oc[1] + y0) / 2), 'r', 8, 0, 12, BLU, 'bold')
         s += line(Pc, (Pc[0], P(0, 15)[1]), RED, 1.2, '2,2') + L((Pc[0], (Pc[1] + P(0, 15)[1]) / 2), '2r', 12, 0, 12, RED, 'bold')
-    return svg(330, 290, s)
+    return svg(345, 300, s)
 
 
 def s52(no='⑵', unit='大問5'):

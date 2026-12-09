@@ -157,10 +157,10 @@ def fig14(stage):
         s += L((lx, 14), 'ℓ', 8, 0, 14)
         s += line(C, (lx, C[1]), '#888', 1, '3,3') + line(D, (lx, D[1]), '#888', 1, '3,3')
         s += L(A, 'A', -10, -6) + L(B, 'B', -10, 8) + L(C, 'C', 0, 14) + L(D, 'D', 0, -8)
-        s += L((20, 110), '6', 0, 0, 14, BLU, 'bold') + L((90, 196), '4', 0, 0, 14, BLU, 'bold') + L((165, 196), '2', 0, 0, 14, BLU, 'bold')
+        s += dim(A, B, '6', 22, BLU, 14, away=C) + dim(B, C, '4', 16, BLU, 14, away=A) + dim(C, (lx, C[1]), '2', 16, BLU, 14, away=A)
         if stage == 1:
-            s += line((lx, 110), (40, 110), RED, 1.6) + L((115, 102), '半径 6', 0, 0, 13, RED, 'bold')
-            s += line((lx, 140), (140, 140), PURPLE, 1.6) + L((165, 132), '2', 0, 0, 13, PURPLE, 'bold')
+            s += line((lx, 110), (40, 110), RED, 1.6) + dim((40, 110), (lx, 110), '半径 6', 9, RED, 12, side=1, ext=False)
+            s += line((lx, 140), (140, 140), PURPLE, 1.6) + dim((140, 140), (lx, 140), '2', 9, PURPLE, 12, side=1, ext=False)
         return svg(220, 215, s)
     # stage 2: 立体
     cx, top, bot = 150, 40, 190
@@ -171,9 +171,11 @@ def fig14(stage):
     s += '<path d="M%d %d A%d %d 0 0 0 %d %d" fill="none" stroke="#000" stroke-width="1.6"/>' % (cx - R, bot, R, ry, cx + R, bot)
     s += line((cx - r, top), (cx - r, bot), PURPLE, 1.2, '4,3') + line((cx + r, top), (cx + r, bot), PURPLE, 1.2, '4,3')
     s += line((cx, 10), (cx, 225), '#000', 1.2, '6,3') + L((cx, 8), 'ℓ', 10, 4, 13)
-    s += L((cx + 80, top - 6), '6', 0, 0, 13, RED, 'bold') + L((cx + 22, top + 2), '2', 0, 0, 12, PURPLE, 'bold')
-    s += L((cx + R + 14, (top + bot) / 2), '6', 0, 0, 14, BLU, 'bold')
-    return svg(300, 235, s)
+    s += line((cx, top), (cx + R, top), RED, 1.4, '2,2') + dot((cx, top), 2.5)
+    s += dim((cx, top), (cx + R, top), '半径 6', ry + 4, RED, 12, side=1)
+    s += dim((cx, top), (cx + r, top), '2', 4, PURPLE, 11, side=-1, ext=False)
+    s += dim((cx + R, top), (cx + R, bot), '6', 14, BLU, 14, away=(cx, top))
+    return svg(300, 240, s)
 
 
 def p14(no='⒁'):

@@ -61,7 +61,7 @@ def fig_g22(stage):
         s += line(E, F, RED, 2.8) + line(B, D, ORG, 2.8)
     if stage >= 2:
         s += line(D, C, RED, 2.8)
-        s += L(lerp(B, D, 0.5), '2', 0, 14, 15, ORG, 'bold') + L(lerp(D, C, 0.5), '1', 0, 14, 15, RED, 'bold') + L(lerp(E, F, 0.5), '1', 0, -10, 15, RED, 'bold')
+        s += dim(B, D, '2', 13, ORG, 15, toward=(0, 14)) + dim(D, C, '1', 13, RED, 15, toward=(0, 14)) + dim(E, F, '1', 13, RED, 15, toward=(0, -10))
     s += L(A, 'A', 0, -12) + L(B, 'B', -10, 8) + L(C, 'C', 10, 8) + L(D, 'D', 0, 26 if stage >= 2 else 15) + L(E, 'E', -12, -2) + L(F, 'F', 12, -2)
     return svg(280, 215, s)
 
@@ -255,11 +255,11 @@ def g42fig(stage, t=2.56):
     if stage == 2:
         s += poly([C, D, Pp], '#ffe082', ORG, 1.8, 0.8)
         s += line(Pp, (Pp[0], D[1]), RED, 2, '4,3') + sfrac((Pp[0] + 22, (Pp[1] + D[1]) / 2), 3, 4, 12, RED, post='t²')
-        s += L(((C[0] + D[0]) / 2, D[1]), '8', 0, 14, 14, ORG, 'bold')
+        s += dim(C, D, '8', 14, ORG, 13, toward=(0, 1))
     if stage == 3:
         s += poly([B, D, Pp], '#c8e6c9', GRN, 1.8, 0.8)
-        s += line(Pp, (D[0], Pp[1]), RED, 2, '4,3') + L(((Pp[0] + D[0]) / 2, Pp[1]), '4−t', 0, -10, 12, RED, 'bold')
-        s += L((D[0], (B[1] + D[1]) / 2), '12', 14, 0, 14, GRN, 'bold')
+        s += dim(Pp, (D[0], Pp[1]), '4−t', 10, RED, 12, toward=(0, -1))
+        s += dim(B, D, '12', 14, GRN, 13, toward=(1, 0))
     if stage == 4:
         s += poly([B, C, Pp], '#bbdefb', BLU, 1.8, 0.8) + poly([C, D, Pp], '#ffe082', ORG, 1.8, 0.6) + poly([B, D, Pp], '#c8e6c9', GRN, 1.8, 0.6)
     if stage == 0:

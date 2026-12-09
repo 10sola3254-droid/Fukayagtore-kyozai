@@ -59,11 +59,11 @@ GAIKAKU = koushiki('三角形の外角', '<p>三角形の 1 つの<b>外角</b>�
 
 
 def fig_rni():
-    A, B, C = (25, 20), (25, 120), (125, 120)
+    A, B, C = (33, 20), (33, 120), (133, 120)
     s = poly([A, B, C], '#e3f2fd', '#000', 1.8, 0.6) + rightmark(B, A, C, 10)
-    s += angmark(C, A, B, 22, ORG, 1.6) + text((92, 108), '45°', 11, ORG)
-    s += text((12, 70), '1', 15, BLU, 'middle', 'bold') + text((75, 135), '1', 15, BLU, 'middle', 'bold') + text((88, 60), '√2', 15, RED, 'middle', 'bold')
-    return svg(150, 145, s)
+    s += angmark(C, A, B, 22, ORG, 1.6) + text((100, 108), "45°", 11, ORG)
+    s += dim(B, A, '1', 14, BLU, 14, away=C) + dim(B, C, '1', 14, BLU, 14, away=A) + dim(A, C, '√2', 10, RED, 14, away=B)
+    return svg(160, 150, s)
 
 
 RNI = koushiki('直角二等辺三角形の辺の比', '<p>45°・45°・90° の三角形の辺の比は</p><p style="font-size:15pt;text-align:center">1 ： 1 ： √2</p>'

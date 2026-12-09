@@ -248,15 +248,15 @@ def rectAEGC(stage):
         s += text((M[0] + 12, M[1] - 4), 'M', 14, ORG, 'middle', 'bold')
     s += rightmark(E, A, G, 9)
     s += text((A[0] - 12, A[1]), 'A') + text((E[0] - 12, E[1] + 4), 'E') + text((G[0] + 12, G[1] + 4), 'G') + text((C[0] + 12, C[1]), 'C')
-    s += text((A[0] - 20, (A[1] + E[1]) / 2), '12', 14, BLU, 'middle', 'bold') + text(((E[0] + G[0]) / 2, E[1] + 16), '3√2', 13, BLU, 'middle', 'bold')
-    s += text(((A[0] + G[0]) / 2 + 22, (A[1] + G[1]) / 2 - 20), '9√2', 13, RED, 'middle', 'bold')
-    return svg(150, 230, s)
+    s += dim(A, E, '12', 18, BLU, 13, away=G) + dim(E, G, '3√2', 16, BLU, 12, away=A)
+    s += dim(A, G, '9√2', 12, RED, 12, away=E)
+    return svg(150, 240, s)
 
 
 def sq3():
     s = poly([(30, 20), (30, 110), (120, 110), (120, 20)], '#e3f2fd', BLU, 1.6, 0.6) + line((30, 110), (120, 20), RED, 2)
     s += text((18, 20), 'H') + text((18, 115), 'E') + text((132, 115), 'F') + text((132, 20), 'G')
-    s += text((75, 126), '3', 14, BLU, 'middle', 'bold') + text((16, 65), '3', 14, BLU, 'middle', 'bold') + text((85, 55), '3√2', 13, RED, 'middle', 'bold')
+    s += dim((30, 110), (120, 110), '3', 14, BLU, 13, side=-1) + dim((30, 110), (30, 20), '3', 14, BLU, 13, side=1) + dim((30, 110), (120, 20), '3√2', 8, RED, 12, away=(120, 110), ext=False)
     return svg(150, 140, s)
 
 
@@ -319,8 +319,9 @@ def s52(no='⑵', unit='大問5'):
         P = (140, 130)
         s += line(O, P, RED, 2.2) + dot(O, 3.5, RED) + dot(P, 3.5, RED) + text((O[0] - 12, O[1] - 6), 'O', 14, RED) + text((P[0] + 12, P[1] + 4), 'P', 14, RED)
         s += line((30, 20), (140, 130), '#999', 1, '4,3')
-        s += text((85, 147), '3', 14, BLU, 'middle', 'bold') + text((16, 75), '3', 14, BLU, 'middle', 'bold') + sfrac((128, 90), '3√2', 2, 12, RED)
-        return svg(170, 160, s)
+        s += dim((30, 130), (140, 130), '3', 14, BLU, 13, side=-1) + dim((30, 130), (30, 20), '3', 14, BLU, 13, side=1)
+        s += dim(O, P, '', 9, RED, 12, away=(140, 20), ext=False) + sfrac((128, 82), '3√2', 2, 12, RED)
+        return svg(170, 165, s)
     st1 = step(1, '高さ 6cm の断面で OP を求める', '<p>O は直方体の真ん中（高さ 6cm）。P は BF の真ん中。O を通る水平な断面は 1 辺 3cm の正方形で、O はその中心、P はかど。</p>' + calc([
         (r'OP=\dfrac{1}{2}\times(\text{対角線})', 'OP は対角線の半分'),
         (r'=\dfrac{1}{2}\times3\sqrt2=\dfrac{3\sqrt2}{2}', '対角線 3√2 は ⑴ と同じ'),

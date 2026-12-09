@@ -344,3 +344,42 @@ def rladder(n, eq=True, note=True):
     if not eq:
         return '<div class="rlad" style="width:36mm;flex:none">%s</div>' % out
     return '<div class="rlad">%s</div>' % out
+
+
+def dim(p, q, label, off=16, color='#333', size=14, lcolor=None, weight='bold', side=1, ext=True, lpos=None, away=None, toward=None):
+    """寸法線：p から q までの長さを、辺から off だけはなれた点線（両はしに短い線）で示し、まん中に label。
+    side=1 / -1 で辺のどちら側に置くかを決める（p→q の向きの左が 1）。"""
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    L = math.hypot(dx, dy) or 1
+    ux, uy = dx / L, dy / L
+    nx, ny = uy * side, -ux * side
+    if away is not None:   # away の点から遠ざかる側に置く
+        mx, my = (p[0] + q[0]) / 2 - away[0], (p[1] + q[1]) / 2 - away[1]
+        if mx * nx + my * ny < 0:
+            nx, ny = -nx, -ny
+    if toward is not None and (toward[0] * nx + toward[1] * ny) < 0:   # ラベルを置いていた向きの側に
+        nx, ny = -nx, -ny
+    P = (p[0] + nx * off, p[1] + ny * off)
+    Q = (q[0] + nx * off, q[1] + ny * off)
+    s = ''
+    if ext and off > 4:
+        s += line((p[0] + nx * 3, p[1] + ny * 3), (P[0] + nx * 4, P[1] + ny * 4), color, 0.9)
+        s += line((q[0] + nx * 3, q[1] + ny * 3), (Q[0] + nx * 4, Q[1] + ny * 4), color, 0.9)
+    s += line(P, Q, color, 1.3, '4,3')
+    for E in (P, Q):
+        s += line((E[0] - nx * 5, E[1] - ny * 5), (E[0] + nx * 5, E[1] + ny * 5), color, 1.4)
+    t = 0.5 if lpos is None else lpos
+    M = (P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t)
+    w = len(str(label)) * size * 0.62 + 6
+    if abs(ux) > 0.05 and abs(uy) > 0.05:   # ななめの辺：ラベルは点線の外側へ
+        lo = abs(nx) * w / 2 + abs(ny) * (size / 2 + 2) + 2
+        M = (M[0] + nx * lo, M[1] + ny * lo)
+    h = size + 4
+    if label != '':
+        s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="3" fill="#fff" fill-opacity="0.92"/>' % (M[0] - w / 2, M[1] - h / 2, w, h)
+        s += text(M, label, size, lcolor or color, 'middle', weight)
+    return s
+
+
+def cen(*pts):
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))

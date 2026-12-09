@@ -63,7 +63,7 @@ def fig_s6(stage):
     s += poly([A, B, C, D]) + line(A, C) + line(B, E) + line(E, F)
     s += tick(A, E, 1) + tick(E, D, 1) + tick(C, F, 2) + tick(F, D, 2)
     if stage == 1:
-        s += L(lerp(A, E, 0.5), '1', 0, -10, 13, ORG, 'bold') + L(lerp(B, C, 0.5), '2', 0, 14, 13, BLU, 'bold')
+        s += dim(A, E, '1', 13, ORG, 13, toward=(0, -10)) + dim(B, C, '2', 13, BLU, 13, toward=(0, 14))
     if stage >= 2:
         s += L(((A[0] + B[0] + G[0]) / 3, (A[1] + B[1] + G[1]) / 3), '4', 0, 0, 16, RED, 'bold') + L(((D[0] + E[0] + F[0]) / 3, (D[1] + E[1] + F[1]) / 3), '3', 0, 0, 15, ORG, 'bold')
     s += L(A, 'A', -6, -10) + L(D, 'D', 8, -8) + L(B, 'B', -10, 8) + L(C, 'C', 8, 10) + L(E, 'E', 0, -10) + L(F, 'F', 12, 0) + L(G, 'G', -4, 14)
@@ -150,10 +150,10 @@ def fig_s8(stage):
         s += poly([A, B, C], '#fff', '#000', 1.8) + rightmark(A, B, C, 9) + rightmark(C, B, (C[0], C[1] - 10), 9)
     if stage == 1:
         s += poly([A, B, C], '#fff59d', '#000', 1.8, 0.7) + line(A, M, RED, 1.6, '4,3') + rightmark(M, A, C, 7)
-        s += L(lerp(B, C, 0.5), '2√2', 0, 14, 13, BLU, 'bold') + L(lerp(A, M, 0.5), '√2', -14, 0, 13, RED, 'bold') + L(lerp(M, C, 0.5), '√2', 0, 14, 13, RED, 'bold')
+        s += dim(B, C, '2√2', 13, BLU, 13, toward=(0, 14)) + dim(A, M, '√2', 13, RED, 13, toward=(-14, 0)) + dim(M, C, '√2', 13, RED, 13, toward=(0, 14))
     if stage == 2:
         s += poly([T, B, C], '#bbdefb', BLU, 1.6, 0.5) + poly([T, A, N], '#ffcdd2', RED, 1.6, 0.7) + line(B, T, BLU, 1.6, '5,3')
-        s += L(T, 'T', 12, 0, 13, BLU, 'bold') + L(lerp(T, C, 0.5), '2√2', 18, 0, 13, BLU, 'bold')
+        s += L(T, 'T', 12, 0, 13, BLU, 'bold') + dim(T, C, '2√2', 13, BLU, 13, toward=(18, 0))
     if stage == 3:
         s += poly([A, B, C, N], '#c8e6c9', GRN, 1.6, 0.6) + poly([C, A, N], '#ffe082', ORG, 1.6, 0.8)
         s += L(N, 'N', 12, 0, 13, ORG, 'bold')

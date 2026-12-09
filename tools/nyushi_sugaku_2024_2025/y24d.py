@@ -229,7 +229,7 @@ def box3d():
     s += line(A, D) + line(D, C) + line(E, H, '#000', 1.2, '4,3') + line(H, G, '#000', 1.2, '4,3') + line(D, H, '#000', 1.2, '4,3')
     for n, p, d in [('A', A, (-10, 0)), ('B', B, (8, 10)), ('C', C, (10, -4)), ('D', D, (-8, -8)), ('E', E, (-10, 6)), ('F', F, (8, 10)), ('G', G, (10, 0)), ('H', H, (-10, -6))]:
         s += L(p, n, d[0], d[1], 13)
-    s += L(lerp(E, F, 0.5), '6', 0, 14, 13, BLU, 'bold') + L(lerp(B, F, 0.5), '12', 14, 0, 13, BLU, 'bold')
+    s += dim(E, F, '6', 13, BLU, 13, toward=(0, 14)) + dim(B, F, '12', 13, BLU, 13, toward=(14, 0))
     return svg(200, 280, s)
 
 
@@ -279,9 +279,9 @@ def side(stage, tilt='v'):
         I = (x0, B[1])
         if stage >= 2:
             s += poly([A, B, J], '#ffcdd2', RED, 1.6, 0.8) + dot(J, 4, RED) + L(J, 'J', -12, 0, 13, RED, 'bold')
-            s += L(lerp(A, J, 0.5), '3', -12, -4, 13, RED, 'bold') + L(lerp(A, B, 0.5), '6', 6, -10, 13, BLU, 'bold')
+            s += dim(A, J, '3', 13, RED, 13, toward=(-12, -4)) + dim(A, B, '6', 13, BLU, 13, toward=(6, -10))
             s += rightmark(A, B, E, 8) + rightmark(E, A, F, 8)
-            s += L(lerp(E, F, 0.5), '6', -6, 12, 13, BLU, 'bold') + L(lerp(A, E, 0.5), '12', -14, 0, 13, BLU, 'bold')
+            s += dim(E, F, '6', 13, BLU, 13, toward=(-6, 12)) + dim(A, E, '12', 13, BLU, 13, toward=(-14, 0))
         if stage >= 3:
             s += line(A, F, PURPLE, 2, '6,3') + dot(I, 4, PURPLE) + L(I, 'I', 10, 10, 13, PURPLE, 'bold') + rightmark(I, A, B, 7, PURPLE)
         else:

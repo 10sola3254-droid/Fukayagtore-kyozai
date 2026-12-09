@@ -197,13 +197,13 @@ def sfig(hl, extra=''):
     s += line((10, 270), (290, 270), '#555', 1.2)
     if hl == 'aef':
         s += poly([A, E, F], '#fff59d', ORG, 2, 0.8) + rightmark(E, A, F, 9, ORG)
-        s += L(lerp(A, E, 0.5), '12', -14, 0, 14, ORG, 'bold') + L(lerp(E, F, 0.5), '6', -6, 12, 14, ORG, 'bold') + L(lerp(A, F, 0.5), 'AF', 16, 0, 14, ORG, 'bold')
+        s += dim(A, E, '12', 13, ORG, 14, toward=(-14, 0)) + dim(E, F, '6', 13, ORG, 14, toward=(-6, 12)) + L(lerp(A, F, 0.5), 'AF', 16, 0, 14, ORG, 'bold')
     if hl == 'abj':
         s += poly([A, B, J], '#ffcdd2', RED, 2, 0.8) + rightmark(A, B, J, 9, RED)
-        s += L(lerp(A, B, 0.5), '6', 6, -10, 14, RED, 'bold') + L(lerp(A, J, 0.5), '3', -12, -2, 14, RED, 'bold') + L(lerp(B, J, 0.5), 'BJ', 0, 14, 14, RED, 'bold')
+        s += dim(A, B, '6', 13, RED, 14, toward=(6, -10)) + dim(A, J, '3', 13, RED, 14, toward=(-12, -2)) + L(lerp(B, J, 0.5), 'BJ', 0, 14, 14, RED, 'bold')
     if hl == 'ai':
         s += poly([A, B, J], '#ffcdd2', RED, 1.6, 0.6) + line(B, J, RED, 3) + line(A, I, PURPLE, 3) + rightmark(I, A, B, 8, PURPLE)
-        s += L(lerp(B, J, 0.5), 'BJ＝3√5', 0, 14, 12, RED, 'bold') + L(lerp(A, I, 0.5), 'AI', 14, -2, 13, PURPLE, 'bold')
+        s += dim(B, J, 'BJ＝3√5', 13, RED, 12, toward=(0, 14)) + L(lerp(A, I, 0.5), 'AI', 14, -2, 13, PURPLE, 'bold')
     if hl == 'fi':
         s += line(A, I, PURPLE, 4) + line(I, F, GRN, 4)
         s += L(lerp(A, I, 0.5), 'AI', -18, 0, 14, PURPLE, 'bold') + L(lerp(I, F, 0.5), 'FI', -18, 0, 14, GRN, 'bold')

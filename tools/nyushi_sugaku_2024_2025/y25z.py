@@ -110,9 +110,9 @@ def sq_flat():
     H = lerp(A, C, 0.5)
     s = poly([A, B, C, D], '#fff59d', '#000', 1.8, 0.6) + line(A, C, RED, 2.4) + dot(H, 3.5, RED)
     s += L(A, 'A', -10, 8) + L(B, 'B', 10, 8) + L(C, 'C', 10, -6) + L(D, 'D', -10, -6) + L(H, 'H', 0, -12, 14, RED)
-    s += L((90, 165), '6', 0, 0, 15, BLU, 'bold') + L((165, 90), '6', 0, 0, 15, BLU, 'bold')
-    s += L(lerp(A, H, 0.5), '3√2', -18, 8, 14, RED, 'bold')
-    return svg(185, 180, s)
+    s += dim(A, B, '6', 16, BLU, 14, toward=(0, 1)) + dim(B, C, '6', 18, BLU, 14, toward=(1, 0))
+    s += dim(A, H, '3√2', 13, RED, 14, toward=(-18, 8))
+    return svg(195, 185, s)
 
 
 def p12(no='⑿'):
@@ -193,9 +193,9 @@ def fig14(stage):
     s += line(O, A) + line(O, B) + arcpath(O, r, 0, 45) + line(A, B)
     if stage == 2:
         s += line(B, H, RED, 2.4, '6,3') + rightmark(H, B, O, 9) + L(H, 'H', 0, 14, 14, RED)
-        s += L(lerp(B, H, 0.5), '2√2', 22, 0, 15, RED, 'bold')
+        s += dim(B, H, '2√2', 13, RED, 15, toward=(22, 0))
     s += angmark(O, A, B, 40, '#000', 1.3, label='45°', lsize=14, ldist=56)
-    s += L(O, 'O', -12, 4) + L(A, 'A', 10, 8) + L(B, 'B', 4, -12) + L(lerp(O, A, 0.4), '4', 0, 14, 15, BLU, 'bold') + L(lerp(O, B, 0.5), '4', -12, -8, 15, BLU, 'bold')
+    s += L(O, 'O', -12, 4) + L(A, 'A', 10, 8) + L(B, 'B', 4, -12) + dim(O, A, '4', 13, BLU, 15, toward=(0, 14)) + dim(O, B, '4', 13, BLU, 15, toward=(-12, -8))
     return svg(300, 215, s)
 
 

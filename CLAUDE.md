@@ -154,4 +154,5 @@
   ```
   - 角度・点の名前・式や文の中の数・表・座標グラフの目もり・分数・ぬった形のまん中の数は変えない。角の x がある教材は `--noletters`。
   - **入試解説を生成ツール（nousan_sugaku・nyushi_sugaku… など）で作り直したら、最後に必ず pdf_sunpo.py をかける**（ツールの図はまだ寸法線ではない）。ページ画像で確認する。
+  - **ただし公立入試 数学の3つのツール（`nyushi_sugaku2026_r4`・`nyushi_sugaku_2024_2025`・`nyushi_sugaku_teinei`）は図そのものが寸法線**（2026-12-09、`nyushi_sugaku2026_r4/lib.py` の `dim(p, q, label, off, color, size, side/away/toward)`）。この12冊には pdf_sunpo.py をかけない（二重になる）。図を足すときも数字だけを置かず `dim()` を使う。
 - 正智 2026年度 第1回 くわしい解説の三平方の表記もPDFを直接書きかえて対応ずみ（-r4）。
