@@ -104,17 +104,22 @@ def is_frac(seg, words):
     x0, x1 = min(p[0], q[0]), max(p[0], q[0]); y = p[1]
     up = dn = False
     for w in words:
-        cx = (w[0] + w[2]) / 2
-        if not (x0 - 2 <= cx <= x1 + 2): continue
-        h = w[3] - w[1]
-        if y - h * 1.6 <= w[3] <= y + 1.5 and w[1] < y: up = True
-        if y - 1.5 <= w[1] <= y + h * 1.6 and w[3] > y: dn = True
+        if w[2] < x0 - 1 or w[0] > x1 + 1: continue
+        h = w[3] - w[1]; cy = (w[1] + w[3]) / 2
+        if y - h * 1.4 <= cy < y: up = True
+        if y < cy <= y + h * 1.4: dn = True
     return up and dn
 
 
 def process(page, dry=False):
     words = page.get_text("words")
-    raw = [s for s in segs_of(page) if not is_frac(s, words)]
+    allsegs = []
+    for d_ in page.get_drawings():
+        for it in d_["items"]:
+            if it[0] == "l": allsegs.append(((it[1].x, it[1].y), (it[2].x, it[2].y)))
+    all_ = segs_of(page)
+    fracs = [s for s in all_ if is_frac(s, words)]
+    raw = [s for s in all_ if not is_frac(s, words)]
     if not raw:
         return []
     cand = split(raw)
@@ -124,6 +129,27 @@ def process(page, dry=False):
         tabs = [fitz.Rect(t.bbox) + (-14, -4, 14, 4) for t in page.find_tables().tables]
     except Exception:
         tabs = []
+    # 座標のグラフ（x 軸・y 軸）の中の数は変えない
+    axes = []
+    xs = [w for w in words if re.match(r"^[x𝑥](\(|（|$)", w[4])]; ys = [w for w in words if re.match(r"^[y𝑦](\(|（|$)", w[4]) or w[4] in ("(人)", "（人）", "(冊)", "（冊）")]
+    for a_, b_, *_ in allsegs:
+        L_ = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+        if L_ < 40: continue
+        if abs(a_[1] - b_[1]) < 0.6:
+            xe = max(a_[0], b_[0])
+            if any(abs(w[0] - xe) < 14 and abs((w[1] + w[3]) / 2 - a_[1]) < 14 for w in xs): axes.append(("h", min(a_[0], b_[0]), max(a_[0], b_[0]), a_[1]))
+        elif abs(a_[0] - b_[0]) < 0.6:
+            ye = min(a_[1], b_[1])
+            if any(abs((w[0] + w[2]) / 2 - a_[0]) < 22 and abs(w[3] - ye) < 18 for w in ys): axes.append(("v", min(a_[1], b_[1]), max(a_[1], b_[1]), a_[0]))
+    graphs = []
+    for h in [a for a in axes if a[0] == "h"]:
+        for v in [a for a in axes if a[0] == "v"]:
+            if h[1] - 2 <= v[3] <= h[2] + 2 and v[1] - 2 <= h[3] <= v[2] + 2:
+                graphs.append(fitz.Rect(h[1] - 12, v[1] - 12, h[2] + 12, v[2] + 12))
+    dr = page.get_drawings()
+    arcs = [d["rect"] for d in dr if any(it[0] == "c" for it in d["items"]) and d["rect"].width < 45 and d["rect"].height < 45]
+    fills = [d for d in dr if d.get("fill") is not None and d["rect"].width < 400 and min(d["fill"]) < 0.97]
+    glyphs = [d["rect"] for d in dr if d.get("fill") is not None and d.get("color") is None and d["rect"].width < 12 and d["rect"].height < 16]
     rings = [d["rect"] for d in page.get_drawings() if any(it[0] == "c" for it in d["items"]) and d["rect"].width < 30 and d["rect"].height < 30]
     for t, r, size, col in labels(page):
         if r.y1 > H * 0.94 or r.y0 < H * 0.05: continue      # ページ番号・見出し
@@ -132,6 +158,19 @@ def process(page, dry=False):
         cxy = fitz.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)
         if any(cxy in g for g in rings): continue             # ○でかこんだ番号
         if any(cxy in g for g in tabs): continue              # 表の中
+        if any(cxy in g for g in graphs): continue            # 座標のグラフの中
+        if t in ("cm", "m"): continue
+        if any(r.x1 > min(f_[0][0], f_[1][0]) and r.x0 < max(f_[0][0], f_[1][0]) and abs(cxy.y - f_[0][1]) < r.height * 1.3 for f_ in fracs): continue   # 分数の上・下
+        if any(g.intersects(r + (-size * 0.7, -1, 1, 1)) for g in glyphs): continue   # √ などが図形（線）でかかれている字
+        if re.fullmatch(r"[a-z]′?", t):
+            near = r + (-size * 1.6, -size * 1.6, size * 1.6, size * 1.6)
+            if any(a.intersects(near) for a in arcs): continue   # 角の x（角の印の近く）
+            ends = [e for s_ in raw for e in s_[:2]]
+            if any(sum(1 for e2 in ends if math.hypot(e2[0] - e[0], e2[1] - e[1]) < 1.5) >= 2 and math.hypot(e[0] - cxy.x, e[1] - cxy.y) < size * 2.2 for e in ends):
+                continue                                          # 角の頂点の近くの x
+        col_ticks = [w for w in words if abs(w[2] - r.x1) < 2.5 and w[1] != r.y0 and re.fullmatch(r"[0-9.]+", w[4]) and abs(w[1] - r.y0) < 120]
+        if len(col_ticks) >= 2 and re.fullmatch(r"[0-9.]+", t): continue     # 軸の目もり（たてにならぶ数）
+        infill = [d for d in fills if cxy in d["rect"]]
         g = size * 1.1
         zone = fitz.Rect(r.x0 - g, r.y0 - g * 0.8, r.x1 + g, r.y1 + g * 0.8)
         nb = [w for w in words if fitz.Rect(w[:4]).intersects(zone) and not fitz.Rect(w[:4]).intersects(r)]
@@ -159,6 +198,18 @@ def process(page, dry=False):
             if dry: print("  未:", t, [round(v) for v in r])
             continue
         sc, dd, p, q, ux, uy, L, sty = best
+        if infill and abs(dd) > size * 0.95 and re.fullmatch(r"[0-9]+", t):
+            continue                                    # ぬった形のまん中の数（面積など）
+        def capped(e):
+            for a_, b_, *_ in allsegs:
+                l_ = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+                if l_ > 16: continue
+                m_ = ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
+                if math.hypot(m_[0] - e[0], m_[1] - e[1]) < 2.5 and abs((b_[0] - a_[0]) * ux + (b_[1] - a_[1]) * uy) < l_ * 0.3:
+                    return True
+            return False
+        if capped(p) or capped(q):
+            continue                                    # もともと寸法線になっている
         nx, ny = -uy, ux
         # 図の外側へ：近くの線の端がすべて片側にあれば反対側
         mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
