@@ -95,6 +95,7 @@
 - **公立入試 英語「とてもていねいな解説」**（2024〜2026、学力検査・学校選択の6冊。先生の指示：2026-12-09「英語が10点の生徒でもわかる」）：生成は `tools/nyushi_eigo_teinei`（README。`python3 build.py y2025s out.pdf` など。PDF名 nyushi-202X-eigo[-sentaku]-teinei.pdf）。大問・小問の地図は `daimon_eigo.py PDF`（make_daimon_map.py・make_shomon_map.py は使わない）。
 - **農三 英語「とてもていねいな解説」**（2023〜2026 の7冊。先生の指示：2026-12-09）：生成は `tools/nousan_eigo_teinei`（README）。大問・小問の地図は `daimon.py PDF`（make_daimon_map.py・make_shomon_map.py は使わない）。
 - **東京成徳深谷 英語「とてもていねいな解説」**（2022〜2026。先生の指示：2026-12-09）：生成は `tools/tokyoseitoku_eigo_teinei`（README）。地図は ていねい＝`daimon_ts.py`、くわしい解説＝`daimon_r6.py`、問題用紙＝手で入れた marks（keep）。
+- **正智深谷 英語「とてもていねいな解説」**（2023〜2026 第1回・第2回の8冊。先生の指示：2026-12-09）：生成は `tools/seichi_eigo_teinei`（README。r6 のデータを公立の形に組みかえる）。問題用紙・r6解説・やさしい解説の3つとも小問の位置（marks）を手で/専用ツールで作ってある。**正智英語には make_shomon_map.py・make_daimon_map.py を使わない**（問題用紙の marks が消える）。
 - **問題と解説が別のフォルダでもペアになる**（2026-12-06 正智深谷）：フォルダ名が1か所だけ「問題」と「…解説…」でちがい（例 `正智深谷高校/2026年度/問題/数学` ⇔ `正智深谷高校/2026年度/くわしい解説/数学`）、単元名が同じ（例「2026年度 第1回（単願）」）なら、その単元の問題（細かい単元「問題」または「問題（…）」）と解説を切りかえる。
 
 ## 教材画面・入試対策の追加（2026-12-08 先生の指示）

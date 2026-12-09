@@ -1,0 +1,285 @@
+# -*- coding: utf-8 -*-
+# 2026年度 正智深谷 単願・第1回 英語　大問A〜D
+from sg import *
+
+# ---------------- 大問A 発音 ----------------
+A = Dai("A", "発音（下線部の発音が同じもの）",
+ asklist([(1, "t<u>a</u>ble の a と同じ音", "声に出して「エイ」か「ア」か"),
+          (2, "ph<u>o</u>ne の o と同じ音", "声に出して「オウ」か「ア」か")]) +
+ '<div class="lead"><b>発音問題のコツ</b>　つづりが同じ a・o でも、音は2種類ある。<b>1語ずつ小さく声に出して</b>、問題の語と同じ音かを比べる。' +
+ tbl(["つづり", "音①", "例", "音②", "例"],
+     [["a", "{{エイ}}", "t<u>a</u>ble・n<u>a</u>tion・m<u>a</u>ke", "ア", "tr<u>a</u>vel・<u>a</u>pple・c<u>a</u>rry"],
+      ["o", "{{オウ}}", "ph<u>o</u>ne・contr<u>o</u>l・h<u>o</u>me", "ア（口を大きく）", "pr<u>o</u>blem・f<u>o</u>llow・c<u>o</u>py"]]) +
+ '<span class="small">めやす：a・o のあとに子音字1つ＋e（table・make・phone・home）や -tion（nation）は「エイ」「オウ」になりやすい。</span></div>',
+ [
+ G(1, "table の a と同じ音",
+   "次の単語の下線部と発音が同じものを選びなさい。<br>t<u>a</u>ble　" + CH("① tr<u>a</u>vel", "② n<u>a</u>tion", "③ c<u>a</u>rry", "④ <u>a</u>pple"),
+   "t<u>a</u>ble（テイブル）の a ＝「エイ」と同じ音の語。",
+   chunks([("t<u>a</u>ble", "テイブル → エイ", 1)]),
+   "②　n<u>a</u>tion",
+   [("①", "tr<u>a</u>vel　トゥ<b>ラ</b>ヴル", "×", "音がちがう", "ア"),
+    ("②", "n<u>a</u>tion　<b>ネイ</b>ション", "○", "同じ音", "エイ"),
+    ("③", "c<u>a</u>rry　<b>キャ</b>リ", "×", "音がちがう", "ア"),
+    ("④", "<u>a</u>pple　<b>ア</b>プル", "×", "音がちがう", "ア")],
+   "つづりの a だけを見て決めない。必ず1語ずつ声に出す。", head=("", "読み方", "", "音")),
+ G(2, "phone の o と同じ音",
+   "次の単語の下線部と発音が同じものを選びなさい。<br>ph<u>o</u>ne　" + CH("① pr<u>o</u>blem", "② f<u>o</u>llow", "③ contr<u>o</u>l", "④ c<u>o</u>py"),
+   "ph<u>o</u>ne（フォウン）の o ＝「オウ」と同じ音の語。",
+   chunks([("ph<u>o</u>ne", "フォウン → オウ", 1)]),
+   "③　contr<u>o</u>l",
+   [("①", "pr<u>o</u>blem　プ<b>ラ</b>ブレム", "×", "音がちがう", "ア"),
+    ("②", "f<u>o</u>llow　<b>ファ</b>ロウ", "×", "音がちがう", "ア（下線は最初の o）"),
+    ("③", "contr<u>o</u>l　コント<b>ロウ</b>ル", "○", "同じ音", "オウ"),
+    ("④", "c<u>o</u>py　<b>カ</b>ピ", "×", "音がちがう", "ア")],
+   "follow の後ろの「ロウ」につられない。下線があるのは最初の o（ファ）。", head=("", "読み方", "", "音")),
+ ])
+
+# ---------------- 大問B 適語選択 ----------------
+B = Dai("B", "適語（句）選択",
+ asklist([(1, "One of my classmates (　) absent …", "主語の中心 One と yesterday"),
+          (2, "The pen … is (　).", "後ろに名詞がない →「〜のもの」"),
+          (3, "a very good (　)", "a ＋ 形容詞 のあと → 名詞（人）"),
+          (4, "I (　) here since last Monday.", "since →「ずっと」"),
+          (5, "Get up early, (　) you will …", "命令文のあと、良いこと？悪いこと？"),
+          (6, "Which do you like (　), tea or coffee?", "2つを比べる like"),
+          (7, "Kelly wanted (　) with Nancy", "want のあとの形"),
+          (8, "… was (　) beautiful that …", "後ろの that"),
+          (9, "This park is (　) for …", "後ろの for"),
+          (10, "The girl (　) is talking …", "前が人・後ろが動詞")]) +
+ words([("absent", "アブセント", "休んで・欠席して"), ("since ～", "スィンス", "～から（ずっと）"), ("evening sun", "イーヴニング サン", "夕日"),
+        ("be famous for ～", "フェイマス フォー", "～で有名だ"), ("cook", "クック", "料理人・料理する"), ("cooker", "クッカー", "調理器具")]),
+ [
+ G(1, "主語が単数・過去 → was",
+   "One of my classmates (　) absent from school yesterday." + CH("① is", "② are", "③ was", "④ were"),
+   "主語「クラスメートの<b>1人</b>」に合い、<b>昨日</b>（過去）に合う be動詞。",
+   chunks([("One", "主語の中心：1人", 4), ("of my classmates", "クラスメートの中の", 0), ("(　)", "be動詞", 1), ("absent … yesterday", "昨日 → 過去", 3)]),
+   "③　was",
+   [("①", "is　（今）休んでいる", "×", "時がちがう", "yesterday があるので過去"),
+    ("②", "are　（今・複数）", "×", "形が合わない", "主語は One（1人）"),
+    ("③", "was　（過去・1人）", "○", "○", "One ＋ yesterday"),
+    ("④", "were　（過去・複数）", "×", "形が合わない", "classmates にだまされた形")],
+   "すぐ前の classmates（複数）につられて were にしない。主語の中心は <b>One</b>。"),
+ G(2, "「〜のもの」＝ his",
+   "The pen under the chair is (　)." + CH("① your", "② their", "③ her", "④ his"),
+   "is のあとに名詞がない → 「〜のもの」になる語。",
+   tbl(["〜の（後ろに名詞）", "〜のもの（1語で）"], [["your", "yours"], ["their", "theirs"], ["her", "hers"], ["{{his}}", "{{his}}（同じ形）"]]),
+   "④　his",
+   [("①", "your　あなたの（＋名詞が必要）", "×", "形が合わない", "「あなたのもの」は yours"),
+    ("②", "their　彼らの（＋名詞が必要）", "×", "形が合わない", "「彼らのもの」は theirs"),
+    ("③", "her　彼女の（＋名詞が必要）", "×", "形が合わない", "「彼女のもの」は hers"),
+    ("④", "his　彼のもの", "○", "○", "his は「彼の」「彼のもの」両方OK")],
+   "「彼女のもの」は her ではなく hers。"),
+ G(3, "a very good のあと → 名詞（人）",
+   "My mother is a very good (　)." + CH("① cooks", "② cooker", "③ cooked", "④ cook"),
+   "a very good（とても上手な）のあとに入る「料理をする人」。",
+   chunks([("a", "1人の", 0), ("very good", "とても上手な", 2), ("(　)", "名詞（人）", 4)]),
+   "④　cook",
+   [("①", "cooks　料理する（動詞）", "×", "形が合わない", "a のあとに動詞は来ない"),
+    ("②", "cooker　調理器具（なべ・コンロ）", "×", "意味が合わない", "人ではなく道具"),
+    ("③", "cooked　料理した", "×", "形が合わない", "動詞の過去形"),
+    ("④", "cook　料理人", "○", "○", "a very good cook ＝ 料理がとても上手な人")],
+   "cooker を「料理する人」と思わない。cooker は道具。人は <b>cook</b>。"),
+ G(4, "since 〜 → 現在完了（ずっと）",
+   "I (　) here since last Monday." + CH("① have lived", "② lived", "③ live", "④ am living for"),
+   "since last Monday（先週の月曜日から<b>ずっと</b>）に合う形。",
+   '<div class="flow"><span class="bx">先週の月曜日</span><span class="ar">━━ ずっと住んでいる ━━▶</span><span class="bx">今</span></div>'
+   + chunks([("have lived", "have ＋ 過去分詞", 4), ("since last Monday", "〜から（ずっと）", 1)]),
+   "①　have lived",
+   [("①", "have lived　ずっと住んでいる", "○", "○", "since と合う"),
+    ("②", "lived　住んでいた", "×", "時がちがう", "過去は since と使わない"),
+    ("③", "live　住んでいる", "×", "形が合わない", "since とは使わない"),
+    ("④", "am living for　〜の間住んでいる", "×", "形が合わない", "for と since が重なる")],
+   "since を見たら「have ＋ 過去分詞」。"),
+ G(5, "命令文, and 〜「そうすれば」",
+   "Get up early, (　) you will have more time." + CH("① or", "② and", "③ when", "④ if"),
+   "「早起きしなさい、（　）もっと時間ができる」の（　）。",
+   tbl(["形", "意味", "後ろ"], [["命令文, {{and}} 〜", "…しなさい、<b>そうすれば</b>〜", "良いこと"], ["命令文, or 〜", "…しなさい、<b>さもないと</b>〜", "悪いこと"]]),
+   "②　and",
+   [("①", "or　さもないと時間ができる", "×", "意味が合わない", "後ろが良いことなので×"),
+    ("②", "and　そうすれば時間ができる", "○", "○", "後ろが良いこと"),
+    ("③", "when　〜するとき", "×", "形が合わない", "命令文, when … の形はない"),
+    ("④", "if　もし〜なら", "×", "形が合わない", "命令文, if … の形はない")],
+   bub_="後ろ「もっと時間ができる」は<b>良いこと</b> → and。"),
+ G(6, "Which do you like better, A or B?",
+   "Which do you like (　), tea or coffee?" + CH("① much", "② more", "③ well", "④ better"),
+   "紅茶とコーヒーの<b>2つを比べて</b>「どちらがより好き？」。",
+   tbl(["", "ふつう", "もっと（2つ）", "いちばん（3つ以上）"], [["like 〜", "like 〜 very much", "like 〜 {{better}}", "like 〜 the best"]]),
+   "④　better",
+   [("①", "much　とても", "×", "形が合わない", "比べる形ではない"),
+    ("②", "more　もっと", "×", "形が合わない", "like の比較は better"),
+    ("③", "well　上手に", "×", "形が合わない", "比べる形ではない"),
+    ("④", "better　より好き", "○", "○", "like A better")],
+   "「もっと」だから more と思いがち。like のときは <b>better</b>。"),
+ G(7, "want to ＋ 動詞の原形",
+   "Kelly wanted (　) with Nancy at the party yesterday." + CH("① talk", "② talked", "③ to talk", "④ talking"),
+   "wanted（〜したかった）のあとの形。",
+   chunks([("wanted", "〜したかった", 1), ("to talk", "to ＋ 原形", 4), ("with Nancy", "ナンシーと", 0)]),
+   "③　to talk",
+   [("①", "talk", "×", "形が合わない", "want のすぐあとに原形は来ない"),
+    ("②", "talked", "×", "形が合わない", "過去は wanted で表している"),
+    ("③", "to talk", "○", "○", "want to ＋ 原形「〜したい」"),
+    ("④", "talking", "×", "形が合わない", "want 〜ing とは言わない")],
+   "yesterday があっても、to のあとは<b>原形</b>のまま。"),
+ G(8, "so 〜 that …「とても〜なので…」",
+   "The evening sun was (　) beautiful that everyone looked at it for a long time." + CH("① so", "② as", "③ too", "④ very"),
+   "後ろに <b>that ＋ 文</b> がある形。",
+   chunks([("so beautiful", "とても美しかった", 4), ("that", "それで", 1), ("everyone looked at it …", "みんな長い間見た", 2)]),
+   "①　so",
+   [("①", "so　とても美しかったので", "○", "○", "so 〜 that …"),
+    ("②", "as　同じくらい", "×", "形が合わない", "as 〜 as の形"),
+    ("③", "too　〜すぎる", "×", "形が合わない", "too 〜 to … の形"),
+    ("④", "very　とても", "×", "形が合わない", "very は that と組まない")],
+   "意味だけで very を選ばない。後ろの <b>that</b> を見たら so。"),
+ G(9, "be famous for 〜「〜で有名」",
+   "This park is (　) for its beautiful flowers in spring." + CH("① famous", "② same", "③ kind", "④ different"),
+   "後ろの <b>for</b> と組む語。",
+   chunks([("is famous", "有名だ", 4), ("for", "〜で", 1), ("its beautiful flowers", "美しい花", 0)]),
+   "①　famous",
+   [("①", "famous　有名だ", "○", "○", "be famous for 〜"),
+    ("②", "same　同じ", "×", "形が合わない", "the same as 〜"),
+    ("③", "kind　親切な", "×", "意味が合わない", "be kind to 〜"),
+    ("④", "different　ちがう", "×", "形が合わない", "be different from 〜")],
+   "different は for ではなく from と組む。"),
+ G(10, "人 ＋ who ＋ 動詞",
+   "The girl (　) is talking with Tom is my sister." + CH("① which", "② whose", "③ who", "④ whom"),
+   "The girl（人）を、後ろから説明する語。",
+   chunks([("The girl", "人", 1), ("who", "", 4), ("is talking with Tom", "トムと話している", 2), ("is my sister.", "は私の姉（妹）だ", 0)])
+   + '<div class="small">The girl ← <b>who is talking with Tom</b>（トムと話している）</div>',
+   "③　who",
+   [("①", "which", "×", "形が合わない", "もの・動物に使う"),
+    ("②", "whose", "×", "形が合わない", "後ろに名詞が必要（whose bag など）"),
+    ("③", "who", "○", "○", "人 ＋ who ＋ 動詞"),
+    ("④", "whom", "×", "形が合わない", "後ろに主語がある文で使う")],
+   "前が「人」、すぐ後ろが「動詞（is）」→ who。"),
+ ])
+
+# ---------------- 大問C 電話の会話 ----------------
+CSEL = ("<div style='margin-top:1mm' class='small'>① What happened to you?　② May I talk to Jane?　③ What are you talking about?　④ How do you go to her house?<br>"
+        "⑤ Shall I send your message to Jane?　⑥ However, she should be back soon.　⑦ I will make sure she gets your message.　⑧ I'm a little worried that Jane has gone out.</div>")
+C_PASS = passage("本文（電話の会話）",
+ sl("Hello, / this is Mrs. Arena speaking.", "もしもし、 / こちらはアリーナです。", spk="Arena") +
+ sl("Hello, Mrs. Arena. / This is Nao calling. / ( 13 )", "もしもし、アリーナさん。 / ナオです。 / （13）", spk="Nao") +
+ sl("Hello, Nao. / Unfortunately, / [[13:Jane isn't home at the moment]] / because she went out / a little while ago. / ( 14 )", "こんにちは、ナオ。 / あいにく、 / ジェーンは今、家にいないの。 / 出かけたから / 少し前に。 / （14）", spk="Arena") +
+ sl("Oh, I see. / Well, Jane and I / were planning to visit our teacher / at her house / this afternoon.", "ああ、そうですか。 / ええと、ジェーンと私は / 先生を訪ねる予定でした / 先生の家に / 今日の午後。", spk="Nao") +
+ sl("I really want to go with her, / but [[15:I'm afraid I can't go]] / this time.", "本当に彼女と行きたい / けれど、残念ながら行けません / 今回は。", spk="Nao") +
+ sl("I understand. / ( 15 )", "わかったわ。 / （15）", spk="Arena") +
+ sl("[[15:My mother isn't feeling well]] / right now, / so I have to stay home / to take care of her.", "母の体調が良くないんです / 今、 / だから家にいなければなりません / 母の世話をするために。", spk="Nao") +
+ sl("That's too bad. / I hope your mother feels better soon. / ( 16 )", "それは大変ね。 / お母さんがすぐ良くなるといいわね。 / （16）", spk="Arena") +
+ sl("[[16:Yes, please.]] / I'd appreciate it / [[16:if you could tell her about my situation.]]", "はい、お願いします。 / ありがたいです / 私の事情を彼女に伝えていただけたら。", spk="Nao") +
+ sl("Of course. / ( 17 )", "もちろんよ。 / （17）", spk="Arena") +
+ sl("[[17:Thank you very much]] / for your help. / Goodbye for now.", "本当にありがとうございます / 助けてくれて。 / それでは、さようなら。", spk="Nao") +
+ sl("Goodbye, Nao. / Take care.", "さようなら、ナオ。 / 気をつけてね。", spk="Arena"),
+ how="（　）のすぐ<b>次の人の返事</b>を読むと、（　）で何を言ったかがわかる。色は答えの根拠。")
+
+def CQ(n, ttl, around, ask, rows_link, a, oxrows, bub_, miss_=None):
+    oxrows = [(r[0], r[1], r[2], ("会話" if r[3] == "○" else r[3]), r[4]) for r in oxrows]
+    b = prob(around + CSEL) + askline(ask) + link(n, rows_link, cap="（　）の前後 と 選択肢 をつなぐ") + bub(bub_) + ans(a) + ox(oxrows)
+    if miss_:
+        b += miss(miss_)
+    return card(n, ttl, b)
+
+C = Dai("C", "電話の会話文（適文選択）",
+ asklist([(13, "電話をかけた人の最初のお願い", "次の返事「ジェーンは今いない」"),
+          (14, "「今いない」のあとに続く言葉", "「でも」で話をつなぐ"),
+          (15, "「行けない」と聞いた人の質問", "次のナオの説明（母の体調）"),
+          (16, "Yes, please. と答える質問", "「〜しましょうか」の文"),
+          (17, "Of course. に続く約束", "次の Thank you")]) +
+ words([("This is ～ calling.", "ディスィズ コーリング", "（電話で）こちらは～です"), ("May I talk to ～?", "メイ アイ トーク トゥ", "～さんをお願いします"),
+        ("unfortunately", "アンフォーチュネトリ", "あいにく"), ("at the moment", "アット ザ モウメント", "今は"),
+        ("I'm afraid ～", "アイム アフレイド", "残念ながら～"), ("take care of ～", "テイク ケア オヴ", "～の世話をする"),
+        ("Shall I ～?", "シャル アイ", "（私が）～しましょうか"), ("appreciate", "アプリーシエイト", "感謝する"),
+        ("situation", "スィチュエイション", "状況・事情"), ("make sure ～", "メイク シュア", "必ず～する")]) + C_PASS,
+ [
+ CQ(13, "電話をかけた人の最初のお願い",
+    "Nao：This is Nao calling. ( 13 )<br>Mrs. Arena：Hello, Nao. Unfortunately, Jane isn't home at the moment …",
+    "ナオは電話で何と言ったか。",
+    [("( 13 )", "ナオの言葉", "Jane isn't home at the moment", "ジェーンは今いない（次の返事）", "→", "（　）", "次の返事")],
+    "②　May I talk to Jane?",
+    [("①", "何があったの？", "×", "話に合わない", "まだ何も起きていない"),
+     ("②", "ジェーンと話せますか", "○", "○", "返事「ジェーンは今いない」"),
+     ("③", "何の話をしているの？", "×", "話に合わない", ""),
+     ("④", "彼女の家へどうやって行くの？", "×", "話に合わない", ""),
+     ("⑤", "ジェーンに伝えましょうか", "×", "人がちがう", "伝言を申し出るのはアリーナさん"),
+     ("⑥", "でもすぐ戻るはず", "×", "人がちがう", "ジェーンの家族が言うこと"),
+     ("⑦", "必ず伝えます", "×", "人がちがう", ""),
+     ("⑧", "ジェーンが出かけて心配", "×", "時がちがう", "ナオはまだ知らない")],
+    "返事が「<b>ジェーンは今いないの</b>」→ ナオは「ジェーンと話せますか」と頼んだ。"),
+ CQ(14, "「今いない」に続く言葉",
+    "Mrs. Arena：… Jane isn't home at the moment because she went out a little while ago. ( 14 )",
+    "「少し前に出かけて今いない」のあと、アリーナさんが続けた言葉。",
+    [("Jane isn't home", "今いない", "However, she should be back soon.", "でもすぐ戻るはず", "→", "前の文", "続く文")],
+    "⑥　However, she should be back soon.",
+    [("②", "ジェーンと話せますか", "×", "人がちがう", "ナオが言うこと"),
+     ("⑤", "ジェーンに伝えましょうか", "×", "時がちがう", "ナオの事情を聞く前"),
+     ("⑥", "でも、すぐに戻るはずよ", "○", "○", "「いない」→「でも戻る」"),
+     ("⑧", "ジェーンが出かけて少し心配", "×", "話に合わない", "家族が心配する理由がない")],
+    "「今いない」→ However（しかし）→「すぐ戻るはず」と、ナオを安心させる言葉が自然。"),
+ CQ(15, "相手の事情をたずねる",
+    "Nao：… but I'm afraid I can't go this time.<br>Mrs. Arena：I understand. ( 15 )<br>Nao：My mother isn't feeling well right now, …",
+    "「今回は行けない」と聞いたアリーナさんの質問。",
+    [("( 15 )", "アリーナさんの質問", "My mother isn't feeling well", "母の体調が悪い（次のナオの説明）", "→", "（　）", "次の返事")],
+    "①　What happened to you?",
+    [("①", "何があったの？", "○", "○", "次に理由を説明している"),
+     ("③", "何の話をしているの？", "×", "話に合わない", "話はわかっている（I understand）"),
+     ("④", "彼女の家へどうやって行くの？", "×", "話に合わない", "行かない話をしている")],
+    "次にナオが<b>理由（母の体調）</b>を説明 → 「何があったの？」とたずねた。"),
+ CQ(16, "「〜しましょうか」と申し出る",
+    "Mrs. Arena：I hope your mother feels better soon. ( 16 )<br>Nao：Yes, please. I'd appreciate it if you could tell her about my situation.",
+    "ナオが Yes, please.（はい、お願いします）と答える質問。",
+    [("( 16 )", "アリーナさんの質問", "Yes, please. … tell her about my situation", "お願いします。事情を伝えて", "→", "（　）", "次の返事")],
+    "⑤　Shall I send your message to Jane?",
+    [("⑤", "ジェーンに伝えましょうか", "○", "○", "Shall I 〜? → Yes, please."),
+     ("⑦", "必ず伝えるわね", "×", "時がちがう", "頼まれたあとに言うこと")],
+    "Yes, please. は <b>Shall I 〜?（〜しましょうか）</b>への返事。"),
+ CQ(17, "「必ず伝えるね」と約束する",
+    "Nao：I'd appreciate it if you could tell her about my situation.<br>Mrs. Arena：Of course. ( 17 )<br>Nao：Thank you very much for your help.",
+    "「伝えてください」「もちろん」のあとに続く言葉。",
+    [("Of course. ( 17 )", "もちろん。（　）", "Thank you very much for your help.", "助けてくれてありがとう", "→", "（　）", "次の返事")],
+    "⑦　I will make sure she gets your message.",
+    [("⑤", "ジェーンに伝えましょうか", "×", "時がちがう", "もう頼まれている"),
+     ("⑦", "必ず伝えるわね", "○", "○", "約束 → お礼が続く")],
+    "頼まれて「もちろん」→「必ず伝えるわね」と約束 → ナオがお礼。"),
+ ])
+
+# ---------------- 大問D 並べかえ ----------------
+def DQ(n, jp, en, opts, cells, a, how_list, miss_):
+    b = (prob(f"{jp}<br>{en}<br>{opts}") + askline("日本文に合う英文を作り、（　）の中で<b>4番目</b>に来る語の番号。") +
+         steps(how_list, cap="並べ方") + order_fig(cells) + ans(a))
+    if miss_:
+        b += miss(miss_)
+    return card(n, jp, b)
+
+D = Dai("D", "並べかえ（4番目の語）",
+ asklist([(1, "コーヒーは熱すぎて飲めなかった", "too 〜 for 人 to …"),
+          (2, "スピーチで友達がうれしくなった", "make ＋ 人 ＋ 形容詞"),
+          (3, "ギターを弾いている背の高い女の子", "名詞 ← 〜ing で説明"),
+          (4, "彼がどこに住んでいるか知っている？", "疑問詞 ＋ 主語 ＋ 動詞"),
+          (5, "私があなたにできること", "anything ← 主語 ＋ 動詞")]) +
+ '<div class="lead"><b>並べかえの手順</b>（毎回この順）　①骨組み（主語＋動詞）を先に作る → ②「何を・だれを」→ ③説明のかたまり → ④<b>全部ならべてから</b>番号を数える。</div>',
+ [
+ DQ(1, "そのコーヒーは熱すぎて私には飲めませんでした。", "The coffee was (　) drink.", "① for　② too　③ me　④ to　⑤ hot",
+    [("② too", "", 1), ("⑤ hot", "熱すぎて", 1), ("① for", "", 2), ("{{③ me}}", "私には", 4), ("④ to", "飲めない", 3)],
+    "③　me",
+    ["「熱すぎて〜できない」→ <b>too 〜 to …</b> の形。", "「私には」→ <b>for me</b> を too hot と to の間に入れる。", "too hot for me to drink → 4番目は me。"],
+    "for me の位置は「too hot」と「to drink」の間。"),
+ DQ(2, "トムのスピーチを聞いて彼の友達はうれしくなった。", "Tom's (　).", "① speech　② his　③ made　④ friends　⑤ happy",
+    [("① speech", "トムのスピーチが", 1), ("③ made", "〜にした", 2), ("② his", "", 3), ("{{④ friends}}", "彼の友達を", 4), ("⑤ happy", "うれしく", 3)],
+    "④　friends",
+    ["日本文を「トムのスピーチが 彼の友達を うれしく<b>した</b>」と言いかえる。", "<b>make ＋ 人 ＋ 形容詞</b>（人を〜にする）→ made his friends happy。"],
+    "「友達が」を主語にしない。主語は Tom's speech。"),
+ DQ(3, "ギターを弾いているあの背の高い女の子は誰ですか。", "Who is that (　)?", "① tall　② guitar　③ the　④ girl　⑤ playing",
+    [("① tall", "背の高い", 1), ("④ girl", "女の子", 1), ("⑤ playing", "弾いている", 2), ("{{③ the}}", "", 4), ("② guitar", "ギターを", 2)],
+    "③　the",
+    ["骨組み：Who is that tall girl?（あの背の高い女の子はだれ？）", "「ギターを弾いている」は girl の<b>後ろ</b>から説明 → playing the guitar。"],
+    "楽器には the をつける（play the guitar）。playing を girl の前に置かない。"),
+ DQ(4, "彼がどこに住んでいるのか知っていますか。", "Do (　)?", "① know　② lives　③ where　④ he　⑤ you",
+    [("⑤ you", "あなたは", 1), ("① know", "知っている", 1), ("③ where", "どこに", 2), ("{{④ he}}", "彼が", 4), ("② lives", "住んでいる", 2)],
+    "④　he",
+    ["骨組み：Do you know 〜?（〜を知っていますか）", "「彼がどこに住んでいるか」→ where <b>he lives</b>（疑問詞のあとは 主語 → 動詞）。"],
+    "where does he live にしない。文の中では「疑問詞 ＋ 主語 ＋ 動詞」。"),
+ DQ(5, "私があなたに何かできることはありますか。", "Is there (　) you?", "① I　② can　③ anything　④ for　⑤ do",
+    [("③ anything", "何か", 1), ("① I", "私が", 2), ("② can", "できる", 2), ("{{⑤ do}}", "する", 4), ("④ for", "あなたのために", 3)],
+    "⑤　do",
+    ["骨組み：Is there anything?（何かありますか）", "anything の後ろに「私が〜できる」→ I can do for you。"],
+    "can I do と疑問文の順にしない。"),
+ ])
