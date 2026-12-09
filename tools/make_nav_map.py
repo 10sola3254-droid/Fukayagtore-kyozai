@@ -603,7 +603,7 @@ def structure(navs):
             if items and all(re.match(r"^(\(\d+\))+$|^問\d+$|^No\.\d+$", x[1]) for x in items):
                 have = {x[0] for x in items}
                 st = items[0][2]
-                for n in range(1, max(have) + 1):
+                for n in range(1 if min(have) <= 3 else min(have), max(have) + 1):   # 通し番号（(13)〜(17)）は途中だけ
                     if n not in have:
                         items.append((n, "(%d)" % n if st == "p" else "問%d" % n if st == "q" else "No.%d" % n, st))
                 items = sorted((x[0], re.sub(r"^(\(\d+\))\(\d+\)$", r"\1", x[1]), x[2]) for x in items)
