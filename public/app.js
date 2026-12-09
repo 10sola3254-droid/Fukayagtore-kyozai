@@ -532,13 +532,19 @@
   // materials.json：教科「定期試験対策」、フォルダ「中2 上柴中」、単元「英語」「数学」「理科」、細かい単元＝教材名
   //  （教材のPDFは各教科と同じものを使う。範囲のスタートにあたる単元から学年の最後まで、書いた順に並ぶ）
   var TEIKI = "定期試験対策";
-  var TEIKI_ORDER = ["英語", "数学", "理科", "社会", "国語"];
+  // 並び順（先生の指示：2026-12-09）：英語（文法）→ 英語（教科書本文）→ 数学 → 理科 →（社会・国語）
+  //   → 復習の単元（英語（教科書本文：復習…）→ 英語（復習：前の範囲も出る））は最後
+  var TEIKI_ORDER = ["英語", "英語（教科書本文）", "数学", "理科", "社会", "国語"];
+  function teikiRank(name) {
+    if (/復習/.test(name)) return 100 + (/教科書本文/.test(name) ? 0 : 1);
+    var i = TEIKI_ORDER.indexOf(name);
+    if (i < 0) i = TEIKI_ORDER.indexOf(name.replace(/（.*$/, ""));
+    return i < 0 ? 99 : i;
+  }
   function renderTeiki(r, notice) {
     var f = r.folder;
     var units = f.units.slice().sort(function (a, b) {
-      // 「英語（教科書本文）」「英語（復習：…）」なども「英語」のすぐあとに並べる（2026-12-09）
-      var ia = TEIKI_ORDER.indexOf(a.name.replace(/（.*$/, "")), ib = TEIKI_ORDER.indexOf(b.name.replace(/（.*$/, ""));
-      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.order - b.order;
+      return teikiRank(a.name) - teikiRank(b.name) || a.order - b.order;
     });
     var html = notice + '<h1 class="screen-title">' + esc(f.name) + "：教材をえらぼう</h1>" +
       '<p class="screen-sub">テスト範囲のスタート（予想）から、学年の最後までの教材です。</p>';
