@@ -41,3 +41,18 @@ def big(s):
 
 def koushiki_box(title, body, fig='', figw=44):
     return dougu(title, body, fig, figw)
+
+
+def sum_tbl(ok):
+    """さいころ2回の表：マスに和、ok(和) のマスに赤○"""
+    hd = '<table class="grid" style="font-size:12pt"><tr><th>1回目＼2回目</th>' + ''.join('<th>%d</th>' % b for b in range(1, 7)) + '</tr>'
+    for a in range(1, 7):
+        hd += '<tr><th>%d</th>' % a
+        for b in range(1, 7):
+            v = a + b
+            if ok(v):
+                hd += '<td><span style="display:inline-block;border:2.2px solid #c00000;border-radius:50%%;width:1.7em;line-height:1.6em;color:#c00000;font-weight:bold">%d</span></td>' % v
+            else:
+                hd += '<td>%d</td>' % v
+        hd += '</tr>'
+    return hd + '</table>'

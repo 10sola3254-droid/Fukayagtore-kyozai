@@ -8,3 +8,9 @@
   → public/materials/seichi-年-回-sugaku-teinei.pdf → `python3 tools/compress_pdfs.py` → `python3 daimon.py ../../public/materials/xxx.pdf`（大問の地図、keep 付き）。
 - Gトレ：フォルダ「正智深谷高校/年度/くわしい解説/数学」、細かい単元「とてもていねいな解説（はじめての人向け・1行ずつ表と図で）」。
   問題（別フォルダ）・くわしい解説と［問題｜解説｜やさしい解説］で切りかわる。
+
+
+## 作成ずみ（2026-12-09）
+
+ts2026_1・ts2026_2・ts2025_1・ts2025_2・ts2024_1・ts2024_2・ts2023_1・ts2023_2 の8セット。`./mk.sh ts2024_1 /tmp/ts2024_1.pdf` で作り直せる。
+さいころ2回の和の表は ts.py の `sum_tbl(ok)`。
