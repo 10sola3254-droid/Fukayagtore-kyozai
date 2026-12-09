@@ -158,3 +158,18 @@
   - **入試解説を生成ツール（nousan_sugaku・nyushi_sugaku… など）で作り直したら、最後に必ず pdf_sunpo.py をかける**（ツールの図はまだ寸法線ではない）。ページ画像で確認する。
   - **ただし公立入試 数学の3つのツール（`nyushi_sugaku2026_r4`・`nyushi_sugaku_2024_2025`・`nyushi_sugaku_teinei`）は図そのものが寸法線**（2026-12-09、`nyushi_sugaku2026_r4/lib.py` の `dim(p, q, label, off, color, size, side/away/toward)`）。この12冊には pdf_sunpo.py をかけない（二重になる）。図を足すときも数字だけを置かず `dim()` を使う。
 - 正智 2026年度 第1回 くわしい解説の三平方の表記もPDFを直接書きかえて対応ずみ（-r4）。
+
+## 大問・番号へジャンプ（2026-12-10 先生の指示）
+
+- 公立入試対策・私立入試対策の **問題／解説／やさしい解説** の画面で、［問題｜解説｜やさしい解説］の下に「大問・番号へジャンプ」のボタンが出る。押すと大問ごとに (1)(2)…・問1…・No.1… のボタンがならび、選ぶとその問題の所へ動く（いま見ている番号も表示）。全年度・全教科（app.js `navJumpHTML`・`setupNavJump`、`NAV_SUBJECTS`）。
+- 位置は `.daimon.json` の **`nav`**（[ページ, 上からの位置, 大問, 小問, ボタンの字]。小問0＝大問の始まり）。`pages`・`marks`（問題⇔解説の切りかえ用）とは別。nav がなければ marks、それもなければ pages（大問だけ）で出る。
+- **入試の問題・解説を追加・差しかえたら、最後に必ず作り直す**（make_daimon_map.py は nav も消すので、順番は make_daimon_map → make_shomon_map → make_nav_map）：
+  ```
+  python3 tools/make_nav_map.py                 # 公立・私立の問題・解説すべて（スキャンは OCR。はじめは20分ほど）
+  python3 tools/make_nav_map.py xxx.pdf         # その試験（問題・解説・やさしい解説の組）だけ
+  python3 tools/make_nav_map.py --check xxx.pdf out.png   # ページ画像に位置の線を引いて目で確かめる
+  ```
+  - 解説・やさしい解説は見出し（大問1⑷・問3・大問Ⅰ(ix) など）を読む。その試験の「大問ごとの小問」を解説から決め、問題は左はしの番号を上から順に当てはめる。
+  - スキャンの問題用紙は OCR（番号のならぶ左はしの列だけ切り出して読む）。読めなかった番号は1つ前の番号の所になる（出力の `△ …は近くの番号の所`）。縦書きの国語はページだけ合わせる。
+  - 自動で読めないものは **`tools/nav_fix.json`** に手で書く（正智の数学の問題用紙＝ローマ数字 8冊、公立 理科 くわしい解説 2025・2026＝画像だけのPDF、正智 2026 第1回 数学 くわしい解説 -r4）。PDFを差しかえたら、ファイル名と位置を書き直す。
+  - 必要：`pip install pymupdf`、tesseract（jpn・jpn_vert・eng）。

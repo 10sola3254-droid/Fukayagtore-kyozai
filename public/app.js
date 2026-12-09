@@ -842,6 +842,7 @@
       '<button type="button" class="tool-btn print-btn" id="printBtn" aria-label="印刷" disabled>' + PRINT_ICON_SVG + "<span>印刷</span></button>" +
       inkBarHTML() +
       qaSwitchHTML(r) +
+      navJumpHTML(r) +
       '<div class="set-row" id="setRow">' +
       '<div class="set-tabs" id="setTabs" role="tablist" aria-label="教材の種類" hidden></div>' +
       '<a class="dl-btn" id="dlBtn" href="' + esc(m.src) + '" download="' + esc(dlName(r.topic.title, "")) + '">' +
@@ -1311,7 +1312,8 @@
           if (!d) return null;
           var pages = d.pages && d.pages.length ? d.pages : null;
           var marks = d.marks && d.marks.length ? d.marks : null;
-          return pages || marks ? { pages: pages, marks: marks } : null;
+          var nav = d.nav && d.nav.length ? d.nav : null;
+          return pages || marks || nav ? { pages: pages, marks: marks, nav: nav } : null;
         })
         .catch(function () { return null; });
     }
@@ -1388,6 +1390,151 @@
       if (dist < bd) { bd = dist; best = p; }
     });
     return best ? best.num : 1;
+  }
+
+  /* ---------- 大問・番号へジャンプ（先生の指示：2026-12-10） ----------
+     公立入試対策・私立入試対策の 問題／解説／やさしい解説 の画面で、［問題｜解説｜やさしい解説］の下に
+     「大問・番号へジャンプ」のボタンを出す。押すと大問ごとに (1)(2)… のボタンがならび、選ぶとその問題の所へ動く。
+     「PDF名.daimon.json」の nav（[ページ, 上からの位置, 大問, 小問, ボタンの字]。小問0は大問の始まり）を使う。
+     nav は tools/make_nav_map.py で作る。nav がない教材は marks、それもなければ pages（大問だけ）で出す。 */
+  var NAV_SUBJECTS = ["公立入試対策", "私立入試対策"];
+  function navJumpHTML(r) {
+    if (!r || NAV_SUBJECTS.indexOf(r.subject) < 0) return "";
+    return '<div class="set-row nav-row" id="navRow" hidden>' +
+      '<button type="button" class="nav-open" id="navOpen" aria-expanded="false" aria-controls="navPanel">' +
+      '<span class="nav-open-t">大問・番号へジャンプ</span><span class="nav-now" id="navNow"></span>' +
+      '<span class="nav-caret" aria-hidden="true">▾</span></button></div>' +
+      '<div class="nav-panel" id="navPanel" hidden></div>';
+  }
+  // 大問ごとにまとめる：[{d, label, page, y, items:[{s, label, page, y}]}]
+  function navModel(mp) {
+    if (!mp) return null;
+    var src = mp.nav || mp.marks, groups = [], by = {};
+    function group(d, label) {
+      if (!by[d]) { by[d] = { d: d, label: label || "大問" + d, page: 0, y: 0, items: [] }; groups.push(by[d]); }
+      else if (label && !by[d].named) by[d].label = label;
+      if (label) by[d].named = true;
+      return by[d];
+    }
+    if (src) {
+      src.forEach(function (m) {
+        var g = group(m[2], m[3] ? "" : m[4]);
+        if (!m[3]) { if (!g.page) { g.page = m[0]; g.y = m[1]; } return; }
+        if (!g.page) { g.page = m[0]; g.y = m[1]; }
+        if (g.items.some(function (x) { return x.s === m[3]; })) return;
+        g.items.push({ s: m[3], label: m[4] || "(" + m[3] + ")", page: m[0], y: m[1] });
+      });
+    } else if (mp.pages) {
+      mp.pages.forEach(function (d, i) {
+        if (d && !by[d]) { var g = group(d, ""); g.page = i + 1; g.y = 0; }
+      });
+    }
+    groups = groups.filter(function (g) { return g.page; });
+    return groups.length >= 2 || (groups.length === 1 && groups[0].items.length >= 2) ? groups : null;
+  }
+  function setupNavJump(task, r) {
+    var row = document.getElementById("navRow"), panel = document.getElementById("navPanel");
+    if (!row || !panel || !r || !r.topic) return Promise.resolve();
+    return loadDaimon(r.topic.url).then(function (mp) {
+      var groups = navModel(mp);
+      if (task.cancelled || !groups) return;
+      var flat = [];   // 上から順の一覧（いま見ている所をさがす）
+      groups.forEach(function (g, gi) {
+        flat.push({ gi: gi, si: -1, page: g.page, y: g.y });
+        g.items.forEach(function (it, si) { flat.push({ gi: gi, si: si, page: it.page, y: it.y }); });
+      });
+      flat.sort(function (a, b) { return a.page - b.page || a.y - b.y; });
+      panel.innerHTML = groups.map(function (g, gi) {
+        return '<div class="nav-group"><button type="button" class="nav-d" data-g="' + gi + '" data-s="-1">' + esc(g.label) + "</button>" +
+          (g.items.length ? '<div class="nav-items">' + g.items.map(function (it, si) {
+            return '<button type="button" class="nav-s" data-g="' + gi + '" data-s="' + si + '">' + esc(it.label) + "</button>";
+          }).join("") + "</div>" : "") + "</div>";
+      }).join("");
+      row.hidden = false;
+      var openBtn = document.getElementById("navOpen"), now = document.getElementById("navNow");
+      var hold = null;   // 選んだ直後は、少し動かすまでその番号を表示
+      function name(gi, si) {
+        var g = groups[gi];
+        return g.label + (si >= 0 ? " " + g.items[si].label : "");
+      }
+      function setOpen(on) {
+        panel.hidden = !on;
+        openBtn.setAttribute("aria-expanded", String(on));
+        if (on) {
+          var cur = panel.querySelector(".is-now");
+          if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
+        }
+      }
+      function linePos() {
+        // 道具の帯のすぐ下の線で「いま見ている所」を決める（ジャンプした問題がそのまま「いま」になる）
+        var tools = document.querySelector(".viewer-tools");
+        var line = (tools ? tools.getBoundingClientRect().bottom : 0) + 16;
+        var best = null;
+        task.pages.forEach(function (p) {
+          var rc = p.box.getBoundingClientRect();
+          if (rc.top <= line && rc.height) best = { page: p.num, y: Math.min(1, (line - rc.top) / rc.height) };
+        });
+        return best;
+      }
+      function show() {
+        var hit = null;
+        if (hold && Math.abs(window.scrollY - hold.y) < 30) hit = hold;
+        else {
+          hold = null;
+          var pos = linePos();
+          if (pos) flat.forEach(function (f) {
+            if (f.page < pos.page || (f.page === pos.page && f.y <= pos.y + 0.005)) {
+              // 同じ位置に並ぶ番号（縦書きの国語など）は、はじめの番号
+              if (!hit || f.page !== hit.page || f.y !== hit.y) hit = f;
+            }
+          });
+        }
+        now.textContent = hit ? name(hit.gi, hit.si) : "";
+        panel.querySelectorAll(".is-now").forEach(function (b) { b.classList.remove("is-now"); });
+        if (hit) {
+          var b = panel.querySelector('[data-g="' + hit.gi + '"][data-s="' + hit.si + '"]');
+          if (b) b.classList.add("is-now");
+          if (hit.si >= 0) { b = panel.querySelector('.nav-d[data-g="' + hit.gi + '"]'); if (b) b.classList.add("is-now"); }
+        }
+      }
+      function jump(gi, si) {
+        var g = groups[gi], at = si >= 0 ? g.items[si] : g;
+        var p = task.pages.filter(function (x) { return x.num === at.page; })[0];
+        setOpen(false);
+        if (!p) return;
+        var tools = document.querySelector(".viewer-tools");
+        var off = (tools ? tools.getBoundingClientRect().bottom : 0) + 8;
+        var rc = p.box.getBoundingClientRect();
+        var to = Math.max(0, Math.round(rc.top + rc.height * at.y + window.scrollY - off));
+        window.scrollTo(0, to);
+        // ページの終わりで下まで動けないときも、選んだ番号を表示
+        hold = { gi: gi, si: si, y: window.scrollY };
+        show();
+      }
+      openBtn.addEventListener("click", function () { setOpen(panel.hidden); });
+      panel.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-g]");
+        if (b) jump(Number(b.getAttribute("data-g")), Number(b.getAttribute("data-s")));
+      });
+      function outside(e) {
+        if (!panel.hidden && !panel.contains(e.target) && !openBtn.contains(e.target)) setOpen(false);
+      }
+      function esc2(e) { if (e.key === "Escape") setOpen(false); }
+      var raf = 0;
+      function onScroll() {
+        if (raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; if (!task.cancelled) show(); });
+      }
+      document.addEventListener("pointerdown", outside, true);
+      document.addEventListener("keydown", esc2);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      task.observers.push({ disconnect: function () {
+        document.removeEventListener("pointerdown", outside, true);
+        document.removeEventListener("keydown", esc2);
+        window.removeEventListener("scroll", onScroll);
+      } });
+      show();
+    }).catch(function () {});
   }
 
   /* ---------------- 理科：まとめ／A問題／B問題 の切りかえとダウンロード ---------------- */
@@ -1473,6 +1620,9 @@
       if (pb) pb.disabled = !!m.noPrint;
       return setupPages(task, doc, stack, info, label).then(function () {
         setupInk(task);
+        return setupNavJump(task, r);
+      }).then(function () {
+        if (task.cancelled) return;
         jumpToPageParam(task);
         if (r) setupListenBar(task, r);
         return initQuiz(task, m);
