@@ -536,7 +536,8 @@
   function renderTeiki(r, notice) {
     var f = r.folder;
     var units = f.units.slice().sort(function (a, b) {
-      var ia = TEIKI_ORDER.indexOf(a.name), ib = TEIKI_ORDER.indexOf(b.name);
+      // 「英語（教科書本文）」「英語（復習：…）」なども「英語」のすぐあとに並べる（2026-12-09）
+      var ia = TEIKI_ORDER.indexOf(a.name.replace(/（.*$/, "")), ib = TEIKI_ORDER.indexOf(b.name.replace(/（.*$/, ""));
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.order - b.order;
     });
     var html = notice + '<h1 class="screen-title">' + esc(f.name) + "：教材をえらぼう</h1>" +
