@@ -99,19 +99,28 @@ def fig_nitohen(w=46):
     f.text((0, 2.05), "頂角", 0, 0, K, 11, False)
     return f.svg()
 
+def sunpo(f, a, b, label, off, col, size=13):
+    """寸法線：辺 a-b と平行な点線を外側（off ピクセル）に引き、両はしに短い線、まん中に長さ（名前）を書く"""
+    k = 1.0 / f.s
+    L = math.hypot(b[0] - a[0], b[1] - a[1]); ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L; nx, ny = uy, -ux
+    p = (a[0] + nx * off * k, a[1] + ny * off * k); q = (b[0] + nx * off * k, b[1] + ny * off * k)
+    f.line(p, q, col, 1.2, "4 3")
+    for c in (p, q): f.line((c[0] - nx * 4 * k, c[1] - ny * 4 * k), (c[0] + nx * 4 * k, c[1] + ny * 4 * k), col, 1.3)
+    m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+    hw = (size * len(label) * 0.55 + 2) * k; hh = size * 0.62 * k
+    f.poly([(m[0] - hw, m[1] - hh), (m[0] + hw, m[1] - hh), (m[0] + hw, m[1] + hh), (m[0] - hw, m[1] + hh)], fill="#fff")
+    f.text(m, label, 0, 0, col, size, True)
+
 def fig_sanhei(w=50):
-    """三平方の定理 a²＋b²＝c²"""
-    f = Fig(-0.5, 3.6, -0.6, 2.6, w)
+    """三平方の定理 底辺²＋高さ²＝斜辺²（長さは辺の外側の点線で示す）"""
+    f = Fig(-1.25, 4.0, -1.0, 3.0, w)
     C, B, A = (0, 0), (3, 0), (0, 2)
     f.poly([A, B, C], fill="#EEF4FB", col=K, w=1.6)
     rmark(f, C, A, B, 0.25)
-    f.line(A, B, RED, 3)
-    f.text((-0.25, 1.0), "a", 0, 0, NAVY, 16, True)
-    f.text((1.5, -0.32), "b", 0, 0, NAVY, 16, True)
-    f.text((1.75, 1.3), "c", 0, 0, RED, 17, True)
-    f.text((2.5, 1.9), "斜辺", 0, 0, RED, 12, True)
-    arrow(f, (2.3, 1.78), (1.9, 0.78), RED, 1.2, 7)
-    f.text((0.55, 0.38), "直角", 0, 0, K, 10, False)
+    f.line(A, B, RED, 2.4)
+    sunpo(f, A, C, "高さ", 20, NAVY, 11.5)
+    sunpo(f, C, B, "底辺", 15, NAVY, 11.5)
+    sunpo(f, B, A, "斜辺", 14, RED, 11.5)
     return f.svg()
 
 def fig_tokubetsu(w=86):

@@ -44,17 +44,29 @@ NITON = koushiki('二等辺三角形の底角',
                  '<p>円の中で、中心 O と円周上の 2 点を結ぶと、2 辺とも<b>半径</b>なので二等辺三角形になる。</p>', fig_niton(), 36)
 
 
+def _sunpo(p, q, label, off, color, size=17):
+    """寸法線：辺 p-q と平行な点線を外側に引き、両はしに短い線、まん中に長さ（名前）を書く"""
+    import math
+    L = math.hypot(q[0] - p[0], q[1] - p[1]); ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L; nx, ny = uy, -ux
+    a = (p[0] + nx * off, p[1] + ny * off); b = (q[0] + nx * off, q[1] + ny * off)
+    s = line(a, b, color, 1.2, '4 3')
+    for c in (a, b): s += line((c[0] - nx * 4, c[1] - ny * 4), (c[0] + nx * 4, c[1] + ny * 4), color, 1.3)
+    m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    w = size * len(label) * 0.62 + 4
+    s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fff"/>' % (m[0] - w / 2, m[1] - size * 0.65, w, size * 1.3)
+    return s + text(m, label, size, color, 'middle', 'bold')
+
+
 def fig_sanhei():
-    C, A, B = (30, 130), (30, 30), (180, 130)
+    C, A, B = (58, 118), (58, 30), (190, 118)
     s = poly([A, B, C], '#e3f2fd', '#000', 1.8, 0.6) + rightmark(C, A, B, 11)
-    s += text((16, 80), 'a', 16, BLU, 'middle', 'bold') + text((105, 146), 'b', 16, BLU, 'middle', 'bold') + text((118, 70), 'c', 18, RED, 'middle', 'bold')
-    s += text((140, 52), '斜辺', 12, RED, 'middle', 'bold')
-    return svg(200, 160, s)
+    s += _sunpo(C, A, '高さ', 26, BLU) + _sunpo(B, C, '底辺', 18, BLU) + _sunpo(A, B, '斜辺', 17, RED)
+    return svg(232, 158, s)
 
 
 SANHEI = koushiki('三平方の定理',
-                  '<p>直角三角形で、直角をはさむ 2 辺を \\(a,\\ b\\)、いちばん長い辺（<b>斜辺</b>：直角の向かい側）を \\(c\\) とすると</p>'
-                  '<p style="font-size:15pt;text-align:center">\\(a^2+b^2=c^2\\)</p>'
+                  '<p>直角三角形で、直角をはさむ 2 辺を<b>底辺</b>と<b>高さ</b>、いちばん長い辺（直角の向かい側）を<b>斜辺</b>とすると</p>'
+                  '<p style="font-size:15pt;text-align:center;margin:1px 0"><b>底辺² ＋ 高さ² ＝ 斜辺²</b></p>'
                   '<p class="g">短い 2 辺をそれぞれ 2 乗してたすと、斜辺の 2 乗になる。</p>', fig_sanhei(), 46)
 
 

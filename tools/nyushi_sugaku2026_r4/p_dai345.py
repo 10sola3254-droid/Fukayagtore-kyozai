@@ -268,7 +268,7 @@ def s51(no='⑴', unit='大問5'):
     h += kata(['A, E, G, C をふくむ長方形 AEGC を取り出して、平面で考える', '三平方の定理で EG と AG を出す', '直角三角形 AEG の面積を 2 通りで表して EM を出す'])
     h += first('△AEM は長方形 AEGC の中にある。', '立体のままではなく、長方形 AEGC を平面の図にかく。')
     st1 = step(1, '底面の対角線 EG を求める（真上から見た図）', '<div class="sflex"><div class="stx">%s</div><div style="width:42mm">%s</div></div>' % (calc([
-        (r'EG^2=3^2+3^2=18', '直角三角形 EFG で a²＋b²＝c²'),
+        (r'EG^2=3^2+3^2=18', '直角三角形 EFG で 底辺²＋高さ²＝斜辺²'),
         (r'EG=\sqrt{18}=\sqrt{3\times3\times2}=3\sqrt2', '3 が 2 つ → 3 が外へ'),
     ]) + rladder(18), sq3()))
     st2 = step(2, '長方形 AEGC を取り出して AG を求める', '<div class="sflex"><div class="stx">%s</div><div>%s</div></div>' % (calc([

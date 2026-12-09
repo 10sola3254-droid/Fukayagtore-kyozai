@@ -18,7 +18,7 @@ def BX(v):
 
 def D_SANHEI():
     return dougu('三平方の定理', p('直角三角形で、直角をはさむ 2 辺をそれぞれ 2 乗してたすと、いちばん長い辺（斜辺）の 2 乗。')
-                 + calc([(r'a\times a+b\times b=c\times c', '')]), fig_sanhei(w=38), 38)
+                 + '<p style="font-size:14pt;text-align:center;font-weight:bold;margin:4px 0">底辺 × 底辺 ＋ 高さ × 高さ ＝ 斜辺 × 斜辺</p>', fig_sanhei(w=38), 38)
 
 
 # ====================== 大問Ⅰ ======================

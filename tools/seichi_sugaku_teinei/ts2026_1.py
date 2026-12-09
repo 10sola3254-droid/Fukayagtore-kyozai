@@ -13,7 +13,7 @@ YK = '2026-1'
 
 def D_SANHEI():
     return dougu('三平方の定理', p('直角三角形では、直角をはさむ 2 辺をそれぞれ 2 乗してたすと、<b>いちばん長い辺（斜辺）の 2 乗</b>になる。')
-                 + calc([(r'a\times a+b\times b=c\times c', 'c が斜辺（直角の向かい側）')]), fig_sanhei(w=38), 38)
+                 + '<p style="font-size:14pt;text-align:center;font-weight:bold;margin:4px 0">底辺 × 底辺 ＋ 高さ × 高さ ＝ 斜辺 × 斜辺</p>' + '<p style="text-align:center;color:#2e7d32;font-size:10.5pt;margin:0">斜辺は直角の向かい側（いちばん長い辺）</p>', fig_sanhei(w=38), 38)
 
 
 # ====================== 大問Ⅰ ======================

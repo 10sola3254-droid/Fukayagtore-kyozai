@@ -261,7 +261,7 @@ IV = dict(id="Ⅳ", title="放物線と直線（標準問題編）", intro='<div
   fig=fig_iv() + '<div class="small">黄色の直角三角形 ABC を使う</div>', ans=MR(r"6\sqrt{2}", 12),
   kata=[("最初の一手", "B の座標を出す（2つの式を＝でつなぐ）"), ("使う性質", "直角二等辺三角形の斜辺＝1辺×√2")],
   steps=[calc([(r"\dfrac{1}{2}x^2=x+4", "連立"), (r"x^2-2x-8=0", "2倍して移項"), (r"(x+2)(x-4)=0", ""), (r"x=4\ \to\ B(4,8)", "")]), "AC＝4－(－2)＝6、BC＝8－2＝6", calc([(r"AB=\sqrt{2}\times6=6\sqrt{2}", "")])],
-  terms=["三平方の定理…a²＋b²＝c²"], miss=["× B の x 座標に －2 を使う → それは A"],
+  terms=["三平方の定理…底辺²＋高さ²＝斜辺²"], miss=["× B の x 座標に －2 を使う → それは A"],
   prac=dict(q="（前の練習のつづき）y＝x² と y＝x＋6 の交点 A(－2，4)、B について、AB の長さを求めなさい。", hint="x²＝x＋6 を解く。", a=MR(r"5\sqrt{2}"),
    exp="x²－x－6＝0 → (x＋2)(x－3)＝0 → B(3，9)。AC＝5、BC＝5 → AB＝5√2。", made=MADE)),
  dict(no="(iii)", ttl="原点から直線への垂線 OH", ask="O から直線 AB へひいた垂線 OH の長さ。", prob="原点 O から直線へ垂線 OH を引くとき、OH の長さは［49］√［50］である。",
@@ -275,7 +275,7 @@ IV = dict(id="Ⅳ", title="放物線と直線（標準問題編）", intro='<div
 
 V = dict(id="Ⅴ", title="直方体の切断（標準問題編）", intro='<div class="intro"><div class="cap">この大問の図</div>' + fig_v() + '<span class="small">　AB＝4、AD＝4、AE＝5。黄色＝切り口 AFGD</span></div>', qs=[
  dict(no="(i)", ttl="AF の長さ", ask="面 ABFE の対角線 AF。", prob="直方体 ABCD-EFGH、AB＝4、AD＝4、AE＝5。線分 AF の長さは √［51］［52］。<br><img src='file:///home/claude/img26/q-004.png' style='width:30mm'>",
-  fig=S("△AEF（直角）を取り出す", "三平方の定理"), ans=MR(r"\sqrt{41}", 12), kata=[("使う公式", "三平方の定理 a²＋b²＝c²")],
+  fig=S("△AEF（直角）を取り出す", "三平方の定理"), ans=MR(r"\sqrt{41}", 12), kata=[("使う公式", "三平方の定理 底辺²＋高さ²＝斜辺²")],
   steps=[calc([(r"AF=\sqrt{AE^2+EF^2}", "∠AEF＝90°"), (r"=\sqrt{5^2+4^2}=\sqrt{41}", "")])],
   terms=["対角線…向かい合う頂点を結ぶ線"], miss=["× 5＋4＝9 → 2乗してたす"],
   prac=dict(q="直方体で AB＝3、AD＝3、AE＝4 のとき、AF の長さを求めなさい。", hint="△AEF で三平方の定理。", a="5",

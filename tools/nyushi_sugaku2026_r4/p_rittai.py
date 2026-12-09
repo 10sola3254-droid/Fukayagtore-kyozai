@@ -236,7 +236,7 @@ def s51(no='⑴', unit='大問5'):
     st1 = step(1, '長方形 AEGC を取り出す（立体 → 平面）', '<p>△AEM は、立体の中の長方形 AEGC（青）の中にある。立体のままでは長さが見えないので、長方形 AEGC だけを平らにかく。</p>'
                + row((30, box5('AEGC')), (12, svg(40, 40, text((20, 20), '→', 30, '#000', 'middle', 'bold'))), (48, aeg('rect'))))
     st2 = step(2, '底面の対角線 EG を求める（真上から見た図）', calc([
-        (r'EG^2=3^2+3^2=18', '直角三角形 EFG で a²＋b²＝c²'),
+        (r'EG^2=3^2+3^2=18', '直角三角形 EFG で 底辺²＋高さ²＝斜辺²'),
         (r'EG=\sqrt{18}=\sqrt{3\times3\times2}=3\sqrt2', '3 が 2 つ → 3 が外へ'),
     ]) + rladder(18) + row((30, box5('EFG')), (40, sq3())))
     st3 = step(3, '直角三角形 AEG で AG を求める', '<div class="sflex"><div class="stx">%s</div><div class="sfig" style="width:38mm">%s</div></div>' % (calc([
