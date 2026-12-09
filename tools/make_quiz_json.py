@@ -22,6 +22,16 @@ def run(cmd):
 
 
 def pages_words(pdf):
+    # PyMuPDF で読む（図を拡大して組み直した教材は、見えない所の文字を pdftotext が拾ってしまうため：2026-12-09）
+    try:
+        import pymupdf
+        out = []
+        for pg in pymupdf.open(pdf):
+            words = [(w[4], w[0], w[1], w[2], w[3]) for w in pg.get_text("words")]
+            out.append({"W": pg.rect.width, "H": pg.rect.height, "words": words})
+        return out
+    except ImportError:
+        pass
     xml = run(["pdftotext", "-bbox", pdf, "-"]).decode("utf-8")
     xml = re.sub(r"<!DOCTYPE[^>]*>", "", xml)
     xml = xml.replace('xmlns="http://www.w3.org/1999/xhtml"', "")
@@ -81,11 +91,27 @@ def group(idx):
     return out
 
 
+def table_y(p):
+    """○×の表の「番号」の行の高さ（図を大きくした教材は表が次のページの上に来ることもある）"""
+    ws = p["words"]
+    cand = [w for w in ws if w[0] == "番号" and w[1] < 60
+            and any(v[0] == "確認問題" and v[1] < 60 and 0 < v[2] - w[2] < 80 for v in ws)]
+    return cand[-1][2]
+
+
+def has_table(p):
+    try:
+        table_y(p)
+        return True
+    except IndexError:
+        return False
+
+
 def table_cells(pdf, pageno, p):
     ws = p["words"]
     num = [w for w in ws if w[0] in tuple(CIRCLED)]
     # 「番号」の行（表の見出し）の丸数字
-    num_y = [w for w in ws if w[0] == "番号" and w[1] < 60 and w[2] > p["H"] * 0.5][-1][2]
+    num_y = table_y(p)
     row_nums = sorted([w for w in num if abs(w[2] - num_y) < 3], key=lambda w: w[1])
     label = [w for w in ws if w[0] == "確認問題" and w[1] < 60 and w[2] > num_y]
     ox_y = label[0][2]
@@ -116,6 +142,11 @@ def main(pdf):
     P = pages_words(pdf)
     kinds = [page_kind(p) for p in P]
     quiz_i = kinds.index("quiz")
+    # 確認問題が2ページ以上のときは、○×の表があるページ
+    for i, k in enumerate(kinds):
+        if k == "quiz" and has_table(P[i]):
+            quiz_i = i
+            break
     test_i = kinds.index("test")
     explain_is = [i for i, k in enumerate(kinds) if k == "explain"]
 
@@ -123,7 +154,7 @@ def main(pdf):
     qp = P[quiz_i]
     nums, cells = table_cells(pdf, quiz_i + 1, qp)
     ws = qp["words"]
-    num_y = [w for w in ws if w[0] == "番号" and w[1] < 60 and w[2] > qp["H"] * 0.5][-1][2]
+    num_y = table_y(qp)
     num_words = {CIRCLED.index(w[0]) + 1: w for w in ws if w[0] in tuple(CIRCLED) and abs(w[2] - num_y) < 3}
     ox_y = [w for w in ws if w[0] == "確認問題" and w[1] < 60 and w[2] > num_y][0][2]
     band = [w for w in ws if num_y + 6 < w[2] < ox_y - 2 and w[1] > 100]
@@ -150,6 +181,14 @@ def main(pdf):
         p = P[i]
         heads = sorted([w for w in p["words"] if re.fullmatch(UNIT, w[0]) and w[2] < p["H"] - 60 and (w[4] - w[2]) > 14], key=lambda w: w[2])
         footer = p["H"] - 52
+        # 前のページから続く解説（図を大きくして次のページへ送られた部分）
+        top0 = 62
+        first = heads[0][2] - 14 if heads else footer
+        if explain and first - top0 > 60:
+            prev = explain[-1]
+            explain.append({"unit": prev["unit"], "title": prev["title"], "page": i + 1,
+                            "heading": frac(p, 28, top0, p["W"] - 28, top0 + 20),
+                            "area": frac(p, 28, top0, p["W"] - 28, first - 8), "cont": True})
         for k, h in enumerate(heads):
             end = heads[k + 1][2] - 8 if k + 1 < len(heads) else footer
             title = "".join(w[0] for w in sorted(p["words"], key=lambda w: w[1]) if abs(w[2] - h[2]) < 6 and w[1] > h[3])
