@@ -955,9 +955,12 @@
   var QA_SUBJECTS = ["公立入試対策", "私立入試対策", "北辰対策"];
   function qaKind(title) {
     var t = String(title).trim();
+    // 「（教科名）とてもていねいな解説…」は［やさしい解説］ボタン（先生の指示：2026-12-09 農三 数学）
+    var e = !/問題/.test(t) && t.match(/^(.*?)\s*(とてもていねいな|やさしい)解説/);
+    if (e) return { kind: "e", key: norm(e[1]) };
     if (/問題/.test(t) && /解説/.test(t)) {
       // 「くわしい解説（問題つき）」は解説。「問題＋くわしい解説」は1冊なので対象外
-      var k = t.search(/(くわしい|とてもていねいな)?解説/);
+      var k = t.search(/(くわしい)?解説/);
       var p = t.indexOf("問題");
       if (p < k) return null;
     }
@@ -966,7 +969,7 @@
     // 私立入試対策（東京成徳深谷）の「数学 問題用紙（入試問題）」も問題として扱う（先生の指示：2026-12-06）
     m = t.match(/^(.*?)\s*問題用紙\s*([（(][^（()）]*[)）])?\s*$/);
     if (m) return { kind: "q", key: norm(m[1]) };
-    m = t.match(/^(.*?)\s*(くわしい|とてもていねいな)?解説/);
+    m = t.match(/^(.*?)\s*(くわしい)?解説/);
     if (m) return { kind: "a", key: norm(m[1]) };
     return null;
   }
@@ -978,7 +981,32 @@
     var hit = unit ? unit.topics.filter(isListening) : [];
     return hit.length === 1 ? hit[0] : null;
   }
+  // 同じ単元の「やさしい解説」（kind e）
+  function easyIn(unit, key) {
+    if (!unit) return null;
+    var es = unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === "e"; });
+    var same = es.filter(function (t) { return qaKind(t.title).key === key; });
+    return same.length ? same[0] : es.length === 1 ? es[0] : null;
+  }
   function qaPair(r) {
+    var mk = r.topic && r.subject && QA_SUBJECTS.indexOf(r.subject) >= 0 && qaKind(r.topic.title);
+    if (mk && mk.kind === "e") {
+      // やさしい解説の画面：同じ単元の問題を探し、問題⇔解説のペアに「やさしい解説」を足す
+      var qs = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === "q"; });
+      var qq = qs.filter(function (t) { return qaKind(t.title).key === mk.key; })[0] || (qs.length === 1 ? qs[0] : null);
+      var pe = qq ? qaPair1({ subject: r.subject, unit: r.unit, topic: qq }) : null;
+      if (!pe) { if (!qq) return null; pe = { q: qq, a: null, qUnit: r.unit, aUnit: null }; }
+      pe.e = r.topic; pe.eUnit = r.unit; pe.now = "e";
+      return pe;
+    }
+    var p0 = qaPair1(r);
+    if (p0 && !p0.e) {
+      var ee = easyIn(p0.aUnit, mk && mk.key) || easyIn(p0.qUnit, mk && mk.key);
+      if (ee) { p0.e = ee; p0.eUnit = p0.aUnit && easyIn(p0.aUnit, mk && mk.key) ? p0.aUnit : p0.qUnit; }
+    }
+    return p0;
+  }
+  function qaPair1(r) {
     var p = qaPair2(r);
     if (!p) {
       // リスニングの画面：同じ単元の問題・解説とつなぐ
@@ -1008,11 +1036,11 @@
     r.unit.topics.some(function (t) {
       if (t === r.topic || !t.url) return false;
       var k = qaKind(t.title);
-      if (k && k.kind !== me.kind && k.key === me.key) { other = t; return true; }
+      if (k && k.kind !== "e" && k.kind !== me.kind && k.key === me.key) { other = t; return true; }
       return false;
     });
     if (!other) {
-      var ones = r.unit.topics.filter(function (t) { var k = t !== r.topic && t.url && qaKind(t.title); return k && k.kind !== me.kind; });
+      var ones = r.unit.topics.filter(function (t) { var k = t !== r.topic && t.url && qaKind(t.title); return k && k.kind !== "e" && k.kind !== me.kind; });
       var mine = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === me.kind; });
       if (ones.length === 1 && mine.length === 1) other = ones[0];
     }
@@ -1053,7 +1081,7 @@
           if (!a || !b || a === b) return;
           fd.units.some(function (u) {
             if (norm(u.name) !== norm(r.unit.name)) return false;
-            var cands = u.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind !== me.kind; });
+            var cands = u.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind !== "e" && k.kind !== me.kind; });
             var same = cands.filter(function (t) { return qaKind(t.title).key === me.key; });
             var pick1 = same.length === 1 ? same[0] : cands.length === 1 ? cands[0] : null;
             if (pick1) { found = { unit: u, topic: pick1 }; return true; }
@@ -1069,9 +1097,9 @@
   function qaSwitchHTML(r) {
     var p = qaPair(r);
     if (!p) return "";
-    var list = [["q", "問題"], ["a", "解説"], ["l", "リスニング"]].filter(function (x) { return p[x[0]]; });
+    var list = [["q", "問題"], ["a", "解説"], ["e", "やさしい解説"], ["l", "リスニング"]].filter(function (x) { return p[x[0]]; });
     if (list.length < 2) return "";
-    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題・解説・リスニングの切りかえ">' +
+    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニングの切りかえ">' +
       list.map(function (x) {
         return '<button type="button" role="tab" data-qa="' + x[0] + '" aria-selected="' + (p.now === x[0]) + '">' + x[1] + "</button>";
       }).join("") + "</div></div>";
@@ -1080,8 +1108,8 @@
     var tabs = document.getElementById("qaTabs");
     if (!tabs) return;
     var p = qaPair(r);
-    var me = p.now === "q" ? p.q : p.now === "a" ? p.a : null;
-    if (me) { loadDaimon(me.url); if (p.q && p.a) loadDaimon((p.now === "q" ? p.a : p.q).url); }
+    var me = p.now === "l" ? null : p[p.now];
+    if (me) { ["q", "a", "e"].forEach(function (k) { if (p[k]) loadDaimon(p[k].url); }); }
     var busy = false;
     tabs.addEventListener("click", function (e) {
       var b = e.target.closest("[data-qa]");
