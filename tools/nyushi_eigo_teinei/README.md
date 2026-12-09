@@ -16,5 +16,8 @@ python3 ../compress_pdfs.py ../../public/materials/nyushi-2026-eigo-teinei.pdf
 python3 daimon_eigo.py ../../public/materials/nyushi-2026-eigo-teinei.pdf   # .daimon.json（pages と marks）
 ```
 - tk.py … 部品と CSS。y2026g/cover.py（表紙・TITLE）、d1.py〜d5.py（CARDS）。
+- 年度・種類のフォルダ：y2026g・y2026s・y2025g・y2025s・y2024g・y2024s（g＝学力検査、s＝学校選択）。出力は nyushi-YYYY-eigo-teinei.pdf／nyushi-YYYY-eigo-sentaku-teinei.pdf。
+- 学校選択の大問1は学力検査の d1 をもとに No.6・No.7 だけ差しかえ。学校選択の長文が学力と同じ会話のとき（2025s 大問2・2024s 大問2）は、学力のカードを exec で読みこんで番号だけかえて使う。
+- 中身（答え・本文）は tools/nyushi_eigo_r6 の同じ年度のファイルと問題PDFで確かめて書く。表紙は tk.cover()。
 - 絵は ../nyushi_eigo_r6/imgs を使う。
 - render.js … playwright（/opt/node-tools）＋ /usr/bin/google-chrome。フォント BIZ UDPGothic を OS に入れておく（nyushi_eigo_r6/README.md）。

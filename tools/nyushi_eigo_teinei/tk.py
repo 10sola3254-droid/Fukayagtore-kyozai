@@ -81,7 +81,7 @@ p { margin: 0.8mm 0; }
 
 /* 本文の地図 */
 .pmap { display:flex; flex-direction:column; gap:1mm; margin:1mm 0 1.5mm; }
-.pmap .pr { display:flex; align-items:center; gap:2mm; border:1pt solid #bbb; border-radius:1.2mm; padding:0.6mm 2.5mm; font-size:10.5pt; color:#777; background:#fafafa; }
+.pmap .pr { display:flex; align-items:center; gap:2mm; border:1pt solid #bbb; border-radius:1.2mm; padding:0.3mm 2.5mm; font-size:10pt; line-height:1.4; color:#777; background:#fafafa; }
 .pmap .pr .pl { font-weight:bold; color:#888; white-space:nowrap; font-size:9.5pt; }
 .pmap .pr.on { border:2pt solid #C00000; background:#FFF8E1; color:#222; }
 .pmap .pr.on .pl { color:#C00000; }
@@ -290,3 +290,34 @@ def daimon(n, title, pt, story, qrows, first_=False, extra=""):
 
 def page(body):
     return f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}</body></html>'
+
+
+def lis_tips(extra_rows=()):
+    """大問1（リスニング）のはじめにのせる「3つのコツ」"""
+    rows = [["But", "でも", "本当のこと・反対のこと"], ["No", "いいえ", "前の物を消す"], ["especially", "特に", "いちばんの物"],
+            ["decide(s) to ～", "～することに決める", "これからすること"], ["because", "なぜなら", "理由"], ["should ～", "～するべき", "すすめること"]] + list(extra_rows)
+    return dougu("リスニングの3つのコツ（全部の問題で使う）",
+        dt(["いつ", "やること", "どうして？"], [
+            ["放送の前", "絵・選択肢を見て、<b>英語で言っておく</b>（絵）／<b>意味を読んでおく</b>（選択肢）", "知っている言葉は聞きとれる"],
+            ["放送の前", "「何を聞くか」を決めて、<b>待つ言葉</b>をメモする", "全部聞かなくても、その1か所で答えが出る"],
+            ["放送中", "<b>But・No・because・should</b> などが聞こえたら、そのあとに集中", "大事なことは、この言葉のあとに来る"]]) +
+        "<p>英語が全部わからなくても大丈夫。<b>1語聞きとれれば点になる</b>のがリスニングです。</p>" +
+        dt(["よく出る目じるし", "意味", "そのあとに来るもの"], rows))
+
+
+def cover(title_line, easy, summary):
+    rules = [
+        ("全部読まなくていい。", "先に<b>問題</b>を読んで、本文で「さがす言葉」を決める。本文は、その言葉がある<b>1〜2文だけ</b>読めば答えが出る。"),
+        ("問題の言葉と、本文の言葉は「同じ」か「言いかえ」。", "このプリントでは、問題と同じ言葉を<span style='background:#E3F2FD;color:#1E6FD9;font-weight:bold;padding:0 1mm'>青</span>、"
+         "目じるしの言葉（But・because など）を<span class='hl'>黄色</span>、答えを<span class='r'>赤</span>にしています。"),
+        ("英文は、1語ずつ下の意味を見ながら読む。", "かたまりの下に小さく意味を書いています。左から順に、意味だけつないで読めば大丈夫。"),
+        ("選択肢は「消していく」。", "本文に<b>ない言葉</b>が入っている、本文と<b>逆</b>、<b>時</b>（昔・今）がちがう → ×。最後に残ったものが答え。"),
+        ("書く問題は「型」に入れるだけ。", "1語ずつ<b>マス</b>に入れる形で見せています。型をまるごと覚えれば、毎年使える。"),
+    ]
+    rows = "".join(f'<tr><td class="star">{a}</td><td><b>{b}</b></td><td>{c}</td><td style="white-space:nowrap">{d}</td></tr>' for a, b, c, d in easy)
+    return ('<div class="cover"><h1>英語が苦手な人のための とてもていねいな解説</h1>'
+            f'<div class="sub">{title_line}　／　1問ずつ、1つずつ進めます。</div></div>'
+            + "".join(f'<div class="rule"><span class="n">{i}</span><div class="t"><b>{a}</b><br>{b}</div></div>' for i, (a, b) in enumerate(rules, 1))
+            + '<div class="dmap"><div class="h">点のとりやすい順（ここから先にとる）</div>'
+            f'<table class="ql"><tr><th>とりやすさ</th><th>問題</th><th>やること</th><th>点</th></tr>{rows}</table>'
+            f'<p style="margin-top:1.2mm">{summary}</p></div>')
