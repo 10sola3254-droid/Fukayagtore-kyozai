@@ -759,7 +759,8 @@ body.has-sheet { overflow: hidden; }
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
 body.ink-on .pdf-page canvas.ink-layer { pointer-events: auto; touch-action: pan-x pan-y; cursor: crosshair; }
-body.ink-finger-on .pdf-page canvas.ink-layer { touch-action: none; }   /* 指で書くときはスクロールしない */
+body.ink-finger-on .pdf-page canvas.ink-layer { touch-action: none; }
+body.ink-on .pdf-pages { touch-action: pan-x pan-y; }   /* 「書く」のときはブラウザのピンチ（画面ごと拡大）を止め、アプリのピンチで拡大する */   /* 指で書くときはスクロールしない */
 
 .ink-bar {
   flex: 1 0 100%; min-width: 0;

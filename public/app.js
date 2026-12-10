@@ -1702,6 +1702,15 @@
         rerender();
       }
       task.zoomTo = zoomTo;
+      // ピンチの確定（2026-12-10）：教材の割合 (fx, fy) の点が画面の (cx, cy) に来るように、大きさを z にする
+      task.pinchCommit = function (z, fx, fy, cx, cy) {
+        z = Math.max(0.5, Math.min(3, Math.round(z * 100) / 100));
+        var wrap = stack.parentElement;
+        if (z !== task.zoom) { task.zoom = z; applyZoom(task, stack); rerender(); }
+        var nr = stack.getBoundingClientRect();
+        window.scrollTo(0, Math.max(0, window.scrollY + (nr.top + fy * nr.height) - cy));
+        wrap.scrollLeft += (nr.left + fx * nr.width) - cx;
+      };
       document.getElementById("zoomIn").addEventListener("click", function () { zoomTo(task.zoom + 0.25); });
       document.getElementById("zoomOut").addEventListener("click", function () { zoomTo(task.zoom - 0.25); });
       task.onResize = function () { applyZoom(task, stack); rerender(); };
@@ -2189,17 +2198,25 @@
       c.addEventListener("pointermove", function (e) { move(pg, e); });
       c.addEventListener("pointerup", function (e) { up(pg, e); });
       c.addEventListener("pointercancel", function (e) { up(pg, e); });
-      // iPad の Safari：Apple Pencil で書くときはスクロールを止める（指のスクロールはそのまま）
-      // 「指・タッチペンで書く」のときは、1本で書き、2本指でスクロール
-      c.addEventListener("touchstart", onTouch, { passive: false });
-      c.addEventListener("touchmove", onTouch, { passive: false });
-      c.addEventListener("touchend", onTouch);
-      c.addEventListener("touchcancel", onTouch);
     });
+    // iPad の Safari：Apple Pencil で書くときはスクロールを止める（指のスクロールはそのまま）
+    // 「指・タッチペンで書く」のときは、1本で書き、2本指でスクロール
+    // 2本指のピンチはページのすき間で始めても効くよう、教材全体（#pdfPages）で受ける（2026-12-10）
+    var stackEl = task.pages[0].box.parentElement;
+    var wrapEl = stackEl.parentElement;
+    wrapEl.addEventListener("touchstart", onTouch, { passive: false });
+    wrapEl.addEventListener("touchmove", onTouch, { passive: false });
+    wrapEl.addEventListener("touchend", onTouch);
+    wrapEl.addEventListener("touchcancel", onTouch);
+    // iPad の Safari 独自のピンチ（画面ごと拡大して位置が飛ぶ）を止める
+    function noGesture(e) { if (inkPrefs.on) e.preventDefault(); }
+    wrapEl.addEventListener("gesturestart", noGesture);
+    wrapEl.addEventListener("gesturechange", noGesture);
 
     // ---- 手のひら・2本指スクロール（「指・タッチペンで書く」のとき） ----
     var PALM = 44;   // これより大きく触れているものは手のひらとみなして書かない（CSS px）
-    var pan = null;  // 2本指でスクロール中 { x, y }
+    var pan = null;  // 2本指でピンチ・スクロール中
+    var pinchHold = false;   // ピンチのあと、指をすべて離すまで書かない
     function isPalmPointer(e) {
       return e.pointerType === "touch" && Math.max(e.width || 0, e.height || 0) > PALM;
     }
@@ -2211,8 +2228,41 @@
       list.forEach(function (t) { x += t.clientX; y += t.clientY; });
       return { x: x / list.length, y: y / list.length };
     }
+    // ピンチ中は教材を「見た目だけ」拡大・移動し（transform）、指を離したときに1回だけ大きさとスクロールを確定する。
+    // 指を動かすたびにページを組み直すと、iPad のスクロールとぶつかって別のページや先頭へ飛ぶため（2026-12-10 先生の指示）。
+    function pinchStart(cpt, dist) {
+      var r = stackEl.getBoundingClientRect();
+      pan = {
+        c0: cpt, d: dist, s: 1, c: cpt,
+        z0: task.zoom,
+        ax: cpt.x - r.left, ay: cpt.y - r.top,                        // 教材の中の点（px）
+        fx: r.width ? (cpt.x - r.left) / r.width : 0.5,
+        fy: r.height ? (cpt.y - r.top) / r.height : 0,
+        sy: window.scrollY, sx: wrapEl.scrollLeft
+      };
+      stackEl.style.transformOrigin = pan.ax + "px " + pan.ay + "px";
+      stackEl.style.willChange = "transform";
+    }
+    function pinchMove(cpt, dist) {
+      var s = pan.d > 30 ? dist / pan.d : 1;
+      s = Math.max(0.5 / pan.z0, Math.min(3 / pan.z0, s));
+      pan.s = s; pan.c = cpt;
+      // ブラウザが動かしたスクロールの分も足して、指の下の点がずれないようにする
+      var tx = cpt.x - pan.c0.x + (wrapEl.scrollLeft - pan.sx);
+      var ty = cpt.y - pan.c0.y + (window.scrollY - pan.sy);
+      stackEl.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + s + ")";
+    }
+    function pinchEnd() {
+      if (!pan) return;
+      var p = pan; pan = null;
+      stackEl.style.transform = ""; stackEl.style.transformOrigin = ""; stackEl.style.willChange = "";
+      wrapEl.scrollTop = 0;
+      if (task.cancelled || !task.pinchCommit) return;
+      task.pinchCommit(p.z0 * p.s, p.fx, p.fy, p.c.x, p.c.y);
+    }
+    task.inkPinchEnd = pinchEnd;
     function onTouch(e) {
-      if (!inkPrefs.on || inkPrefs.tool === "hand") { pan = null; return; }
+      if (!inkPrefs.on) { if (pan) pinchEnd(); return; }
       var fingers = [], stylus = false;
       for (var i = 0; i < e.touches.length; i++) {
         var t = e.touches[i];
@@ -2222,30 +2272,24 @@
       var penBusy = drawing && drawing.ptype === "pen";
       // 2本指：スクロール＋ピンチで拡大・縮小（「書く」のときも大きさを変えられる：先生の希望 2026-12-09）
       if (!stylus && !penBusy && fingers.length >= 2) {
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         if (drawing) cancelStroke();   // 1本目の指で書きはじめた線は取り消す
         var cpt = center(fingers);
         var dist = Math.hypot(fingers[0].clientX - fingers[1].clientX, fingers[0].clientY - fingers[1].clientY);
-        if (pan) {
-          if (pan.d > 30 && task.zoomTo) {
-            var z = pan.z * dist / pan.d;
-            if (Math.abs(z - task.zoom) >= 0.03) task.zoomTo(z, cpt.x, cpt.y);
-          }
-          // ブラウザがすでにスクロールしているとき（止められないとき）は二重に動かさない
-          if (e.cancelable !== false) {
-            var scroller = task.pages[0] && task.pages[0].box.closest(".pdf-pages");
-            window.scrollBy(0, pan.y - cpt.y);
-            if (scroller) scroller.scrollLeft += pan.x - cpt.x;
-          }
-          pan.x = cpt.x; pan.y = cpt.y;
-        } else {
-          pan = { x: cpt.x, y: cpt.y, d: dist, z: task.zoom };
-        }
+        if (!pan) pinchStart(cpt, dist); else pinchMove(cpt, dist);
         return;
       }
-      if (fingers.length < 2) pan = null;
+      if (pan) {
+        // 指が1本になった（または離れた）ところで確定。残った指はそのまま書かない
+        pinchEnd();
+        pinchHold = true;
+      }
+      if (e.touches.length === 0) pinchHold = false;
       if (e.type === "touchend" || e.type === "touchcancel") return;
-      if (stylus || inkPrefs.finger) e.preventDefault();
+      if (pinchHold) { if (e.cancelable) e.preventDefault(); return; }
+      if (inkPrefs.tool === "hand") return;
+      var onInk = e.target && e.target.classList && e.target.classList.contains("ink-layer");
+      if (onInk && (stylus || inkPrefs.finger) && e.cancelable) e.preventDefault();
     }
     function cancelStroke() {
       if (!drawing) return;
@@ -2317,7 +2361,7 @@
     }
 
     function down(pg, e) {
-      if (!canDraw(e) || drawing || pan) return;
+      if (!canDraw(e) || drawing || pan || pinchHold) return;
       if (isPalmPointer(e)) return;   // 手のひらは書かない
       e.preventDefault();
       try { pg.canvas.setPointerCapture(e.pointerId); } catch (err) {}
