@@ -53,9 +53,14 @@ def clean(a):
     return out
 
 d = pymupdf.open(SRC)
+FIX = '/mnt/project-files/農三_撮り直し'   # 撮り直した写真（{年}_p{PDFページ2けた}.jpg）があれば原本のかわりに使う（2026-12-11）
 for p in PAGES:
-    x = [x for x in d[p - 1].get_images() if x[2] > 1000][0][0]
-    a = np.array(Image.open(io.BytesIO(d.extract_image(x)['image'])).convert('RGB'))
+    fx = f'{FIX}/{Y if len(sys.argv) > 1 else 0}_p{p:02d}.jpg'
+    if os.path.exists(fx):
+        a = np.array(Image.open(fx).convert('RGB')); print(f'p{OFF + p}: 撮り直し写真を使う')
+    else:
+        x = [x for x in d[p - 1].get_images() if x[2] > 1000][0][0]
+        a = np.array(Image.open(io.BytesIO(d.extract_image(x)['image'])).convert('RGB'))
     a, n = erase_finger(a)
     if n: print(f'p{OFF + p}: 指を消した（{n}px）')
     Image.fromarray(clean(a)).save(f'{OUT}/p{OFF + p}.png')
