@@ -37,7 +37,11 @@
     <button type="button" class="back-btn" id="backBtn">
       <span aria-hidden="true" class="back-arrow">‹</span>もどる
     </button>
+    <button type="button" class="back-btn swap-btn" id="swapBtn" hidden aria-haspopup="true" aria-expanded="false" aria-controls="swapMenu">
+      <span class="swap-label">他の学校・学年</span><span aria-hidden="true" class="swap-arrow">▾</span>
+    </button>
     <ol class="crumbs" id="crumbs"></ol>
+    <div class="swap-menu" id="swapMenu" hidden></div>
   </nav>
 
   <main id="view" class="view" tabindex="-1"></main>

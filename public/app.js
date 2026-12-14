@@ -408,6 +408,7 @@
     var screen = r.topic ? "viewer" : r.unit ? "topics" : r.subject ? "units" : "home";   // フォルダの中も "units"
     document.body.setAttribute("data-screen", screen);
     setCrumbs(r);
+    setSwap(r);
 
     var notice = "";
     if (r.missing) notice = '<p class="notice">' + esc(r.missing) + " が見つかりませんでした。下から選んでください。</p>";
@@ -572,6 +573,67 @@
       });
     });
   }
+
+  // 定期試験対策の学校・学年フォルダの画面：「もどる」の横に「他の学校・学年」ボタン → 他の学校・学年のメニュー（2026-12-15 先生の指示）
+  var swapBtn = document.getElementById("swapBtn");
+  var swapMenu = document.getElementById("swapMenu");
+  function teikiSchoolFolders() {
+    return (FOLDERS[TEIKI] || []).filter(function (f) { return f.units.length || f.folders.length; });
+  }
+  function closeSwap() {
+    swapMenu.hidden = true;
+    swapBtn.setAttribute("aria-expanded", "false");
+  }
+  function setSwap(r) {
+    closeSwap();
+    var show = r.subject === TEIKI && r.folder && !r.unit && !r.folder.parent && teikiSchoolFolders().length > 1;
+    swapBtn.hidden = !show;
+    if (!show) { swapMenu.innerHTML = ""; return; }
+    var groups = {}, order = [];
+    teikiSchoolFolders().forEach(function (f) {
+      var m = f.name.match(/^(中\d|小\d|高\d)\s*(.*)$/);
+      var g = m ? m[1] : "その他";
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push({ f: f, label: m ? m[2] : f.name });
+    });
+    order.sort();
+    var html = '<p class="swap-head">他の学校・学年をえらぶ</p>';
+    order.forEach(function (g) {
+      html += '<div class="swap-group"><span class="swap-grade">' + esc(g) + '</span><div class="swap-items">';
+      groups[g].forEach(function (it) {
+        var cur = it.f === r.folder;
+        html += '<button type="button" class="swap-item' + (cur ? " is-current" : "") + '" data-path="' + esc(it.f.path) + '"' +
+          (cur ? ' aria-current="page"' : "") + ">" + esc(it.label) + "</button>";
+      });
+      html += "</div></div>";
+    });
+    swapMenu.innerHTML = html;
+    swapMenu.querySelectorAll(".swap-item").forEach(function (b) {
+      b.addEventListener("click", function () {
+        closeSwap();
+        if (b.classList.contains("is-current")) return;
+        var path = b.getAttribute("data-path");
+        var f = teikiSchoolFolders().filter(function (x) { return x.path === path; })[0];
+        if (!f) return;
+        // 学校を切りかえても「もどる」は定期試験対策の一覧へ（履歴を積まずに入れかえる）
+        history.replaceState({ app: true, depth: depthOf(TEIKI, null, null, f) }, "", urlFor(TEIKI, null, null, f));
+        render(true);
+      });
+    });
+  }
+  swapBtn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    var open = swapMenu.hidden;
+    swapMenu.hidden = !open;
+    swapBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) { var c = swapMenu.querySelector(".is-current") || swapMenu.querySelector(".swap-item"); if (c) c.focus(); }
+  });
+  document.addEventListener("click", function (ev) {
+    if (!swapMenu.hidden && !swapMenu.contains(ev.target) && ev.target !== swapBtn) closeSwap();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !swapMenu.hidden) { closeSwap(); swapBtn.focus(); }
+  });
 
   function renderUnits(r, notice) {
     if (r.subject === TEIKI && r.folder && !r.folder.folders.length) { renderTeiki(r, notice); return; }
