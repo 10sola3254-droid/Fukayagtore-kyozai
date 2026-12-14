@@ -144,7 +144,8 @@
 - 単元の並び（先生の指示：2026-12-09）：英語 → 英語（教科書本文）→ 数学 → 理科 → 復習の単元（英語（教科書本文：復習）→ 英語・数学（復習：前の範囲も出る））。`app.js` の `TEIKI_ORDER`・`teikiRank`。教科書本文ガイドは `english-honbun-1-*.pdf`。
 - 教材画面の「もどる」は学校・学年の一覧へもどる。
 - 学校・学年フォルダの画面では「もどる」の横に「他の学校・学年 ▾」ボタン（2026-12-15 先生の指示）。押すと中1・中2…ごとに学校がならび、選ぶとその学校・学年へ切りかわる（履歴は積まず、「もどる」は定期試験対策の一覧へ）。フォルダは materials.json から自動で出る（`app.js` の `setSwap`）。
-- 数学の新しい教材の生成ツール：`tools/math_teiki/`（`python3 kuukan_6_01_08.py` など → out/ にPDF）。英語：`tools/english_teiki/build.py g1c g2c`。
+- 数学の新しい教材の生成ツール：`tools/math_teiki/`（`python3 kuukan_6_01_08.py` など → out/ にPDF）。
+- 中1 図形の演習7本（2026-12-15 追加：idou_enshu・sakuzu_enshu・en_yougo・ougi_ouyou・seitamen_tenkai・ichi_enshu・taiseki_ouyou）は共通部品 `g.py`（図・寸法線。図は最低でも幅258px／高さ268px＝relayout の目標以上で作る）・`kit.py`（確認問題・テストを2ページに分ける qbreak/tbreak）・`con.py`（作図の弧）・`net.py`（立方体の展開図を組み立てて重なる点を計算）を使う。図がはじめから大きいので relayout.py は通さない（通すとラベルがずれる）。英語：`tools/english_teiki/build.py g1c g2c`。
 
 ## 三平方の定理の書き方・図の長さの示し方（2026-12-10 先生の指示）
 
