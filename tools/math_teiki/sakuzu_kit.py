@@ -9,6 +9,8 @@ REDO = ('<div class="blue"><div class="t">解き直しのしかた</div>□ ① 
         '□ ③ 解けたら記録表「解き直し」に✓　□ ④ ×だった番号と同じ番号のチェックテストを解く</div>')
 
 def kai(U, i, q, sc, ans, miss, go=True, p=None, cols=4):
+    q = re.sub(r'<div style="flex:0 0 auto"><svg.*?</svg></div>', '', q, flags=re.S)
+    q = re.sub(r'<div class="fig"><svg.*?</svg></div>', '', q, flags=re.S)
     lab = f'<span class="go">×だったら → チェックテスト{CIRC[i]}へ</span>' if go else f'<span class="go2">まだ×なら → p.{p}（{U[i]}）を読み直す</span>'
     return (f'<div class="kai"><div class="hd"><b style="font-size:14pt;color:#1F4E79">{CIRC[i]}</b><span class="utag">{U[i]}</span>'
             f'<span class="ansl">答え</span><span class="ans">{ans}</span><span class="sp"></span>{lab}</div>'
