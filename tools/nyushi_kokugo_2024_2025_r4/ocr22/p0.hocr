@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <title></title>
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+  <meta name='ocr-system' content='tesseract 5.3.4' />
+  <meta name='ocr-capabilities' content='ocr_page ocr_carea ocr_par ocr_line ocrx_word ocrp_wconf'/>
+ </head>
+ <body>
+  <div class='ocr_page' id='page_1' title='image "r0.png"; bbox 0 0 3510 2481; ppageno 0; scan_res 70 70'>
+   <div class='ocr_carea' id='block_1_1' title="bbox 795 349 3143 2399">
+    <p class='ocr_par' id='par_1_1' lang='jpn_vert' title="bbox 795 268 3143 2399">
+     <span class='ocr_line' id='line_1_1' title="bbox 3076 2070 3143 2138; x_size 60.589821; x_descenders 7.5898204; x_ascenders 14">
+      <span class='ocrx_word' id='word_1_1' title='bbox 3076 2070 3143 2138; x_wconf 86'>番</span>
+     </span>
+     <span class='ocr_line' id='line_1_2' title="bbox 2941 349 3008 1934; baseline 528.333 -2641.667; x_size 71.535927; x_descenders 9.5359278; x_ascenders 13">
+      <span class='ocrx_word' id='word_1_2' title='bbox 2943 349 2998 405; x_wconf 11'>令</span>
+      <span class='ocrx_word' id='word_1_3' title='bbox 2943 419 2994 464; x_wconf 61'>和</span>
+      <span class='ocrx_word' id='word_1_4' title='bbox 2944 473 2997 563; x_wconf 92'>四</span>
+      <span class='ocrx_word' id='word_1_5' title='bbox 2945 585 2999 639; x_wconf 92'>年</span>
+      <span class='ocrx_word' id='word_1_6' title='bbox 2929 646 3008 701; x_wconf 91'>度</span>
+      <span class='ocrx_word' id='word_1_7' title='bbox 2943 754 2997 755; x_wconf 91'>学</span>
+      <span class='ocrx_word' id='word_1_8' title='bbox 2941 858 2992 872; x_wconf 90'>力</span>
+      <span class='ocrx_word' id='word_1_9' title='bbox 2941 972 2999 989; x_wconf 91'>検</span>
+      <span class='ocrx_word' id='word_1_10' title='bbox 2943 1050 3000 1223; x_wconf 92'>査</span>
+      <span class='ocrx_word' id='word_1_11' title='bbox 2929 1154 3008 1205; x_wconf 89'>.</span>
+      <span class='ocrx_word' id='word_1_12' title='bbox 2929 1204 3008 1254; x_wconf 89'>問</span>
+      <span class='ocrx_word' id='word_1_13' title='bbox 2943 1285 3000 1338; x_wconf 84'>題</span>
+     </span>
+     <span class='ocr_line' id='line_1_3' title="bbox 2688 2072 2751 2138; x_size 32.080719; x_descenders 4.0807171; x_ascenders 7.0313902">
+      <span class='ocrx_word' id='word_1_14' title='bbox 2688 2072 2751 2138; x_wconf 0'>公</span>
+     </span>
+     <span class='ocr_line' id='line_1_4' title="bbox 2551 480 2637 2138; baseline 118.429 -2368.571; x_size 94.649704; x_descenders 12.6497; x_ascenders 17">
+      <span class='ocrx_word' id='word_1_15' title='bbox 2557 480 2633 561; x_wconf 92'>国</span>
+      <span class='ocrx_word' id='word_1_16' title='bbox 2551 894 2637 978; x_wconf 87'>語</span>
+      <span class='ocrx_word' id='word_1_17' title='bbox 2571 2072 2636 2138; x_wconf 93'>号</span>
+     </span>
+     <span class='ocr_line' id='line_1_5' title="bbox 2499 2070 2565 2138; x_size 58.39521; x_descenders 7.3952093; x_ascenders 13">
+      <span class='ocrx_word' id='word_1_18' title='bbox 2499 2070 2565 2138; x_wconf 88'>番</span>
+     </span>
+     <span class='ocr_line' id='line_1_6' title="bbox 2427 2070 2496 2399; baseline -409.5 13104; x_size 51.100002; x_descenders 6.5; x_ascenders 11.2">
+      <span class='ocrx_word' id='word_1_19' title='bbox 2427 2070 2496 2138; x_wconf 93'>検</span>
+      <span class='ocrx_word' id='word_1_20' title='bbox 2459 2396 2462 2399; x_wconf 49'>-</span>
+     </span>
+     <span class='ocr_line' id='line_1_7' title="bbox 2339 627 2434 2138; baseline -755.5 33997.5; x_size 51.100002; x_descenders 6.5; x_ascenders 11.2">
+      <span class='ocrx_word' id='word_1_21' title='bbox 2343 627 2427 641; x_wconf 90'>【</span>
+      <span class='ocrx_word' id='word_1_22' title='bbox 2386 658 2426 683; x_wconf 50'>カ</span>
+      <span class='ocrx_word' id='word_1_23' title='bbox 2388 694 2427 728; x_wconf 82'>時</span>
+      <span class='ocrx_word' id='word_1_24' title='bbox 2386 747 2426 767; x_wconf 58'>二</span>
+      <span class='ocrx_word' id='word_1_25' title='bbox 2386 789 2427 849; x_wconf 0'>二</span>
+      <span class='ocrx_word' id='word_1_26' title='bbox 2386 864 2428 903; x_wconf 0'>五</span>
+      <span class='ocrx_word' id='word_1_27' title='bbox 2403 909 2411 938; x_wconf 92'>分</span>
+      <span class='ocrx_word' id='word_1_28' title='bbox 2339 937 2434 968; x_wconf 4'>り</span>
+      <span class='ocrx_word' id='word_1_29' title='bbox 2386 967 2426 990; x_wconf 49'>十</span>
+      <span class='ocrx_word' id='word_1_30' title='bbox 2388 1003 2427 1035; x_wconf 92'>時</span>
+      <span class='ocrx_word' id='word_1_31' title='bbox 2386 1050 2427 1104; x_wconf 90'>十</span>
+      <span class='ocrx_word' id='word_1_32' title='bbox 2339 1103 2434 1146; x_wconf 78'>五</span>
+      <span class='ocrx_word' id='word_1_33' title='bbox 2386 1145 2428 1167; x_wconf 90'>分</span>
+      <span class='ocrx_word' id='word_1_34' title='bbox 2343 1175 2427 1184; x_wconf 65'>|</span>
+      <span class='ocrx_word' id='word_1_35' title='bbox 2358 2070 2424 2138; x_wconf 91'>受</span>
+     </span>
+     <span class='ocr_line' id='line_1_8' title="bbox 2341 801 2385 1008; baseline -207 0; x_size 51.100002; x_descenders 6.5; x_ascenders 11.2">
+      <span class='ocrx_word' id='word_1_36' title='bbox 2341 801 2385 815; x_wconf 21'>〈</span>
+      <span class='ocrx_word' id='word_1_37' title='bbox 2343 837 2383 886; x_wconf 90'>五</span>
+      <span class='ocrx_word' id='word_1_38' title='bbox 2341 885 2385 1008; x_wconf 93'>十分</span>
+      <span class='ocrx_word' id='word_1_39' title='bbox 2332 966 2391 993; x_wconf 90'>間</span>
+      <span class='ocrx_word' id='word_1_40' title='bbox 2332 992 2391 1011; x_wconf 84'>)</span>
+     </span>
+     <span class='ocr_line' id='line_1_9' title="bbox 1654 723 1708 1011; x_size 61.39521; x_descenders 7.3952093; x_ascenders 16">
+      <span class='ocrx_word' id='word_1_41' title='bbox 1654 723 1708 777; x_wconf 92'>注</span>
+      <span class='ocrx_word' id='word_1_42' title='bbox 1654 958 1708 1011; x_wconf 92'>意</span>
+     </span>
+     <span class='ocr_line' id='line_1_10' title="bbox 1525 519 1581 1928; baseline 156.556 -3600.778; x_size 51.100002; x_descenders 6.5; x_ascenders 11.2">
+      <span class='ocrx_word' id='word_1_43' title='bbox 1552 519 1569 551; x_wconf 92'>1</span>
+      <span class='ocrx_word' id='word_1_44' title='bbox 1540 607 1581 667; x_wconf 87'>解</span>
+      <span class='ocrx_word' id='word_1_45' title='bbox 1540 682 1576 707; x_wconf 8'>谷</span>
+      <span class='ocrx_word' id='word_1_46' title='bbox 1540 723 1581 762; x_wconf 91'>用</span>
+      <span class='ocrx_word' id='word_1_47' title='bbox 1545 768 1578 801; x_wconf 38'>紙</span>
+      <span class='ocrx_word' id='word_1_48' title='bbox 1542 814 1578 839; x_wconf 88'>に</span>
+      <span class='ocrx_word' id='word_1_49' title='bbox 1529 839 1588 881; x_wconf 96'>つい</span>
+      <span class='ocrx_word' id='word_1_50' title='bbox 1543 895 1576 926; x_wconf 96'>て</span>
+     </span>
+     <span class='ocr_line' id='line_1_11' title="bbox 1456 556 1498 1572; baseline 338.667 -1016; x_size 47.4491; x_descenders 5.4491014; x_ascenders 14">
+      <span class='ocrx_word' id='word_1_51' title='bbox 1456 556 1498 594; x_wconf 52'>1</span>
+      <span class='ocrx_word' id='word_1_52' title='bbox 1458 644 1498 748; x_wconf 68'>解答</span>
+      <span class='ocrx_word' id='word_1_53' title='bbox 1458 765 1498 800; x_wconf 92'>用</span>
+      <span class='ocrx_word' id='word_1_54' title='bbox 1462 808 1495 841; x_wconf 91'>紙</span>
+      <span class='ocrx_word' id='word_1_55' title='bbox 1459 864 1495 869; x_wconf 93'>は</span>
+      <span class='ocrx_word' id='word_1_56' title='bbox 1458 889 1498 986; x_wconf 93'>一</span>
+      <span class='ocrx_word' id='word_1_57' title='bbox 1450 930 1505 968; x_wconf 0'>枚</span>
+      <span class='ocrx_word' id='word_1_58' title='bbox 1450 967 1505 986; x_wconf 92'>で</span>
+      <span class='ocrx_word' id='word_1_59' title='bbox 1450 985 1505 1030; x_wconf 92'>、</span>
+      <span class='ocrx_word' id='word_1_60' title='bbox 1458 1029 1497 1089; x_wconf 92'>問</span>
+      <span class='ocrx_word' id='word_1_61' title='bbox 1458 1101 1494 1137; x_wconf 92'>題</span>
+      <span class='ocrx_word' id='word_1_62' title='bbox 1458 1141 1498 1181; x_wconf 90'>用</span>
+      <span class='ocrx_word' id='word_1_63' title='bbox 1462 1186 1494 1221; x_wconf 63'>紙</span>
+      <span class='ocrx_word' id='word_1_64' title='bbox 1462 1236 1495 1262; x_wconf 91'>に</span>
+      <span class='ocrx_word' id='word_1_65' title='bbox 1464 1270 1491 1305; x_wconf 95'>は</span>
+      <span class='ocrx_word' id='word_1_66' title='bbox 1461 1312 1497 1374; x_wconf 96'>さん</span>
+      <span class='ocrx_word' id='word_1_67' title='bbox 1450 1373 1505 1412; x_wconf 96'>で</span>
+      <span class='ocrx_word' id='word_1_68' title='bbox 1461 1411 1495 1473; x_wconf 96'>あり</span>
+      <span class='ocrx_word' id='word_1_69' title='bbox 1459 1480 1497 1546; x_wconf 93'>ます</span>
+      <span class='ocrx_word' id='word_1_70' title='bbox 1483 1558 1497 1572; x_wconf 92'>。</span>
+     </span>
+     <span class='ocr_line' id='line_1_12' title="bbox 1374 555 1417 1905; baseline 225 -1350; x_size 48.227547; x_descenders 6.2275448; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_71' title='bbox 1374 555 1416 594; x_wconf 55'>2</span>
+      <span class='ocrx_word' id='word_1_72' title='bbox 1375 652 1414 678; x_wconf 34'>係</span>
+      <span class='ocrx_word' id='word_1_73' title='bbox 1378 701 1413 716; x_wconf 93'>の</span>
+      <span class='ocrx_word' id='word_1_74' title='bbox 1375 740 1414 828; x_wconf 96'>先生</span>
+      <span class='ocrx_word' id='word_1_75' title='bbox 1375 847 1414 870; x_wconf 96'>の</span>
+      <span class='ocrx_word' id='word_1_76' title='bbox 1375 891 1413 961; x_wconf 96'>指示</span>
+      <span class='ocrx_word' id='word_1_77' title='bbox 1375 973 1416 1013; x_wconf 96'>に</span>
+      <span class='ocrx_word' id='word_1_78' title='bbox 1378 1026 1413 1090; x_wconf 96'>従っ</span>
+      <span class='ocrx_word' id='word_1_79' title='bbox 1402 1099 1413 1112; x_wconf 92'>て</span>
+      <span class='ocrx_word' id='word_1_80' title='bbox 1366 1114 1422 1146; x_wconf 93'>、</span>
+      <span class='ocrx_word' id='word_1_81' title='bbox 1375 1146 1414 1181; x_wconf 82'>所</span>
+      <span class='ocrx_word' id='word_1_82' title='bbox 1377 1202 1416 1223; x_wconf 91'>定</span>
+      <span class='ocrx_word' id='word_1_83' title='bbox 1378 1244 1413 1260; x_wconf 90'>の</span>
+      <span class='ocrx_word' id='word_1_84' title='bbox 1374 1286 1414 1335; x_wconf 36'>棚</span>
+      <span class='ocrx_word' id='word_1_85' title='bbox 1366 1335 1422 1367; x_wconf 88'>二</span>
+      <span class='ocrx_word' id='word_1_86' title='bbox 1378 1366 1414 1388; x_wconf 96'>か</span>
+      <span class='ocrx_word' id='word_1_87' title='bbox 1375 1401 1416 1432; x_wconf 96'>所</span>
+      <span class='ocrx_word' id='word_1_88' title='bbox 1380 1437 1413 1470; x_wconf 95'>に</span>
+      <span class='ocrx_word' id='word_1_89' title='bbox 1375 1482 1417 1591; x_wconf 96'>受検</span>
+      <span class='ocrx_word' id='word_1_90' title='bbox 1377 1600 1416 1679; x_wconf 96'>番号</span>
+      <span class='ocrx_word' id='word_1_91' title='bbox 1377 1683 1416 1722; x_wconf 96'>を</span>
+      <span class='ocrx_word' id='word_1_92' title='bbox 1381 1725 1413 1797; x_wconf 96'>書き</span>
+      <span class='ocrx_word' id='word_1_93' title='bbox 1366 1797 1422 1825; x_wconf 96'>な</span>
+      <span class='ocrx_word' id='word_1_94' title='bbox 1380 1825 1414 1878; x_wconf 92'>さい</span>
+      <span class='ocrx_word' id='word_1_95' title='bbox 1402 1892 1416 1905; x_wconf 93'>。</span>
+     </span>
+     <span class='ocr_line' id='line_1_13' title="bbox 1291 555 1344 1947; baseline 167.9 -1511.1; x_size 50.422157; x_descenders 6.4221554; x_ascenders 11">
+      <span class='ocrx_word' id='word_1_96' title='bbox 1291 555 1333 594; x_wconf 55'>3③</span>
+      <span class='ocrx_word' id='word_1_97' title='bbox 1293 659 1333 751; x_wconf 96'>答え</span>
+      <span class='ocrx_word' id='word_1_98' title='bbox 1284 751 1348 783; x_wconf 96'>は</span>
+      <span class='ocrx_word' id='word_1_99' title='bbox 1293 783 1332 836; x_wconf 96'>すべ</span>
+      <span class='ocrx_word' id='word_1_100' title='bbox 1296 852 1329 884; x_wconf 97'>て</span>
+      <span class='ocrx_word' id='word_1_101' title='bbox 1291 899 1332 1003; x_wconf 88'>解答</span>
+      <span class='ocrx_word' id='word_1_102' title='bbox 1293 1015 1332 1055; x_wconf 86'>用</span>
+      <span class='ocrx_word' id='word_1_103' title='bbox 1294 1062 1329 1092; x_wconf 87'>紙</span>
+      <span class='ocrx_word' id='word_1_104' title='bbox 1299 1107 1324 1137; x_wconf 91'>の</span>
+      <span class='ocrx_word' id='word_1_105' title='bbox 1296 1143 1329 1211; x_wconf 81'>きめ</span>
+      <span class='ocrx_word' id='word_1_106' title='bbox 1284 1227 1348 1283; x_wconf 68'>られ</span>
+      <span class='ocrx_word' id='word_1_107' title='bbox 1296 1283 1329 1304; x_wconf 92'>た</span>
+      <span class='ocrx_word' id='word_1_108' title='bbox 1300 1323 1326 1344; x_wconf 96'>と</span>
+      <span class='ocrx_word' id='word_1_109' title='bbox 1297 1363 1327 1430; x_wconf 96'>ころ</span>
+      <span class='ocrx_word' id='word_1_110' title='bbox 1297 1443 1330 1483; x_wconf 93'>に</span>
+      <span class='ocrx_word' id='word_1_111' title='bbox 1284 1483 1348 1523; x_wconf 91'>、</span>
+      <span class='ocrx_word' id='word_1_112' title='bbox 1297 1523 1330 1553; x_wconf 93'>は</span>
+      <span class='ocrx_word' id='word_1_113' title='bbox 1302 1567 1330 1589; x_wconf 96'>っ</span>
+      <span class='ocrx_word' id='word_1_114' title='bbox 1300 1603 1326 1679; x_wconf 96'>きり</span>
+      <span class='ocrx_word' id='word_1_115' title='bbox 1302 1683 1326 1719; x_wconf 96'>と</span>
+      <span class='ocrx_word' id='word_1_116' title='bbox 1284 1743 1348 1827; x_wconf 96'>書き</span>
+      <span class='ocrx_word' id='word_1_117' title='bbox 1299 1827 1330 1846; x_wconf 96'>な</span>
+      <span class='ocrx_word' id='word_1_118' title='bbox 1297 1859 1344 1919; x_wconf 93'>さい</span>
+      <span class='ocrx_word' id='word_1_119' title='bbox 1318 1934 1333 1947; x_wconf 93'>。</span>
+     </span>
+     <span class='ocr_line' id='line_1_14' title="bbox 1209 555 1251 1365; baseline 202.5 -810; x_size 48.422157; x_descenders 6.4221554; x_ascenders 9">
+      <span class='ocrx_word' id='word_1_120' title='bbox 1209 555 1251 594; x_wconf 45'>4</span>
+      <span class='ocrx_word' id='word_1_121' title='bbox 1210 649 1249 747; x_wconf 67'>解答</span>
+      <span class='ocrx_word' id='word_1_122' title='bbox 1210 763 1249 800; x_wconf 91'>用</span>
+      <span class='ocrx_word' id='word_1_123' title='bbox 1215 807 1248 842; x_wconf 90'>紙</span>
+      <span class='ocrx_word' id='word_1_124' title='bbox 1209 847 1248 887; x_wconf 92'>は</span>
+      <span class='ocrx_word' id='word_1_125' title='bbox 1215 890 1248 968; x_wconf 96'>切り</span>
+      <span class='ocrx_word' id='word_1_126' title='bbox 1213 974 1246 1010; x_wconf 96'>は</span>
+      <span class='ocrx_word' id='word_1_127' title='bbox 1218 1017 1246 1045; x_wconf 96'>な</span>
+      <span class='ocrx_word' id='word_1_128' title='bbox 1212 1062 1246 1083; x_wconf 96'>し</span>
+      <span class='ocrx_word' id='word_1_129' title='bbox 1202 1083 1258 1118; x_wconf 96'>て</span>
+      <span class='ocrx_word' id='word_1_130' title='bbox 1213 1118 1246 1136; x_wconf 96'>は</span>
+      <span class='ocrx_word' id='word_1_131' title='bbox 1212 1156 1248 1223; x_wconf 95'>いけ</span>
+      <span class='ocrx_word' id='word_1_132' title='bbox 1210 1233 1249 1302; x_wconf 96'>ませ</span>
+      <span class='ocrx_word' id='word_1_133' title='bbox 1213 1312 1249 1335; x_wconf 93'>ん</span>
+      <span class='ocrx_word' id='word_1_134' title='bbox 1234 1351 1248 1365; x_wconf 92'>。</span>
+     </span>
+     <span class='ocr_line' id='line_1_15' title="bbox 1126 555 1168 1863; baseline 218 -1308; x_size 48.422157; x_descenders 6.4221554; x_ascenders 9">
+      <span class='ocrx_word' id='word_1_135' title='bbox 1126 555 1168 594; x_wconf 82'>5</span>
+      <span class='ocrx_word' id='word_1_136' title='bbox 1126 645 1167 747; x_wconf 76'>解答</span>
+      <span class='ocrx_word' id='word_1_137' title='bbox 1126 763 1167 800; x_wconf 91'>用</span>
+      <span class='ocrx_word' id='word_1_138' title='bbox 1129 810 1164 840; x_wconf 67'>紙</span>
+      <span class='ocrx_word' id='word_1_139' title='bbox 1119 841 1175 866; x_wconf 91'>の</span>
+      <span class='ocrx_word' id='word_1_140' title='bbox 1129 866 1165 912; x_wconf 92'>*</span>
+      <span class='ocrx_word' id='word_1_141' title='bbox 1131 933 1164 957; x_wconf 84'>印</span>
+      <span class='ocrx_word' id='word_1_142' title='bbox 1128 972 1165 999; x_wconf 96'>は</span>
+      <span class='ocrx_word' id='word_1_143' title='bbox 1126 1015 1167 1092; x_wconf 96'>集計</span>
+      <span class='ocrx_word' id='word_1_144' title='bbox 1129 1104 1164 1134; x_wconf 96'>の</span>
+      <span class='ocrx_word' id='word_1_145' title='bbox 1129 1143 1164 1171; x_wconf 92'>た</span>
+      <span class='ocrx_word' id='word_1_146' title='bbox 1129 1189 1164 1206; x_wconf 93'>め</span>
+      <span class='ocrx_word' id='word_1_147' title='bbox 1119 1205 1175 1241; x_wconf 93'>の</span>
+      <span class='ocrx_word' id='word_1_148' title='bbox 1134 1240 1159 1263; x_wconf 93'>も</span>
+      <span class='ocrx_word' id='word_1_149' title='bbox 1129 1275 1164 1302; x_wconf 95'>の</span>
+      <span class='ocrx_word' id='word_1_150' title='bbox 1129 1314 1165 1344; x_wconf 91'>で</span>
+      <span class='ocrx_word' id='word_1_151' title='bbox 1155 1351 1165 1364; x_wconf 90'>、</span>
+      <span class='ocrx_word' id='word_1_152' title='bbox 1126 1408 1168 1473; x_wconf 50'>解</span>
+      <span class='ocrx_word' id='word_1_153' title='bbox 1132 1479 1164 1512; x_wconf 78'>答</span>
+      <span class='ocrx_word' id='word_1_154' title='bbox 1132 1519 1165 1538; x_wconf 93'>に</span>
+      <span class='ocrx_word' id='word_1_155' title='bbox 1131 1560 1165 1584; x_wconf 96'>は</span>
+      <span class='ocrx_word' id='word_1_156' title='bbox 1128 1600 1167 1680; x_wconf 96'>関係</span>
+      <span class='ocrx_word' id='word_1_157' title='bbox 1134 1702 1161 1759; x_wconf 96'>あり</span>
+      <span class='ocrx_word' id='word_1_158' title='bbox 1119 1758 1175 1802; x_wconf 96'>ませ</span>
+      <span class='ocrx_word' id='word_1_159' title='bbox 1132 1811 1167 1839; x_wconf 92'>ん</span>
+      <span class='ocrx_word' id='word_1_160' title='bbox 1153 1850 1167 1863; x_wconf 92'>。</span>
+     </span>
+     <span class='ocr_line' id='line_1_16' title="bbox 1044 517 1084 926; x_size 51.100002; x_descenders 6.5; x_ascenders 11.2">
+      <span class='ocrx_word' id='word_1_161' title='bbox 1054 517 1074 549; x_wconf 95'>2</span>
+      <span class='ocrx_word' id='word_1_162' title='bbox 1044 598 1084 926; x_wconf 95'>問題</span>
+      <span class='ocrx_word' id='word_1_163' title='bbox 1033 712 1092 764; x_wconf 88'>用</span>
+      <span class='ocrx_word' id='word_1_164' title='bbox 1033 763 1092 809; x_wconf 43'>約</span>
+      <span class='ocrx_word' id='word_1_165' title='bbox 1033 808 1092 838; x_wconf 90'>に</span>
+      <span class='ocrx_word' id='word_1_166' title='bbox 1033 837 1092 893; x_wconf 96'>つい</span>
+      <span class='ocrx_word' id='word_1_167' title='bbox 1033 892 1092 930; x_wconf 96'>て</span>
+     </span>
+     <span class='ocr_line' id='line_1_17' title="bbox 960 555 1002 1406; baseline 170.2 -851; x_size 51.100002; x_descenders 6.5; x_ascenders 11.2">
+      <span class='ocrx_word' id='word_1_168' title='bbox 960 555 1002 594; x_wconf 32'>1</span>
+      <span class='ocrx_word' id='word_1_169' title='bbox 961 639 1002 747; x_wconf 92'>表紙</span>
+      <span class='ocrx_word' id='word_1_170' title='bbox 951 746 1010 776; x_wconf 96'>の</span>
+      <span class='ocrx_word' id='word_1_171' title='bbox 960 775 1002 832; x_wconf 92'>所</span>
+      <span class='ocrx_word' id='word_1_172' title='bbox 964 852 997 872; x_wconf 92'>定</span>
+      <span class='ocrx_word' id='word_1_173' title='bbox 951 871 1010 909; x_wconf 92'>の</span>
+      <span class='ocrx_word' id='word_1_174' title='bbox 960 908 999 929; x_wconf 0'>欄</span>
+      <span class='ocrx_word' id='word_1_175' title='bbox 966 945 997 968; x_wconf 0'>に</span>
+      <span class='ocrx_word' id='word_1_176' title='bbox 960 982 1002 1094; x_wconf 96'>受検</span>
+      <span class='ocrx_word' id='word_1_177' title='bbox 961 1099 1000 1178; x_wconf 95'>番号</span>
+      <span class='ocrx_word' id='word_1_178' title='bbox 961 1183 1000 1223; x_wconf 97'>を</span>
+      <span class='ocrx_word' id='word_1_179' title='bbox 964 1225 997 1300; x_wconf 96'>書き</span>
+      <span class='ocrx_word' id='word_1_180' title='bbox 951 1299 1010 1326; x_wconf 96'>な</span>
+      <span class='ocrx_word' id='word_1_181' title='bbox 964 1325 999 1378; x_wconf 93'>さい</span>
+      <span class='ocrx_word' id='word_1_182' title='bbox 987 1392 1000 1406; x_wconf 91'>。</span>
+     </span>
+     <span class='ocr_line' id='line_1_18' title="bbox 877 555 919 1655; baseline 366.667 -1100; x_size 51.100002; x_descenders 6.5; x_ascenders 11.2">
+      <span class='ocrx_word' id='word_1_183' title='bbox 877 555 919 593; x_wconf 69'>2</span>
+      <span class='ocrx_word' id='word_1_184' title='bbox 879 643 918 754; x_wconf 69'>問題</span>
+      <span class='ocrx_word' id='word_1_185' title='bbox 877 763 919 784; x_wconf 96'>は</span>
+      <span class='ocrx_word' id='word_1_186' title='bbox 879 805 916 876; x_wconf 96'>全部</span>
+      <span class='ocrx_word' id='word_1_187' title='bbox 879 891 918 920; x_wconf 92'>で</span>
+      <span class='ocrx_word' id='word_1_188' title='bbox 880 931 915 969; x_wconf 91'>五</span>
+      <span class='ocrx_word' id='word_1_189' title='bbox 880 982 915 1011; x_wconf 86'>問</span>
+      <span class='ocrx_word' id='word_1_190' title='bbox 888 1023 916 1068; x_wconf 93'>あり</span>
+      <span class='ocrx_word' id='word_1_191' title='bbox 868 1067 927 1105; x_wconf 92'>、</span>
+      <span class='ocrx_word' id='word_1_192' title='bbox 877 1104 918 1167; x_wconf 92'>表</span>
+      <span class='ocrx_word' id='word_1_193' title='bbox 883 1183 913 1212; x_wconf 89'>紙</span>
+      <span class='ocrx_word' id='word_1_194' title='bbox 880 1226 918 1260; x_wconf 93'>を</span>
+      <span class='ocrx_word' id='word_1_195' title='bbox 880 1273 915 1333; x_wconf 95'>除い</span>
+      <span class='ocrx_word' id='word_1_196' title='bbox 880 1351 916 1378; x_wconf 93'>て</span>
+      <span class='ocrx_word' id='word_1_197' title='bbox 879 1395 916 1428; x_wconf 91'>十</span>
+      <span class='ocrx_word' id='word_1_198' title='bbox 880 1439 916 1464; x_wconf 92'>三</span>
+      <span class='ocrx_word' id='word_1_199' title='bbox 883 1487 918 1540; x_wconf 93'>ペー</span>
+      <span class='ocrx_word' id='word_1_200' title='bbox 868 1539 927 1569; x_wconf 93'>ジ</span>
+      <span class='ocrx_word' id='word_1_201' title='bbox 882 1568 918 1593; x_wconf 92'>で</span>
+      <span class='ocrx_word' id='word_1_202' title='bbox 880 1600 918 1625; x_wconf 92'>す</span>
+      <span class='ocrx_word' id='word_1_203' title='bbox 904 1641 918 1655; x_wconf 91'>。</span>
+     </span>
+     <span class='ocr_line' id='line_1_19' title="bbox 795 516 837 1863; baseline 1347 -5388; x_size 44.643711; x_descenders 5.6437125; x_ascenders 10">
+      <span class='ocrx_word' id='word_1_204' title='bbox 788 512 841 532; x_wconf 68'>O</span>
+      <span class='ocrx_word' id='word_1_205' title='bbox 798 516 832 549; x_wconf 58'>〇</span>
+      <span class='ocrx_word' id='word_1_206' title='bbox 795 604 834 714; x_wconf 95'>印刷</span>
+      <span class='ocrx_word' id='word_1_207' title='bbox 799 733 832 756; x_wconf 97'>の</span>
+      <span class='ocrx_word' id='word_1_208' title='bbox 804 772 832 794; x_wconf 96'>は</span>
+      <span class='ocrx_word' id='word_1_209' title='bbox 802 805 826 834; x_wconf 96'>っ</span>
+      <span class='ocrx_word' id='word_1_210' title='bbox 804 847 832 910; x_wconf 96'>きり</span>
+      <span class='ocrx_word' id='word_1_211' title='bbox 788 909 841 950; x_wconf 96'>し</span>
+      <span class='ocrx_word' id='word_1_212' title='bbox 799 949 831 968; x_wconf 92'>な</span>
+      <span class='ocrx_word' id='word_1_213' title='bbox 798 985 832 1050; x_wconf 88'>いと</span>
+      <span class='ocrx_word' id='word_1_214' title='bbox 799 1065 829 1136; x_wconf 96'>ころ</span>
+      <span class='ocrx_word' id='word_1_215' title='bbox 799 1143 832 1178; x_wconf 92'>は</span>
+      <span class='ocrx_word' id='word_1_216' title='bbox 822 1183 832 1196; x_wconf 93'>、</span>
+      <span class='ocrx_word' id='word_1_217' title='bbox 796 1240 834 1304; x_wconf 90'>手</span>
+      <span class='ocrx_word' id='word_1_218' title='bbox 798 1309 832 1334; x_wconf 96'>を</span>
+      <span class='ocrx_word' id='word_1_219' title='bbox 788 1333 841 1390; x_wconf 95'>あげ</span>
+      <span class='ocrx_word' id='word_1_220' title='bbox 798 1396 832 1428; x_wconf 92'>て</span>
+      <span class='ocrx_word' id='word_1_221' title='bbox 795 1452 835 1503; x_wconf 76'>係</span>
+      <span class='ocrx_word' id='word_1_222' title='bbox 796 1517 835 1543; x_wconf 93'>の</span>
+      <span class='ocrx_word' id='word_1_223' title='bbox 796 1558 835 1632; x_wconf 96'>先生</span>
+      <span class='ocrx_word' id='word_1_224' title='bbox 799 1642 834 1669; x_wconf 97'>に</span>
+      <span class='ocrx_word' id='word_1_225' title='bbox 801 1683 832 1745; x_wconf 94'>聞き</span>
+      <span class='ocrx_word' id='word_1_226' title='bbox 788 1744 841 1775; x_wconf 96'>な</span>
+      <span class='ocrx_word' id='word_1_227' title='bbox 799 1774 834 1834; x_wconf 93'>さい</span>
+      <span class='ocrx_word' id='word_1_228' title='bbox 822 1850 835 1863; x_wconf 90'>。</span>
+     </span>
+    </p>
+   </div>
+  </div>
+ </body>
+</html>
