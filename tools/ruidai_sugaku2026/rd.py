@@ -133,6 +133,12 @@ def build(title_txt, blocks):
     tpl = ('<template id="tpl"><div class="page"><div class="body"></div><div class="foot"><span>© 2026 %s　無断転載・複製・配布を禁じます</span>'
            '<span class="pn"></span><span>%s</span></div></div></template>' % (KYOSHITSU, title_txt))
     flow = ''.join(blocks)
+    # 図の長さは寸法線（点線で点と点を結ぶ）にする（先生の指示：2026-12-15）
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
+    from sunpo_svg import convert_html
+    flow, _n, _miss = convert_html(flow)
+    print('寸法線', _n, ('未:' + ' '.join(_miss)) if _miss else '', file=_sys.stderr)
     return """<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>%s</title>
 <link rel="stylesheet" href="%s/katex/dist/katex.min.css">
 <link rel="stylesheet" href="%s/@fontsource/biz-udpgothic/400.css">

@@ -122,6 +122,11 @@ def render(P, out_pdf):
     if CSS_ADD not in B.CSS:
         B.CSS += CSS_ADD
     html = make(P)
+    # 図の長さは寸法線（点線で点と点を結ぶ）にする（先生の指示：2026-12-15）
+    sys.path.insert(0, os.path.join(H, '..'))
+    from sunpo_svg import convert_html
+    html, _n, _miss = convert_html(html)
+    print('寸法線', _n, ('未:' + ' '.join(_miss)) if _miss else '')
     tmp = '/tmp/mp_%s.html' % os.path.basename(out_pdf)
     open(tmp, 'w').write(html)
     js = '/home/claude/build/render_ts.js'
