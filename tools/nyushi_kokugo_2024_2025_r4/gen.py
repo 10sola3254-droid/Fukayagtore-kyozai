@@ -132,7 +132,7 @@ def put_crops(items,title='図で見る（本文の根拠）　入試問題と�
         pg.insert_image(dest,pixmap=exam.ex[pi].get_pixmap(dpi=200,clip=clip,colorspace=pymupdf.csGRAY))
         pg.draw_rect(dest,color=GREEN,width=0.8)
         draw_markers(pg,its,pymupdf.Point(dest.x0-clip.x0,dest.y0-clip.y0),clip,q_color,q_tag,dest.y0+2)
-        cap=f'問題用紙 {pi}ページ'+('（上下を少し省略）' if trimmed else '')
+        cap=f'問題用紙 {PL(pi)}'+('（上下を少し省略）' if trimmed else '')
         pg.insert_text((dest.x1-FNT.text_length(cap,fontsize=8),dest.y1+10),cap,fontname='bz',fontsize=8,color=(0.35,0.35,0.35))
         state['y']=dest.y1+16
 def map_pages(dai,pages):
@@ -150,10 +150,11 @@ def map_pages(dai,pages):
                 if label.startswith('傍線'): return '問'+sub+'傍'
                 return '問'+sub+label
             draw_markers(pg,items,pymupdf.Point(0,0),pg.rect,cf,tf,4)
-        t=f'{data.DAI[dai][0]}　本文の全体（問題用紙{pi}ページ・入試と同じ文字の大きさ）　色＝問題の番号　問1＝青　問2＝緑　問3＝オレンジ　問4＝むらさき　問5＝水色'
+        t=f'{data.DAI[dai][0]}　本文の全体（問題用紙{PL(pi)}・入試と同じ文字の大きさ）　色＝問題の番号　問1＝青　問2＝緑　問3＝オレンジ　問4＝むらさき　問5＝水色'
         pg.draw_rect(pymupdf.Rect(0,pg.rect.height-16,pg.rect.width,pg.rect.height),color=None,fill=(1,1,1))
         pg.insert_text((24,pg.rect.height-5),t,fontname='bzb',fontsize=8,color=NAVY)
         state['pg']=None
+def PL(pi): return getattr(data,'PLABEL',lambda p:f'{p}ページ')(pi)
 def qpages(q): return getattr(data,'QPAGES',{}).get(q['key'], data.DAI[q['dai']][1] if q['dai']!=2 else data.DAI[2][1]+[data.DAI[2][1][-1]+1])
 # ---- question card
 def question(q):
