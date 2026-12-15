@@ -146,6 +146,7 @@
 - 教材画面の「もどる」は学校・学年の一覧へもどる。
 - 学校・学年フォルダの画面では「もどる」の横に「他の学校・学年 ▾」ボタン（2026-12-15 先生の指示）。押すと中1・中2…ごとに学校がならび、選ぶとその学校・学年へ切りかわる（履歴は積まず、「もどる」は定期試験対策の一覧へ）。フォルダは materials.json から自動で出る（`app.js` の `setSwap`）。
 - 数学の新しい教材の生成ツール：`tools/math_teiki/`（`python3 kuukan_6_01_08.py` など → out/ にPDF）。
+- **作図の教材はコマ送り図**（2026-12-15 先生の指示：作図の手順を目で見てわかるように。ページ数は増えてよい）：`tools/math_teiki/koma.py`（1コマ＝1手順。前の手順は灰色、いまの弧はオレンジ、コンパスの針＝赤い○・えんぴつ＝黄色の点を脚でつないだ絵、定規の手順は黄色の帯）と `sakuzu_kit.py`（解答はブロックの高さを実際に測ってページに詰める）。教材：`sakuzu_kihon.py`（5章-9〜11＋①・16 基本の作図 r4）、`sakuzu_bunsho.py`（5章-12〜16＋① 文章題の作図 r4）、`sakuzu_enshu2.py`（5章-9〜11＋② 作図 演習 r2。旧 sakuzu_enshu.py は削除）。解説・例題・確認問題とチェックテストの解答すべてがコマ送り。図がはじめから大きいので relayout.py は通さない。新しい作図の問題も `perpbis`・`anglebis`・`perp_out`・`perp_on`・`eq60` を組み合わせてコマ送りで作る。
 - 中1 図形の演習7本（2026-12-15 追加：idou_enshu・sakuzu_enshu・en_yougo・ougi_ouyou・seitamen_tenkai・ichi_enshu・taiseki_ouyou）は共通部品 `g.py`（図・寸法線。図は最低でも幅258px／高さ268px＝relayout の目標以上で作る）・`kit.py`（確認問題・テストを2ページに分ける qbreak/tbreak）・`con.py`（作図の弧）・`net.py`（立方体の展開図を組み立てて重なる点を計算）を使う。図がはじめから大きいので relayout.py は通さない（通すとラベルがずれる）。英語：`tools/english_teiki/build.py g1c g2c`。
 
 ## 三平方の定理の書き方・図の長さの示し方（2026-12-10 先生の指示）
