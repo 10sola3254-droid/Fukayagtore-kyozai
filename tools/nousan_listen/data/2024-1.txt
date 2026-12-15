@@ -1,0 +1,83 @@
+#SET 2024-1 2024年度 第1回
+#SPK Clerk=F2 Man=M1 Kate=F1 Tom=M1 Woman=F1 Nancy=F1 Ken=M2 Mr.Smith=M2 Teacher=F2
+
+@ITEM 1 dlg
+Q: Where are they talking? | 2人はどこで話していますか。
+C: At a food store. | At a library. | At a shoe store. | At a theater.
+A: 3
+Clerk: May I help you? || メイ アイ ヘルプ ユー || いらっしゃいませ。 || May I help you?：（店員）いらっしゃいませ・何かおさがしですか
+Man: Yes. [I'm looking for *running* *shoes.*] || イェス アイム ルッキング フォー ランニング シューズ || はい。ランニングシューズをさがしています。 || look for ～：～をさがす || shoes → くつ屋
+Clerk: What size do you wear? || ワット サイズ ドゥ ユー ウェア || サイズはおいくつですか。 || size：サイズ
+Man: Twenty-six. [Can I try them on?] || トゥエンティスィックス キャン アイ トゥライ ゼム オン || 26です。はいてみてもいいですか。 || try on：試着する || はいてみる → くつ屋 ③
+Clerk: Of course. Please sit here. || オヴ コース プリーズ スィット ヒア || もちろんです。こちらにおかけください。 || 
+E: 質問は Where（どこで）話しているか。 / running shoes・What size・try them on → くつ屋 ③。
+TRAP: 場所の名前は出てこない。shoes・size・try on などのことばから場所を考える。
+
+@ITEM 2 dlg
+Q: What is their problem? | 2人の問題は何ですか。
+C: The bank is crowded. | The man forgot his promise. | The restaurant is closed. | They are waiting at different places.
+A: 4
+Tom: Hi, Kate. I'm at the restaurant now. Where are you? || ハイ ケイト アイム アット ザ レストラント ナウ ウェア アー ユー || もしもし、ケイト。今レストランにいるよ。どこにいるの？ || 
+Kate: [I'm in front of the *bank.*] You said, "Let's meet at the bank," right? || アイム イン フラント オヴ ザ バンク ユー セッド レッツ ミート アット ザ バンク ライト || 銀行の前にいるよ。「銀行で会おう」って言ったよね？ || in front of ～：～の前に || トムはレストラン、ケイトは銀行 → 別の場所
+Tom: No. I said the restaurant next to the bank. || ノウ アイ セッド ザ レストラント ネクスト トゥ ザ バンク || ちがうよ。銀行のとなりのレストランって言ったんだ。 || next to ～：～のとなりの
+Kate: Oh, sorry! I'll be there in a minute. || オウ ソーリィ アイル ビー ゼア イン ア ミニット || あっ、ごめん！ すぐ行くね。 || in a minute：すぐに
+E: トムはレストラン、ケイトは銀行の前で待っている → ④。
+TRAP: 約束は忘れていない（②×）。銀行が混んでいる・レストランが閉まっているとは言っていない（①③×）。
+
+@ITEM 3 dlg
+Q: Why did the man go to the hospital? | 男性はなぜ病院に行ったのですか。
+C: To do volunteer work. | To play soccer. | To see a doctor. | To see his brother.
+A: 4
+Woman: I saw you at the hospital yesterday. Are you sick? || アイ ソー ユー アット ザ ハスピトゥル イェスタデイ アー ユー スィック || 昨日、病院であなたを見たわ。具合が悪いの？ || sick：病気の
+Ken: No, I'm fine. My brother broke his leg when he was playing soccer. || ノウ アイム ファイン マイ ブラザァ ブロウク ヒズ レッグ ウェン ヒー ワズ プレイング サカァ || ううん、元気だよ。弟がサッカーをしていて足を骨折したんだ。 || break：折る（過去形 broke） || サッカーをしたのは弟。
+Ken: [I went there to *see* *my* *brother.*] || アイ ウェント ゼア トゥ スィー マイ ブラザァ || 弟に会いに行ったんだ。 || to ～：～するために || to see my brother → ④
+Woman: Oh, I'm sorry. I hope he gets well soon. || オウ アイム ソーリィ アイ ホウプ ヒー ゲッツ ウェル スーン || まあ、たいへん。早くよくなるといいわね。 || get well：よくなる
+E: 質問は Why（なぜ）病院に行ったか。 / I went there to see my brother. → ④。
+TRAP: 自分は I'm fine.（元気）なので診察ではない（③×）。サッカーをしていたのは弟（②×）。
+
+@ITEM 4 dlg
+Q: What are they talking about? | 2人は何について話していますか。
+C: A letter Nancy wrote. | A university in Japan. | Nancy's friend coming to Japan. | Nancy's stay in New Zealand.
+A: 3
+Tom: You look happy, Nancy. || ユー ルック ハピィ ナンスィ || うれしそうだね、ナンシー。 || 
+Nancy: I got a letter from my friend Amy in New Zealand. || アイ ガット ア レタァ フラム マイ フレンド エイミィ イン ニュー ズィーランド || ニュージーランドの友だちのエイミーから手紙が来たの。 || got：get（受け取る）の過去形 || 手紙を書いたのはエイミー（①×）。
+Nancy: [She's *coming* *to* *Japan*] next month! || シーズ カミング トゥ ヂャパン ネクスト マンス || 来月、日本に来るのよ！ || be coming：（予定）来る || 友だちが日本に来る → ③
+Tom: Great! How long will she stay? || グレイト ハウ ローング ウィル シー ステイ || いいね！ どのくらいいるの？ || 
+Nancy: Two weeks. [I'm going to show her around Tokyo.] || トゥー ウィークス アイム ゴウイング トゥ ショウ ハー アラウンド トウキョウ || 2週間よ。東京を案内するつもり。 || show A around ～：Aに～を案内する || 会話の中心は友だちの来日
+E: 友だちのエイミーが来月日本に来る話が中心 → ③。
+TRAP: letter はエイミーが書いたもの（①×）。New Zealand はエイミーの住む国で、ナンシーが行くのではない（④×）。
+
+@ITEM 5 talk No.1
+INTRO: スミス先生（Mr. Smith）が、旅行と好きな食べ物について話します。
+Mr.Smith: Hello, everyone. I love traveling. || ハロウ エヴリワン アイ ラヴ トゥラヴェリング || みなさん、こんにちは。私は旅行が大好きです。 || traveling：旅行
+Mr.Smith: [I have visited *fourteen* *countries*] so far. || アイ ハヴ ヴィズィティッド フォーティーン カントゥリィズ ソウ ファー || これまでに14か国を訪れました。 || have visited：（今までに）訪れたことがある／so far：これまでに || 1 の答え：fourteen（14）。forty（40）と聞きまちがえない
+Mr.Smith: I ate pizza in Italy and tacos in Mexico. They were delicious. || アイ エイト ピーツァ イン イタリィ アンド ターコウズ イン メクスィコウ ゼイ ワー ディリシャス || イタリアでピザを、メキシコでタコスを食べました。おいしかったです。 || delicious：とてもおいしい || ピザ・タコスは「おいしかった」だけ。
+Mr.Smith: But [my favorite food is *sushi.*] I eat it every week in Japan. || バット マイ フェイヴァリット フード イズ スーシ アイ イート イット エヴリィ ウィーク イン ヂャパン || でも、いちばん好きな食べ物はおすしです。日本では毎週食べています。 || favorite：いちばん好きな || 2 の答え：sushi
+QQ: How many countries has Mr. Smith visited? || ハウ メニィ カントゥリィズ ハズ ミスタァ スミス ヴィズィティッド || スミス先生は何か国を訪れたことがありますか。
+QC: Forty countries. | Fourteen countries. | Seventeen countries. | Three countries.
+QA: 2
+QE: I have visited fourteen countries → ②。
+QT: fourteen（14）は「ティーン」を強く長く、forty（40）は「フォーティ」と前が強い。
+QQ: What is Mr. Smith's favorite food? || ワット イズ ミスタァ スミスィズ フェイヴァリット フード || スミス先生のいちばん好きな食べ物は何ですか。
+QIMG: nousan-2024-1-eigo-no6.jpg
+QA: 1
+QE: my favorite food is sushi → すしの写真 ①。
+QT: pizza（③）や tacos（②）も出てくるが、favorite（いちばん好き）は sushi。
+
+@ITEM 6 talk No.2
+INTRO: 先生が、文化祭のお知らせをします。
+Teacher: Good morning, students. Here is some news about the school festival tomorrow. || グッド モーニング ストゥーデンツ ヒア イズ サム ニューズ アバウト ザ スクール フェスティヴァル トゥマロウ || 生徒のみなさん、おはようございます。明日の文化祭についてお知らせです。 || school festival：文化祭
+Teacher: The concert was going to be in the music room, but the room is too small. || ザ カンサート ワズ ゴウイング トゥ ビー イン ザ ミューズィック ルーム バット ザ ルーム イズ トゥー スモール || コンサートは音楽室でする予定でしたが、部屋がせますぎます。 || too small：小さすぎる || 音楽室は「予定だった」場所。
+Teacher: So [the concert will be in the *gym.*] || ソウ ザ カンサート ウィル ビー イン ザ ヂム || そこで、コンサートは体育館で行います。 || gym：体育館 || 1 の答え：gym
+Teacher: You don't need tickets. The cafeteria will sell cookies. || ユー ドウント ニード ティケッツ ザ キャフェティアリア ウィル セル クキィズ || チケットはいりません。食堂ではクッキーを売ります。 || need：必要とする／cafeteria：食堂 || チケットは不要、クッキーは売る物。
+Teacher: [Please *bring* *a* *bag*] to take your trash home. || プリーズ ブリング ア バッグ トゥ テイク ユア トゥラッシュ ホウム || ごみを持ち帰るために、袋を持ってきてください。 || bring：持ってくる／trash：ごみ || 2 の答え：bag
+QQ: Where will the concert be? || ウェア ウィル ザ カンサート ビー || コンサートはどこで行われますか。
+QC: The cafeteria. | The gym. | The music room. | The school building.
+QA: 2
+QE: the concert will be in the gym → ②。
+QT: music room（③）は最初の予定で、せますぎたので変更。
+QQ: What should the students bring? || ワット シュッド ザ ストゥーデンツ ブリング || 生徒は何を持ってくるべきですか。
+QIMG: nousan-2024-1-eigo-no8.jpg
+QA: 3
+QE: Please bring a bag → 袋の絵 ③。
+QT: tickets（④）は You don't need（いらない）。cookies（①）は食堂で売る物。

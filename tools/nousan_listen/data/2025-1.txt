@@ -1,0 +1,79 @@
+#SET 2025-1 2025年度 第1回
+#SPK Mom=F2 Man=M1 Emma=F1 Mike=M2 Boy=M1 Girl=F1 Kenta=M1
+
+@ITEM 1 dlg
+Q: How will the man go to Bob's house? | 男性はボブの家へどうやって行きますか。
+C: By bike. | By bus. | By car. | On foot.
+A: 3
+Mom: Are you going to Bob's house today? || アー ユー ゴウイング トゥ バブズ ハウス トゥデイ || 今日はボブの家に行くの？ || 
+Man: Yes. I usually go there by bike, but it's raining today. || イェス アイ ユージュアリィ ゴウ ゼア バイ バイク バット イッツ レイニング トゥデイ || うん。ふだんは自転車で行くけど、今日は雨なんだ。 || usually：ふだん／by bike：自転車で || by bike は「ふだん」。今日は雨。
+Mom: How about taking the bus? || ハウ アバウト テイキング ザ バス || バスで行ったら？ || How about ～ing?：～したらどう？
+Man: The bus doesn't stop near his house. So [Dad will take me there by *car.*] || ザ バス ダズント スタップ ニア ヒズ ハウス ソウ ダッド ウィル テイク ミー ゼア バイ カー || バスは彼の家の近くにとまらないんだ。だからお父さんが車で連れて行ってくれるよ。 || take A there：Aをそこへ連れていく || by car → ③
+E: 質問は How（どうやって）行くか。 / Dad will take me there by car. → ③。
+TRAP: by bike はふだんの行き方（①×）。バスは「近くにとまらない」（②×）。
+
+@ITEM 2 dlg
+Q: How long did the girl sleep last night? | 女の子は昨夜どのくらい眠りましたか。
+C: For two hours. | For four hours. | For five hours. | For six hours.
+A: 2
+Mike: You look sleepy, Emma. || ユー ルック スリーピィ エマ || 眠そうだね、エマ。 || sleepy：眠い
+Emma: Yes. I went to bed at two and got up at six. || イェス アイ ウェント トゥ ベッド アット トゥー アンド ガット アップ アット スィックス || うん。2時に寝て6時に起きたの。 || go to bed：寝る／get up：起きる || 2時から6時まで → 4時間
+Emma: [I only slept for *four* *hours.*] || アイ オウンリィ スレプト フォー フォー アウアズ || 4時間しか寝ていないの。 || only：～だけ || four hours → ②
+Mike: Why did you go to bed so late? || ワイ ディッ ジュー ゴウ トゥ ベッド ソウ レイト || どうしてそんなにおそく寝たの？ || so late：そんなにおそく
+Emma: I was reading a book. It was so interesting. || アイ ワズ リーディング ア ブック イット ワズ ソウ インタレスティング || 本を読んでいたの。とてもおもしろくて。 || interesting：おもしろい
+E: 質問は How long（どのくらい）眠ったか。 / I only slept for four hours. → ②。
+TRAP: two（2時）は寝た時刻、six（6時）は起きた時刻（①④×）。時刻と時間（長さ）を区別する。
+
+@ITEM 3 dlg
+Q: Which is true? | 正しいのはどれですか。
+C: They will meet at a café in the morning and eat lunch there. | They will study and eat lunch at the city library. | They will study at a café all day. | They will study at the city library in the morning and at a café in the afternoon.
+A: 4
+Boy: Let's study together on Saturday. How about the city library? || レッツ スタディ トゥゲザァ オン サタディ ハウ アバウト ザ スィティ ライブレリィ || 土曜日いっしょに勉強しよう。市立図書館はどう？ || city library：市立図書館
+Girl: Good idea. But we can't eat lunch there. || グッド アイディーア バット ウィー キャーント イート ランチ ゼア || いいね。でも図書館ではお昼が食べられないよ。 || can't：～できない || 図書館で昼食は×→②は×
+Boy: Then [let's study at the library *in* *the* *morning,*] || ゼン レッツ スタディ アット ザ ライブレリィ イン ザ モーニング || じゃあ、午前中は図書館で勉強して、 || then：それなら || 午前＝図書館
+Boy: [and *in* *the* *afternoon* let's go to the *café*] near the station. We can eat lunch and study there. || アンド イン ズィ アフタヌーン レッツ ゴウ トゥ ザ キャフェイ ニア ザ ステイション ウィー キャン イート ランチ アンド スタディ ゼア || 午後は駅の近くのカフェに行こう。そこでお昼を食べて勉強できるよ。 || café：カフェ || 午後＝カフェ → ④
+Girl: Great. See you at the library at nine. || グレイト スィー ユー アット ザ ライブレリィ アット ナイン || いいね。9時に図書館でね。 || 
+E: 午前は図書館、午後はカフェ → ④。 / 最後に See you at the library at nine. と朝は図書館で会うことも確認できる。
+TRAP: カフェで会うのは午前ではない（①×）。図書館では昼食が食べられない（②×）。1日じゅうカフェではない（③×）。
+
+@ITEM 4 dlg
+Q: What time will the boy leave home tomorrow morning? | 男の子は明日の朝、何時に家を出ますか。
+C: At 7:20. | At 7:30. | At 7:40. | At 7:50.
+A: 1
+Mom: What time do you have to be at school tomorrow? || ワット タイム ドゥ ユー ハフ トゥ ビー アット スクール トゥマロウ || 明日は何時に学校にいないといけないの？ || have to ～：～しなければならない
+Boy: At eight. We have a soccer game. || アット エイト ウィー ハヴ ア サカァ ゲイム || 8時だよ。サッカーの試合があるんだ。 || 
+Mom: Then you should leave home at seven thirty. || ゼン ユー シュッド リーヴ ホウム アット セヴン サーティ || じゃあ7時30分に家を出ればいいわね。 || should ～：～したほうがいい || 7:30 はお母さんの案。まだ決まりではない。
+Boy: I'm meeting Ken at the station at seven forty, so [I'll leave home at *seven* *twenty.*] || アイム ミーティング ケン アット ザ ステイション アット セヴン フォーティ ソウ アイル リーヴ ホウム アット セヴン トゥエンティ || 7時40分に駅でケンと会うから、7時20分に家を出るよ。 || leave home：家を出る || seven twenty → ①
+E: 質問は家を出る時刻。 / I'll leave home at seven twenty. → ①。
+TRAP: seven thirty（②）はお母さんの案、seven forty（③）はケンと駅で会う時刻。
+
+@ITEM 5 talk 大問2
+INTRO: 健太（Kenta）が、オーストラリアでのホームステイについて話します。
+Kenta: This summer, I did a homestay in Australia. || ズィス サマァ アイ ディッド ア ホウムステイ イン オーストゥレイリャ || この夏、オーストラリアでホームステイをしました。 || homestay：ホームステイ
+Kenta: I left Japan on August ninth, and [I *arrived* in Sydney on *August* *tenth.*] || アイ レフト ヂャパン オン オーガスト ナインス アンド アイ アライヴド イン スィドニィ オン オーガスト テンス || 8月9日に日本を出て、8月10日にシドニーに着きました。 || arrive：着く || 1 の答え：着いたのは August tenth
+Kenta: My host family had a father, a mother, a little girl, and [a big *dog*] named Max. || マイ ホウスト ファミリィ ハッド ア ファーザァ ア マザァ ア リトゥル ガール アンド ア ビッグ ダグ ネイムド マックス || ホストファミリーは、お父さん、お母さん、小さな女の子、そしてマックスという大きな犬でした。 || named ～：～という名前の
+Kenta: [I *played* with *Max* every day] because I love dogs. || アイ プレイド ウィズ マックス エヴリィ デイ ビコーズ アイ ラヴ ダグズ || 犬が大好きなので、毎日マックスと遊びました。 || every day：毎日 || 2 の答え：毎日遊んだのは犬
+Kenta: One day, we went to a zoo and I saw a koala. || ワン デイ ウィー ウェント トゥ ア ズー アンド アイ ソー ア コウアーラ || ある日、動物園に行ってコアラを見ました。 || one day：ある日 || コアラは「見た」だけ。
+Kenta: [On a rainy day, we *went* *to* *a* *museum*] and learned about the history of Australia. || オン ア レイニィ デイ ウィー ウェント トゥ ア ミューズィアム アンド ラーンド アバウト ザ ヒストリィ オヴ オーストゥレイリャ || 雨の日には博物館に行き、オーストラリアの歴史を学びました。 || rainy：雨の／history：歴史 || 3 の答え：museum
+Kenta: On my last night, I cooked dinner for my host family. || オン マイ ラスト ナイト アイ クックト ディナァ フォー マイ ホウスト ファミリィ || 最後の夜、ホストファミリーに夕食を作りました。 || cook：料理する
+Kenta: My host mother wanted to eat sushi, but I couldn't make it. So [I made *ramen.*] Everyone loved it. || マイ ホウスト マザァ ワンティッド トゥ イート スーシ バット アイ クドゥント メイク イット ソウ アイ メイド ラーメン エヴリワン ラヴド イット || ホストマザーはおすしを食べたがりましたが、ぼくには作れませんでした。それでラーメンを作りました。みんな気に入ってくれました。 || couldn't：～できなかった || 4 の答え：ramen
+QQ: When did Kenta arrive in Australia? || ウェン ディッド ケンタ アライヴ イン オーストゥレイリャ || 健太はいつオーストラリアに着きましたか。
+QC: On August 8. | On August 10. | On August 15. | On August 16.
+QA: 2
+QE: I arrived in Sydney on August tenth → ②。
+QT: August ninth は日本を出た日（選択肢にない）。出発と到着を区別する。
+QQ: What did Kenta play with every day? || ワット ディッド ケンタ プレイ ウィズ エヴリィ デイ || 健太は毎日何と遊びましたか。
+QIMG: nousan-2025-1-eigo-no6.jpg
+QA: 4
+QE: I played with Max every day. Max は a big dog → 犬の絵 ④。
+QT: 女の子・お父さんはホストファミリーだが「毎日遊んだ」とは言っていない。koala は動物園で「見た」だけ。
+QQ: What did Kenta do on a rainy day? || ワット ディッド ケンタ ドゥ オン ア レイニィ デイ || 健太は雨の日に何をしましたか。
+QC: He ran along the beach. | He took many pictures of a koala. | He went to a Japanese restaurant. | He went to a museum.
+QA: 4
+QE: On a rainy day, we went to a museum → ④。
+QT: koala は「見た」だけで、写真を撮ったとは言っていない（②×）。浜辺やレストランの話は出てこない。
+QQ: What did Kenta cook for his host family? || ワット ディッド ケンタ クック フォー ヒズ ホウスト ファミリィ || 健太はホストファミリーに何を作りましたか。
+QIMG: nousan-2025-1-eigo-no8.jpg
+QA: 4
+QE: So I made ramen. → ラーメンの絵 ④。
+QT: sushi（③）はホストマザーが食べたかったが、作れなかった。

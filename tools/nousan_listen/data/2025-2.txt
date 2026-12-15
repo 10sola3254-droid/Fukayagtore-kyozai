@@ -1,0 +1,79 @@
+#SET 2025-2 2025年度 第2回
+#SPK Bob=M1 Lisa=F1 Jessica=F1 Mother=F2 Boy=M1 Girl=F1 Clerk=M2 Emi=F1
+
+@ITEM 1 dlg
+Q: Why did Bob and his family go to Kumamoto by train? | ボブと家族はなぜ電車で熊本へ行ったのですか。
+C: Because Bob likes to ride trains. | Because Bob's father doesn't like planes. | Because Bob's grandmother likes hot springs. | Because it only takes two hours to get there.
+A: 2
+Lisa: How was your trip to Kumamoto, Bob? || ハウ ワズ ユア トゥリップ トゥ クマモト バブ || ボブ、熊本への旅行はどうだった？ || trip：旅行
+Bob: It was great. We visited my grandmother. || イット ワズ グレイト ウィー ヴィズィティッド マイ グランマザァ || 最高だったよ。おばあちゃんに会いに行ったんだ。 || 
+Lisa: Did you go there by plane? It only takes two hours. || ディッ ジュー ゴウ ゼア バイ プレイン イット オウンリィ テイクス トゥー アウアズ || 飛行機で行ったの？ 2時間しかかからないよね。 || take：（時間が）かかる || two hours は「飛行機なら」の時間。
+Bob: No, we went by train. [My father *doesn't* *like* *planes.*] || ノウ ウィー ウェント バイ トゥレイン マイ ファーザァ ダズント ライク プレインズ || ううん、電車で行ったよ。お父さんが飛行機ぎらいなんだ。 || plane：飛行機 || 電車にした理由 → ②
+Bob: It took about six hours, but we enjoyed the hot springs there. || イット トゥック アバウト スィックス アウアズ バット ウィー エンヂョイド ザ ハット スプリングズ ゼア || 6時間くらいかかったけど、むこうで温泉を楽しんだよ。 || hot spring：温泉 || 温泉は「楽しんだ」で、電車の理由ではない。
+E: 質問は Why（なぜ）電車で行ったか。 / My father doesn't like planes. → ②。
+TRAP: two hours は飛行機の場合（④×）。hot springs は着いてから楽しんだこと（③×）。
+
+@ITEM 2 dlg
+Q: What will Jessica do next? | ジェシカは次に何をしますか。
+C: She will call Ken in half an hour. | She will call Ken's mother. | She will go to a supermarket. | She will wait for a phone call from Ken.
+A: 4
+Jessica: Hello. This is Jessica. May I speak to Ken? || ハロウ ズィス イズ ヂェスィカ メイ アイ スピーク トゥ ケン || もしもし。ジェシカです。ケンくんをお願いできますか。 || May I speak to ～?：（電話で）～をお願いします
+Mother: Sorry, he's out now. He went to the supermarket. || ソーリィ ヒーズ アウト ナウ ヒー ウェント トゥ ザ スーパァマーケット || ごめんなさい、今出かけているの。スーパーに行ったのよ。 || be out：出かけている || スーパーに行ったのはケン。
+Mother: He'll be back in half an hour. || ヒール ビー バック イン ハーフ アン アウア || 30分で帰ってくるわ。 || in half an hour：30分後に
+Jessica: I see. [Could you ask him to *call* *me?*] || アイ スィー クッド ユー アスク ヒム トゥ コール ミー || わかりました。私に電話するよう伝えてもらえますか。 || ask A to ～：Aに～するよう頼む || ケンから電話してもらう → ジェシカは待つ ④
+Mother: Sure. I'll tell him. || シュア アイル テル ヒム || ええ、伝えておくわね。 || 
+E: Could you ask him to call me? → ケンが電話してくる。 / ジェシカは電話を待つ → ④。
+TRAP: half an hour は「ケンが帰る」時間。ジェシカがかけ直すのではない（①×）。ケンのお母さんとは今話している（②×）。
+
+@ITEM 3 dlg
+Q: What time will the final game start? | 決勝戦は何時に始まりますか。
+C: 2:20 | 2:40 | 3:00 | 3:10
+A: 3
+Boy: What time does the final game start? || ワット タイム ダズ ザ ファイナル ゲイム スタート || 決勝戦は何時に始まるの？ || final game：決勝戦
+Girl: It was going to start at two forty, but the first game finished late. || イット ワズ ゴウイング トゥ スタート アット トゥー フォーティ バット ザ ファースト ゲイム フィニッシュト レイト || 2時40分に始まる予定だったけど、第1試合がおそく終わったの。 || be going to ～：～する予定だ || 2:40 は「予定だった」時刻。
+Girl: [Now it will start at *three* *o'clock.*] || ナウ イット ウィル スタート アット スリー オクラック || それで3時に始まるのよ。 || o'clock：～時ちょうど || three o'clock → ③
+Boy: OK. It's two twenty now, so we have forty minutes. || オウケイ イッツ トゥー トゥエンティ ナウ ソウ ウィー ハヴ フォーティ ミニッツ || わかった。今2時20分だから、40分あるね。 || 2:20 は「今」の時刻。
+E: 質問は決勝戦の開始時刻。 / Now it will start at three o'clock. → ③。
+TRAP: two forty（②）は最初の予定、two twenty（①）は今の時刻。
+
+@ITEM 4 dlg
+Q: How much will the girl pay for the scarf? | 女の子はスカーフにいくら払いますか。
+C: 2,500 yen. | 3,000 yen. | 4,000 yen. | 4,800 yen.
+A: 3
+Girl: Excuse me. How much is this blue scarf? || イクスキューズ ミー ハウ マッチ イズ ズィス ブルー スカーフ || すみません。この青いスカーフはいくらですか。 || How much ～?：～はいくら
+Clerk: It's five thousand yen. But today it's one thousand yen off. || イッツ ファイヴ サウザンド イェン バット トゥデイ イッツ ワン サウザンド イェン オーフ || 5000円です。でも今日は1000円引きですよ。 || off：値引きして || 5000－1000＝4000
+Girl: [So it's *four* *thousand* *yen.*] || ソウ イッツ フォー サウザンド イェン || じゃあ4000円ですね。 || 
+Clerk: That's right. The red one is two thousand five hundred yen. || ザッツ ライト ザ レッド ワン イズ トゥー サウザンド ファイヴ ハンドゥレッド イェン || そのとおりです。赤いほうは2500円です。 || 2,500円は赤いスカーフ。
+Girl: [I like the blue one better.] I'll take it. || アイ ライク ザ ブルー ワン ベタァ アイル テイク イット || 青いほうが好きです。これにします。 || like A better：Aのほうが好き／I'll take it：それを買います || 青＝4000円 → ③
+E: 青いスカーフは5000円から1000円引き → 4000円。 / I like the blue one better. I'll take it. → ③。
+TRAP: 2,500 yen（①）は赤いスカーフ。買うのは青。
+
+@ITEM 5 talk 大問2
+INTRO: 恵美（Emi）が、お母さんの誕生日パーティーについて話します。
+Emi: Last Sunday was my mother's birthday, so my family had a party for her. || ラスト サンディ ワズ マイ マザァズ バースデイ ソウ マイ ファミリィ ハッド ア パーティ フォー ハー || この前の日曜日は母の誕生日だったので、家族でパーティーをしました。 || have a party：パーティーを開く
+Emi: My father cooked steak, and my brother made a salad. || マイ ファーザァ クックト ステイク アンド マイ ブラザァ メイド ア サラッド || 父はステーキを焼き、兄はサラダを作りました。 || steak：ステーキ || ステーキは父、サラダは兄。
+Emi: [I made a *strawberry* *shortcake*] for the first time. || アイ メイド ア ストゥローベリィ ショートケイク フォー ザ ファースト タイム || 私は初めていちごのショートケーキを作りました。 || for the first time：初めて || 1 の答え：Emi が作ったのはケーキ
+Emi: My mother usually comes home at six, but that day [the party started at *six* *thirty*] because she came home late. || マイ マザァ ユージュアリィ カムズ ホウム アット スィックス バット ザット デイ ザ パーティ スターティッド アット スィックス サーティ ビコーズ シー ケイム ホウム レイト || 母はふだん6時に帰りますが、その日はおそく帰ったので、パーティーは6時30分に始まりました。 || come home：帰宅する || 2 の答え：six thirty
+Emi: At the party, my brother played the piano, and [I *sang* her favorite song.] || アット ザ パーティ マイ ブラザァ プレイド ザ ピアノウ アンド アイ サング ハー フェイヴァリット ソーング || パーティーでは兄がピアノをひき、私は母の大好きな歌を歌いました。 || sang：sing（歌う）の過去形／favorite：大好きな || 3 の答え：歌った。ピアノは兄。
+Emi: My father gave her a watch. [I gave her a birthday *card*] with the words "Thank you." || マイ ファーザァ ゲイヴ ハー ア ワッチ アイ ゲイヴ ハー ア バースデイ カード ウィズ ザ ワーズ サンク ユー || 父は腕時計をあげました。私は「ありがとう」と書いたバースデーカードをあげました。 || gave：give（あげる）の過去形 || 4 の答え：card。腕時計は父から。
+Emi: She was very happy and cried a little. || シー ワズ ヴェリィ ハピィ アンド クライド ア リトゥル || 母はとても喜んで、少し泣きました。 || 
+QQ: What did Emi make for the party? || ワット ディッド エミ メイク フォー ザ パーティ || 恵美はパーティーのために何を作りましたか。
+QIMG: nousan-2025-2-eigo-no5.jpg
+QA: 4
+QE: I made a strawberry shortcake → ケーキの絵 ④。
+QT: steak（③）は父、salad（①）は兄が作った。「だれが」を聞き分ける。
+QQ: What time did the party start? || ワット タイム ディッド ザ パーティ スタート || パーティーは何時に始まりましたか。
+QC: At 5:00. | At 5:30. | At 6:00. | At 6:30.
+QA: 4
+QE: the party started at six thirty → ④。
+QT: six（③）は母がふだん帰る時刻。その日はおそく帰った。
+QQ: What did Emi do at the party? || ワット ディッド エミ ドゥ アット ザ パーティ || 恵美はパーティーで何をしましたか。
+QC: She cooked stew. | She listened to a song. | She played the piano. | She sang a song.
+QA: 4
+QE: I sang her favorite song → ④。
+QT: piano をひいたのは兄（③×）。
+QQ: What did Emi give her mother? || ワット ディッド エミ ギヴ ハー マザァ || 恵美はお母さんに何をあげましたか。
+QIMG: nousan-2025-2-eigo-no8.jpg
+QA: 1
+QE: I gave her a birthday card → カードの絵 ①。
+QT: watch（④）は父からのプレゼント。

@@ -1246,7 +1246,7 @@
       try { list = JSON.parse(mm[1]); } catch (e) { return; }
       list = list.filter(function (x) { return x && x.audio; }).map(function (x) {
         var no = String(x.no || "").replace(/^No\.?\s*/i, "");
-        return { no: no, label: "No." + no, src: base + encodeURI(decodeURI(x.audio)) };
+        return { no: no, label: x.label || "No." + no, src: base + encodeURI(decodeURI(x.audio)) };
       });
       if (!list.length) return;
       buildListenBar(task, list);

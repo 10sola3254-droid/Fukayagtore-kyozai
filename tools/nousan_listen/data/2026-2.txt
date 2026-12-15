@@ -1,0 +1,78 @@
+#SET 2026-2 2026年度 第2回
+#SPK Bob=M1 Mary=F1 Tom=M1 Woman=F2 Man=M2 Staff=F2 Ken=M1
+
+@ITEM 1 dlg
+Q: Why is the girl tired? | 女の子はなぜ疲れているのですか。
+C: She didn't eat dinner. | She didn't sleep well. | She had to help her sister. | She studied late.
+A: 2
+Bob: You look tired, Mary. Did you study late last night? || ユー ルック タイアド メアリィ ディッ ジュー スタディ レイト ラスト ナイト || 疲れているみたいだね、メアリー。昨日の夜、おそくまで勉強したの？ || look tired：疲れているように見える || 「おそくまで勉強した？」はボブの質問。答えを聞こう。
+Mary: No. I finished my homework before dinner. || ノウ アイ フィニッシュト マイ ホウムワーク ビフォー ディナァ || ううん。宿題は夕食の前に終わらせたよ。 || finish：終える || No と言っている → ④ studied late は×
+Mary: But [I *couldn't* *sleep* *well.*] My little sister was sick and cried all night. || バット アイ クドゥント スリープ ウェル マイ リトゥル スィスタァ ワズ スィック アンド クライド オール ナイト || でも、よく眠れなかったの。妹が病気で、ひと晩じゅう泣いていたの。 || couldn't：～できなかった／all night：ひと晩じゅう || よく眠れなかった → ②
+Bob: Oh, that's too bad. Did you take care of her? || オウ ザッツ トゥー バッド ディッ ジュー テイク ケア オヴ ハー || それは大変だったね。君が看病したの？ || take care of ～：～の世話をする
+Mary: No, my mother did. But I heard her crying. || ノウ マイ マザァ ディッド バット アイ ハード ハー クライング || ううん、お母さんがしたよ。でも泣き声が聞こえていたの。 || hear ～ ～ing：～が…しているのが聞こえる || 看病したのはお母さん → ③は×
+E: 質問は Why（なぜ）疲れているか。 / I couldn't sleep well. と言っている → ②。
+TRAP: おそくまで勉強は No と否定（④×）。妹の世話をしたのはお母さん（③×）。夕食は「前に宿題を終えた」と言っただけ（①×）。
+
+@ITEM 2 dlg
+Q: Where will they meet? | 2人はどこで会いますか。
+C: At Bob's house. | At Mary's house. | At the post office. | At the station.
+A: 4
+Mary: Bob, can you go to the post office with me tomorrow? || バブ キャン ユー ゴウ トゥ ザ ポウスト オーフィス ウィズ ミー トゥマロウ || ボブ、明日いっしょに郵便局に行ってくれる？ || post office：郵便局 || 郵便局は「行く場所」。会う場所はまだ。
+Bob: Sure. Do you want to come to my house first? || シュア ドゥ ユー ワント トゥ カム トゥ マイ ハウス ファースト || いいよ。先にぼくの家に来る？ || first：先に
+Mary: Your house is far from mine. [Let's meet at the *station*] at ten. || ユア ハウス イズ ファー フラム マイン レッツ ミート アット ザ ステイション アット テン || あなたの家は私の家から遠いわ。10時に駅で会いましょう。 || far from ～：～から遠い／Let's ～：～しよう || 会う場所は station → ④
+Bob: OK. [See you at the station.] || オウケイ スィー ユー アット ザ ステイション || わかった。駅でね。 || See you：またね
+E: 質問は Where（どこで）会うか。 / Let's meet at the station → See you at the station. → ④。
+TRAP: post office は2人で「行く先」（③×）。ボブの家は「遠い」と断っている（①×）。
+
+@ITEM 3 dlg
+Q: When is the man's mother's birthday? | 男性のお母さんの誕生日はいつですか。
+C: January 13. | January 30. | December 22. | December 25.
+A: 1
+Woman: What are you looking for, Tom? || ワット アー ユー ルッキング フォー タム || トム、何をさがしているの？ || look for ～：～をさがす
+Tom: A present for my mother. Her birthday is next month. || ア プレズント フォー マイ マザァ ハー バースデイ イズ ネクスト マンス || 母へのプレゼントだよ。誕生日が来月なんだ。 || present：プレゼント／next month：来月 || 今は12月。来月＝1月。
+Woman: Next month? So it's in January. || ネクスト マンス ソウ イッツ イン ヂャニュエリィ || 来月？ じゃあ1月ね。 || January：1月
+Tom: Yes. [It's January *thirteenth.*] My birthday is January thirtieth. || イェス イッツ ヂャニュエリィ サーティーンス マイ バースデイ イズ ヂャニュエリィ サーティエス || うん。1月13日だよ。ぼくの誕生日は1月30日なんだ。 || thirteenth：13日／thirtieth：30日 || 母は thirteenth（13日）→ ①。30日はトムの誕生日。
+Woman: Nice. My mother's birthday is December twenty-fifth, Christmas Day! || ナイス マイ マザァズ バースデイ イズ ディセンバァ トゥエンティフィフス クリスマス デイ || いいわね。私の母の誕生日は12月25日、クリスマスなの！ || Christmas Day：クリスマスの日 || 12月25日は女性のお母さん。
+E: 質問は the man's mother's birthday（男性のお母さんの誕生日）。 / It's January thirteenth. → ①。
+TRAP: January thirtieth（30日・②）はトム本人の誕生日。December twenty-fifth（④）は女性のお母さん。「だれの」誕生日かに注意。
+
+@ITEM 4 dlg
+Q: What time does the express train for Kyoto leave? | 京都行きの急行列車は何時に出発しますか。
+C: 8:03 | 8:57 | 9:03 | 9:57
+A: 2
+Man: Excuse me. When does the next train for Kyoto leave? || イクスキューズ ミー ウェン ダズ ザ ネクスト トゥレイン フォー キョウト リーヴ || すみません。次の京都行きの電車は何時に出ますか。 || leave：出発する
+Staff: The local train leaves at eight oh three. || ザ ロウカル トゥレイン リーヴズ アット エイト オウ スリー || 各駅停車は8時3分に出ます。 || local train：各駅停車 || 8:03 は各駅停車。急行ではない。
+Staff: But [the *express* train leaves at *eight* *fifty-seven*,] and it's much faster. || バット ズィ イクスプレス トゥレイン リーヴズ アット エイト フィフティセヴン アンド イッツ マッチ ファスタァ || でも、急行は8時57分に出て、ずっと速いですよ。 || express：急行／much faster：ずっと速い || 急行は eight fifty-seven → ②
+Man: Then I'll take the express. || ゼン アイル テイク ズィ イクスプレス || では急行に乗ります。 || take：（乗り物に）乗る
+E: 質問は the express train（急行）の出発時刻。 / the express train leaves at eight fifty-seven → ②。
+TRAP: eight oh three（8:03・①）は各駅停車（local train）。どの電車の話かを聞き分ける。
+
+@ITEM 5 talk 大問2
+INTRO: ケン（Ken）が、夏休みにおじさんの家に行った話をします。
+Ken: Last summer, I visited my uncle in Nagano. || ラスト サマァ アイ ヴィズィティッド マイ アンクル イン ナガノ || 去年の夏、長野のおじを訪ねました。 || uncle：おじ
+Ken: I wanted to stay for four days, but I had club practice, so [I stayed there for *three* *days.*] || アイ ワンティッド トゥ ステイ フォー フォー デイズ バット アイ ハッド クラブ プラクティス ソウ アイ ステイド ゼア フォー スリー デイズ || 4日間いたかったけれど、部活があったので3日間泊まりました。 || stay：泊まる／club practice：部活の練習 || 1 の答え：本当に泊まったのは three days
+Ken: On the first day, [my uncle took me to an old *temple.*] It was very quiet and beautiful. || オン ザ ファースト デイ マイ アンクル トゥック ミー トゥ アン オウルド テンプル イット ワズ ヴェリィ クワイエット アンド ビューティフル || 1日目、おじは古いお寺に連れて行ってくれました。とても静かで美しかったです。 || take A to B：AをBに連れていく（過去形 took）／temple：寺 || 2 の答え：temple
+Ken: On the second day, [we *climbed* *a* *mountain*] near his house. The view from the top was great. || オン ザ セカンド デイ ウィー クライムド ア マウンテン ニア ヒズ ハウス ザ ヴュー フラム ザ タップ ワズ グレイト || 2日目は家の近くの山に登りました。頂上からのながめは最高でした。 || climb：登る／view：ながめ || 3 の答え：climbed a mountain
+Ken: On the last day, it rained, so we visited a museum in the city. || オン ザ ラスト デイ イット レインド ソウ ウィー ヴィズィティッド ア ミューズィアム イン ザ スィティ || 最後の日は雨だったので、市内の博物館に行きました。 || museum：博物館 || 博物館は「最後の日」。2日目ではない。
+Ken: At the museum shop, [I bought some *postcards* for my friends.] || アット ザ ミューズィアム シャップ アイ ボート サム ポウストカーズ フォー マイ フレンズ || 博物館の売店で、友だちに絵はがきを買いました。 || postcard：絵はがき || 4 の答え：postcards
+Ken: I wanted to buy a bag for my mother, but I didn't have enough money. || アイ ワンティッド トゥ バイ ア バッグ フォー マイ マザァ バット アイ ディドゥント ハヴ イナフ マニィ || 母にかばんを買いたかったのですが、お金が足りませんでした。 || enough：じゅうぶんな || bag は「買えなかった」。
+QQ: How long did Ken stay at his uncle's house? || ハウ ローング ディッド ケン ステイ アット ヒズ アンクルズ ハウス || ケンはおじさんの家にどのくらい泊まりましたか。
+QC: 1 day. | 2 days. | 3 days. | 4 days.
+QA: 3
+QE: I stayed there for three days → ③。
+QT: four days は「いたかった」日数で、実際は部活のため3日間（④×）。
+QQ: Where did Ken's uncle take him on the first day? || ウェア ディッド ケンズ アンクル テイク ヒム オン ザ ファースト デイ || 1日目、おじさんはケンをどこへ連れて行きましたか。
+QC: A mountain. | A museum. | A park. | A temple.
+QA: 4
+QE: On the first day, my uncle took me to an old temple → ④。
+QT: mountain は2日目、museum は最後の日。「何日目か」を聞き分ける。
+QQ: What did Ken do on the second day? || ワット ディッド ケン ドゥ オン ザ セカンド デイ || ケンは2日目に何をしましたか。
+QC: Climbed a mountain. | Visited a museum. | Walked in the city. | Went shopping.
+QA: 1
+QE: On the second day, we climbed a mountain → ①。
+QT: Visited a museum（②）は雨の最後の日。in the city は博物館のある場所で、歩いたとは言っていない（③×）。
+QQ: What did Ken buy for his friends? || ワット ディッド ケン バイ フォー ヒズ フレンズ || ケンは友だちに何を買いましたか。
+QC: A bag. | A toy. | Postcards. | Shoes.
+QA: 3
+QE: I bought some postcards for my friends → ③。
+QT: bag は母に買いたかったけれど、お金が足りず買えなかった（①×）。

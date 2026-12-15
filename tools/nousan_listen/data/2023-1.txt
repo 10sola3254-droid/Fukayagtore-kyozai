@@ -1,0 +1,77 @@
+#SET 2023-1 2023年度 第1回
+#SPK Lucas=M1 Laura=F1 Woman=F1 Clerk=M2 Man=M1 Staff=F2 Emily=F1
+
+@ITEM 1 dlg
+Q: Which is true about Sakura? | サクラについて正しいのはどれですか。
+C: She has known Lucas for ten years. | She is Laura's sister. | She likes playing tennis. | She sometimes plays basketball.
+A: 3
+Lucas: Laura, who is that girl? || ローラ フー イズ ザット ガール || ローラ、あの女の子はだれ？ || 
+Laura: That's Sakura. She's my friend from Japan. I met her two years ago. || ザッツ サクラ シーズ マイ フレンド フラム ヂャパン アイ メット ハー トゥー イヤーズ アゴウ || サクラよ。日本から来た友だち。2年前に知り合ったの。 || met：meet（会う）の過去形 || 友だち（姉妹ではない）。ルーカスは初めて見ている。
+Lucas: Does she play basketball with you? || ダズ シー プレイ バスケットボール ウィズ ユー || 君とバスケットボールをするの？ || 
+Laura: No, she doesn't like basketball. [She *likes* *playing* *tennis.*] || ノウ シー ダズント ライク バスケットボール シー ライクス プレイイング テニス || ううん、バスケは好きじゃないの。テニスをするのが好きなのよ。 || like ～ing：～するのが好き || tennis → ③
+Laura: We play tennis together every Sunday. || ウィー プレイ テニス トゥゲザァ エヴリィ サンディ || 毎週日曜日いっしょにテニスをしているの。 || every Sunday：毎週日曜日
+E: She likes playing tennis. → ③。
+TRAP: ルーカスは「あの子はだれ？」と聞いているので知り合いではない（①×）。サクラはローラの friend（②×）。バスケは好きではない（④×）。
+
+@ITEM 2 dlg
+Q: How much will the woman pay? | 女性はいくら払いますか。
+C: $10. | $12. | $16. | $20.
+A: 3
+Woman: Excuse me. How much is this T-shirt? || イクスキューズ ミー ハウ マッチ イズ ズィス ティーシャート || すみません。このTシャツはいくらですか。 || 
+Clerk: It's ten dollars. But if you buy two, they're sixteen dollars. || イッツ テン ダラァズ バット イフ ユー バイ トゥー ゼア スィックスティーン ダラァズ || 10ドルです。でも2枚買うと16ドルです。 || if ～：もし～なら || 1枚10ドル、2枚で16ドル。
+Woman: Only sixteen? Not twenty? || オウンリィ スィックスティーン ナット トゥエンティ || たった16ドル？ 20ドルじゃないんですか？ || 20ドルは「10ドル×2」の場合。
+Clerk: That's right. You can save four dollars. || ザッツ ライト ユー キャン セイヴ フォー ダラァズ || そうです。4ドルお得です。 || save：節約する
+Woman: Great. [I'll take *two.*] || グレイト アイル テイク トゥー || いいですね。2枚ください。 || take：買う || 2枚＝16ドル → ③
+E: 2枚買うと16ドル → I'll take two. → ③。
+TRAP: ten dollars（①）は1枚の値段。twenty（④）はふつうに2枚買った場合で、実際は値引きされる。
+
+@ITEM 3 dlg
+Q: What time will the train leave? | 電車は何時に出発しますか。
+C: At 9:00. | At 9:10. | At 9:20. | At 9:30.
+A: 4
+Man: Excuse me. When does the train to the airport leave? || イクスキューズ ミー ウェン ダズ ザ トゥレイン トゥ ズィ エアポート リーヴ || すみません。空港行きの電車はいつ出ますか。 || airport：空港
+Staff: It usually leaves at nine ten, but today it's twenty minutes late. || イット ユージュアリィ リーヴズ アット ナイン テン バット トゥデイ イッツ トゥエンティ ミニッツ レイト || ふだんは9時10分に出ますが、今日は20分おくれています。 || late：おくれて || 9:10＋20分＝9:30
+Man: [So it will leave at *nine* *thirty?*] || ソウ イット ウィル リーヴ アット ナイン サーティ || では、9時30分に出るんですね？ || 
+Staff: Yes. I'm sorry. || イェス アイム ソーリィ || はい。申しわけありません。 || Yes で9時30分が確定 → ④
+E: ふだん9時10分 → 今日は20分おくれ → 9時30分 → ④。
+TRAP: nine ten（②）はふだんの時刻。twenty（20分）は「おくれる時間」で、9:20（③）ではない。
+
+@ITEM 4 dlg
+Q: What does the woman wonder about? | 女性は何を疑問に思っていますか。
+C: How people will find the books they want. | How people will get to the new library. | How people will read the local newspaper. | How people will use the library's computers.
+A: 1
+Man: A new library will open next month near the station. || ア ニュー ライブレリィ ウィル オウプン ネクスト マンス ニア ザ ステイション || 来月、駅の近くに新しい図書館ができるよ。 || 
+Woman: I read about it in the newspaper. It will have one million books. || アイ レッド アバウト イット イン ザ ニューズペイパァ イット ウィル ハヴ ワン ミリャン ブックス || 新聞で読んだわ。100万冊も本があるのよね。 || million：100万 || 新聞は「読んだ」だけ。
+Woman: [I wonder *how* *people* *will* *find* the books they want.] || アイ ワンダァ ハウ ピープル ウィル ファインド ザ ブックス ゼイ ワント || 読みたい本をみんなどうやって見つけるのかしら。 || I wonder ～：～かしら（と思う） || ここが答え → ①
+Man: They can use the computers to search. || ゼイ キャン ユーズ ザ コンピュータァズ トゥ サーチ || コンピューターで検索できるよ。 || search：さがす || computers は男性の答え。女性の疑問ではない。
+E: I wonder how people will find the books they want. → ①。
+TRAP: computers（④）は男性が「答え」として言ったもの。station・newspaper も出るが疑問ではない。
+
+@ITEM 5 talk 大問2
+INTRO: イギリスから来たエミリー（Emily）が自己紹介をします。
+Emily: Hello. I'm Emily. I'm from England. || ハロウ アイム エミリィ アイム フラム イングランド || こんにちは。エミリーです。イギリスから来ました。 || England：イングランド（イギリス）
+Emily: [I live in a *small* *village* *near* *London.*] It takes only thirty minutes to get there by train. || アイ リヴ イン ア スモール ヴィレッジ ニア ランドン イット テイクス オウンリィ サーティ ミニッツ トゥ ゲット ゼア バイ トゥレイン || ロンドンの近くの小さな村に住んでいます。電車でたった30分です。 || village：村／near：～の近くの || 2 の答え：small・near
+Emily: My grandmother lives in a large village far from London. || マイ グランマザァ リヴズ イン ア ラーヂ ヴィレッジ ファー フラム ランドン || 祖母はロンドンから遠い大きな村に住んでいます。 || far from ～：～から遠い || large・far は祖母の村。
+Emily: I love animals. [I have *two* *dogs* *and* *a* *cat.*] || アイ ラヴ アニマルズ アイ ハヴ トゥー ダグズ アンド ア キャット || 動物が大好きです。犬を2ひきとねこを1ぴき飼っています。 || 1 の答え：two dogs and a cat
+Emily: My sister plays the piano, but [I play the *trumpet*] in the school band. || マイ スィスタァ プレイズ ザ ピアノウ バット アイ プレイ ザ トゥランペット イン ザ スクール バンド || 姉はピアノをひきますが、私は学校のバンドでトランペットをふいています。 || band：楽団 || 3 の答え：trumpet。ピアノは姉。
+Emily: On weekends, [I like *making* *bread*] with my mother. || オン ウィーケンズ アイ ライク メイキング ブレッド ウィズ マイ マザァ || 週末は母とパンを作るのが好きです。 || bread：パン || 4 の答え：bread
+QQ: What pets does Emily have? || ワット ペッツ ダズ エミリィ ハヴ || エミリーはどんなペットを飼っていますか。
+QC: Three cats. | Three dogs. | Two cats and a dog. | Two dogs and a cat.
+QA: 4
+QE: I have two dogs and a cat → ④。
+QT: 「2」と「1」がどちらの動物かに注意。two cats and a dog（③）と逆。
+QQ: Where does Emily live? || ウェア ダズ エミリィ リヴ || エミリーはどこに住んでいますか。
+QC: A large village far from London. | A large village near London. | A small village far from London. | A small village near London.
+QA: 4
+QE: I live in a small village near London → ④。
+QT: a large village far from London（①）は祖母の住む村。
+QQ: What instrument does Emily play? || ワット インストゥルメント ダズ エミリィ プレイ || エミリーは何の楽器を演奏しますか。
+QIMG: nousan-2023-1-eigo-no7.jpg
+QA: 3
+QE: I play the trumpet → トランペットの絵 ③。
+QT: piano（②）は姉がひく楽器。
+QQ: What does Emily like to make with her mother? || ワット ダズ エミリィ ライク トゥ メイク ウィズ ハー マザァ || エミリーはお母さんと何を作るのが好きですか。
+QIMG: nousan-2023-1-eigo-no8.jpg
+QA: 1
+QE: I like making bread with my mother → パンの絵 ①。
+QT: お菓子（クッキー）や料理の話は出てこない。

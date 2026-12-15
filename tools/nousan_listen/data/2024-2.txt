@@ -1,0 +1,83 @@
+#SET 2024-2 2024年度 第2回
+#SPK Girl=F1 Librarian=M2 Mike=M1 Lucy=F1 Mother=F2 Man=M1 Woman=F2 Staff=F2 Mark=M1
+
+@ITEM 1 dlg
+Q: Where are they talking? | 2人はどこで話していますか。
+C: At a bookstore. | At a department store. | At a library. | At a museum.
+A: 3
+Girl: Excuse me. [I'd like to *borrow* this book.] || イクスキューズ ミー アイド ライク トゥ バラウ ズィス ブック || すみません。この本を借りたいのですが。 || borrow：借りる || 「買う」ではなく「借りる」→ 図書館
+Librarian: Sure. Do you have your library card? || シュア ドゥ ユー ハヴ ユア ライブレリィ カード || はい。図書館カードはお持ちですか。 || library card：図書館の利用カード || library card → 図書館 ③
+Girl: Yes, here you are. I wanted to buy this book at the bookstore, but it was sold out. || イェス ヒア ユー アー アイ ワンティッド トゥ バイ ズィス ブック アット ザ ブックストー バット イット ワズ ソウルド アウト || はい、どうぞ。本屋で買いたかったのですが、売り切れでした。 || sold out：売り切れの || bookstore は「売り切れだった」別の店。
+Librarian: I see. Please bring it back in two weeks. || アイ スィー プリーズ ブリング イット バック イン トゥー ウィークス || わかりました。2週間後までに返してください。 || bring back：返す
+E: borrow（借りる）・library card・bring it back（返す）→ 図書館 ③。
+TRAP: bookstore（①）は「売り切れだった」店で、今いる場所ではない。
+
+@ITEM 2 dlg
+Q: Whose computer is Lucy using now? | ルーシーは今だれのコンピューターを使っていますか。
+C: Her father's. | Her mother's. | Her own. | Her sister's.
+A: 4
+Mike: Is that your new computer, Lucy? || イズ ザット ユア ニュー コンピュータァ ルースィ || ルーシー、それは新しいコンピューター？ || 
+Lucy: No. [It's my *sister's.*] Mine broke last week. || ノウ イッツ マイ スィスタァズ マイン ブロウク ラスト ウィーク || ううん。姉のよ。私のは先週こわれたの。 || mine：私のもの／broke：break（こわれる）の過去形 || sister's（姉の）→ ④
+Mike: Can't you use your father's? || キャーント ユー ユーズ ユア ファーザァズ || お父さんのは使えないの？ || 
+Lucy: He uses it for work. My mother will buy me a new one next month. || ヒー ユーズィズ イット フォー ワーク マイ マザァ ウィル バイ ミー ア ニュー ワン ネクスト マンス || 仕事で使っているの。来月、お母さんが新しいのを買ってくれるの。 || for work：仕事で || 新しいのは来月。今は姉の。
+E: 質問は Whose（だれの）を今使っているか。 / It's my sister's. → ④。
+TRAP: 自分のは broke（こわれた）（③×）。父のは仕事用（①×）。母は「買ってくれる」人（②×）。
+
+@ITEM 3 dlg
+Q: What time does her train leave? | 彼女の電車は何時に出発しますか。
+C: At 7:15. | At 7:20. | At 7:50. | At 7:55.
+A: 2
+Woman: I have to go now. [My train leaves at *seven* *twenty.*] || アイ ハフ トゥ ゴウ ナウ マイ トゥレイン リーヴズ アット セヴン トゥエンティ || もう行かなきゃ。私の電車は7時20分に出るの。 || leave：出発する || seven twenty → ②
+Man: Seven twenty? I thought it was seven fifty. || セヴン トゥエンティ アイ ソート イット ワズ セヴン フィフティ || 7時20分？ 7時50分だと思っていたよ。 || thought：think（思う）の過去形 || 7:50 は男性の思いちがい。
+Woman: No, the seven fifty train is too late for my class. || ノウ ザ セヴン フィフティ トゥレイン イズ トゥー レイト フォー マイ クラス || ううん、7時50分の電車だと授業に間に合わないの。 || too late：おそすぎる
+Man: OK. It's seven fifteen now. Hurry up! || オウケイ イッツ セヴン フィフティーン ナウ ハリィ アップ || わかった。今7時15分だよ。急いで！ || hurry up：急ぐ || 7:15 は今の時刻。
+E: My train leaves at seven twenty. → ②。
+TRAP: seven fifty（③）は男性のかんちがい、seven fifteen（①）は今の時刻。fifteen と fifty の聞き分けにも注意。
+
+@ITEM 4 dlg
+Q: What are they mainly talking about? | 2人はおもに何について話していますか。
+C: Baseball players they like. | How to get baseball tickets. | The man's plans for the summer. | The man's uncle in Seattle.
+A: 3
+Woman: [What are you going to do this *summer*,] Mike? || ワット アー ユー ゴウイング トゥ ドゥ ズィス サマァ マイク || マイク、この夏は何をする予定？ || be going to ～：～する予定だ || 夏の予定が話題 → ③
+Man: I'm going to visit my uncle in Seattle for three weeks. || アイム ゴウイング トゥ ヴィズィット マイ アンクル イン スィアトゥル フォー スリー ウィークス || シアトルのおじを3週間訪ねる予定だよ。 || uncle：おじ || おじは予定の一部。
+Woman: That's nice. What will you do there? || ザッツ ナイス ワット ウィル ユー ドゥ ゼア || いいわね。そこで何をするの？ || 
+Man: We'll watch a baseball game, and I'll go camping with my cousins. || ウィール ワッチ ア ベイスボール ゲイム アンド アイル ゴウ キャンピング ウィズ マイ カズンズ || 野球の試合を見て、いとこたちとキャンプに行くんだ。 || cousin：いとこ || 野球もキャンプも「夏の予定」の一部。
+Woman: Sounds great. Have a good summer! || サウンズ グレイト ハヴ ア グッド サマァ || 楽しそうね。いい夏を！ || 
+E: 最初の質問 What are you going to do this summer? から最後まで、男性の夏の予定の話 → ③。
+TRAP: 野球・おじはどれも「予定の中の1つ」。mainly（おもに）は話全体のテーマを選ぶ。
+
+@ITEM 5 talk No.1
+INTRO: 遊園地（Green Land）の入口で、お知らせが流れます。
+Staff: Welcome to Green Land. The park usually opens at nine, || ウェルカム トゥ グリーン ランド ザ パーク ユージュアリィ オウプンズ アット ナイン || グリーンランドへようこそ。当園はふだん9時開園ですが、 || usually：ふだん || 9:00 は「ふだん」。
+Staff: but [today it will open at *ten* *o'clock*] because of the rain this morning. || バット トゥデイ イット ウィル オウプン アット テン オクラック ビコーズ オヴ ザ レイン ズィス モーニング || 今朝の雨のため、本日は10時に開園します。 || because of ～：～のために || 1 の答え：ten o'clock
+Staff: The shop near the gate opens at nine thirty. || ザ シャップ ニア ザ ゲイト オウプンズ アット ナイン サーティ || 入口近くの売店は9時30分に開きます。 || gate：門・入口 || 9:30 は売店。
+Staff: [Our most popular ride is the *roller* *coaster.*] || アウア モウスト パピュラァ ライド イズ ザ ロウラァ コウスタァ || いちばん人気の乗り物はジェットコースターです。 || most popular：いちばん人気のある／ride：乗り物 || 2 の答え：roller coaster
+Staff: The Ferris wheel is closed today. Enjoy your day! || ザ フェリス ウィール イズ クロウズド トゥデイ エンヂョイ ユア デイ || 観覧車は本日休止です。1日お楽しみください！ || Ferris wheel：観覧車 || 観覧車は休止。
+QQ: What time will the park open today? || ワット タイム ウィル ザ パーク オウプン トゥデイ || 今日、遊園地は何時に開きますか。
+QC: At 8:30. | At 9:00. | At 9:30. | At 10:00.
+QA: 4
+QE: today it will open at ten o'clock → ④。
+QT: nine（②）はふだんの開園時刻、nine thirty（③）は売店。
+QQ: What is the most popular ride in the park? || ワット イズ ザ モウスト パピュラァ ライド イン ザ パーク || 遊園地でいちばん人気の乗り物は何ですか。
+QIMG: nousan-2024-2-eigo-no6.jpg
+QA: 1
+QE: Our most popular ride is the roller coaster → ジェットコースターの絵 ①。
+QT: Ferris wheel（観覧車・④）は「休止」と言っているだけ。shop（②）は乗り物ではない。
+
+@ITEM 6 talk No.2
+INTRO: カナダから来たマーク（Mark）が自己紹介をします。
+Mark: Hi, I'm Mark. I came to Japan from Canada last month. || ハイ アイム マーク アイ ケイム トゥ ヂャパン フラム キャナダ ラスト マンス || こんにちは、マークです。先月カナダから日本に来ました。 || came：come の過去形
+Mark: In Canada, [I watched Japanese *anime* on *TV*] every day. || イン キャナダ アイ ワッチト ヂャパニーズ アニメイ オン ティーヴィー エヴリィ デイ || カナダでは、毎日テレビで日本のアニメを見ていました。 || anime：アニメ／on TV：テレビで || 1 の答え：テレビのアニメ
+Mark: I also like sumo and festivals, but I haven't seen them yet. || アイ オールソウ ライク スーモウ アンド フェスティヴァルズ バット アイ ハヴント スィーン ゼム イェット || 相撲やお祭りも好きですが、まだ見たことがありません。 || not ～ yet：まだ～ない || 相撲・お祭りは「まだ見ていない」。
+Mark: My brother makes movies in Canada, but I want to do something different. || マイ ブラザァ メイクス ムーヴィズ イン キャナダ バット アイ ワント トゥ ドゥ サムスィング ディファレント || 兄はカナダで映画を作っていますが、ぼくは別のことがしたいです。 || different：ちがう || 映画を作るのは兄。
+Mark: [In the future, I want to *live* *in* *Japan*] and work here. || イン ザ フューチャァ アイ ワント トゥ リヴ イン ヂャパン アンド ワーク ヒア || 将来は日本に住んで、ここで働きたいです。 || in the future：将来 || 2 の答え：live in Japan
+QQ: What did Mark watch every day in Canada? || ワット ディッド マーク ワッチ エヴリィ デイ イン キャナダ || マークはカナダで毎日何を見ていましたか。
+QIMG: nousan-2024-2-eigo-no7.jpg
+QA: 2
+QE: I watched Japanese anime on TV every day → テレビの絵 ②。
+QT: sumo（④）や festivals（③）は「まだ見ていない」。
+QQ: What does Mark want to do in the future? || ワット ダズ マーク ワント トゥ ドゥ イン ザ フューチャァ || マークは将来何をしたいですか。
+QC: To go back to Canada. | To learn about Japanese culture. | To live in Japan. | To make movies.
+QA: 3
+QE: In the future, I want to live in Japan → ③。
+QT: make movies（④）は兄のしていること。

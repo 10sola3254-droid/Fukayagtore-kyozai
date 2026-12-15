@@ -1,0 +1,82 @@
+#SET 2026-1 2026年度 第1回
+#SPK Ben=M1 Lisa=F1 Man=M1 Woman=F1 Staff=M2 Guest=F2 Kenta=M1 Ms.Brown=F2 Yuki=F1
+
+@ITEM 1 dlg
+Q: When will Ben visit his grandmother in the hospital? | ベンは入院しているおばあさんを、いつお見舞いに行きますか。
+C: After he goes to the party. | After school today. | In a few days. | When his grandmother feels better.
+A: 2
+Lisa: Ben, are you coming to my party after school today? || ベン アー ユー カミング トゥ マイ パーティ アフタァ スクール トゥデイ || ベン、今日の放課後、私のパーティーに来る？ || after school：放課後
+Ben: Sorry, I can't. My grandmother is in the hospital. || ソーリィ アイ キャーント マイ グランマザァ イズ イン ザ ハスピトゥル || ごめん、行けないんだ。おばあちゃんが入院しているんだ。 || be in the hospital：入院している || まだ「いつ行くか」は言っていない。次を聞こう。
+Ben: [I'm going to see her *after* *school* *today.*] || アイム ゴウイング トゥ スィー ハー アフタァ スクール トゥデイ || 今日の放課後、お見舞いに行くんだ。 || see：（人に）会う || after school today がそのまま答え ②
+Lisa: Oh, I'm sorry to hear that. I hope she gets better in a few days. || オウ アイム ソーリィ トゥ ヒア ザット アイ ホウプ シー ゲッツ ベタァ イン ア フュー デイズ || まあ、それは残念ね。数日でよくなるといいね。 || get better：よくなる／in a few days：数日で || in a few days は「よくなってほしい時期」。お見舞いの日ではない。
+E: 質問は When（いつ）お見舞いに行くか。 / ベンは I'm going to see her after school today. と言っている → ②。
+TRAP: パーティーは「行けない」と断っている（①×）。in a few days・gets better はリサの「早くよくなってね」の言葉（③④×）。
+
+@ITEM 2 dlg
+Q: What is the man's problem? | 男性の困っていることは何ですか。
+C: He doesn't have any money. | He doesn't like the weather. | He has to go home. | He has to wait for his parents.
+A: 1
+Woman: You look worried. What's wrong? || ユー ルック ワーリィド ワッツ ロング || 心配そうね。どうしたの？ || look worried：心配そうに見える
+Man: I want to buy a drink, but [I don't have *any* *money.*] || アイ ワント トゥ バイ ア ドゥリンク バット アイ ドウント ハヴ エニィ マニィ || 飲み物を買いたいんだけど、お金を持っていないんだ。 || not ～ any：少しも～ない || お金がない → ①
+Man: I left my wallet at home. || アイ レフト マイ ワレット アット ホウム || 家にさいふを忘れてきちゃった。 || leave：置き忘れる（過去形 left）／wallet：さいふ || home が聞こえても「家に帰る」とは言っていない。
+Woman: It's really hot today. I'll buy one for you. || イッツ リアリィ ハット トゥデイ アイル バイ ワン フォー ユー || 今日は本当に暑いものね。私が買ってあげる。 || one＝a drink
+Man: Thank you! I'll pay you back tomorrow. || サンク ユー アイル ペイ ユー バック トゥマロウ || ありがとう！ 明日返すね。 || pay back：（お金を）返す
+E: 質問は男性の problem（困っていること）。 / I don't have any money. と言っている → ①。
+TRAP: hot（暑い）は天気の話だが「天気がきらい」とは言っていない（②×）。at home は「家にさいふを置いてきた」で、帰らなければならないのではない（③×）。
+
+@ITEM 3 dlg
+Q: Which room will the man take the bags to? | 男性はかばんをどの部屋に運びますか。
+C: 715. | 750. | 913. | 930.
+A: 3
+Guest: Excuse me. Could you take these bags to my room? || イクスキューズ ミー クッ ジュー テイク ズィーズ バッグズ トゥ マイ ルーム || すみません。このかばんを私の部屋まで運んでもらえますか。 || Could you ～?：～していただけますか
+Staff: Of course. What's your room number? || オヴ コース ワッツ ユア ルーム ナンバァ || かしこまりました。お部屋の番号は？ || room number：部屋番号
+Guest: [It's *nine* *thirteen.*] My friend is in room seven fifty, but these are my bags. || イッツ ナイン サーティーン マイ フレンド イズ イン ルーム セヴン フィフティ バット ズィーズ アー マイ バッグズ || 913です。友だちは750号室ですが、これは私のかばんです。 || thirteen（13）と thirty（30）に注意 || 750 は友だちの部屋。運ぶのは自分のかばん。
+Staff: Nine thirty? || ナイン サーティ || 930ですか？ || 
+Guest: No, [nine one three.] || ノウ ナイン ワン スリー || いいえ、9・1・3です。 || 
+Staff: All right. I'll take them to room nine thirteen now. || オール ライト アイル テイク ゼム トゥ ルーム ナイン サーティーン ナウ || わかりました。今すぐ913号室へお運びします。 || take A to B：AをBへ持っていく || 最後にもう一度 nine thirteen → ③
+E: 質問は Which room（どの部屋）。 / nine thirteen（913）と言い、nine one three と言い直している → ③。
+TRAP: -teen（13）は「ティーン」と強く長く、-ty（30）は「ティ」と短い。930 はスタッフの聞きまちがい（④×）。750 は友だちの部屋（②×）。
+
+@ITEM 4 dlg
+Q: What time will they meet to talk? | 2人は話をするために何時に会いますか。
+IMG: nousan-2026-1-eigo-no4.jpg
+A: 2
+Kenta: Ms. Brown, can I talk with you about my speech today? || ミズ ブラウン キャン アイ トーク ウィズ ユー アバウト マイ スピーチ トゥデイ || ブラウン先生、今日スピーチのことで相談してもいいですか。 || speech：スピーチ
+Ms.Brown: Sure. I have a class at nine and a meeting at three. || シュア アイ ハヴ ア クラス アット ナイン アンド ア ミーティング アット スリー || いいですよ。9時に授業、3時に会議があります。 || meeting：会議 || 9時と3時は先生が「いそがしい時間」。
+Ms.Brown: [How about *eleven?*] || ハウ アバウト イレヴン || 11時はどうですか。 || How about ～?：～はどうですか || 会う時間は eleven → ②の時計
+Kenta: [Eleven is fine.] Where should I go? || イレヴン イズ ファイン ウェア シュッド アイ ゴウ || 11時で大丈夫です。どこに行けばいいですか。 || fine：だいじょうぶな
+Ms.Brown: Come to the teachers' room. I go home at five, so don't be late. || カム トゥ ザ ティーチャズ ルーム アイ ゴウ ホウム アット ファイヴ ソウ ドウント ビー レイト || 職員室に来てください。5時には帰るので、遅れないでね。 || teachers' room：職員室
+E: 質問は What time（何時）に会うか。 / How about eleven? → Eleven is fine. → 11時の時計 ②。
+TRAP: nine（9時・①）と three（3時・③）は授業と会議、five（5時・④）は先生が帰る時間。
+
+@ITEM 5 talk 大問2
+INTRO: 由紀（Yuki）が、家族と動物園に行った日のことを話します。
+Yuki: Last Sunday, I went to the zoo with my family. || ラスト サンディ アイ ウェント トゥ ザ ズー ウィズ マイ ファミリィ || この前の日曜日、家族と動物園に行きました。 || last Sunday：この前の日曜日
+Yuki: We left home at nine, and [we got to the zoo at *ten* *thirty.*] || ウィー レフト ホウム アット ナイン アンド ウィー ガット トゥ ザ ズー アット テン サーティ || 9時に家を出て、10時30分に動物園に着きました。 || get to ～：～に着く（過去形 got） || 1 の答え：着いたのは ten thirty
+Yuki: First, we saw the elephants. They were very big. || ファースト ウィー ソー ズィ エレファンツ ゼイ ワー ヴェリィ ビッグ || 最初にゾウを見ました。とても大きかったです。 || elephant：ゾウ
+Yuki: The restaurant was crowded, so [we ate our sandwiches *under* *a* *big* *tree.*] || ザ レストラント ワズ クラウディッド ソウ ウィー エイト アウア サンドウィッチズ アンダァ ア ビッグ トゥリー || レストランは混んでいたので、大きな木の下でサンドイッチを食べました。 || crowded：混んでいる／under：～の下で || 2 の答え：レストランではなく木の下
+Yuki: In the afternoon, we saw some birds and pandas. || イン ズィ アフタヌーン ウィー ソー サム バーズ アンド パンダズ || 午後は鳥とパンダを見ました。 || afternoon：午後
+Yuki: [I liked the *pandas* the best] because they looked so cute. || アイ ライクト ザ パンダズ ザ ベスト ビコーズ ゼイ ルックト ソウ キュート || パンダがとてもかわいかったので、いちばん気に入りました。 || like ～ the best：～がいちばん好き || 3 の答え：pandas
+Yuki: Before going home, we went to the gift shop. My sister wanted a T-shirt, but it was too expensive. || ビフォー ゴウイング ホウム ウィー ウェント トゥ ザ ギフト シャップ マイ スィスタァ ワンティッド ア ティーシャート バット イット ワズ トゥー イクスペンスィヴ || 帰る前におみやげ屋さんに行きました。姉はTシャツをほしがりましたが、高すぎました。 || gift shop：おみやげ屋／expensive：（値段が）高い || Tシャツは「高すぎて買わなかった」。
+Yuki: [I bought some panda *pencils* for my little brother.] He was very happy. || アイ ボート サム パンダ ペンスルズ フォー マイ リトゥル ブラザァ ヒー ワズ ヴェリィ ハピィ || 私は弟にパンダのえんぴつを買いました。弟はとても喜びました。 || bought：buy（買う）の過去形 || 4 の答え：pencils
+Yuki: We left the zoo at three. It was a wonderful day. || ウィー レフト ザ ズー アット スリー イット ワズ ア ワンダフル デイ || 3時に動物園を出ました。すばらしい1日でした。 || wonderful：すばらしい
+QQ: What time did Yuki's family get to the zoo? || ワット タイム ディッド ユキズ ファミリィ ゲット トゥ ザ ズー || 由紀の家族は何時に動物園に着きましたか。
+QIMG: nousan-2026-1-eigo-no5.jpg
+QA: 3
+QE: got to the zoo at ten thirty（10時30分に着いた）→ 長い針が6をさす ③。
+QT: nine（9時）は家を出た時間、three（3時）は動物園を出た時間。
+QQ: Where did they eat lunch? || ウェア ディッド ゼイ イート ランチ || 彼らはどこで昼食を食べましたか。
+QC: At a restaurant. | At school. | At the zoo. | Under a tree.
+QA: 4
+QE: ate our sandwiches under a big tree → ④。
+QT: restaurant は「混んでいた」ので入っていない（①×）。動物園の中ではあるが、聞かれているのは「どこで食べたか」なので、いちばんぴったりなのは ④。
+QQ: Which animals did Yuki like the best? || ウィッチ アニマルズ ディッド ユキ ライク ザ ベスト || 由紀がいちばん気に入った動物は何ですか。
+QC: Birds. | Dogs. | Elephants. | Pandas.
+QA: 4
+QE: I liked the pandas the best → ④。
+QT: elephants は「大きかった」、birds は「見た」だけ。the best がついているのは pandas。
+QQ: What did Yuki buy for her brother? || ワット ディッド ユキ バイ フォー ハー ブラザァ || 由紀は弟に何を買いましたか。
+QC: A small toy. | A T-shirt. | Pencils. | Some sweets.
+QA: 3
+QE: I bought some panda pencils for my little brother → ③。
+QT: T-shirt は姉がほしかったが高すぎて買っていない（②×）。
