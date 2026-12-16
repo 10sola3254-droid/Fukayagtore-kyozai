@@ -1,0 +1,180 @@
+.tei * { box-sizing: border-box; }
+.tei, .tei { margin:0; padding:0; }
+.tei { font-family: inherit; font-size: 12pt; line-height: 1.6; color: #222; }
+.tei p { margin: 0.8mm 0; }
+.tei .np { break-before: page; }
+.tei .dbar { background:#1F4E79; color:#fff; font-weight:bold; font-size:13pt; padding:1.4mm 3.5mm; border-radius:1mm; margin-bottom:2.5mm; }
+.tei .qhead { display:flex; align-items:center; gap:3mm; border-bottom:2.2pt solid #C00000; padding-bottom:1mm; margin-bottom:2.5mm; break-after:avoid; }
+.tei .qhead .no { background:#C00000; color:#fff; font-weight:bold; font-size:14pt; padding:0.6mm 3mm; border-radius:1mm; white-space:nowrap; }
+.tei .qhead .tt { font-weight:bold; font-size:14pt; color:#1F4E79; }
+.tei .qhead .pt { margin-left:auto; font-size:10.5pt; color:#555; white-space:nowrap; }
+.tei .mondai { background:#F3F3F3; border:1pt solid #bbb; border-radius:1.5mm; padding:1.8mm 3mm; margin-bottom:2.5mm; font-size:11pt; line-height:1.55; }
+.tei .mondai .l { display:inline-block; background:#666; color:#fff; font-size:9pt; padding:0 2mm; border-radius:0.8mm; margin-right:2mm; }
+.tei .mondai .ja { color:#1F4E79; font-size:10pt; }
+.tei .en { font-family: inherit; }
+.tei .box { border:1.5pt solid; border-radius:1.5mm; margin-bottom:2mm; overflow:hidden; break-inside:avoid; }
+.tei .box > .h { color:#fff; font-weight:bold; font-size:11.5pt; padding:0.6mm 3mm; }
+.tei .box > .b { padding:1.4mm 3.5mm; }
+.tei .yaru { border-color:#2E7D32; }
+.tei .yaru > .h { background:#2E7D32; }
+.tei .yaru > .b { font-size:13pt; }
+.tei .dougu { border-color:#7B1FA2; }
+.tei .dougu > .h { background:#F3E5F5; color:#7B1FA2; }
+.tei .dougu > .h .tg { background:#7B1FA2; color:#fff; font-size:9pt; padding:0 1.8mm; border-radius:0.8mm; margin-right:2mm; }
+.tei .first { border:none; border-left:3pt solid #E07B00; background:#FFF4E5; border-radius:0 1.5mm 1.5mm 0; }
+.tei .first > .h { color:#E07B00; background:none; padding-bottom:0; }
+.tei .first b.k { color:#222; }
+.tei .step { border:1.5pt solid #1F4E79; border-radius:2mm; margin-bottom:2mm; break-inside:avoid; }
+.tei .step > .h { background:#EAF1F8; font-weight:bold; font-size:12.5pt; color:#1F4E79; padding:0.8mm 3mm; display:flex; align-items:center; gap:2.5mm; border-radius:2mm 2mm 0 0; }
+.tei .step > .h .n { display:inline-flex; width:7mm; height:7mm; border-radius:50%; background:#1F4E79; color:#fff; align-items:center; justify-content:center; font-size:12pt; flex:none; }
+.tei .step > .b { padding:1.4mm 3.5mm; }
+.tei .kotae { border:2pt solid #C00000; border-radius:2mm; margin-bottom:2.5mm; break-inside:avoid; overflow:hidden; }
+.tei .kotae .kh { background:#C00000; color:#fff; font-weight:bold; padding:0.5mm 3mm; font-size:11.5pt; }
+.tei .kotae .kb { padding:1.5mm 3.5mm; display:flow-root; }
+.tei .kotae .kv { color:#C00000; font-weight:bold; font-size:17pt; }
+.tei .kotae .kv small { font-size:10.5pt; color:#555; font-weight:normal; margin-left:3mm; }
+.tei .toan { border:1.5px dashed #C00000; border-radius:2mm; padding:1mm 3mm; margin:1.5mm 0 0.5mm; }
+.tei .toan .th { color:#C00000; font-weight:bold; font-size:10.5pt; }
+.tei .toan p { font-size:12.5pt; line-height:1.75; margin:0.3mm 0; }
+.tei .machi { border:1.5pt solid #E07B00; border-radius:2mm; padding:1.2mm 3.5mm; background:#FFFAF2; break-inside:avoid; margin-bottom:2mm; }
+.tei .machi .h { color:#E07B00; font-weight:bold; font-size:11.5pt; }
+.tei .machi p { font-size:11.5pt; margin:0.6mm 0; }
+.tei .r { color:#C00000; font-weight:bold; }
+.tei .b2 { color:#1F4E79; font-weight:bold; }
+.tei .g2 { color:#2E7D32; font-weight:bold; }
+.tei .hl { background:#FFF176; border-radius:0.6mm; padding:0 0.6mm; }
+.tei .small { font-size:10pt; color:#555; }
+.tei .arrow { color:#1F4E79; font-weight:bold; font-size:14pt; padding:0 1.5mm; }
+.tei .wg { margin:1mm 0 1.5mm; line-height:1.2; }
+.tei .wg .spk { display:inline-block; vertical-align:top; background:#1F4E79; color:#fff; font-size:9pt; padding:0.3mm 1.5mm; border-radius:0.8mm; margin:1.2mm 1.5mm 0 0; }
+.tei .wg .c { display:inline-block; vertical-align:top; text-align:center; margin:0 0.8mm 1.2mm 0; padding:0.4mm 1.2mm 0.6mm; border-bottom:1.6pt solid #b9c6d6; }
+.tei .wg .c .k { display:block; font-size:8pt; color:#1E6FD9; }
+.tei .wg .c .e { display:block; font-size:14pt; font-weight:bold; }
+.tei .wg .c .j { display:block; font-size:9.5pt; color:#444; margin-top:0.4mm; }
+.tei .wg .c.y { background:#FFF59D; border-bottom-color:#E0B000; border-radius:1mm 1mm 0 0; }
+.tei .wg .c.a { background:#FDE2E2; border-bottom-color:#C00000; border-radius:1mm 1mm 0 0; }
+.tei .wg .c.a .e { color:#C00000; }
+.tei .wg .c.s { background:#E3F2FD; border-bottom-color:#1E6FD9; border-radius:1mm 1mm 0 0; }
+.tei .wg .c.s .e { color:#1E6FD9; }
+.tei .wg .c.g { color:#999; }
+.tei .wg .c.g .e { color:#999; font-weight:normal; }
+.tei .wg .yaku { font-size:11pt; color:#1F4E79; margin:0.2mm 0 0 1mm; }
+.tei .wg .yaku::before { content:"訳　"; font-size:9pt; background:#1F4E79; color:#fff; padding:0 1.2mm; border-radius:0.6mm; margin-right:1mm; }
+.tei .pmap { display:flex; flex-direction:column; gap:1mm; margin:1mm 0 1.5mm; }
+.tei .pmap .pr { display:flex; align-items:center; gap:2mm; border:1pt solid #bbb; border-radius:1.2mm; padding:0.3mm 2.5mm; font-size:10pt; line-height:1.4; color:#777; background:#fafafa; }
+.tei .pmap .pr .pl { font-weight:bold; color:#888; white-space:nowrap; font-size:9.5pt; }
+.tei .pmap .pr.on { border:2pt solid #C00000; background:#FFF8E1; color:#222; }
+.tei .pmap .pr.on .pl { color:#C00000; }
+.tei .pmap .pr .here { margin-left:auto; background:#C00000; color:#fff; font-weight:bold; font-size:9.5pt; padding:0 2mm; border-radius:0.8mm; white-space:nowrap; }
+.tei .boxes { display:flex; flex-wrap:wrap; align-items:flex-end; gap:1.2mm; margin:1.5mm 0; }
+.tei .boxes .w { text-align:center; }
+.tei .boxes .w .n { display:block; font-size:8.5pt; color:#1E6FD9; font-weight:bold; }
+.tei .boxes .w .t { display:block; border:1.6pt solid #1E6FD9; border-radius:1mm; padding:0.6mm 2.2mm; font-size:14pt; font-weight:bold; min-width:12mm; background:#fff; }
+.tei .boxes .w.fix .t { border:1pt dashed #999; color:#666; font-weight:normal; background:#f7f7f7; }
+.tei .boxes .w.a .t { border-color:#C00000; color:#C00000; background:#FDECEC; }
+.tei .boxes .w .m { display:block; font-size:9pt; color:#444; }
+.tei table.ox { border-collapse:collapse; width:100%; font-size:11pt; margin:0.5mm 0 1mm; }
+.tei table.ox td { border:0.8pt solid #c8d3e0; padding:0.8mm 2mm; vertical-align:middle; }
+.tei table.ox td.s { width:9mm; text-align:center; font-weight:bold; }
+.tei table.ox td.m { width:9mm; text-align:center; font-weight:bold; font-size:15pt; }
+.tei table.ox tr.o td { background:#FFF0F0; }
+.tei table.ox tr.o td.m { color:#C00000; }
+.tei table.ox td.m.x { color:#777; }
+.tei table.ox td.w { font-size:10pt; color:#444; }
+.tei .tagx { display:inline-block; font-size:9pt; font-weight:bold; padding:0 1.5mm; border-radius:0.8mm; margin-right:1.2mm; }
+.tei .t-rev { background:#ffd9d9; color:#a00; }
+.tei .t-none { background:#e5e5e5; color:#555; }
+.tei .t-time { background:#e6d8ff; color:#5a2fb0; }
+.tei .t-ok { background:#d2f0d2; color:#1f7a2e; }
+.tei .t-part { background:#ffe8c4; color:#a35a00; }
+.tei .t-who { background:#cfe4ff; color:#1E6FD9; }
+.tei table.dt { border-collapse:collapse; margin:1mm 0; font-size:11pt; }
+.tei table.dt th { background:#F3E5F5; color:#7B1FA2; padding:0.6mm 2.5mm; border:0.8pt solid #d6b8e0; text-align:left; }
+.tei table.dt td { padding:0.6mm 2.5mm; border:0.8pt solid #d6b8e0; }
+.tei .tile { display:inline-block; border:1.6pt solid; border-radius:1.2mm; padding:0.4mm 2.2mm; margin:0.5mm 0.6mm; font-size:13pt; font-weight:bold; text-align:center; vertical-align:top; line-height:1.25; background:#fff; }
+.tei .tile small { display:block; font-size:9pt; font-weight:normal; color:#444; }
+.tei .tile .o { display:block; font-size:8.5pt; color:#fff; border-radius:0.6mm; margin:-0.2mm -1mm 0.4mm; }
+.tei .c1 { border-color:#1E6FD9; background:#EAF2FF; }
+.tei .c1 .o { background:#1E6FD9; }
+.tei .c2 { border-color:#2E9E3E; background:#EDF8ED; }
+.tei .c2 .o { background:#2E9E3E; }
+.tei .c3 { border-color:#E07B00; background:#FFF3E3; }
+.tei .c3 .o { background:#E07B00; }
+.tei .c4 { border-color:#C00000; background:#FDECEC; }
+.tei .c4 .o { background:#C00000; }
+.tei .c0 { border-color:#999; background:#f4f4f4; }
+.tei .c0 .o { background:#999; }
+.tei .pic { display:block; margin:1mm auto; }
+.tei .flex { display:flex; gap:3mm; align-items:flex-start; }
+.tei .flex > * { flex:1; min-width:0; }
+.tei .choices { font-size:11pt; }
+.tei .choices span { display:inline-block; margin-right:4mm; }
+.tei .dmap { border:1.5pt solid #1F4E79; border-radius:2mm; padding:2mm 3.5mm; margin-bottom:3mm; background:#F7FAFD; }
+.tei .dmap .h { font-weight:bold; color:#1F4E79; font-size:12pt; }
+.tei .dmap .story { font-size:11.5pt; margin:0.8mm 0 1.5mm; }
+.tei table.ql { border-collapse:collapse; width:100%; font-size:10.5pt; }
+.tei table.ql td, .tei table.ql th { border:0.8pt solid #c8d3e0; padding:0.5mm 2mm; }
+.tei table.ql th { background:#E8EEF5; color:#1F4E79; text-align:left; }
+.tei .star { color:#E07B00; letter-spacing:-0.5mm; }
+.tei .cover h1 { font-size:20pt; color:#1F4E79; margin:0 0 1mm; }
+.tei .cover .sub { font-size:11.5pt; color:#555; margin-bottom:3mm; }
+.tei .rule { display:flex; gap:3mm; align-items:flex-start; border:1.5pt solid #2E7D32; border-radius:2mm; padding:2mm 3.5mm; margin-bottom:2.5mm; background:#F4FBF4; }
+.tei .rule .n { flex:none; width:9mm; height:9mm; border-radius:50%; background:#2E7D32; color:#fff; font-weight:bold; font-size:14pt; display:flex; align-items:center; justify-content:center; }
+.tei .rule .t { font-size:12pt; }
+.tei .rule .t b { color:#2E7D32; font-size:13pt; }
+.tei .flow { display:flex; flex-wrap:wrap; align-items:center; gap:1mm; margin:1mm 0; }
+.tei .flow .bx { border:1.3pt solid #1F4E79; border-radius:1.2mm; padding:0.6mm 2.5mm; background:#F7FAFD; font-size:11.5pt; }
+.tei .flow .ar { color:#1F4E79; font-weight:bold; font-size:13pt; }
+.tei .lk .row { display:flex; align-items:stretch; gap:2mm; margin:1mm 0; }
+.tei .lk .ph { flex:1; border:1.5pt solid #1E6FD9; border-radius:1.5mm; padding:0.6mm 2.5mm; background:#EAF2FF; }
+.tei .lk .ph.p2 { border-color:#C00000; background:#FDECEC; }
+.tei .lk .ph .lb { display:block; font-size:8.5pt; color:#555; }
+.tei .lk .ph .e { display:block; font-weight:bold; font-size:12.5pt; }
+.tei .lk .ph .j { display:block; font-size:10pt; color:#444; }
+.tei .lk .ar { align-self:center; font-weight:bold; font-size:16pt; color:#1F4E79; }
+.tei .bub2 { border-left:3pt solid #1F4E79; background:#F2F6FB; padding:1mm 3mm; margin:1.5mm 0 0.5mm; font-size:11.5pt; }
+.tei .bub2 b { color:#1F4E79; }
+.tei .filled { font-size:13.5pt; border:1.2pt dashed #C00000; border-radius:1.5mm; padding:1mm 3mm; line-height:1.7; background:#fff; }
+.tei ol.sl2 { margin:0.5mm 0; padding-left:6mm; }
+.tei .kata2 { border:1.3pt solid #7B4DD6; border-radius:1.5mm; padding:1mm 3mm; margin:1mm 0; }
+.tei .kata2 .h { color:#7B4DD6; font-weight:bold; font-size:10.5pt; }
+.tei .kata2 .fr { font-size:13pt; font-weight:bold; }
+.tei .kata2 .bl { display:inline-block; min-width:14mm; border-bottom:1.5pt solid #7B4DD6; }
+.tei .words2 { border:1pt solid #c8d3e0; border-radius:1.5mm; padding:1mm 2.5mm; margin-bottom:2.5mm; }
+.tei .words2 .h { font-weight:bold; color:#1F4E79; font-size:11pt; }
+.tei .words2 table { border-collapse:collapse; width:100%; font-size:10.5pt; }
+.tei .words2 td { padding:0.3mm 1.2mm; border-bottom:0.6pt solid #e3e8ef; }
+.tei .words2 td.e { font-weight:bold; }
+.tei .words2 td.k { font-size:8.5pt; color:#1E6FD9; }
+.tei .words2 td.sp { width:3mm; border:none; }
+.tei .lead2 { border:1.3pt solid #2E7D32; background:#F4FBF4; border-radius:1.5mm; padding:1.5mm 3mm; margin-bottom:2.5mm; font-size:11pt; }
+.tei .lead2 .lead b:first-child { color:#2E7D32; }
+.tei .ch { display:inline-block; margin-right:4mm; }
+.tei { font-size:11.5pt; line-height:1.5; }
+.tei .wg .c .e { font-size:12.5pt; }
+.tei .wg .c .j { font-size:9pt; }
+.tei .wg { margin:0.6mm 0 1mm; }
+.tei .pmap { gap:0.6mm; }
+.tei .pmap .pr { padding:0.2mm 2.5mm; font-size:9.5pt; }
+.tei .step { margin-bottom:1.6mm; }
+.tei .step > .b { padding:1mm 3mm; }
+.tei .step > .h { font-size:12pt; padding:0.5mm 3mm; }
+.tei .mondai { font-size:10.5pt; padding:1.4mm 3mm; margin-bottom:2mm; }
+.tei .yaru > .b { font-size:12pt; }
+.tei .box { margin-bottom:1.6mm; }
+.tei .box > .b { padding:1mm 3mm; }
+.tei table.ox { font-size:10pt; }
+.tei table.ox td { padding:0.5mm 1.8mm; }
+.tei .kotae .kv { font-size:15pt; }
+.tei .kotae { margin-bottom:2mm; }
+.tei .cover .sub { margin-bottom:2mm; }
+.tei .rule { padding:1.2mm 3mm; margin-bottom:1.8mm; }
+.tei .rule .t { font-size:11pt; }
+.tei .rule .t b { font-size:12pt; }
+.tei table.ql td b { white-space:nowrap; }
+.tei .tile { font-size:12pt; }
+.tei .step .pmap { flex-direction:row; flex-wrap:wrap; }
+.tei .step .pmap .pr { flex:0 1 auto; }
+.tei .step .pmap .pr .here { margin-left:1.5mm; }
+.tei .lk .ph .e { font-size:11.5pt; }
+.tei .lk .row { margin:0.6mm 0; }
