@@ -1,5 +1,5 @@
 import pymupdf,re
-EX='/home/claude/repo/public/materials/nyushi-2026-kokugo-mondai-c.pdf'
+EX='/home/claude/repo/public/materials/nyushi-2026-kokugo-mondai-c2.pdf'
 ex=pymupdf.open(EX)
 _idx={}
 def idx(pi):

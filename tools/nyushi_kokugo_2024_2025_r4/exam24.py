@@ -1,5 +1,5 @@
 import pymupdf,re,html,difflib,os
-EX=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../')+'public/materials/nyushi-2024-kokugo-mondai-c.pdf'
+EX=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../')+'public/materials/nyushi-2024-kokugo-mondai-c2.pdf'
 OCR=os.path.join(os.path.dirname(os.path.abspath(__file__)),'ocr24')
 ex=pymupdf.open(EX)
 _idx={}
