@@ -713,6 +713,8 @@
   var GRID_KAKO = ["過去問", "くわしい解説"];
   var GRID_KYOKA = ["国語", "数学", "英語", "理科", "社会"];
   var gridTargets = [];
+  // 英語 タブレット演習（drill/eigo.html）がある年度
+  var DRILL_EIGO = { "2026": "drill/eigo.html?y=2026" };
   function quickGrid(r, folders) {
     if (r.subject === "公立入試対策") { if (r.folder) return null; }
     else if (r.subject === "私立入試対策") { if (!r.folder || r.folder.parent) return null; }
@@ -766,12 +768,16 @@
           cols[k] = true;
         });
       });
+      // 英語のタブレット演習・覚えるチェッカー（先生の指示：2026-12-16 やる気が出ない生徒向け）
+      if (r.subject === "公立入試対策" && DRILL_EIGO[row.year] && row.cells["英語"]) {
+        row.cells["英語"] = row.cells["英語"].concat([{ url: DRILL_EIGO[row.year], label: "演習", isDrill: true }]);
+      }
       if (Object.keys(row.cells).length) rows.push(row);
     });
     if (!rows.length) return null;
     var nQ = 0, nA = 0;
     var nR = 0;
-    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isRui) nR++; else if (x.isQ) nQ++; else nA++; }); }); });
+    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isDrill) return; if (x.isRui) nR++; else if (x.isQ) nQ++; else nA++; }); }); });
     rows.sort(function (a, b) { return b.year - a.year; });
     return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA, nR: nR };
   }
@@ -784,7 +790,8 @@
       '<p class="quick-note">' + (g.nA === 0 ? "マスを押すと問題が開きます。解説は、開いたあと上の［問題｜解説］で切りかえ。"
         : g.nQ === 0 ? "マスを押すと、くわしい解説が開きます。"
         : "マスを押すと問題が開きます（問題がないものは解説）。解説は、開いたあと上の［問題｜解説］で切りかえ。") +
-        (g.nR ? "「類題」は大問別の類題プリントの一覧が開きます。" : "") + "</p>" +
+        (g.nR ? "「類題」は大問別の類題プリントの一覧が開きます。" : "") +
+        (r.subject === "公立入試対策" && Object.keys(DRILL_EIGO).length ? "英語の「演習」は、タブレットで1問ずつ解く練習と単語チェッカーです。" : "") + "</p>" +
       '<table class="quick-table"><thead><tr><th scope="col">年度</th>';
     g.cols.forEach(function (k) { html += '<th scope="col">' + esc(k) + "</th>"; });
     html += "</tr></thead><tbody>";
@@ -796,6 +803,10 @@
         if (!links.length) html += '<span class="quick-none">－</span>';
         links.forEach(function (x) {
           gridTargets.push(x);
+          if (x.isDrill) {
+            html += '<button type="button" class="quick-btn drill" data-g="' + (gridTargets.length - 1) + '" aria-label="' + esc(row.year + " 英語 タブレット演習・覚えるチェッカー") + '"><span aria-hidden="true">📱</span>演習</button>';
+            return;
+          }
           html += '<button type="button" class="quick-btn' + (x.isRui ? " rui" : "") + '" data-g="' + (gridTargets.length - 1) + '" aria-label="' +
             esc(row.year + " " + k + " " + (x.isRui ? folderLabel(x.folder) : x.unit.name + " " + x.topic.title)) + '">' + esc(x.label) + "</button>";
         });
@@ -811,6 +822,7 @@
       b.addEventListener("click", function () {
         var x = gridTargets[Number(b.getAttribute("data-g"))];
         if (!x) return;
+        if (x.isDrill) { location.href = x.url; return; }
         if (x.isRui) {
           history.pushState({ app: true, depth: depthOf(r.subject, null, null, x.folder), fromParent: true }, "", urlFor(r.subject, null, null, x.folder));
           render(true);

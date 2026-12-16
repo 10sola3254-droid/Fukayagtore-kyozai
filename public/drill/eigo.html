@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>英語 タブレット演習｜Gトレ</title>
+<meta name="theme-color" content="#5b3cc4">
+<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f0ff; --ink:#1d1736; --mut:#6b6488; --card:#fff; --line:#e3ddff;
+  --pu:#5b3cc4; --pu2:#7c5cf0; --pk:#ff5c8a; --ok:#14a86b; --ok2:#d6f7e8; --ng:#e5484d; --ng2:#ffe3e3;
+  --yl:#ffd23f; --or:#ff8a3d; --sky:#2f9cf4;
+  --S:#2563eb; --V:#dc2626; --O:#16a34a; --P:#ea580c; --C:#9333ea; --M:#64748b; --T:#a16207; --Q:#0891b2; --N:#334155; --X:#9ca3af;
+  --font:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","BIZ UDPGothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+b.r{color:var(--ng)} mark{background:#fff3a6;padding:0 2px;border-radius:3px;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px #5b3cc455}
+.top .t{flex:1;font-weight:800;font-size:16px;line-height:1.25;min-width:0}
+.top .t small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.ib{min-width:44px;min-height:44px;border:0;border-radius:12px;background:#ffffff26;color:#fff;font-weight:800;font-size:15px;padding:0 10px}
+.lv{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;font-weight:800;min-width:86px}
+.lv .bar{width:86px;height:7px;border-radius:9px;background:#ffffff40;overflow:hidden;margin-top:3px}
+.lv .bar i{display:block;height:100%;background:var(--yl);border-radius:9px;transition:width .5s}
+
+/* ホーム */
+.hello{display:flex;gap:12px;align-items:center;margin:8px 0 14px}
+.mascot{font-size:46px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+.say{position:relative;background:#fff;border-radius:16px;padding:10px 14px;font-weight:700;box-shadow:0 2px 0 var(--line)}
+.say:before{content:"";position:absolute;left:-8px;top:18px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.seg{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--pu);background:#fff;color:var(--pu);font-weight:800}
+.seg button[aria-pressed=true]{background:var(--pu);color:#fff}
+.mode{display:block;width:100%;text-align:left;border:0;border-radius:22px;padding:18px 18px;margin:0 0 14px;color:#fff;box-shadow:0 6px 0 #0002;position:relative;overflow:hidden}
+.mode:active{transform:translateY(3px);box-shadow:0 3px 0 #0002}
+.mode.a{background:linear-gradient(135deg,#ff7a59,#ff4f8b)} .mode.b{background:linear-gradient(135deg,#21b8a8,#2f9cf4)}
+.mode .big{font-size:24px;font-weight:800;display:block}
+.mode .sm{font-size:14px;opacity:.95;display:block;margin-top:2px}
+.mode .em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:54px;opacity:.9}
+.h2{font-size:15px;font-weight:800;color:var(--mut);margin:16px 4px 8px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dbtn{border:2px solid var(--line);background:#fff;border-radius:18px;padding:12px 10px;text-align:left;min-height:92px;box-shadow:0 3px 0 var(--line)}
+.dbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.dbtn .ic{font-size:26px} .dbtn .nm{display:block;font-weight:800;font-size:15px;line-height:1.3}
+.dbtn .st{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.stars{color:#f5b301;letter-spacing:1px}
+.note{font-size:13px;color:var(--mut);margin:14px 4px}
+
+/* 問題 */
+.prog{display:flex;gap:4px;margin:6px 0 10px}
+.prog i{flex:1;height:9px;border-radius:9px;background:#ddd6ff}
+.prog i.ok{background:var(--ok)} .prog i.ng{background:var(--ng)} .prog i.hm{background:var(--or)} .prog i.now{background:var(--pu2);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.hud{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:800;background:#fff;border:2px solid var(--line)}
+.chip.combo{border-color:var(--or);color:var(--or)} .chip.pt{border-color:var(--yl);background:#fff8d6}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--line);margin-bottom:12px;animation:pop .28s ease-out}
+@keyframes pop{from{transform:scale(.97);opacity:.3}}
+.qtag{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.qtag span{border-radius:8px;padding:2px 9px;font-size:13px;font-weight:800;color:#fff;background:var(--pu2)}
+.qtag .g{background:var(--V)} .qtag .l{background:var(--sky)} .qtag .w{background:var(--ok)} .qtag .k{background:var(--or)}
+.qtext{font-size:19px;font-weight:700;line-height:1.65}
+.qimg{display:block;width:100%;height:auto;border-radius:12px;margin:10px 0;border:1px solid var(--line);background:#fff}
+.aud{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.play{min-height:52px;border:0;border-radius:16px;background:var(--sky);color:#fff;font-weight:800;font-size:18px;padding:0 20px;box-shadow:0 4px 0 #1f7cc4}
+.play.on{background:var(--or);box-shadow:0 4px 0 #c9641f}
+.spd{min-height:44px;border-radius:12px;border:2px solid var(--sky);background:#fff;color:var(--sky);font-weight:800;padding:0 12px}
+.pbtn{min-height:44px;border-radius:12px;border:2px dashed var(--pu2);background:#f6f3ff;color:var(--pu);font-weight:800;padding:0 14px;margin:8px 0 0}
+.unsure{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;border-radius:16px;border:3px dashed #ffb470;background:#fff;color:#b35a00;font-weight:800;font-size:16px;padding:6px 14px;margin:4px 0 10px;text-align:left}
+.unsure .bx{width:30px;height:30px;border-radius:9px;border:3px solid #ffb470;display:grid;place-items:center;font-size:18px;flex:none;background:#fff}
+.unsure[aria-pressed=true]{background:#fff1de;border-style:solid;border-color:var(--or)}
+.unsure[aria-pressed=true] .bx{background:var(--or);border-color:var(--or);color:#fff}
+.unsure small{display:block;font-weight:500;font-size:12px;color:#9a6a3a}
+.chs{display:grid;gap:10px}
+.chs.grid4{grid-template-columns:repeat(4,1fr)}
+.ch{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;border:3px solid var(--line);background:#fff;border-radius:16px;padding:10px 14px;font-size:17px;font-weight:700;box-shadow:0 4px 0 var(--line);transition:transform .1s}
+.ch:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ch .lt{flex:none;width:34px;height:34px;border-radius:10px;background:var(--pu);color:#fff;display:grid;place-items:center;font-weight:800}
+.chs.grid4 .ch{justify-content:center;font-size:24px;min-height:72px}
+.chs.grid4 .ch .lt{display:none}
+.ch.ok{border-color:var(--ok);background:var(--ok2);box-shadow:0 4px 0 #9fdfc1}
+.ch.ng{border-color:var(--ng);background:var(--ng2);box-shadow:0 4px 0 #f4b0b2;animation:shake .4s}
+.ch.dim{opacity:.45}
+.ch[disabled]{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* 並べかえ */
+.ord{font-size:18px;font-weight:700;line-height:2.2}
+.slots{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
+.slot{min-width:70px;min-height:46px;border-radius:12px;border:3px dashed #b9adf7;background:#f6f3ff;display:inline-grid;place-items:center;padding:0 10px;font-weight:800}
+.slot.f{border-style:solid;border-color:var(--pu2);background:#fff;color:var(--pu)}
+.slot.ok{border-color:var(--ok);background:var(--ok2);color:#0b6b44}.slot.ng{border-color:var(--ng);background:var(--ng2);color:#a1191e}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.wchip{min-height:54px;min-width:70px;border-radius:14px;border:0;background:var(--pu);color:#fff;font-size:20px;font-weight:800;padding:0 16px;box-shadow:0 4px 0 #3e2896}
+.wchip[disabled]{opacity:.18;box-shadow:none}
+.go{display:block;width:100%;min-height:58px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--pk),var(--or));color:#fff;font-size:20px;font-weight:800;box-shadow:0 5px 0 #c4415f;margin:10px 0}
+.go:disabled{background:#cfc8e8;box-shadow:none}
+.go.sec{background:#fff;color:var(--pu);border:3px solid var(--pu2);box-shadow:0 4px 0 #cfc5ff}
+.go.blue{background:linear-gradient(135deg,#21b8a8,#2f9cf4);box-shadow:0 5px 0 #1b7fb8}
+/* 結果・解説 */
+.fb{border-radius:22px;padding:14px 16px;margin:0 0 12px;animation:pop .3s}
+.fb.ok{background:var(--ok2);border:3px solid var(--ok)} .fb.ng{background:var(--ng2);border:3px solid var(--ng)} .fb.hm{background:#fff1de;border:3px solid var(--or)}
+.fb .big{font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px}
+.fb .ans{font-weight:800;margin-top:4px}
+.kai{background:#fff;border-radius:18px;padding:12px 14px;margin-top:10px;border:2px solid var(--line)}
+.kai h4{margin:0 0 4px;font-size:14px;color:var(--pu)}
+.more{background:#fff;border-radius:22px;padding:14px;margin:0 0 12px;border:3px solid var(--pu2);animation:pop .3s}
+.more>h3{margin:0 0 6px;font-size:17px;color:var(--pu)}
+.stp{border-top:2px dashed var(--line);padding:12px 0 6px}
+.stp:first-of-type{border-top:0}
+.stp h5{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:center}
+.stp h5 .n{background:var(--pu);color:#fff;border-radius:9px;padding:1px 9px;font-size:13px}
+.stp p{margin:6px 0}
+.tip{background:#fffbe6;border-left:6px solid var(--yl);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:15px}
+.tip:before{content:"💡 "}
+/* 色ブロック（文法を目で見る） */
+.blks{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:flex-start;margin:6px 0;padding:10px 8px;background:#faf9ff;border-radius:14px}
+.blk{display:inline-flex;flex-direction:column;align-items:center;animation:drop .35s backwards}
+.blk .w{color:#fff;border-radius:10px;padding:6px 11px;font-weight:800;font-size:18px;line-height:1.3;white-space:nowrap}
+.blk .w.sl{background:#fff!important;border:3px dashed currentColor;color:inherit}
+.blk .w.fx{background:#fff;color:var(--ink);border:3px solid #cbd5e1}
+.blk .r{font-size:11.5px;font-weight:800;margin-top:3px}
+@keyframes drop{from{transform:translateY(-12px);opacity:0}}
+.lnk{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin:6px 0}
+.lnk div{background:#eef6ff;border:2px solid #b7d8fb;border-radius:12px;padding:6px 10px;font-size:15px;font-weight:700}
+.lnk div+div+div{background:#fff7e0;border-color:#ffd88a}
+.lnk .ar{font-size:22px;color:var(--pu);font-weight:800;background:none;border:0;padding:0}
+.oxl{display:grid;gap:6px;margin:6px 0}
+.oxl div{display:grid;grid-template-columns:34px 1fr;gap:4px 8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 10px}
+.oxl .m{font-size:22px;font-weight:800;text-align:center}
+.oxl .o .m{color:var(--ok)} .oxl .x .m{color:var(--ng)}
+.oxl .o{border-color:#9fdfc1;background:#f3fdf8}
+.oxl small{grid-column:2;color:var(--mut);font-size:13px}
+.rule{width:100%;border-collapse:separate;border-spacing:0 6px;margin:4px 0}
+.rule td{background:#f6f3ff;padding:8px 10px;font-weight:700}
+.rule td:first-child{border-radius:12px 0 0 12px} .rule td:last-child{border-radius:0 12px 12px 0;color:var(--mut);font-size:13px}
+.rule td.f{color:var(--V);font-size:19px;font-weight:800}
+.tl{display:grid;gap:8px;margin:6px 0}
+.tl div{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center}
+.tl b{background:var(--sky);color:#fff;border-radius:10px;padding:6px;text-align:center}
+.tl span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700}
+.tl .hit span{border-color:var(--ok);background:var(--ok2)}
+/* 本文シート */
+.sheet{position:fixed;inset:0;z-index:50;background:#1d173680;display:flex;align-items:flex-end;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet>div{background:#fff;width:100%;max-width:820px;margin:0 auto;max-height:82vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px)}}
+.sheet h3{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sheet p{font-size:17px;line-height:1.8;margin:8px 0} .sheet .ja{font-size:14px;color:var(--mut)}
+.sheet u{text-decoration-color:var(--pk);text-decoration-thickness:3px}
+/* 下の固定ボタン */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#f3f0ff00,#f3f0ff 30%)}
+.dock>div{max-width:820px;margin:0 auto;display:grid;gap:8px}
+/* ほめる演出 */
+.burst{position:fixed;left:50%;top:38%;z-index:60;transform:translate(-50%,-50%);pointer-events:none;font-size:34px;font-weight:800;color:#fff;background:var(--ok);border-radius:24px;padding:14px 26px;box-shadow:0 8px 30px #14a86b66;animation:burst 1.1s forwards;text-align:center;white-space:nowrap}
+.burst small{display:block;font-size:16px}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{transform:translate(-50%,-50%) scale(1.08);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+.conf{position:fixed;top:-20px;z-index:55;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+/* 結果 */
+.res{text-align:center}
+.res .sc{font-size:56px;font-weight:800;color:var(--pu);line-height:1.1}
+.res .stars{font-size:44px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kpis div{background:#fff;border-radius:16px;padding:10px 4px;box-shadow:0 3px 0 var(--line);font-weight:800;font-size:20px}
+.kpis small{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.rv{display:grid;gap:8px;text-align:left}
+.rv div{background:#fff;border-radius:14px;padding:10px 12px;border-left:7px solid var(--ng);font-size:15px}
+.rv div.hm{border-left-color:var(--or)}
+/* チェッカー */
+.fc{background:#fff;border-radius:26px;padding:22px 18px;text-align:center;box-shadow:0 6px 0 var(--line);margin-bottom:12px;animation:pop .3s}
+.fc .typ{display:inline-block;border-radius:9px;padding:2px 10px;font-size:13px;font-weight:800;color:#fff;margin-bottom:6px}
+.t単語{background:var(--sky)} .t熟語{background:var(--C)} .t連語{background:var(--O)} .t文法{background:var(--V)}
+.fc .en{font-size:34px;font-weight:800;line-height:1.3;word-break:break-word}
+.fc .en.q{font-size:22px}
+.fc .kn{font-size:15px;color:var(--mut);font-weight:700;min-height:1.4em}
+.fc .mn{font-size:26px;font-weight:800;color:var(--V);margin:6px 0}
+.fc .ex{background:#faf9ff;border-radius:14px;padding:10px;margin-top:10px;font-size:16px}
+.fc .ex b{color:var(--V)}
+.fc .ex:before{content:"入試ではこう出た："; display:block;font-size:12px;color:var(--mut);font-weight:800}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;padding:0 14px}
+.opt button[aria-pressed=true]{border-color:var(--pu);background:var(--pu);color:#fff}
+.optrow{margin:8px 0 14px}
+.optrow>b{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.cnt{font-size:14px;font-weight:800;color:var(--mut);text-align:center;margin-bottom:6px}
+.memo{font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
+.copy{font-size:11px;color:var(--mut);text-align:center;margin:20px 0 0}
+@media (min-width:700px){.qtext{font-size:21px}.ch{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><button class="ib" id="back" type="button">‹ もどる</button><div class="t" id="ttl">英語 タブレット演習<small>Gトレ 公立入試対策</small></div><button class="ib" id="snd" type="button" aria-label="音">🔊</button><div class="lv" id="lv"></div></div>
+<main class="wrap" id="app"></main>
+<div class="dock" id="dock" hidden><div id="dockIn"></div></div>
+<audio id="au" preload="none"></audio>
+<script>
+(function(){
+"use strict";
+/* 年度ごとのセット（増やすときはここと data/ にファイルを足す） */
+var SETS = {
+  "2026": [["2026g", "学力検査"]]
+};
+var qs = new URLSearchParams(location.search);
+var YEAR = qs.get("y") || "2026";
+var list = SETS[YEAR] || SETS["2026"];
+var SET = qs.get("set") || list[0][0];
+var D = null;
+var app = document.getElementById("app"), dock = document.getElementById("dock"), dockIn = document.getElementById("dockIn");
+var au = document.getElementById("au");
+var LS = "gtore-drill-";
+function load(k, d){ try{ var v = localStorage.getItem(LS + k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem(LS + k, JSON.stringify(v)); }catch(e){} }
+var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+
+/* ---------- 音・XP ---------- */
+var sound = load("sound", true), actx = null;
+function beep(kind){
+  if (!sound) return;
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    var notes = kind === "ok" ? [660, 880, 1175] : kind === "ng" ? [300, 220] : kind === "fin" ? [523, 659, 784, 1047] : [880];
+    notes.forEach(function(f, i){
+      var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.09;
+      o.type = kind === "ng" ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.25);
+    });
+  }catch(e){}
+}
+var sndBtn = document.getElementById("snd");
+function sndUI(){ sndBtn.textContent = sound ? "🔊" : "🔇"; }
+sndBtn.onclick = function(){ sound = !sound; save("sound", sound); sndUI(); if (sound) beep("tap"); };
+sndUI();
+var xp = load("xp", 0);
+var LVNAME = ["たまご", "ひよこ", "見習い", "がんばり屋", "チャレンジャー", "英語ファイター", "英語マスター", "英語レジェンド"];
+function lvOf(x){ var l = Math.floor(Math.sqrt(x / 40)); return l; }
+function lvUI(){
+  var l = lvOf(xp), a = 40 * l * l, b = 40 * (l + 1) * (l + 1);
+  document.getElementById("lv").innerHTML = "Lv." + (l + 1) + " " + esc(LVNAME[Math.min(l, LVNAME.length - 1)]) + '<span class="bar"><i style="width:' + Math.round((xp - a) / (b - a) * 100) + '%"></i></span>';
+}
+function addXP(n){ var before = lvOf(xp); xp += n; save("xp", xp); lvUI(); if (lvOf(xp) > before){ setTimeout(function(){ burst("レベルアップ！", "Lv." + (lvOf(xp) + 1) + " " + LVNAME[Math.min(lvOf(xp), LVNAME.length - 1)], "#f5a300"); confetti(40); beep("fin"); }, 900); } }
+lvUI();
+function burst(t, s, bg){
+  var d = document.createElement("div"); d.className = "burst"; if (bg) d.style.background = bg;
+  d.innerHTML = esc(t) + (s ? "<small>" + esc(s) + "</small>" : ""); document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 1200);
+}
+function confetti(n){
+  var cs = ["#ff5c8a", "#ffd23f", "#2f9cf4", "#14a86b", "#7c5cf0", "#ff8a3d"];
+  for (var i = 0; i < n; i++){
+    var c = document.createElement("i"); c.className = "conf";
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = pick(cs);
+    c.style.animationDelay = Math.random() * 0.4 + "s"; c.style.animationDuration = 1.2 + Math.random() * 0.9 + "s";
+    document.body.appendChild(c); setTimeout(function(x){ return function(){ x.remove(); }; }(c), 2600);
+  }
+}
+var CHEER_OK = ["ナイス！", "いいね！", "さすが！", "その調子！", "バッチリ！", "天才かも！", "すごい！"];
+var CHEER_NG = ["おしい！解説を見よう", "だいじょうぶ、ここで覚えよう", "まちがえた所がのびる所！", "次は取れる！"];
+
+/* ---------- 画面の共通 ---------- */
+var backFn = null;
+document.getElementById("back").onclick = function(){ stopAudio(); if (backFn) backFn(); else goApp(); };
+function goApp(){ if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) >= 0) history.back(); else location.href = "../"; }
+function setDock(html){ if (!html){ dock.hidden = true; dockIn.innerHTML = ""; return; } dock.hidden = false; dockIn.innerHTML = html; }
+function setTitle(a, b){ document.getElementById("ttl").innerHTML = esc(a) + "<small>" + esc(b || "") + "</small>"; }
+function top0(){ window.scrollTo(0, 0); }
+
+/* ---------- データ読みこみ ---------- */
+function loadSet(id, cb){
+  if (window.DRILL && window.DRILL[id]) return cb(window.DRILL[id]);
+  var s = document.createElement("script"); s.src = "data/" + id + ".js?v=1";
+  s.onload = function(){ cb(window.DRILL[id]); };
+  s.onerror = function(){ app.innerHTML = '<div class="card">データを読みこめませんでした。インターネットにつないで、もう一度開いてください。</div>'; };
+  document.head.appendChild(s);
+}
+
+/* ---------- ホーム ---------- */
+function home(){
+  stopAudio(); backFn = null; setDock(""); top0();
+  setTitle(D.title, "タブレット演習・覚えるチェッカー");
+  var best = load("best-" + SET, {});
+  var tot = D.qs.length;
+  var h = "";
+  if (list.length > 1){
+    h += '<div class="seg">' + list.map(function(s){ return '<button type="button" data-set="' + s[0] + '" aria-pressed="' + (s[0] === SET) + '">' + esc(s[1]) + "</button>"; }).join("") + "</div>";
+  }
+  h += '<div class="hello"><div class="mascot">🦉</div><div class="say">' + esc(pick(["1問ずつでOK！まずは大問1つからやってみよう", "まちがえても大丈夫。解説がすぐ出るよ", "自信がないときは「🤔なんとなく」をタップ！", "今日は何問いける？"])) + "</div></div>";
+  h += '<button type="button" class="mode a" id="mAll"><span class="big">🎯 問題チャレンジ</span><span class="sm">入試の問題を1問ずつ（全' + tot + '問）。まちがえた問題だけ解説が出る</span><span class="em">🔥</span></button>';
+  h += '<button type="button" class="mode b" id="mChk"><span class="big">🧠 覚えるチェッカー</span><span class="sm">この年の単語・熟語・連語・文法（' + D.words.length + '個）。まちがえたら最後に覚えて再テスト</span><span class="em">✨</span></button>';
+  h += '<div class="h2">大問ごとにチャレンジ（短く終わる）</div><div class="dgrid">';
+  D.daimon.forEach(function(d){
+    var n = D.qs.filter(function(q){ return q.d === d.n; }).length, b = best["d" + d.n];
+    h += '<button type="button" class="dbtn" data-d="' + d.n + '"><span class="ic">' + d.icon + '</span><span class="nm">大問' + d.n + "　" + esc(d.name) + '</span><span class="st">' + n + "問" + (b != null ? '　<span class="stars">' + starStr(b) + "</span>" : "　まだ") + "</span></button>";
+  });
+  var g = D.qs.filter(function(q){ return q.gram; }).length;
+  h += '<button type="button" class="dbtn" data-d="g"><span class="ic">🧩</span><span class="nm">文法の問題だけ</span><span class="st">' + g + "問" + (best.g != null ? '　<span class="stars">' + starStr(best.g) + "</span>" : "　まだ") + "</span></button>";
+  h += "</div>";
+  h += '<p class="note">🤔「なんとなく」をタップしてから答えると、正解でも解説が出ます。解説でもわからないときは「もっとくわしく」。記録はこの機種だけに残ります。</p>';
+  h += '<p class="copy">学習空間　深谷上柴教室（入試問題の著作権は出題者および各原著作者に帰属します）</p>';
+  app.innerHTML = h;
+  app.querySelectorAll("[data-set]").forEach(function(b){ b.onclick = function(){ SET = b.getAttribute("data-set"); loadSet(SET, function(d){ D = d; home(); }); }; });
+  document.getElementById("mAll").onclick = function(){ startQuiz(D.qs.slice(), "all", "全部の問題"); };
+  document.getElementById("mChk").onclick = chkSetup;
+  app.querySelectorAll("[data-d]").forEach(function(b){
+    b.onclick = function(){
+      var k = b.getAttribute("data-d");
+      if (k === "g") startQuiz(D.qs.filter(function(q){ return q.gram; }), "g", "文法の問題");
+      else startQuiz(D.qs.filter(function(q){ return q.d === +k; }), "d" + k, "大問" + k);
+    };
+  });
+}
+function starStr(p){ var s = p >= 0.9 ? 3 : p >= 0.7 ? 2 : p >= 0.4 ? 1 : 0; return "★★★".slice(0, s) + "☆☆☆".slice(0, 3 - s); }
+
+/* ---------- 問題チャレンジ ---------- */
+var Q = null;
+function startQuiz(items, key, name){
+  Q = { items: items, key: key, name: name, i: 0, res: [], combo: 0, maxCombo: 0, pts: 0 };
+  showQ();
+}
+function progHTML(){
+  return '<div class="prog">' + Q.items.map(function(q, i){ var r = Q.res[i]; return "<i class=\"" + (r ? (r.ok ? (r.um ? "hm" : "ok") : "ng") : (i === Q.i ? "now" : "")) + "\"></i>"; }).join("") + "</div>";
+}
+function hudHTML(){
+  return '<div class="hud"><span class="chip">' + (Q.i + 1) + " / " + Q.items.length + '</span><span><span class="chip combo">🔥 ' + Q.combo + ' 連続</span> <span class="chip pt">⭐ ' + Q.pts + "</span></span></div>";
+}
+function tagHTML(q){
+  var cls = q.gram ? "g" : q.tag === "リスニング" ? "l" : q.tag === "単語" ? "w" : q.tag === "会話" ? "k" : "";
+  return '<div class="qtag"><span>大問' + q.d + " " + esc(q.no) + '</span><span class="' + cls + '">' + esc(q.tag) + "</span></div>";
+}
+var LETTERS = ["ア", "イ", "ウ", "エ", "オ"];
+function showQ(){
+  stopAudio(); top0();
+  var q = Q.items[Q.i];
+  setTitle(D.short + "　" + Q.name, "問題チャレンジ");
+  backFn = function(){ if (Q.res.length && !confirm("ここでやめますか？（ここまでの記録は残りません）")) return; home(); };
+  var h = progHTML() + hudHTML() + '<div class="card">' + tagHTML(q) + '<div class="qtext">' + q.q + "</div>";
+  if (q.audio) h += audHTML(q.audio);
+  if (q.img) h += '<img class="qimg" src="' + D.img + q.img + '" alt="問題の絵">';
+  if (q.pass) h += '<button type="button" class="pbtn" data-pass="' + q.pass + '">📖 本文を見る</button>';
+  h += "</div>";
+  h += '<button type="button" class="unsure" id="um" aria-pressed="false"><span class="bx">✓</span><span>🤔 なんとなく（自信がない）<small>先にタップしてから答えると、正解でも解説が出る</small></span></button>';
+  if (q.type === "order"){
+    h += '<div class="card ord">' + esc(q.pre) + ' <span class="slots" id="slots">' + q.ans.map(function(_, i){ return '<span class="slot" data-s="' + i + '">' + (i + 1) + "</span>"; }).join("") + "</span> " + esc(q.post) +
+      '<div class="pool" id="pool">' + shuffle(q.words.map(function(w, i){ return i; })).map(function(i){ return '<button type="button" class="wchip" data-w="' + i + '">' + esc(q.words[i]) + "</button>"; }).join("") + "</div>" +
+      '<div class="memo">語をタップして順にならべる（入れた語をタップすると外れる）</div></div>';
+    setDock('<button type="button" class="go" id="ordGo" disabled>こたえる</button>');
+  } else {
+    var ord = q.mix ? shuffle(q.ch.map(function(_, i){ return i; })) : q.ch.map(function(_, i){ return i; });
+    var g4 = q.letters && q.ch.length === 4 && q.ch.every(function(c){ return c.length <= 2; });
+    h += '<div class="chs' + (g4 ? " grid4" : "") + '" id="chs">' + ord.map(function(i, k){
+      return '<button type="button" class="ch" data-c="' + i + '"><span class="lt">' + (q.letters ? "" : LETTERS[k]) + "</span><span>" + q.ch[i] + "</span></button>";
+    }).join("") + "</div>";
+    setDock("");
+  }
+  app.innerHTML = h;
+  bindAudio(); bindPass();
+  var um = document.getElementById("um");
+  um.onclick = function(){ var v = um.getAttribute("aria-pressed") !== "true"; um.setAttribute("aria-pressed", v); beep("tap"); };
+  if (q.type === "order") bindOrder(q, um);
+  else app.querySelectorAll(".ch").forEach(function(b){ b.onclick = function(){ answer(+b.getAttribute("data-c") === q.a, um.getAttribute("aria-pressed") === "true", +b.getAttribute("data-c")); }; });
+}
+function bindOrder(q, um){
+  var placed = [];
+  var slots = document.getElementById("slots"), pool = document.getElementById("pool"), go = document.getElementById("ordGo");
+  function draw(){
+    slots.querySelectorAll(".slot").forEach(function(s, i){ var w = placed[i]; s.textContent = w == null ? i + 1 : q.words[w]; s.classList.toggle("f", w != null); });
+    pool.querySelectorAll(".wchip").forEach(function(b){ b.disabled = placed.indexOf(+b.getAttribute("data-w")) >= 0; });
+    go.disabled = placed.length !== q.ans.length;
+  }
+  pool.querySelectorAll(".wchip").forEach(function(b){ b.onclick = function(){ if (placed.length < q.ans.length){ placed.push(+b.getAttribute("data-w")); beep("tap"); draw(); } }; });
+  slots.querySelectorAll(".slot").forEach(function(s, i){ s.onclick = function(){ if (placed[i] != null){ placed.splice(i, 1); draw(); } }; });
+  go.onclick = function(){
+    var words = placed.map(function(i){ return q.words[i]; });
+    var ok = words.join(" ") === q.ans.join(" ");
+    slots.querySelectorAll(".slot").forEach(function(s, i){ s.classList.add(words[i] === q.ans[i] ? "ok" : "ng"); s.onclick = null; });
+    pool.querySelectorAll(".wchip").forEach(function(b){ b.onclick = null; });
+    answer(ok, um.getAttribute("aria-pressed") === "true", null, words);
+  };
+}
+function answer(ok, unsure, ci, words){
+  stopAudio();
+  var q = Q.items[Q.i];
+  Q.res[Q.i] = { ok: ok, um: unsure };
+  document.getElementById("um").disabled = true;
+  if (ci != null){
+    app.querySelectorAll(".ch").forEach(function(b){
+      var k = +b.getAttribute("data-c"); b.disabled = true;
+      if (k === q.a) b.classList.add("ok"); else if (k === ci) b.classList.add("ng"); else b.classList.add("dim");
+    });
+  }
+  var gain = 0;
+  if (ok){ Q.combo++; Q.maxCombo = Math.max(Q.maxCombo, Q.combo); gain = unsure ? 5 : 10 + Math.min(Q.combo - 1, 5) * 2; Q.pts += gain; addXP(gain); }
+  else { Q.combo = 0; addXP(1); }
+  var ansText = q.type === "order" ? q.pre + " " + q.ans.join(" ") + " " + q.post : q.ch[q.a];
+  if (ok && !unsure){
+    beep("ok"); burst(pick(CHEER_OK), "+" + gain + (Q.combo >= 3 ? "　🔥" + Q.combo + "連続！" : ""));
+    if (Q.combo >= 3 && Q.combo % 3 === 0) confetti(30);
+    setDock('<button type="button" class="go" id="nx">つぎへ ▶</button>');
+    document.getElementById("nx").onclick = next;
+    return;
+  }
+  // まちがい、または なんとなく → 解説
+  beep(ok ? "ok" : "ng");
+  var fb = document.createElement("div");
+  fb.className = "fb " + (ok ? "hm" : "ng");
+  fb.innerHTML = '<div class="big">' + (ok ? "⭕ せいかい！<span style=\"font-size:15px\">でも🤔なんとなく だったので、解説で確かめよう（+" + gain + "）</span>" : "❌ " + esc(pick(CHEER_NG))) + "</div>" +
+    (ok ? "" : '<div class="ans">こたえ：' + (q.type === "order" ? esc(ansText) : q.ch[q.a]) + "</div>") +
+    '<div class="kai"><h4>📘 解説</h4>' + q.kai + "</div>";
+  var cardEnd = app.querySelector(q.type === "order" ? ".ord" : "#chs");
+  cardEnd.parentNode.insertBefore(fb, cardEnd.nextSibling);
+  setTimeout(function(){ fb.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+  setDock('<button type="button" class="go" id="nx">わかった！ つぎへ ▶</button>' + (q.more ? '<button type="button" class="go sec" id="mr">🔍 まだわからない → ' + (q.gram ? "図で見る文法解説" : "もっとくわしく") + "</button>" : ""));
+  document.getElementById("nx").onclick = next;
+  var mr = document.getElementById("mr");
+  if (mr) mr.onclick = function(){
+    var m = document.createElement("div"); m.className = "more";
+    m.innerHTML = "<h3>" + (q.gram ? "🧩 図で見る文法解説" : "🔍 もっとくわしい解説") + "</h3>" + moreHTML(q.more);
+    fb.parentNode.insertBefore(m, fb.nextSibling);
+    setDock('<button type="button" class="go" id="nx">わかった！ つぎへ ▶</button>');
+    document.getElementById("nx").onclick = next;
+    setTimeout(function(){ m.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+  };
+}
+function next(){ if (Q.i + 1 < Q.items.length){ Q.i++; showQ(); } else result(); }
+function clearFx(){ document.querySelectorAll(".burst,.conf").forEach(function(x){ x.remove(); }); }
+function speak(t){
+  try{ if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t.replace(/～|人|\(.*?\)|（.*?）/g, " ")); u.lang = "en-US"; u.rate = 0.85; speechSynthesis.speak(u); }catch(e){}
+}
+function sayBtn(t){ return window.speechSynthesis ? '<button type="button" class="spd" data-say="' + esc(t) + '" style="margin-top:8px">🔊 発音を聞く</button>' : ""; }
+function bindSay(){ app.querySelectorAll("[data-say]").forEach(function(b){ b.onclick = function(){ speak(b.getAttribute("data-say")); }; }); }
+function result(){
+  clearFx(); stopAudio(); top0(); setDock("");
+  var n = Q.items.length, ok = Q.res.filter(function(r){ return r && r.ok; }).length, p = ok / n;
+  var best = load("best-" + SET, {}); var nb = best[Q.key] == null || p > best[Q.key];
+  if (nb){ best[Q.key] = p; save("best-" + SET, best); }
+  var rv = Q.items.map(function(q, i){ return { q: q, r: Q.res[i] }; }).filter(function(x){ return !x.r.ok || x.r.um; });
+  var msg = p === 1 ? "パーフェクト！！ 入試本番もこの調子！" : p >= 0.7 ? "すごい！ あと少しで満点！" : p >= 0.4 ? "いいぞ！ まちがえた所をもう1回やれば、もっとのびる！" : "ここからがスタート！ まちがえた所だけもう1回やってみよう";
+  var h = '<div class="card res"><div class="mascot" style="font-size:56px">' + (p >= 0.7 ? "🎉" : "🦉") + '</div><div class="stars">' + starStr(p) + '</div><div class="sc">' + ok + " / " + n + "</div><p><b>" + esc(msg) + "</b>" + (nb ? "<br>🏅 自己ベスト更新！" : "") + "</p>" +
+    '<div class="kpis"><div>⭐ ' + Q.pts + "<small>ポイント</small></div><div>🔥 " + Q.maxCombo + "<small>最大連続</small></div><div>🤔 " + Q.res.filter(function(r){ return r.um; }).length + "<small>なんとなく</small></div></div></div>";
+  if (rv.length){
+    h += '<div class="h2">もう一度見ておきたい問題（❌まちがい・🤔なんとなく）</div><div class="rv">' + rv.map(function(x){
+      return '<div class="' + (x.r.ok ? "hm" : "") + '">' + (x.r.ok ? "🤔 " : "❌ ") + "<b>大問" + x.q.d + " " + esc(x.q.no) + "</b>　" + x.q.q.replace(/<br>/g, " ") + "</div>";
+    }).join("") + "</div>";
+  }
+  app.innerHTML = h;
+  if (p >= 0.7){ confetti(60); beep("fin"); }
+  setDock((rv.length ? '<button type="button" class="go" id="again">🔁 ❌と🤔の ' + rv.length + " 問だけもう一度</button>" : "") + '<button type="button" class="go sec" id="hm">メニューへ</button>');
+  if (rv.length) document.getElementById("again").onclick = function(){ startQuiz(rv.map(function(x){ return x.q; }), "review", "やり直し"); };
+  document.getElementById("hm").onclick = home;
+  backFn = home;
+}
+
+/* ---------- 解説の図（色ブロックなど） ---------- */
+var ROLE = { S: "主語（だれが）", V: "動詞（する）", O: "もの・こと", P: "人", C: "ようす", M: "時・場所など", T: "つなぎ", Q: "たずねる", N: "文", X: "目印（答えじゃない）" };
+function blocks(s, frame){
+  var d = 0;
+  return '<div class="blks">' + s.split("|").map(function(p){
+    var m = p.match(/^([SVOPCMTQNX]):(.*)$/), st = "animation-delay:" + (d++ * 0.12) + "s";
+    if (!m) return '<span class="blk" style="' + st + '"><span class="w fx">' + esc(p) + '</span><span class="r">&nbsp;</span></span>';
+    var col = "var(--" + m[1] + ")";
+    return '<span class="blk" style="' + st + ";color:" + col + '"><span class="w' + (frame ? " sl" : "") + '" style="background:' + col + '">' + esc(m[2]) + '</span><span class="r">' + ROLE[m[1]] + "</span></span>";
+  }).join("") + "</div>";
+}
+function moreHTML(steps){
+  return steps.map(function(s, i){
+    var h = '<div class="stp"><h5><span class="n">STEP ' + (i + 1) + "</span>" + esc(s.h) + "</h5>";
+    if (s.f) h += blocks(s.f, true);
+    if (s.b) h += blocks(s.b, false);
+    if (s.l) h += s.l.map(function(r){ return '<div class="lnk"><div>' + esc(r[0]) + '</div><div class="ar">⇄</div><div>' + esc(r[1]) + "</div></div>"; }).join("");
+    if (s.ox) h += '<div class="oxl">' + s.ox.map(function(r){ return '<div class="' + (r[1] ? "o" : "x") + '"><span class="m">' + (r[1] ? "○" : "×") + "</span><b>" + esc(r[0]) + "</b><small>" + esc(r[2]) + "</small></div>"; }).join("") + "</div>";
+    if (s.rule) h += '<table class="rule">' + s.rule.map(function(r){ return "<tr><td>" + esc(r[0]) + '</td><td class="f">' + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("") + "</table>";
+    if (s.time) h += '<div class="tl">' + s.time.map(function(r){ return '<div class="' + (r[2] ? "hit" : "") + '"><b>' + esc(r[0]) + "</b><span>" + esc(r[1]) + (r[2] ? "　← 質問はここ" : "") + "</span></div>"; }).join("") + "</div>";
+    if (s.p) h += "<p>" + s.p + "</p>";
+    if (s.tip) h += '<div class="tip">' + s.tip + "</div>";
+    return h + "</div>";
+  }).join("");
+}
+
+/* ---------- 音声・本文 ---------- */
+var rate = 1;
+function audHTML(k){ return '<div class="aud"><button type="button" class="play" data-au="' + k + '">▶ 音声を聞く</button><button type="button" class="spd" id="spd">速さ ' + rate.toFixed(1) + "倍</button></div>"; }
+function stopAudio(){ try{ au.pause(); }catch(e){} var b = app.querySelector(".play.on"); if (b){ b.classList.remove("on"); b.textContent = "▶ 音声を聞く"; } }
+function bindAudio(){
+  var b = app.querySelector(".play"); if (!b) return;
+  b.onclick = function(){
+    if (b.classList.contains("on")){ stopAudio(); return; }
+    var src = D.audioBase + b.getAttribute("data-au") + ".mp3";
+    if (au.getAttribute("src") !== src){ au.src = src; }
+    au.playbackRate = rate; au.currentTime = 0;
+    au.play().then(function(){ b.classList.add("on"); b.textContent = "■ 止める"; }).catch(function(){ b.textContent = "音声を再生できません"; });
+  };
+  au.onended = stopAudio;
+  var sp = document.getElementById("spd");
+  sp.onclick = function(){ rate = rate === 1 ? 0.8 : rate === 0.8 ? 1.2 : 1; au.playbackRate = rate; sp.textContent = "速さ " + rate.toFixed(1) + "倍"; };
+}
+function bindPass(){
+  app.querySelectorAll("[data-pass]").forEach(function(b){
+    b.onclick = function(){
+      var p = D.passages[b.getAttribute("data-pass")];
+      var s = document.createElement("div"); s.className = "sheet";
+      s.innerHTML = '<div role="dialog" aria-modal="true"><h3><span>📖 ' + esc(p.t) + '</span><button type="button" class="go sec" style="width:auto;min-height:44px;margin:0;padding:0 16px;font-size:16px">とじる</button></h3>' + p.h + "</div>";
+      s.onclick = function(e){ if (e.target === s || e.target.tagName === "BUTTON") s.remove(); };
+      document.body.appendChild(s);
+    };
+  });
+}
+
+/* ---------- 覚えるチェッカー ---------- */
+var C = null, copt = load("chkopt", { t: "all", dir: "ej", n: 10 });
+function chkSetup(){
+  stopAudio(); top0(); backFn = home;
+  setTitle(D.short + "　覚えるチェッカー", "単語・熟語・連語・文法");
+  var cnt = function(t){ return D.words.filter(function(w){ return t === "all" || (t === "jk" ? (w.t === "熟語" || w.t === "連語") : w.t === t); }).length; };
+  var mastered = load("mst-" + SET, {});
+  var nm = D.words.filter(function(w){ return mastered[w.e || w.q]; }).length;
+  var h = '<div class="hello"><div class="mascot">🧠</div><div class="say">1問ずつ答えて、まちがえた所は最後にまとめて覚えよう！<br>全部できるまで再テストするよ</div></div>';
+  h += '<div class="card"><div class="optrow"><b>どれをやる？</b><div class="opt" data-k="t">' + [["all", "全部"], ["単語", "単語"], ["jk", "熟語・連語"], ["文法", "文法"]].map(function(o){ return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (copt.t === o[0]) + '">' + o[1] + "（" + cnt(o[0]) + "）</button>"; }).join("") + "</div></div>";
+  h += '<div class="optrow"><b>出し方</b><div class="opt" data-k="dir">' + [["ej", "英語 → 日本語"], ["je", "日本語 → 英語"]].map(function(o){ return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (copt.dir === o[0]) + '">' + o[1] + "</button>"; }).join("") + '</div><div class="memo" style="text-align:left">文法はいつも英文の（　）をうめる形</div></div>';
+  h += '<div class="optrow"><b>問題の数</b><div class="opt" data-k="n">' + [[10, "10問"], [20, "20問"], [0, "全部"]].map(function(o){ return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (copt.n === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
+  h += '<p class="memo">覚えた数：' + nm + " / " + D.words.length + "</p></div>";
+  app.innerHTML = h;
+  app.querySelectorAll(".opt").forEach(function(g){
+    g.querySelectorAll("button").forEach(function(b){ b.onclick = function(){
+      var k = g.getAttribute("data-k"), v = b.getAttribute("data-v"); copt[k] = k === "n" ? +v : v; save("chkopt", copt);
+      g.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); beep("tap");
+    }; });
+  });
+  setDock('<button type="button" class="go blue" id="cgo">スタート ▶</button>');
+  document.getElementById("cgo").onclick = function(){
+    var pool = D.words.filter(function(w){ return copt.t === "all" || (copt.t === "jk" ? (w.t === "熟語" || w.t === "連語") : w.t === copt.t); });
+    // まだ覚えていないものを先に
+    pool = shuffle(pool).sort(function(a, b){ return (mastered[a.e || a.q] ? 1 : 0) - (mastered[b.e || b.q] ? 1 : 0); });
+    if (copt.n) pool = pool.slice(0, copt.n);
+    C = { all: pool, items: shuffle(pool), i: 0, wrong: [], round: 1, ok: 0, combo: 0 };
+    chkQ();
+  };
+}
+function makeChoices(w){
+  if (w.t === "文法") return { q: w.q, ch: shuffle(w.ch.map(function(c, i){ return { t: c, ok: i === w.a }; })) };
+  var ej = copt.dir === "ej";
+  var same = D.words.filter(function(x){ return x.t !== "文法" && x !== w && (x.t === w.t || (w.t !== "単語" && x.t !== "単語")); });
+  var others = shuffle(same).filter(function(x, i, a){ return a.findIndex(function(y){ return (ej ? y.m : y.e) === (ej ? x.m : x.e); }) === i && (ej ? x.m : x.e) !== (ej ? w.m : w.e); }).slice(0, 3);
+  return { q: ej ? w.e : w.m, ch: shuffle([{ t: ej ? w.m : w.e, ok: true }].concat(others.map(function(x){ return { t: ej ? x.m : x.e, ok: false }; }))) };
+}
+function chkQ(){
+  top0(); stopAudio();
+  var w = C.items[C.i], c = makeChoices(w), gram = w.t === "文法";
+  backFn = function(){ if (confirm("チェッカーをやめますか？")) chkSetup(); };
+  setTitle(D.short + "　覚えるチェッカー", C.round === 1 ? "1回目" : "再テスト " + (C.round - 1) + "回目");
+  var h = '<div class="prog">' + C.items.map(function(_, i){ return '<i class="' + (i < C.i ? (C.res && C.res[i] ? "ok" : "ng") : i === C.i ? "now" : "") + '"></i>'; }).join("") + "</div>";
+  h += '<div class="hud"><span class="chip">' + (C.i + 1) + " / " + C.items.length + '</span><span class="chip combo">🔥 ' + C.combo + " 連続</span></div>";
+  h += '<div class="fc"><span class="typ t' + w.t + '">' + w.t + '</span><div class="en' + (gram || copt.dir === "je" ? " q" : "") + '">' + esc(c.q) + '</div><div class="kn" id="kn"></div></div>';
+  h += '<div class="chs" id="chs">' + c.ch.map(function(o, i){ return '<button type="button" class="ch" data-c="' + i + '"><span class="lt">' + LETTERS[i] + "</span><span>" + esc(o.t) + "</span></button>"; }).join("") + "</div>";
+  h += '<div id="after"></div>';
+  app.innerHTML = h; setDock("");
+  C.res = C.res || [];
+  app.querySelectorAll(".ch").forEach(function(b){ b.onclick = function(){
+    var k = +b.getAttribute("data-c"), ok = c.ch[k].ok;
+    app.querySelectorAll(".ch").forEach(function(x){ var j = +x.getAttribute("data-c"); x.disabled = true; if (c.ch[j].ok) x.classList.add("ok"); else if (j === k) x.classList.add("ng"); else x.classList.add("dim"); });
+    C.res[C.i] = ok;
+    if (!gram){ var kn = document.getElementById("kn"); kn.innerHTML = (copt.dir === "ej" ? "読み：" + esc(w.k) : esc(w.e) + "（" + esc(w.k) + "）") + "<br>" + sayBtn(w.e); bindSay(); }
+    var af = document.getElementById("after");
+    if (ok){ C.ok++; C.combo++; beep("ok"); addXP(3); burst(pick(CHEER_OK), C.combo >= 3 ? "🔥" + C.combo + "連続！" : "+3");
+      var mst = load("mst-" + SET, {}); mst[w.e || w.q] = 1; save("mst-" + SET, mst);
+    } else { C.combo = 0; beep("ng"); C.wrong.push(w);
+      af.innerHTML = '<div class="fb ng"><div class="big">❌ こたえ：' + esc(gram ? w.ch[w.a] : (copt.dir === "ej" ? w.m : w.e)) + "</div>" + (gram ? '<div class="kai">' + esc(w.m) + "</div>" : '<div class="kai"><b>' + esc(w.e) + "</b>（" + esc(w.k) + "）＝ " + esc(w.m) + "</div>") + '<div class="memo">最後に「覚えよう」でもう一度出るよ</div></div>';
+    }
+    setDock('<button type="button" class="go blue" id="cnx">つぎへ ▶</button>');
+    document.getElementById("cnx").onclick = chkNext;
+    if (ok) C.timer = setTimeout(chkNext, 1100);
+  }; });
+}
+function chkNext(){
+  clearTimeout(C.timer);
+  if (C.i + 1 < C.items.length){ C.i++; chkQ(); return; }
+  chkEnd();
+}
+function chkEnd(){
+  clearFx(); top0(); stopAudio();
+  var n = C.items.length, wr = C.wrong.length;
+  if (!wr){
+    beep("fin"); confetti(70);
+    app.innerHTML = '<div class="card res"><div class="mascot" style="font-size:60px">🏆</div><div class="sc">ぜんぶ正解！</div><p><b>' + (C.round > 1 ? "再テストで全部覚えられた！ よくがんばった！" : "1回で全部わかった！ すごい！") + "</b></p></div>";
+    setDock('<button type="button" class="go blue" id="cagain">ほかの問題もやる</button><button type="button" class="go sec" id="chm">メニューへ</button>');
+    document.getElementById("cagain").onclick = chkSetup; document.getElementById("chm").onclick = home;
+    backFn = home; return;
+  }
+  app.innerHTML = '<div class="card res"><div class="mascot" style="font-size:56px">💪</div><div class="sc">' + (n - wr) + " / " + n + '</div><p><b>まちがえた ' + wr + " 個を、1つずつ覚えよう！</b><br>覚えたら、その " + wr + " 個だけ再テストするよ。</p></div>";
+  setDock('<button type="button" class="go" id="learn">📒 覚えよう（' + wr + "個） ▶</button>");
+  document.getElementById("learn").onclick = function(){ C.L = shuffle(C.wrong); C.li = 0; learnCard(); };
+}
+function learnCard(){
+  top0();
+  var w = C.L[C.li], gram = w.t === "文法";
+  setTitle(D.short + "　覚えよう", (C.li + 1) + " / " + C.L.length);
+  var h = '<div class="cnt">覚えよう ' + (C.li + 1) + " / " + C.L.length + "</div>";
+  if (gram){
+    h += '<div class="fc"><span class="typ t文法">文法</span><div class="en q">' + esc(w.q).replace("(　)", '<span style="color:var(--V);border-bottom:4px solid var(--V)">' + esc(w.ch[w.a]) + "</span>") + '</div><div class="mn" style="font-size:20px">' + esc(w.m) + '</div><div class="ex">' + w.ex + "</div></div>";
+  } else {
+    h += '<div class="fc"><span class="typ t' + w.t + '">' + w.t + '</span><div class="en">' + esc(w.e) + '</div><div class="kn">' + esc(w.k) + '</div><div class="mn">' + esc(w.m) + '</div>' + sayBtn(w.e) + '<div class="ex">' + w.ex + "</div></div>";
+    h += '<p class="memo">声に出して3回読んでから「覚えた！」</p>';
+  }
+  app.innerHTML = h; bindSay();
+  setDock('<button type="button" class="go blue" id="got">覚えた！👍</button>');
+  document.getElementById("got").onclick = function(){ beep("tap"); addXP(1); if (C.li + 1 < C.L.length){ C.li++; learnCard(); } else retest(); };
+  backFn = function(){ if (confirm("チェッカーをやめますか？")) chkSetup(); };
+}
+function retest(){
+  top0();
+  app.innerHTML = '<div class="card res"><div class="mascot" style="font-size:56px">🔁</div><p><b>覚えた ' + C.L.length + " 個を、もう一度テスト！</b><br>選択肢の順番は変わっているよ。</p></div>";
+  setDock('<button type="button" class="go" id="rt">再テスト スタート ▶</button>');
+  document.getElementById("rt").onclick = function(){ C.items = shuffle(C.wrong); C.wrong = []; C.i = 0; C.res = []; C.round++; C.combo = 0; chkQ(); };
+}
+
+/* ---------- はじめ ---------- */
+loadSet(SET, function(d){ D = d; home(); });
+})();
+</script>
+</body>
+</html>

@@ -898,6 +898,8 @@ body[data-screen="viewer"] .set-tabs { padding: 3px; }
 
 /* 公立入試対策の表：類題プリントのマス */
 .quick-btn.rui { border-style: dashed; background: var(--c-soft); }
+.quick-btn.drill { border-color: #5b3cc4; background: linear-gradient(135deg, #7c5cf0, #ff5c8a); color: #fff; }
+.quick-btn.drill:active, .quick-btn.drill:hover { background: #5b3cc4; color: #fff; }
 
 /* 英語：リスニングの音声（解説・問題の画面の下） */
 .listen-bar {
