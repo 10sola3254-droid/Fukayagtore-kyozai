@@ -278,6 +278,32 @@
     $("#next").onclick = function () { SND.tap(); s.i++; if (s.i >= s.list.length) chResult(); else chShow(); };
   }
   function optText(q, l) { var o = q.opts.filter(function (x) { return x.l === l; })[0]; return o ? o.t : ""; }
+  /* スラッシュ訳：英語のかたまりの下に日本語（2026-12-16 先生の追加依頼） */
+  function chunksHTML(ch, spk, hit) {
+    return '<div class="sll' + (hit ? " hit" : "") + '">' + (spk ? '<span class="spk2">' + esc(spk) + "</span>" : "") + ch.map(function (c, i) {
+      return (i ? '<span class="sla">/</span>' : "") + '<span class="ck' + (c[2] ? " a" : "") + '"><span class="e">' + c[0] + '</span><span class="j">' + c[1] + "</span></span>";
+    }).join("") + "</div>";
+  }
+  function slashBox(d, q) {
+    var h = "";
+    if (d.paras && d.paras.length && (d.typ === "chobun" || d.typ === "kaiwa")) {
+      var hit = {};
+      (q.hits || []).forEach(function (x) { hit[x[0] + "-" + x[1]] = 1; });
+      d.paras.forEach(function (p, pi) {
+        if (p.t) h += '<div class="slp">' + esc(p.t) + "</div>";
+        p.s.forEach(function (s, si) {
+          var ch = (s[3] || [[s[0], s[1]]]).map(function (c) { return [markText(esc(c[0]), []), esc(c[1]), false]; });
+          h += chunksHTML(ch, s[2], hit[pi + "-" + si]);
+        });
+      });
+      return '<div class="slbox"><div class="h">📖 本文の全文スラッシュ訳<span class="small">（黄色＝答えの手がかりの文）</span></div>' + h + "</div>";
+    }
+    if (q.slash) {
+      q.slash.forEach(function (l) { h += chunksHTML(l.ch, l.spk); });
+      return '<div class="slbox"><div class="h">📖 英文のスラッシュ訳<span class="small">（赤＝答えの所）</span></div>' + h + "</div>";
+    }
+    return "";
+  }
   function explain1(d, q, mine) {
     var h = '<div class="exp"><h3>📘 解説</h3>';
     var at = optText(q, q.ans);
@@ -290,6 +316,8 @@
       var en = q.prob.split("<br>").pop();
       h += '<div class="kon"><div class="en">' + en.replace(/\(\s*[　 ]?\s*\)/, '<span class="ins">' + q.order.map(function (c) { return optText(q, c.l); }).join(" ") + "</span>") + "</div></div>";
     }
+    var longP = d.paras && d.paras.length && (d.typ === "chobun" || d.typ === "kaiwa");
+    if (!longP) h += slashBox(d, q);
     (q.hits || []).slice(0, 3).forEach(function (hh, i) {
       var p = d.paras[hh[0]], s = p && p.s[hh[1]];
       if (s) h += '<div class="kon">' + (i ? "" : '<div class="h">📍 本文のここに答えの手がかり</div>') + '<div class="en">' + (s[2] ? s[2] + "：" : "") + esc(s[0]) + '</div><div class="jj">' + esc(s[1]) + "</div></div>";
@@ -304,6 +332,7 @@
       }).join("") + "</div>";
     }
     (q.miss || []).forEach(function (m) { h += '<div class="miss"><b class="h">⚠ ここで間違える</b>' + m + "</div>"; });
+    if (longP) h += slashBox(d, q);
     h += '<button class="more" id="more">🔍 まだわからない → もっとくわしい解説' + (GRAMMAR[d.typ] ? "（図解つき）" : "") + "</button></div>";
     return h;
   }

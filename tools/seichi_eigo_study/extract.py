@@ -124,9 +124,14 @@ def run(book):
             qs.append(card_data(REG[idx], ctx))
         P = []
         for p in paras:
-            P.append({"t": p["t"], "s": [[re.sub(r"\[\[(\d+:)?|\]\]|\{\{|\}\}", "", e).replace(" / ", " ").replace("|", "／"),
-                                          re.sub(r"\[\[(\d+:)?|\]\]|\{\{|\}\}", "", j).replace(" / ", " ").replace("|", "／"), sp]
-                                         for e, j, sp in p["sents"]]})
+            ss = []
+            for e, j, sp in p["sents"]:
+                ce = re.sub(r"\[\[(\d+:)?|\]\]|\{\{|\}\}", "", e).replace("|", "／")
+                cj = re.sub(r"\[\[(\d+:)?|\]\]|\{\{|\}\}", "", j).replace("|", "／")
+                es, js = [x.strip() for x in ce.split(" / ")], [x.strip() for x in cj.split(" / ")]
+                ch = [[a, b] for a, b in zip(es, js)] if len(es) == len(js) else [[" ".join(es), " ".join(js)]]
+                ss.append([" ".join(es), " ".join(js), sp, ch])
+            P.append({"t": p["t"], "s": ss})
         out["dai"].append({"X": X, "title": tk.mk(D["title"]), "typ": typ, "story": ctx["story"] or conv.DEFSTORY.get(typ, ""),
                            "paras": P, "words": words, "qs": qs, "ask": {str(k): [v[0], v[1]] for k, v in ask.items()}})
     return out

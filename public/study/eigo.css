@@ -254,3 +254,18 @@ canvas.conf { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
 .ex { margin-top: 6px; font-size: 16px; }
 .exl { display: inline-block; font-size: 12px; font-weight: 800; color: #fff; background: #c48a00; border-radius: 6px; padding: 0 6px; margin-right: 6px; }
 .exj { font-size: 14px; color: #1F4E79; }
+
+/* スラッシュ訳（英語のかたまりの下に日本語） */
+.slbox { border: 2px solid #cfe0f5; background: #f7fbff; border-radius: 14px; padding: 8px 10px; margin: 8px 0; }
+.slbox > .h { font-weight: 900; color: #1F4E79; font-size: 15px; margin-bottom: 4px; }
+.slbox > .h .small { margin-left: 6px; font-weight: 700; }
+.slp { font-size: 12.5px; font-weight: 800; color: #a0780a; margin: 8px 0 2px; }
+.sll { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2px 0; padding: 4px 4px; border-radius: 8px; margin: 2px 0; }
+.sll.hit { background: #fff0b3; }
+.sll .spk2 { display: inline-block; background: #1F4E79; color: #fff; font-size: 12px; font-weight: 800; border-radius: 6px; padding: 1px 7px; margin: 3px 6px 0 0; }
+.sll .ck { display: inline-flex; flex-direction: column; padding: 0 3px; }
+.sll .ck .e { font-size: 17px; font-weight: 700; color: #1d2433; line-height: 1.35; }
+.sll .ck .j { font-size: 13px; color: #1a6fd0; line-height: 1.35; border-top: 1.5px solid #c7d7ee; padding-top: 1px; }
+.sll .ck.a .j { color: #c40020; font-weight: 800; }
+.sll .sla { color: #e0263f; font-weight: 900; font-size: 18px; padding: 0 2px; line-height: 1.3; }
+.sll .mk { background: #ffe066; border-radius: 5px; padding: 0 3px; font-weight: 800; }

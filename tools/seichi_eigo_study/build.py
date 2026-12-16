@@ -7,6 +7,7 @@ import sys, os, re, json, random, html as H
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import extract, vis
+from slash_data import S as SLASH
 import tk, cover
 PUB = os.path.join(HERE, "..", "..", "public", "study")
 BOOKS = ["y2023_1", "y2023_2", "y2024_1", "y2024_2", "y2025_1", "y2025_2", "y2026_1", "y2026_2"]
@@ -120,6 +121,39 @@ def checker(d, book):
     return cards
 
 
+def slash_lines(lines):
+    """「英 / 英 = 日 / 日」→ [{spk, ch:[[英, 日, 答えか]]}]。[ ] は答え（かたまりをまたいでもよい）"""
+    out = []
+    for ln in lines:
+        en, ja = ln.split(" = ", 1)
+        spk = ""
+        m = re.match(r"^([A-Z])：", en)
+        if m:
+            spk, en = m.group(1), en[m.end():]
+        es, js = en.split(" / "), ja.split(" / ")
+        inside = False
+        ch = []
+        for e, j in zip(es, js):
+            ans = inside or "[" in e
+            h = H.escape(e)
+            if inside and "]" not in e:
+                h = f"<span class='ins'>{h}</span>"
+            else:
+                if inside:
+                    h = "<span class='ins'>" + h
+                h = h.replace("[", "<span class='ins'>").replace("]", "</span>")
+                if h.count("<span") > h.count("</span>"):
+                    h += "</span>"
+            if "[" in e:
+                inside = e.rfind("[") > e.rfind("]")
+            elif "]" in e:
+                inside = False
+            jj = H.escape(j).replace("[", "<span class='ins'>").replace("]", "</span>")
+            ch.append([h, jj, ans])
+        out.append({"spk": spk, "ch": ch})
+    return out
+
+
 ROLE = {0: "n", 1: "s", 2: "o", 3: "m", 4: "x"}
 
 
@@ -152,6 +186,9 @@ def build(book):
             if v:
                 q["vis"] = v
             q.pop("bub", None)
+            sl = SLASH.get((book, D["X"], q["n"]))
+            if sl:
+                q["slash"] = slash_lines(sl)
     out = {"id": sid, "title": f"{y}年度 {d['kai']} 英語", "school": "正智深谷高校", "dai": d["dai"]}
     # 並べかえの hint を出すために asklist も入れる（checker 用）
     out["cards"] = checker(d, book)
