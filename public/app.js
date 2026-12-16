@@ -1063,6 +1063,14 @@
     var hit = unit ? unit.topics.filter(isListening) : [];
     return hit.length === 1 ? hit[0] : null;
   }
+  // 英語の「1問ずつ学習」（タブレット用のページ study/*.html）も同じ単元にあれば［…｜1問ずつ］にする（2026-12-16 先生の指示：農三 英語）
+  function isStudy(t) {
+    return !!(t && t.url && /1問ずつ学習/.test(t.title) && /\.html?$/i.test(t.url));
+  }
+  function studyIn(unit) {
+    var hit = unit ? unit.topics.filter(isStudy) : [];
+    return hit.length === 1 ? hit[0] : null;
+  }
   // 同じ単元の「やさしい解説」（kind e）
   function easyIn(unit, key) {
     if (!unit) return null;
@@ -1096,8 +1104,9 @@
   function qaPair1(r) {
     var p = qaPair2(r);
     if (!p) {
-      // リスニングの画面：同じ単元の問題・解説とつなぐ
-      if (!r.subject || !r.unit || !isListening(r.topic) || QA_SUBJECTS.indexOf(r.subject) < 0) return null;
+      // リスニング・1問ずつ学習の画面：同じ単元の問題・解説とつなぐ
+      var pk = isListening(r.topic) ? "l" : isStudy(r.topic) ? "t" : "";
+      if (!r.subject || !r.unit || !pk || QA_SUBJECTS.indexOf(r.subject) < 0) return null;
       var q = null, a = null;
       r.unit.topics.forEach(function (t) {
         var k = t.url && qaKind(t.title);
@@ -1105,14 +1114,18 @@
         if (k && k.kind === "a" && !a) a = t;
       });
       if (!q && !a) return null;
-      p = { q: q, a: a, qUnit: r.unit, aUnit: r.unit, now: "l" };
+      p = { q: q, a: a, qUnit: r.unit, aUnit: r.unit, now: pk };
       if (q && !a) { var pq = qaPair2({ subject: r.subject, unit: r.unit, topic: q }); if (pq) { p.a = pq.a; p.aUnit = pq.aUnit; } }
       if (a && !q) { var pa = qaPair2({ subject: r.subject, unit: r.unit, topic: a }); if (pa) { p.q = pa.q; p.qUnit = pa.qUnit; } }
-      p.l = r.topic; p.lUnit = r.unit;
+      p[pk] = r.topic; p[pk + "Unit"] = r.unit;
+      if (pk === "t") { var l2 = listenIn(r.unit); if (l2) { p.l = l2; p.lUnit = r.unit; } }
+      else { var t2 = studyIn(r.unit); if (t2) { p.t = t2; p.tUnit = r.unit; } }
       return p;
     }
     var l = listenIn(p.qUnit) || listenIn(p.aUnit);
     if (l) { p.l = l; p.lUnit = listenIn(p.qUnit) ? p.qUnit : p.aUnit; }
+    var st = studyIn(p.qUnit) || studyIn(p.aUnit);
+    if (st) { p.t = st; p.tUnit = studyIn(p.qUnit) ? p.qUnit : p.aUnit; }
     return p;
   }
   function qaPair2(r) {
@@ -1184,9 +1197,9 @@
   function qaSwitchHTML(r) {
     var p = qaPair(r);
     if (!p) return "";
-    var list = [["q", "問題"], ["a", "解説"], ["e", "やさしい解説"], ["l", "リスニング"]].filter(function (x) { return p[x[0]]; });
+    var list = [["q", "問題"], ["a", "解説"], ["e", "やさしい解説"], ["l", "リスニング"], ["t", "1問ずつ"]].filter(function (x) { return p[x[0]]; });
     if (list.length < 2) return "";
-    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニングの切りかえ">' +
+    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニング・1問ずつ学習の切りかえ">' +
       list.map(function (x) {
         return '<button type="button" role="tab" data-qa="' + x[0] + '" aria-selected="' + (p.now === x[0]) + '">' + x[1] + "</button>";
       }).join("") + "</div></div>";
@@ -1195,7 +1208,7 @@
     var tabs = document.getElementById("qaTabs");
     if (!tabs) return;
     var p = qaPair(r);
-    var me = p.now === "l" ? null : p[p.now];
+    var me = p.now === "l" || p.now === "t" ? null : p[p.now];
     if (me) { ["q", "a", "e"].forEach(function (k) { if (p[k]) loadDaimon(p[k].url); }); }
     var busy = false;
     tabs.addEventListener("click", function (e) {
@@ -1207,7 +1220,7 @@
       // 見ていた問題（大問・小問）と同じ所へジャンプ（先生の指示：2026-12-08 大問、2026-12-09 小問）
       var pos = currentPdfTask && currentPdfTask.pages.length ? currentPos(currentPdfTask) : null;
       busy = true;
-      jumpTarget(me, pos, to, p.now === "l").then(function (at) {
+      jumpTarget(me, pos, to, p.now === "l" ? 1 : p.now === "t" ? 3 : 0).then(function (at) {
         busy = false;
         // 履歴を積まずに入れかえる（「もどる」で一覧にもどれるように）
         var st = history.state || {};
@@ -1436,7 +1449,7 @@
     if (!to || !/\.pdf$/i.test(to.url || "")) return Promise.resolve(null);
     return Promise.all([from ? loadDaimon(from.url) : Promise.resolve(null), loadDaimon(to.url)]).then(function (mp) {
       if (!mp[1]) return null;
-      var w = fromListening ? { d: 1, s: 0 } : whereAt(mp[0], pos);   // リスニングは大問1
+      var w = fromListening ? { d: fromListening, s: 0 } : whereAt(mp[0], pos);   // リスニングは大問1、1問ずつ学習は大問3
       return placeOf(mp[1], w);
     });
   }

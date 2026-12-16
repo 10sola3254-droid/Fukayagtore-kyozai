@@ -1,0 +1,285 @@
+/* 自動生成（tools/nousan_study/build.py）：くわしい解説・とてもていねいな解説の見た目を、画面の .lv1 / .lv2 の中だけに */
+.lv1 * {box-sizing: border-box;}
+.lv1, .lv1 {margin:0; padding:0;}
+.lv1 {font-family: "BIZ UDPGothic"; font-size: 10.5pt; line-height: 1.5; color: #222;}
+.lv1 .newpage {break-before: page;}
+.lv1 .dai {background:#1F4E79; color:#fff; font-weight:bold; font-size:12.5pt; padding:1.6mm 3.5mm; margin:0 0 2.2mm; border-radius:1.2mm; break-after:avoid;}
+.lv1 .dai .pt {float:right; font-weight:normal; font-size:10pt; margin-top:0.8mm;}
+.lv1 .cap {font-weight:bold; color:#1F4E79; margin-bottom:0.8mm;}
+.lv1 .r {color:#C00000; font-weight:bold;}
+.lv1 .g {color:#2E7D32;}
+.lv1 .b {color:#1F4E79;}
+.lv1 .small {font-size:8.5pt;}
+.lv1 .two {display:flex; gap:2.5mm; align-items:stretch;}
+.lv1 .two > * {flex:1; min-width:0;}
+.lv1 .asklist {border:1.1pt solid #C07000; border-radius:1.5mm; padding:1.5mm 2.5mm 1.2mm; margin-bottom:2.2mm; background:#fffaf2; break-inside:avoid;}
+.lv1 .asklist .cap {color:#C07000;}
+.lv1 .asklist table {border-collapse:collapse; width:100%;}
+.lv1 .asklist td {padding:0.5mm 1.2mm; vertical-align:top; font-size:10pt; border-bottom:0.5pt dashed #e0c9a0;}
+.lv1 .asklist tr:last-child td {border-bottom:none;}
+.lv1 .asklist td.n {width:15mm; white-space:nowrap;}
+.lv1 .asklist td.w {width:52mm; color:#444;}
+.lv1 .qchip {display:inline-block; font-weight:bold; padding:0 1.8mm; border-radius:1mm; border:1pt solid; font-size:9.5pt; line-height:1.45;}
+.lv1 .words {border:1pt solid #1F4E79; border-radius:1.5mm; padding:1.5mm 2.5mm 1.2mm; margin-bottom:2.2mm; break-inside:avoid;}
+.lv1 .words table {border-collapse:collapse; width:100%;}
+.lv1 .words td {padding:0.4mm 1.2mm; font-size:9.8pt; border-bottom:0.5pt solid #e3e8ef; vertical-align:top;}
+.lv1 .words td.e {font-weight:bold; width:33mm;}
+.lv1 .words td.k {color:#1F4E79; font-size:7.8pt; width:26mm;}
+.lv1 .words td.sp {width:4mm; border:none;}
+.lv1 .passage {border:1.2pt solid #2E7D32; border-radius:1.5mm; padding:1.6mm 2.5mm 1mm; margin-bottom:2.4mm;}
+.lv1 .passage .cap {color:#2E7D32;}
+.lv1 .passage .cap .how {font-weight:normal; color:#555; font-size:8.5pt; margin-left:3mm;}
+.lv1 .para {font-size:8.5pt; color:#2E7D32; font-weight:bold; margin:1.2mm 0 0.2mm; border-left:2pt solid #2E7D32; padding-left:1.5mm; line-height:1.3;}
+.lv1 .sl {line-height:1.2; margin:0.5mm 0 1.1mm;}
+.lv1 .ck {display:inline-block; vertical-align:top; margin:0 0.5mm 0.6mm 0; padding-right:1.2mm; border-right:0.6pt dashed #aaa;}
+.lv1 .ck:last-child {border-right:none;}
+.lv1 .ck .k {display:block; font-size:7.2pt; color:#1E6FD9; line-height:1.15;}
+.lv1 .ck .e {display:block; font-size:10.5pt; line-height:1.3;}
+.lv1 .ck .j {display:block; font-size:8.6pt; color:#444; line-height:1.25; margin-top:0.2mm;}
+.lv1 .spk {display:inline-block; background:#1F4E79; color:#fff; font-size:8pt; padding:0 1.4mm; border-radius:0.8mm; margin:0.6mm 1.2mm 0 0; vertical-align:top; line-height:1.5;}
+.lv1 .mk {border-radius:0.6mm; padding:0 0.6mm; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+.lv1 .tag {display:inline-block; font-style:normal; font-size:6.8pt; font-weight:bold; color:#fff; padding:0 1mm; border-radius:0.7mm; margin-right:0.6mm; vertical-align:0.5mm; line-height:1.4;}
+.lv1 .note2 {font-size:8.2pt; color:#555; margin-top:1mm; border-top:0.5pt dotted #aaa; padding-top:0.6mm; line-height:1.4;}
+.lv1 .en {font-size:9.8pt; line-height:1.45;}
+.lv1 .q {border:1pt solid #1F4E79; border-radius:1.6mm; margin:0 0 2.6mm; overflow:hidden;}
+.lv1 .q .qh {break-after:avoid;}
+.lv1 .grp {break-inside:avoid;}
+.lv1 .q .in > * {break-inside:avoid;}
+.lv1 .q .in > .lis, .lv1 .q .in > .passage, .lv1 .passage, .lv1 .lis {break-inside:auto;}
+.lv1 .sl, .lv1 .para, .lv1 .hint {break-inside:avoid;}
+.lv1 .lis .cap, .lv1 .passage .cap {break-after:avoid;}
+.lv1 table.ox {break-inside:auto;}
+.lv1 table.ox tr {break-inside:avoid;}
+.lv1 .q .qh {display:flex; align-items:center; gap:2mm; background:#1F4E79; color:#fff; padding:0.9mm 2.5mm; font-weight:bold; font-size:11pt;}
+.lv1 .q .qh .nm {display:inline-block; padding:0 2mm; border-radius:1mm; font-size:10.5pt; color:#222;}
+.lv1 .q .qh .pt {margin-left:auto; font-weight:normal; font-size:9pt;}
+.lv1 .q .in {padding:1.6mm 2.5mm 1.8mm;}
+.lv1 .prob {background:#F5F5F5; border:0.8pt solid #bbb; border-radius:1mm; padding:1.2mm 2mm; font-size:9.8pt; margin-bottom:1.5mm; line-height:1.45;}
+.lv1 .prob .l {display:inline-block; background:#777; color:#fff; font-size:8pt; padding:0 1.5mm; border-radius:0.8mm; margin-right:1.5mm; vertical-align:0.3mm;}
+.lv1 .prob .ch {display:inline-block; margin-right:3mm;}
+.lv1 .ask {border-left:3pt solid #C07000; background:#fff4e5; padding:0.9mm 2mm; margin-bottom:1.5mm; font-size:10.2pt;}
+.lv1 .ask b.l {color:#C07000; margin-right:2mm;}
+.lv1 .link {border:1pt solid #999; border-radius:1.2mm; padding:1.2mm 2mm 1mm; margin-bottom:1.5mm;}
+.lv1 .link .cap {font-size:9.2pt; color:#555; margin-bottom:0.6mm;}
+.lv1 .link .row {display:flex; align-items:center; gap:1.5mm; margin:0.4mm 0; flex-wrap:wrap;}
+.lv1 .link .ar {font-weight:bold; color:#1F4E79; font-size:13pt; padding:0 0.5mm;}
+.lv1 .ph {display:inline-block; border:1.2pt solid; border-radius:1.2mm; padding:0.3mm 1.8mm 0.5mm; line-height:1.25; max-width:100%;}
+.lv1 .ph .lb {display:block; font-size:7.2pt; color:#666; letter-spacing:0.02em;}
+.lv1 .ph .e {display:block; font-size:10.5pt; font-weight:bold;}
+.lv1 .ph .j {display:block; font-size:8.4pt; color:#444;}
+.lv1 .bub {position:relative; border:1pt solid #1F4E79; border-radius:3mm; background:#f2f6fb; padding:0.9mm 2.2mm 0.9mm 7.5mm; margin:1.2mm 0 1.5mm; font-size:10pt; line-height:1.45;}
+.lv1 .bub::before {content:"💬"; position:absolute; left:2mm; top:0.8mm; font-size:10pt;}
+.lv1 .ans {border:1.4pt solid #C00000; border-radius:1.2mm; padding:1mm 2mm; margin:0 0 1.5mm; display:flex; align-items:center; gap:2.5mm;}
+.lv1 .ans .c {background:#C00000; color:#fff; font-size:9pt; padding:0 1.8mm; border-radius:0.8mm; font-weight:bold; flex:none;}
+.lv1 .ans .a {color:#C00000; font-weight:bold; font-size:12.5pt; line-height:1.35;}
+.lv1 .ans .a small {font-size:9pt; color:#555; font-weight:normal; margin-left:2mm;}
+.lv1 table.ox {border-collapse:collapse; width:100%; font-size:9.6pt; margin:0 0 1.2mm;}
+.lv1 table.ox th {background:#e8eef5; color:#1F4E79; font-weight:bold; padding:0.4mm 1.5mm; border:0.6pt solid #b9c6d6; text-align:left; font-size:8.8pt;}
+.lv1 table.ox td {border:0.6pt solid #b9c6d6; padding:0.5mm 1.5mm; vertical-align:middle;}
+.lv1 table.ox td.m {width:7mm; text-align:center; font-weight:bold; font-size:12pt;}
+.lv1 table.ox tr.o td {background:#fff3f3;}
+.lv1 table.ox tr.o td.m {color:#C00000;}
+.lv1 table.ox td.m.x {color:#555;}
+.lv1 table.ox td.sym {width:8mm; text-align:center; font-weight:bold; white-space:nowrap;}
+.lv1 .why {display:inline-block; font-size:8.2pt; padding:0 1.5mm; border-radius:0.8mm; font-weight:bold; margin-right:1.2mm; white-space:nowrap; line-height:1.5;}
+.lv1 .why.rev {background:#ffd9d9; color:#a00;}
+.lv1 .why.none {background:#e5e5e5; color:#555;}
+.lv1 .why.time {background:#e6d8ff; color:#5a2fb0;}
+.lv1 .why.who {background:#cfe4ff; color:#1E6FD9;}
+.lv1 .why.part {background:#ffe8c4; color:#a35a00;}
+.lv1 .why.ok {background:#d2f0d2; color:#1f7a2e;}
+.lv1 .ox .en {font-size:9.2pt; color:#333;}
+.lv1 .ox .ja {font-size:9.4pt;}
+.lv1 .miss {border-left:3pt solid #C07000; background:#fff8ee; padding:0.6mm 2mm; font-size:9.4pt; margin-top:0.6mm;}
+.lv1 .miss b {color:#C07000; margin-right:1.5mm;}
+.lv1 .steps {border:1pt solid #1F4E79; border-radius:1.2mm; padding:1.2mm 2mm 0.8mm; margin-bottom:1.5mm;}
+.lv1 .steps .cap {font-size:9.5pt;}
+.lv1 .st {display:flex; gap:2mm; align-items:flex-start; margin:0.5mm 0 1mm;}
+.lv1 .st .n {background:#1F4E79; color:#fff; font-size:8.5pt; padding:0 1.6mm; border-radius:0.8mm; flex:none; margin-top:0.6mm; line-height:1.5;}
+.lv1 .st .t {font-size:10pt;}
+.lv1 .chunks {margin-top:0.6mm;}
+.lv1 .chunk {display:inline-block; border-radius:1mm; padding:0.3mm 1.6mm; margin:0.4mm 0.8mm 0.4mm 0; border:1pt solid; font-size:10pt; text-align:center; vertical-align:top; line-height:1.3; background:#fff;}
+.lv1 .chunk small {display:block; font-size:7.8pt; color:#444;}
+.lv1 .chunk .no {display:block; font-size:7.5pt; font-weight:bold;}
+.lv1 .k1 {border-color:#1E6FD9; background:#eaf2ff;}
+.lv1 .k2 {border-color:#2E9E3E; background:#edf8ed;}
+.lv1 .k3 {border-color:#E07B00; background:#fff3e3;}
+.lv1 .k4 {border-color:#C00000; background:#fdecec;}
+.lv1 .k0 {border-color:#999; background:#f5f5f5;}
+.lv1 .chunk.k4 .e {color:#C00000; font-weight:bold;}
+.lv1 .kata {border:1.2pt solid #7B4DD6; background:#f6f1ff; border-radius:1.2mm; padding:1.2mm 2mm 1mm; margin-bottom:1.5mm;}
+.lv1 .kata .cap {color:#7B4DD6; font-size:9.5pt;}
+.lv1 .kata .frame {font-size:11pt; font-weight:bold; margin:0.4mm 0;}
+.lv1 .kata .frame .bl {display:inline-block; border-bottom:1.2pt solid #7B4DD6; min-width:16mm; color:#7B4DD6; font-weight:normal; font-size:9pt; padding:0 1mm; text-align:center;}
+.lv1 .kata .ex {font-size:9.6pt; margin:0.3mm 0 0.3mm 2mm;}
+.lv1 .kata .ex .j {color:#555; font-size:8.4pt;}
+.lv1 .touan {border:1.2pt solid #C00000; border-radius:1.2mm; margin-bottom:1.5mm;}
+.lv1 .touan .h {background:#C00000; color:#fff; font-weight:bold; font-size:9.3pt; padding:0.4mm 2mm;}
+.lv1 .touan .bd {padding:1mm 2.2mm; font-size:10.5pt; line-height:1.55;}
+.lv1 .fill {color:#C00000; font-weight:bold; border-bottom:1pt solid #C00000; padding:0 1mm;}
+.lv1 .wc {font-size:8.5pt; color:#2E7D32;}
+.lv1 .gen {font-size:9.6pt;}
+.lv1 .gen td {padding:0.3mm 1.5mm; vertical-align:top; border-bottom:0.5pt solid #ddd;}
+.lv1 .gen td.no {color:#a00;}
+.lv1 .gen td.yes {color:#1f7a2e; font-weight:bold;}
+.lv1 .pic {display:block; margin:0.8mm auto;}
+.lv1 .lis {border:1pt solid #888; border-radius:1.2mm; padding:1.2mm 2mm 0.6mm; margin-bottom:1.5mm; background:#fcfcfc;}
+.lv1 .lis .cap {color:#555; font-size:9.3pt;}
+.lv1 .pre {border:1pt dashed #1E6FD9; background:#f3f8ff; border-radius:1.2mm; padding:0.9mm 2mm; margin-bottom:1.5mm; font-size:10pt;}
+.lv1 .pre b {color:#1E6FD9; margin-right:1.5mm;}
+.lv1 .hint {font-size:8.6pt; color:#C07000; margin:-0.6mm 0 0.8mm 0.5mm;}
+.lv1 .lead {font-size:10pt; border:1pt solid #1F4E79; border-radius:1.5mm; padding:1.5mm 2.5mm; margin-bottom:2.4mm; background:#fff;}
+.lv1 .lead b {color:#1F4E79;}
+.lv1 .lead .ex {display:inline-block; margin:0.3mm 1.5mm 0.3mm 0;}
+.lv1 .cover h1 {font-size:17pt; color:#1F4E79; margin:0 0 1mm;}
+.lv1 .cover .sub {font-size:10pt; color:#555; margin-bottom:2.5mm;}
+.lv1 .flow {display:flex; align-items:center; gap:1.2mm; flex-wrap:wrap; font-size:9.8pt; margin:0.6mm 0;}
+.lv1 .flow .bx {border:1pt solid #1F4E79; border-radius:1mm; padding:0.3mm 1.8mm; background:#fff;}
+.lv1 .flow .ar {color:#1F4E79; font-weight:bold;}
+.lv1 table.lt {border-collapse:collapse; width:100%; font-size:9.6pt; margin:0 0 2mm;}
+.lv1 table.lt th {background:#1F4E79; color:#fff; padding:0.6mm 1.5mm; font-size:8.8pt; text-align:left; border:0.6pt solid #1F4E79;}
+.lv1 table.lt td {border:0.6pt solid #b9c6d6; padding:0.8mm 1.5mm; vertical-align:top;}
+.lv1 table.lt td.no {width:9mm; text-align:center; font-weight:bold; color:#1F4E79;}
+.lv1 table.lt td.qq {width:46mm;}
+.lv1 table.lt td.qq .j {display:block; font-size:8.4pt; color:#555;}
+.lv1 table.lt td.cs .c {display:block; line-height:1.4;}
+.lv1 table.lt td.cs .c.o {color:#C00000; font-weight:bold;}
+.lv1 table.lt td.cs .c .j {font-size:8.4pt; color:#555; font-weight:normal; margin-left:1.5mm;}
+.lv1 table.lt td.pt {width:47mm; font-size:9pt; color:#2E7D32;}
+.lv1 table.lt tr {break-inside:avoid;}
+.lv1 table.lt {break-inside:avoid;}
+.lv1 .nolis {border:1pt dashed #999; border-radius:1.2mm; padding:1mm 2.2mm; font-size:9.2pt; color:#444; margin-bottom:2mm; background:#fafafa;}
+.lv1 .seiri {font-size:9.6pt;}
+.lv2 * {box-sizing: border-box;}
+.lv2, .lv2 {margin:0; padding:0;}
+.lv2 {font-family: "BIZ UDPGothic"; font-size: 12pt; line-height: 1.6; color: #222;}
+.lv2 p {margin: 0.8mm 0;}
+.lv2 .np {break-before: page;}
+.lv2 .dbar {background:#1F4E79; color:#fff; font-weight:bold; font-size:13pt; padding:1.4mm 3.5mm; border-radius:1mm; margin-bottom:2.5mm;}
+.lv2 .qhead {display:flex; align-items:center; gap:3mm; border-bottom:2.2pt solid #C00000; padding-bottom:1mm; margin-bottom:2.5mm; break-after:avoid;}
+.lv2 .qhead .no {background:#C00000; color:#fff; font-weight:bold; font-size:14pt; padding:0.6mm 3mm; border-radius:1mm; white-space:nowrap;}
+.lv2 .qhead .tt {font-weight:bold; font-size:14pt; color:#1F4E79;}
+.lv2 .qhead .pt {margin-left:auto; font-size:10.5pt; color:#555; white-space:nowrap;}
+.lv2 .mondai {background:#F3F3F3; border:1pt solid #bbb; border-radius:1.5mm; padding:1.8mm 3mm; margin-bottom:2.5mm; font-size:11pt; line-height:1.55;}
+.lv2 .mondai .l {display:inline-block; background:#666; color:#fff; font-size:9pt; padding:0 2mm; border-radius:0.8mm; margin-right:2mm;}
+.lv2 .mondai .ja {color:#1F4E79; font-size:10pt;}
+.lv2 .en {font-family: "BIZ UDPGothic";}
+.lv2 .box {border:1.5pt solid; border-radius:1.5mm; margin-bottom:2mm; overflow:hidden; break-inside:avoid;}
+.lv2 .box > .h {color:#fff; font-weight:bold; font-size:11.5pt; padding:0.6mm 3mm;}
+.lv2 .box > .b {padding:1.4mm 3.5mm;}
+.lv2 .yaru {border-color:#2E7D32;}
+.lv2 .yaru > .h {background:#2E7D32;}
+.lv2 .yaru > .b {font-size:13pt;}
+.lv2 .dougu {border-color:#7B1FA2;}
+.lv2 .dougu > .h {background:#F3E5F5; color:#7B1FA2;}
+.lv2 .dougu > .h .tg {background:#7B1FA2; color:#fff; font-size:9pt; padding:0 1.8mm; border-radius:0.8mm; margin-right:2mm;}
+.lv2 .first {border:none; border-left:3pt solid #E07B00; background:#FFF4E5; border-radius:0 1.5mm 1.5mm 0;}
+.lv2 .first > .h {color:#E07B00; background:none; padding-bottom:0;}
+.lv2 .first b.k {color:#222;}
+.lv2 .step {border:1.5pt solid #1F4E79; border-radius:2mm; margin-bottom:2mm; break-inside:avoid;}
+.lv2 .step > .h {background:#EAF1F8; font-weight:bold; font-size:12.5pt; color:#1F4E79; padding:0.8mm 3mm; display:flex; align-items:center; gap:2.5mm; border-radius:2mm 2mm 0 0;}
+.lv2 .step > .h .n {display:inline-flex; width:7mm; height:7mm; border-radius:50%; background:#1F4E79; color:#fff; align-items:center; justify-content:center; font-size:12pt; flex:none;}
+.lv2 .step > .b {padding:1.4mm 3.5mm;}
+.lv2 .kotae {border:2pt solid #C00000; border-radius:2mm; margin-bottom:2.5mm; break-inside:avoid; overflow:hidden;}
+.lv2 .kotae .kh {background:#C00000; color:#fff; font-weight:bold; padding:0.5mm 3mm; font-size:11.5pt;}
+.lv2 .kotae .kb {padding:1.5mm 3.5mm; display:flow-root;}
+.lv2 .kotae .kv {color:#C00000; font-weight:bold; font-size:17pt;}
+.lv2 .kotae .kv small {font-size:10.5pt; color:#555; font-weight:normal; margin-left:3mm;}
+.lv2 .toan {border:1.5px dashed #C00000; border-radius:2mm; padding:1mm 3mm; margin:1.5mm 0 0.5mm;}
+.lv2 .toan .th {color:#C00000; font-weight:bold; font-size:10.5pt;}
+.lv2 .toan p {font-size:12.5pt; line-height:1.75; margin:0.3mm 0;}
+.lv2 .machi {border:1.5pt solid #E07B00; border-radius:2mm; padding:1.2mm 3.5mm; background:#FFFAF2; break-inside:avoid; margin-bottom:2mm;}
+.lv2 .machi .h {color:#E07B00; font-weight:bold; font-size:11.5pt;}
+.lv2 .machi p {font-size:11.5pt; margin:0.6mm 0;}
+.lv2 .r {color:#C00000; font-weight:bold;}
+.lv2 .b2 {color:#1F4E79; font-weight:bold;}
+.lv2 .g2 {color:#2E7D32; font-weight:bold;}
+.lv2 .hl {background:#FFF176; border-radius:0.6mm; padding:0 0.6mm;}
+.lv2 .small {font-size:10pt; color:#555;}
+.lv2 .arrow {color:#1F4E79; font-weight:bold; font-size:14pt; padding:0 1.5mm;}
+.lv2 .wg {margin:1mm 0 1.5mm; line-height:1.2;}
+.lv2 .wg .spk {display:inline-block; vertical-align:top; background:#1F4E79; color:#fff; font-size:9pt; padding:0.3mm 1.5mm; border-radius:0.8mm; margin:1.2mm 1.5mm 0 0;}
+.lv2 .wg .c {display:inline-block; vertical-align:top; text-align:center; margin:0 0.8mm 1.2mm 0; padding:0.4mm 1.2mm 0.6mm; border-bottom:1.6pt solid #b9c6d6;}
+.lv2 .wg .c .k {display:block; font-size:8pt; color:#1E6FD9;}
+.lv2 .wg .c .e {display:block; font-size:14pt; font-weight:bold;}
+.lv2 .wg .c .j {display:block; font-size:9.5pt; color:#444; margin-top:0.4mm;}
+.lv2 .wg .c.y {background:#FFF59D; border-bottom-color:#E0B000; border-radius:1mm 1mm 0 0;}
+.lv2 .wg .c.a {background:#FDE2E2; border-bottom-color:#C00000; border-radius:1mm 1mm 0 0;}
+.lv2 .wg .c.a .e {color:#C00000;}
+.lv2 .wg .c.s {background:#E3F2FD; border-bottom-color:#1E6FD9; border-radius:1mm 1mm 0 0;}
+.lv2 .wg .c.s .e {color:#1E6FD9;}
+.lv2 .wg .c.g {color:#999;}
+.lv2 .wg .c.g .e {color:#999; font-weight:normal;}
+.lv2 .wg .yaku {font-size:11pt; color:#1F4E79; margin:0.2mm 0 0 1mm;}
+.lv2 .wg .yaku::before {content:"訳　"; font-size:9pt; background:#1F4E79; color:#fff; padding:0 1.2mm; border-radius:0.6mm; margin-right:1mm;}
+.lv2 .pmap {display:flex; flex-direction:column; gap:1mm; margin:1mm 0 1.5mm;}
+.lv2 .pmap .pr {display:flex; align-items:center; gap:2mm; border:1pt solid #bbb; border-radius:1.2mm; padding:0.3mm 2.5mm; font-size:10pt; line-height:1.4; color:#777; background:#fafafa;}
+.lv2 .pmap .pr .pl {font-weight:bold; color:#888; white-space:nowrap; font-size:9.5pt;}
+.lv2 .pmap .pr.on {border:2pt solid #C00000; background:#FFF8E1; color:#222;}
+.lv2 .pmap .pr.on .pl {color:#C00000;}
+.lv2 .pmap .pr .here {margin-left:auto; background:#C00000; color:#fff; font-weight:bold; font-size:9.5pt; padding:0 2mm; border-radius:0.8mm; white-space:nowrap;}
+.lv2 .boxes {display:flex; flex-wrap:wrap; align-items:flex-end; gap:1.2mm; margin:1.5mm 0;}
+.lv2 .boxes .w {text-align:center;}
+.lv2 .boxes .w .n {display:block; font-size:8.5pt; color:#1E6FD9; font-weight:bold;}
+.lv2 .boxes .w .t {display:block; border:1.6pt solid #1E6FD9; border-radius:1mm; padding:0.6mm 2.2mm; font-size:14pt; font-weight:bold; min-width:12mm; background:#fff;}
+.lv2 .boxes .w.fix .t {border:1pt dashed #999; color:#666; font-weight:normal; background:#f7f7f7;}
+.lv2 .boxes .w.a .t {border-color:#C00000; color:#C00000; background:#FDECEC;}
+.lv2 .boxes .w .m {display:block; font-size:9pt; color:#444;}
+.lv2 table.ox {border-collapse:collapse; width:100%; font-size:11pt; margin:0.5mm 0 1mm;}
+.lv2 table.ox td {border:0.8pt solid #c8d3e0; padding:0.8mm 2mm; vertical-align:middle;}
+.lv2 table.ox td.s {width:9mm; text-align:center; font-weight:bold;}
+.lv2 table.ox td.m {width:9mm; text-align:center; font-weight:bold; font-size:15pt;}
+.lv2 table.ox tr.o td {background:#FFF0F0;}
+.lv2 table.ox tr.o td.m {color:#C00000;}
+.lv2 table.ox td.m.x {color:#777;}
+.lv2 table.ox td.w {font-size:10pt; color:#444;}
+.lv2 .tagx {display:inline-block; font-size:9pt; font-weight:bold; padding:0 1.5mm; border-radius:0.8mm; margin-right:1.2mm;}
+.lv2 .t-rev {background:#ffd9d9; color:#a00;}
+.lv2 .t-none {background:#e5e5e5; color:#555;}
+.lv2 .t-time {background:#e6d8ff; color:#5a2fb0;}
+.lv2 .t-ok {background:#d2f0d2; color:#1f7a2e;}
+.lv2 .t-part {background:#ffe8c4; color:#a35a00;}
+.lv2 .t-who {background:#cfe4ff; color:#1E6FD9;}
+.lv2 table.dt {border-collapse:collapse; margin:1mm 0; font-size:11pt;}
+.lv2 table.dt th {background:#F3E5F5; color:#7B1FA2; padding:0.6mm 2.5mm; border:0.8pt solid #d6b8e0; text-align:left;}
+.lv2 table.dt td {padding:0.6mm 2.5mm; border:0.8pt solid #d6b8e0;}
+.lv2 .tile {display:inline-block; border:1.6pt solid; border-radius:1.2mm; padding:0.4mm 2.2mm; margin:0.5mm 0.6mm; font-size:13pt; font-weight:bold; text-align:center; vertical-align:top; line-height:1.25; background:#fff;}
+.lv2 .tile small {display:block; font-size:9pt; font-weight:normal; color:#444;}
+.lv2 .tile .o {display:block; font-size:8.5pt; color:#fff; border-radius:0.6mm; margin:-0.2mm -1mm 0.4mm;}
+.lv2 .c1 {border-color:#1E6FD9; background:#EAF2FF;}
+.lv2 .c1 .o {background:#1E6FD9;}
+.lv2 .c2 {border-color:#2E9E3E; background:#EDF8ED;}
+.lv2 .c2 .o {background:#2E9E3E;}
+.lv2 .c3 {border-color:#E07B00; background:#FFF3E3;}
+.lv2 .c3 .o {background:#E07B00;}
+.lv2 .c4 {border-color:#C00000; background:#FDECEC;}
+.lv2 .c4 .o {background:#C00000;}
+.lv2 .c0 {border-color:#999; background:#f4f4f4;}
+.lv2 .c0 .o {background:#999;}
+.lv2 .pic {display:block; margin:1mm auto;}
+.lv2 .flex {display:flex; gap:3mm; align-items:flex-start;}
+.lv2 .flex > * {flex:1; min-width:0;}
+.lv2 .choices {font-size:11pt;}
+.lv2 .choices span {display:inline-block; margin-right:4mm;}
+.lv2 .dmap {border:1.5pt solid #1F4E79; border-radius:2mm; padding:2mm 3.5mm; margin-bottom:3mm; background:#F7FAFD;}
+.lv2 .dmap .h {font-weight:bold; color:#1F4E79; font-size:12pt;}
+.lv2 .dmap .story {font-size:11.5pt; margin:0.8mm 0 1.5mm;}
+.lv2 table.ql {border-collapse:collapse; width:100%; font-size:10.5pt;}
+.lv2 table.ql td, .lv2 table.ql th {border:0.8pt solid #c8d3e0; padding:0.5mm 2mm;}
+.lv2 table.ql th {background:#E8EEF5; color:#1F4E79; text-align:left;}
+.lv2 .star {color:#E07B00; letter-spacing:-0.5mm;}
+.lv2 .cover h1 {font-size:20pt; color:#1F4E79; margin:0 0 1mm;}
+.lv2 .cover .sub {font-size:11.5pt; color:#555; margin-bottom:3mm;}
+.lv2 .rule {display:flex; gap:3mm; align-items:flex-start; border:1.5pt solid #2E7D32; border-radius:2mm; padding:2mm 3.5mm; margin-bottom:2.5mm; background:#F4FBF4;}
+.lv2 .rule .n {flex:none; width:9mm; height:9mm; border-radius:50%; background:#2E7D32; color:#fff; font-weight:bold; font-size:14pt; display:flex; align-items:center; justify-content:center;}
+.lv2 .rule .t {font-size:12pt;}
+.lv2 .rule .t b {color:#2E7D32; font-size:13pt;}
+.lv2 .lq {break-inside:avoid; margin-bottom:5mm;}
+.lv2 .lq + .lq {border-top:1.2pt dashed #b9c6d6; padding-top:3mm;}
+.lv2 .nolis {border:1pt dashed #999; border-radius:1.2mm; padding:1.2mm 3mm; font-size:10.5pt; color:#444; margin-bottom:2.5mm; background:#fafafa;}
+.lv2 .mondai .en {font-size:11pt;}
+.lv2 table.ox td.t2 {font-size:10.5pt;}
+.lv2 .cv .rule {padding:1.2mm 3mm; margin-bottom:1.6mm;}
+.lv2 .cv .rule .t {font-size:11pt; line-height:1.5;}
+.lv2 .cv .rule .t b {font-size:12pt;}
+.lv2 .cv table.ql {font-size:9.8pt;}
