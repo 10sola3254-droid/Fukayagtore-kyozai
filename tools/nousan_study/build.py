@@ -98,14 +98,18 @@ def build(key):
         qs = []
         mine = []
         for i, q in enumerate(d["qs"], 1):
-            a = CIRC.index(q["ans"].strip()[0])
             assert all(c.strip()[0] == CIRC[j] for j, c in enumerate(q["choices"])), q["choices"]
-            mine.append(CIRC[a])
             ch = [re.sub(r"^[①②③④⑤⑥]\s*", "", c).strip() for c in q["choices"]]
             no = f"大問{n} ({i})" if n == 3 else f"大問{n} {q['no']}"
             zh = D.ZU.get((n, i), "")
-            qs.append(dict(id=f"{n}-{i}", no=no, ttl=q["ttl"], prob=q["prob"], ch=ch, a=a, lv1=q["lv1"], lv2=q["lv2"], zu=zh,
-                           hint=i if n != 3 and re.search(rf"\[\[{i}:", "".join(s["en"] for s in d.get("sents", []))) else 0))
+            hint = i if n != 3 and re.search(rf"\[\[{i}:", "".join(s["en"] for s in d.get("sents", []))) else 0
+            for k, an in enumerate(q["ans"]):
+                a = CIRC.index(an.strip()[0])
+                mine.append(CIRC[a])
+                part = re.search(r"[（(]([あいうえ])[）)]", an) if len(q["ans"]) > 1 else None
+                pr = q["prob"] + (f"<br><b>→ （{part.group(1)}）に入るものを選ぼう。</b>" if part else "")
+                qs.append(dict(id=f"{n}-{i}" + (f"-{k + 1}" if part else ""), no=no + (f"（{part.group(1)}）" if part else ""), ttl=q["ttl"], prob=pr, ch=ch, a=a,
+                               lv1=q["lv1"], lv2=q["lv2"], zu=zh, hint=hint))
         if mine != off[n]:
             sys.exit(f"{key} 大問{n} 正答とちがう: {mine} {off[n]}")
         sec = dict(n=n, title=d["title"], qs=qs)
@@ -134,8 +138,9 @@ def build(key):
         pool = [w for w in sec["words"]]
         for w in pool:
             e, k, j = w
-            base = re.sub(r"\s*～.*$", "", re.sub(r"<[^>]+>", "", e)).strip()
-            exs = [s for s in allsents if re.search(r"\b" + re.escape(base.split()[0]) , s[0], re.I)]
+            base = re.sub(r"\s*～.*$", "", re.sub(r"<[^>]+>", "", e)).strip() or re.sub(r"[～\s]+", " ", e).strip()
+            base = re.split(r"\s+-\s+", base)[0]
+            exs = [s for s in allsents if re.search(r"\b" + re.escape(base.split()[0]), s[0], re.I)] if base else []
             exs = [s for s in exs if base.lower() in s[0].lower()] or exs
             chk.append(dict(cat="単語", q=e, kana=k, a=j, pool=sec["n"], ex=exs[0][0] if exs else "", exja=exs[0][1] if exs else "", tip=""))
     for c in D.CHK:

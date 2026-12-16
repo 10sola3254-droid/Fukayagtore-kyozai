@@ -77,11 +77,13 @@ def timeline(marks=(), spans=(), left="前", right="今", h=92):
               f'<line x1="{X(x1)}" y1="{y - 16}" x2="{X(x2)}" y2="{y - 16}" stroke="{c}" stroke-width="2"/>'
               f'<line x1="{X(x1)}" y1="{y - 21}" x2="{X(x1)}" y2="{y - 11}" stroke="{c}" stroke-width="2"/>'
               f'<line x1="{X(x2)}" y1="{y - 21}" x2="{X(x2)}" y2="{y - 11}" stroke="{c}" stroke-width="2"/>'
-              f'<text x="{(X(x1) + X(x2)) / 2}" y="{y - 24}" font-size="13" font-weight="bold" fill="{c}" text-anchor="middle">{esc(t)}</text>')
+              f'<text x="{min(max((X(x1) + X(x2)) / 2, 90), W - 90)}" y="{y - 24}" font-size="13" font-weight="bold" fill="{c}" text-anchor="middle">{esc(t)}</text>')
     for x, t, c in marks:
         c = col.get(c, c)
+        an = "end" if x >= 75 else "start" if x <= 20 else "middle"
+        tx = X(x) + (8 if an == "end" else -8 if an == "start" else 0)
         s += (f'<circle cx="{X(x)}" cy="{y}" r="7" fill="{c}"/>'
-              f'<text x="{X(x)}" y="{y - 14}" font-size="13" font-weight="bold" fill="{c}" text-anchor="middle">{esc(t)}</text>')
+              f'<text x="{tx}" y="{y - 14}" font-size="13" font-weight="bold" fill="{c}" text-anchor="{an}">{esc(t)}</text>')
     return s + "</svg>"
 
 

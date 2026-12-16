@@ -37,7 +37,7 @@ for n in (3, 4, 5):
         cur["prob"] = t
         return ""
     def ans(a, note=""):
-        cur["ans"] = a
+        cur.setdefault("ans", []).append(a)
         return orig["ans"](a, note)
     def qcard(nn, no, pt, ttl, body, color=None):
         p = cur.pop("prob")
