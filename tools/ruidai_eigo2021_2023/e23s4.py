@@ -30,8 +30,6 @@ B = [
      + box('Where to live is an important question for everyone. Some people like living in a big city because it is convenient. Other people like living in the countryside because they can enjoy a quiet life. <u>Which do you prefer, living in a big city or in the countryside?</u>')
      + box('〔記入上の注意〕① 解答欄の下線の上に1語ずつ書きなさい。符号（, . ? ! など）は語数に含めません。<br>② 英文の数は問いません。'), 40, '2つのうちどちらがよいか',
      '（例）I prefer living in the countryside. First, the air is clean and I can enjoy nature in every season. Second, people know each other well, so they help each other when they have problems. I want to live a quiet life with my family there.（45語）',
-     [('型にあてはめる', flow(['① 意見 I prefer ～', '② 理由1 First, ～', '③ 理由2 Second, ～', '④ まとめ・願い'])),
-      ('理由のヒント', tbl([['大都会がよい', 'いなかがよい'], ['店・病院が多い（many shops and hospitals）', '空気がきれい（the air is clean）'], ['電車やバスが便利（convenient）', '自然を楽しめる（enjoy nature）'], ['仕事・学校を選べる', '近所の人と助け合える（help each other）']])),
-      ('書いたら確かめる', '<p>40〜50語か／意見 → 理由2つ になっているか／三単現の s・単数複数・つづり。</p>')],
-     ['「便利だから」だけでは弱い。何が・どう便利かを具体的に']),
+     [('理由のヒント（型：① I prefer ～ → ② First, ～ → ③ Second, ～ → ④ まとめ）', tbl([['大都会がよい', 'いなかがよい'], ['店・病院が多い（many shops and hospitals）', '空気がきれい（the air is clean）'], ['電車やバスが便利（convenient）', '自然を楽しめる（enjoy nature）'], ['仕事・学校を選べる', '近所の人と助け合える（help each other）']]))],
+     ['見直し：40〜50語か／意見 → 理由2つ／三単現の s・単数複数', '「便利だから」だけでは弱い。何が・どう便利かを具体的に']),
 ]
