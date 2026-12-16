@@ -205,3 +205,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes fl { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -90%) scale(1); } }
 #fx { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
 .note { color: #fff; font-size: 13px; opacity: .85; text-align: center; margin-top: 14px; }
+
+/* スラッシュ訳（英語の下に日本語） */
+.sl { display: flex; flex-wrap: wrap; align-items: stretch; row-gap: 6px; margin: 6px 0; padding: 6px 6px; border-radius: 10px; background: #fff; border: 1px solid #e9ecef; }
+.sl.ev { background: #fff3a3; border-color: #ffd43b; box-shadow: inset 4px 0 0 #f59f00; }
+.sl .lab { font-weight: 800; color: var(--main); margin-right: 6px; font-size: 14px; align-self: flex-start; padding-top: 2px; }
+.sl .u { display: inline-flex; flex-direction: column; padding: 0 3px; }
+.sl .u .e { font-size: 17px; line-height: 1.45; }
+.sl .u .j { font-size: 13px; line-height: 1.4; color: #1c7ed6; font-weight: 700; border-top: 1px dashed #ced4da; margin-top: 2px; padding-top: 1px; }
+.sl .s { color: #e03131; font-weight: 900; font-size: 18px; padding: 0 2px; align-self: flex-start; line-height: 1.45; }
+.trbox { margin-top: 12px; border-top: 2px dashed #bac8ff; padding-top: 10px; }
+.trbox h5, .trbox summary { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: #1c7ed6; cursor: pointer; }
+.trbox .para { font-size: 12.5px; font-weight: 800; color: #fff; background: #868e96; display: inline-block; border-radius: 6px; padding: 1px 8px; margin: 8px 0 2px; }
+.passage .sl .u .e { font-size: 15.5px; }
+.trbox.card2 { margin-top: 16px; border: 3px solid #a5d8ff; border-radius: 18px; padding: 12px 14px; background: #f3f9ff; }

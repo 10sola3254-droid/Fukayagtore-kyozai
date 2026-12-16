@@ -407,6 +407,647 @@ var vocab = [
   g("This room is not as <span class='blank'>（　）</span> as that one.", ["big", "bigger", "biggest", "more big"], 0, "not as ＋ 原級（そのままの形）＋ as", "This room is not as big as that one.")
 ];
 
+/* ===== スラッシュ訳（先生の指示：2026-12-16 解説に英文の和訳をすべて。英語にスラッシュ、下に日本語） ===== */
+var SLASH = {
+"thereisawonderfulplacecalledjigokudanisnowmonkeyparkinjapan": [
+"There is a wonderful place / called Jigokudani Snow Monkey Park / in Japan.",
+"すばらしい場所があります / 地獄谷スノーモンキーパークと呼ばれる / 日本に。"
+],
+"thisparkislocatedinadeepbeautifulforest": [
+"This park is located / in a deep beautiful forest.",
+"このパークはあります / 深く美しい森の中に。"
+],
+"sinceitopenedin1964theparkhasbeenfamousitssnowmonkeys": [
+"Since it opened in 1964, / the park has been famous / ( ① ) its snow monkeys.",
+"1964年に開園してから、 / パークはずっと有名です / スノーモンキー（で）。"
+],
+"thesemonkeysarespecialbecausetheyaretheonlymonkeysintheworldthatliveinthesnowandbatheinthehotsprings": [
+"<u>These monkeys are special</u> / because they are the only monkeys in the world / that live in the snow / and bathe in the hot springs.",
+"これらの猿は特別です / なぜなら世界で唯一の猿だからです / 雪の中に住み / 温泉に入る。"
+],
+"theparkisnotsurroundedbythefencelikeazoosowecanobservemonkeysintheirnaturalhabitat": [
+"The park is not surrounded / by the fence like a zoo, / so we can observe monkeys / in their natural habitat.",
+"パークは囲まれていません / 動物園のようなさくで / だから猿を観察できます / 自然の生息地で。"
+],
+"itisaverypeacefulandbeautifulsight": [
+"It is a very peaceful / and beautiful sight.",
+"それはとてもおだやかで / 美しい光景です。"
+],
+"onedayinthewinter2023afamilyfromenglandvisitedthepark": [
+"One day in the winter 2023, / a family from England / visited the park.",
+"2023年の冬のある日、 / イギリスから来た家族が / パークを訪れました。"
+],
+"emmasmithhadheardoftheparkandsuggestedtoherhusbandoliverthattheyvisittheplacewiththeirfiveyearoldsonliam": [
+"Emma Smith had heard of the park / and suggested / to her husband Oliver / that they visit the place / with their five-year-old son Liam.",
+"エマ・スミスはパークのことを聞いていて / 提案しました / 夫のオリバーに / その場所を訪れようと / 5歳の息子リアムといっしょに。"
+],
+"attheentranceoftheparktheysawmanyvisitorsfromabroadandtheinformationoftheparkwaswritteninenglish": [
+"At the entrance of the park, / they saw many visitors from abroad / and the information of the park / was written in English.",
+"パークの入り口で / 外国からの多くの客を見かけ / パークの案内は / 英語で書かれていました。"
+],
+"itshowedasfollows": [
+"It showed as follows.",
+"それには次のように書かれていました。"
+],
+"theysawwildmonkeysbathinginthehotspringsjustlikehumanbeings": [
+"They saw wild monkeys / bathing in the hot springs / just like human beings.",
+"一家は野生の猿を見ました / 温泉に入っている / まるで人間のように。"
+],
+"andtheyenjoyed": [
+"And they enjoyed ( ② ).",
+"そして彼らは（②）を楽しみました。"
+],
+"therewasanewbornbabymonkeyandhernamewassakura": [
+"There was a new-born baby monkey, / and her name was Sakura.",
+"生まれたばかりの赤ちゃん猿がいて、 / 名前はサクラでした。"
+],
+"liamsaidthebabymonkeyoverthereissocutecanigivehersomefood": [
+"Liam said, / \"The baby monkey over there / is so cute! / Can I give her some food?\"",
+"リアムは言いました / 「あそこの赤ちゃん猿は / とてもかわいい！ / 食べ物をあげてもいい？」"
+],
+"thenoliveranswered": [
+"Then Oliver answered, / \"( ③ ).\"",
+"するとオリバーは答えました / 「（③）」"
+],
+"afterspendingsometimewatchingthemonkeysthefamilydecidedtotryoutthehotspringsthemselves": [
+"After spending some time / watching the monkeys, / the family decided / to try out the hot springs themselves.",
+"しばらく時間を過ごしたあと / 猿を見て / 家族は決めました / 自分たちも温泉に入ってみることに。"
+],
+"theyvisitedanearbyjapanesespaandenjoyedthewarmwater": [
+"They visited a nearby Japanese spa / and enjoyed the warm water.",
+"一家は近くの日本の温泉に行き / 温かいお湯を楽しみました。"
+],
+"thenoliverfoundaposteronthewallandsaidnextyearjigokudanisnowmonkeyparkwillholdabigfestivaltocelebrateanniversary": [
+"Then Oliver found a poster on the wall / and said, / \"Next year Jigokudani Snow Monkey Park / will hold a big festival / to celebrate ( ④ ) anniversary.\"",
+"そしてオリバーはかべにポスターを見つけて / 言いました / 「来年、地獄谷スノーモンキーパークは / 大きなお祭りを開く / （④）周年を祝うために。」"
+],
+"ohniceletsvisittheparkagainemmaandliamsaidinaloudvoiceandsmiled": [
+"\"Oh, nice! / Let's visit the park again!\", / Emma and Liam said in a loud voice / and smiled.",
+"「わあ、いいね！ / またパークに来よう！」と / エマとリアムは大きな声で言って / ほほえみました。"
+],
+"theyhadawonderfultimeinjapanandalsolearnedabouttheimportanceofprotectingthewildanimalsandtheirhabitat": [
+"They had a wonderful time in Japan / and also learned about the importance / of protecting the wild animals / and their habitat.",
+"一家は日本ですばらしい時間を過ごし / 大切さも学びました / 野生動物を守ることの / そしてそのすみかを（守ることの）。"
+],
+"theyrealizedthatthesnowmonkeyswereapreciouspartofnatureandshouldbeprotectedforthefuturegenerationstoenjoy": [
+"They realized / that the snow monkeys were a precious part of nature / and should be protected / for the future generations to enjoy.",
+"彼らは気づきました / スノーモンキーは自然の大切な一部で / 守られるべきだと / 未来の世代が楽しめるように。"
+],
+"nextspringnewhighschoolstudentscanjoinschoolclubs": [
+"Next spring, / new high school students / can join school clubs.",
+"来年の春、 / 高校の新入生は / クラブに入ることができます。"
+],
+"attheschoolclubfairstudentscanmeetteachersandmembersvariousclubs": [
+"At the School Club Fair, / students can meet / teachers and members ( ① ) various clubs.",
+"クラブ紹介フェアで、 / 生徒は会えます / 様々なクラブ（①）先生や部員に。"
+],
+"someclubsareforsportslikefootballorbasketball": [
+"Some clubs are for sports, / like football or basketball.",
+"スポーツのクラブもあります / サッカーやバスケットボールのような。"
+],
+"othersfocusonculturesuchasteaceremonyorcalligraphy": [
+"Others focus on culture, / such as tea ceremony or calligraphy.",
+"文化に重点をおくクラブもあります / 茶道や書道のような。"
+],
+"therearealsoclubsforsciencemusicandenglishconversation": [
+"There are also clubs / for science, music, / and English conversation.",
+"クラブもあります / 科学、音楽、 / 英会話の。"
+],
+"joiningaclubstudentsmakenewfriendspracticeteamworkandlearnskills": [
+"Joining a club ( ② ) students / make new friends, / practice teamwork, / and learn skills.",
+"クラブに入ることは生徒が（②） / 新しい友達を作る / チームワークを練習する / 技術を学ぶ。"
+],
+"clubsusuallymeetafterschoolandsometimesonweekends": [
+"Clubs usually meet after school / and sometimes on weekends.",
+"クラブはふつう放課後に集まり / ときどき週末にも集まります。"
+],
+"heyshuntahaveyouheardaboutthenewcakeshopnearfukayastation": [
+"Hey, Shunta, / have you heard about the new cake shop / near Fukaya Station?",
+"ねえ、シュンタ、 / 新しいケーキ屋のことを聞いた？ / 深谷駅の近くの"
+],
+"yeahmegsmegacakesitjustopenedlastweekrightisawsomepicturesonline": [
+"Yeah! / Meg's Mega Cakes. / It just opened last week, right? / I saw some pictures online.",
+"うん！ / メグズ・メガ・ケイクスだね。 / 先週開店したばかりだよね？ / ネットで写真を見たよ。"
+],
+"sameherethecakeslookhugeandreallycolorful": [
+"Same here! / The cakes look huge / and really colorful.",
+"私も！ / ケーキがすごく大きく見えて / 本当に色あざやか。"
+],
+"iknowmycousinwentthereandsaidthestrawberryshortcakewasamazing": [
+"I know! / My cousin went there / and said the strawberry shortcake / was amazing.",
+"そうなんだ！ / いとこがそこに行って / いちごのショートケーキが / すばらしかったって。"
+],
+"thatsmyfavoriteweshouldgoandtryitafterschool": [
+"That's my favorite. / We should go and try it / after school.",
+"それ、私の大好物。 / 行って食べてみようよ / 放課後に。"
+],
+"goodideaitsalsoclosetothestationsoitseasytogetthere": [
+"Good idea. / It's also close to the station, / so it's easy to get there.",
+"いい考えだね。 / 駅にも近いし、 / 行きやすいね。"
+],
+"trueanditsnotascrowdedasthecoffeeshopsnearthemall": [
+"True. / And it's not as crowded / as the coffee shops near the mall.",
+"そうだね。 / それに混んでいない / モールの近くのコーヒー店ほど。"
+],
+"rightpluswecanrelaxandtalkbeforestudyingfortheentranceexam": [
+"Right. / Plus, we can relax and talk / before studying for the entrance exam.",
+"そうだね。 / それに、くつろいで話せる / 入試の勉強をする前に。"
+],
+"exactlyshouldweinviteyunatooshelovessweets": [
+"Exactly. / Should we invite Yuna, too? / She loves sweets.",
+"その通り。 / ユナも誘う？ / 甘いものが大好きだから。"
+],
+"definitelyletsaskhertocomewithus": [
+"Definitely. / Let's ask her / to come with us.",
+"もちろん。 / たのもう / いっしょに来てって。"
+],
+"okaywhattimeshouldwemeet": [
+"Okay, / what time should we meet?",
+"わかった。 / 何時に会う？"
+],
+"howabout430pmatfukayastation": [
+"How about 4:30 p.m. / at Fukaya Station?",
+"午後4時30分はどう？ / 深谷駅で。"
+],
+"soundsgoodillbringmyphonesowecantakepictures": [
+"Sounds good. / I'll bring my phone / so we can take pictures.",
+"いいね。 / スマホを持っていく / 写真がとれるように。"
+],
+"greatillsavesomemoneyforabigsliceofcake": [
+"Great! / I'll save some money / for a big slice of cake.",
+"いいね！ / お金をとっておくよ / 大きな1切れのケーキのために。"
+],
+"perfectitsgoingtobefuntocheckoutthenewshop": [
+"Perfect. / It's going to be fun / to check out the new shop!",
+"完ぺき。 / 楽しくなりそう / 新しいお店を見てみるのが！"
+],
+"1keepasmuchdistanceaspossiblebetweenyourselfandthemonkeysanddonottouchorscarethemyoucantenterthespaarea": [
+"1. Keep as much distance as possible / between yourself and the monkeys, / and do not touch or scare them. / You can't enter the spa area.",
+"1. できるだけ距離をとりなさい / あなた自身と猿の間に / そして猿にさわったりこわがらせたりしてはいけない。 / 温泉エリアには入れません。"
+],
+"2donotbringdogscatsorotherpetsinsidetheparkwithyou": [
+"2. Do not bring dogs, cats, or other pets / inside the park / with you.",
+"2. 犬・猫・ほかのペットを連れてきてはいけない / パークの中に / あなたといっしょに。"
+],
+"3donotshoworgiveanyfoodtothemonkeys": [
+"3. Do not show or give any food / to the monkeys.",
+"3. 食べ物を見せたりあげたりしてはいけない / 猿に。"
+],
+"4photographycameraandvideoispermittedbutdonotbringyourcameraormobilephonetooclosetothemonkeys": [
+"4. Photography (camera and video) / is permitted, / but do not bring your camera or mobile phone / too close to the monkeys.",
+"4. 撮影（カメラとビデオ）は / 許可されている、 / しかしカメラやスマホを持っていってはいけない / 猿に近すぎる所まで。"
+],
+"adultsage18andoldergeneral800yengroup680yen": [
+"Adults (age 18 and older): / General 800 yen, / Group 680 yen",
+"大人（18歳以上）： / 一般 800円、 / 団体（20名以上）680円"
+],
+"childrenage6andoldergeneral400yengroup340yen": [
+"Children (age 6 and older): / General 400 yen, / Group 340 yen",
+"子ども（6歳以上）： / 一般 400円、 / 団体 340円"
+],
+"april102026clubfairdaystudentsvisitallclubsandaskquestions": [
+"April 10, 2026: / Club Fair Day – / students visit all clubs / and ask questions.",
+"2026年4月10日： / クラブ紹介フェアの日 ― / 生徒は全部のクラブを訪れ / 質問する。"
+],
+"april172026applicationdeadlinestudentsmustchooseatleastoneclubandhandintheirformtotheirhomeroomteacher": [
+"April 17, 2026: / Application Deadline – / students must choose at least one club / and hand in their form / to their home-room teacher.",
+"2026年4月17日： / 申し込みのしめ切り ― / 生徒は少なくとも1つのクラブを選ばなければならない / そして申込書を提出する / 学級担任に。"
+],
+"april172026firstclubmeetingstudentsmeetothermembersandstartactivities": [
+"April 17, 2026: / First Club Meeting – / students meet other members / and start activities.",
+"2026年4月17日： / 最初のクラブの集まり ― / 生徒はほかの部員に会い / 活動を始める。"
+],
+"june152026midyearcheckteachersconfirmthatstudentsarehappywiththeirclubs": [
+"June 15, 2026: / Mid-Year Check – / teachers confirm / that students are happy with their clubs.",
+"2026年6月15日： / 中間チェック ― / 先生は確かめる / 生徒が自分のクラブに満足していることを。"
+],
+"september202026culturalfestivalmanyclubsperformorshowtheiractivities": [
+"September 20, 2026: / Cultural Festival – / many clubs perform / or show their activities.",
+"2026年9月20日： / 文化祭 ― / 多くのクラブが実演する / または活動を発表する。"
+],
+"footballclubtrainingandpracticematchesbigcitytournamentinthesummer": [
+"Football Club: / Training and practice matches, / Big city tournament in the summer",
+"サッカー部： / トレーニングと練習試合、 / 夏の大きな市の大会"
+],
+"scienceclubexperimentssciencefairprojectschancetovisitauniversity": [
+"Science Club: / Experiments, science fair projects, / Chance to visit a university",
+"科学部： / 実験、科学フェアの研究、 / 大学を訪れる機会"
+],
+"teaceremonylearntraditionaljapanesecultureperformattheschoolculturalfestival": [
+"Tea Ceremony: / Learn traditional Japanese culture, / Perform at the school cultural festival",
+"茶道部： / 日本の伝統文化を学ぶ、 / 学校の文化祭で実演する"
+],
+"musicclubplayinstrumentssinginabandorchoirendofyearconcert": [
+"Music Club: / Play instruments, / sing in a band or choir, / End-of-year concert",
+"音楽部： / 楽器を演奏する、 / バンドや合唱で歌う、 / 年末のコンサート"
+],
+"englishclubpracticespeakingandgamesinenglishchatwithforeignguests": [
+"English Club: / Practice speaking and games in English, / Chat with foreign guests",
+"英会話部： / 英語で話す練習とゲーム、 / 外国からの客とおしゃべり"
+]
+};
+var TR = {
+"1-1": [
+[
+"… the park has been famous / ( ① ) its snow monkeys.",
+"…パークはずっと有名です / スノーモンキー（で）。",
+"問題"
+],
+[
+"at / by / for / in",
+"～で（場所・時刻） / ～によって / ～で（famous for） / ～の中で",
+"選択肢"
+]
+],
+"1-2": [
+[
+"These monkeys / are special",
+"これらの猿は / 特別です",
+"下線部"
+]
+],
+"1-3": [
+[
+"Emma / Liam / Oliver / Sakura",
+"エマ（母） / リアム（5歳の息子） / オリバー（父） / サクラ（赤ちゃん猿）",
+"選択肢"
+]
+],
+"1-6": [
+[
+"And they enjoyed / ( ② ).",
+"そして彼らは楽しみました / （②）を。",
+"問題"
+],
+[
+"the hot springs / with Snow Monkeys",
+"温泉 / スノーモンキーといっしょの",
+"ア"
+],
+[
+"taking apples / from trees / with Snow Monkeys",
+"りんごをとること / 木から / スノーモンキーといっしょに",
+"イ"
+],
+[
+"holding Snow Monkeys / in their arms",
+"スノーモンキーをだくこと / 自分たちの腕の中に",
+"ウ"
+],
+[
+"taking pictures / of Snow Monkeys",
+"写真をとること / スノーモンキーの",
+"エ"
+]
+],
+"1-7": [
+[
+"Can I give her / some food?",
+"彼女にあげてもいい？ / 食べ物を",
+"問題"
+],
+[
+"Yes, / that's a good idea",
+"うん、 / それはいい考えだね",
+"ア"
+],
+[
+"No, / you can't do that",
+"だめ、 / それはできないよ",
+"イ"
+],
+[
+"Yes, / bananas and apples are better",
+"うん、 / バナナとりんごのほうがいいよ",
+"ウ"
+],
+[
+"No, / I've already given her a lot",
+"いや、 / もう彼女にたくさんあげたよ",
+"エ"
+]
+],
+"1-8": [
+[
+"Next year … will hold a big festival / to celebrate ( ④ ) anniversary.",
+"来年…大きなお祭りを開く / （④）周年を祝うために。",
+"問題"
+],
+[
+"60th / 70th / 80th / 90th",
+"60周年 / 70周年 / 80周年 / 90周年",
+"選択肢"
+]
+],
+"2-1": [
+[
+"… students can meet / teachers and members / ( ① ) various clubs.",
+"…生徒は会える / 先生や部員に / 様々なクラブ（①）。",
+"問題"
+],
+[
+"from / to / by / on",
+"～から（来た） / ～へ / ～によって / ～の上に",
+"選択肢"
+]
+],
+"2-2": [
+[
+"Joining a club / ( ② ) students / make new friends, / practice teamwork, / and learn skills.",
+"クラブに入ることは / 生徒が（②） / 新しい友達を作る / チームワークを練習する / そして技術を学ぶ。",
+"問題"
+],
+[
+"lets / helps / makes / teaches",
+"～させてあげる / ～するのを手伝う / （むりに）～させる / 教える",
+"選択肢"
+]
+],
+"2-7": [
+[
+"Which club / performs / at the school cultural festival?",
+"どのクラブが / 実演しますか / 学校の文化祭で？",
+"問題"
+],
+[
+"Football Club. / Tea Ceremony Club. / Music Club. / English Club.",
+"サッカー部 / 茶道部 / 音楽部 / 英会話部",
+"選択肢"
+]
+],
+"3-1": [
+[
+"What are Fumi and Shunta / planning to do?",
+"フミとシュンタは何を / する予定ですか？",
+"問題"
+],
+[
+"They are planning / to go shopping / at the mall.",
+"彼らは予定している / 買い物に行くことを / モールで。",
+"ア"
+],
+[
+"They are planning / to visit the new cake shop.",
+"彼らは予定している / 新しいケーキ屋を訪れることを。",
+"イ"
+],
+[
+"They are planning / to go to the coffee shop / near the mall.",
+"彼らは予定している / コーヒー店に行くことを / モールの近くの。",
+"ウ"
+],
+[
+"They are planning / to study at the library / near the mall.",
+"彼らは予定している / 図書館で勉強することを / モールの近くの。",
+"エ"
+]
+],
+"3-2": [
+[
+"Why do they prefer / Meg's Mega Cakes?",
+"なぜ彼らは好むのですか / メグズ・メガ・ケイクスのほうを？",
+"問題"
+],
+[
+"Because it is cheaper / than the mall / and popular among students.",
+"なぜならより安い / モールより / そして生徒の間で人気だから。",
+"ア"
+],
+[
+"Because it has coffee and tea only, / and they can relax and talk.",
+"なぜならコーヒーと紅茶しかなく、 / くつろいで話せるから。",
+"イ"
+],
+[
+"Because it is bigger / than the station / and opened last week.",
+"なぜならより大きい / 駅より / そして先週開店したから。",
+"ウ"
+],
+[
+"Because it is close / to Fukaya Station / and not too crowded.",
+"なぜなら近い / 深谷駅に / そして混みすぎていないから。",
+"エ"
+]
+],
+"3-3": [
+[
+"Who else / do they want to invite?",
+"ほかにだれを / 彼らは誘いたいですか？",
+"問題"
+],
+[
+"They want to invite / Fumi.",
+"彼らは誘いたい / フミを。",
+"ア"
+],
+[
+"They want to invite / Megu.",
+"彼らは誘いたい / メグを。",
+"イ"
+],
+[
+"They want to invite / Shunta's cousin.",
+"彼らは誘いたい / シュンタのいとこを。",
+"ウ"
+],
+[
+"They want to invite / Yuna.",
+"彼らは誘いたい / ユナを。",
+"エ"
+]
+],
+"3-4": [
+[
+"What time / will they meet / at Fukaya Station?",
+"何時に / 彼らは会いますか / 深谷駅で？",
+"問題"
+],
+[
+"They will meet / at ten to four.",
+"彼らは会う / 4時10分前（3時50分）に。",
+"ア"
+],
+[
+"They will meet / at around five.",
+"彼らは会う / 5時ごろに。",
+"イ"
+],
+[
+"They will meet / at half past four.",
+"彼らは会う / 4時30分に。",
+"ウ"
+],
+[
+"They will meet / at four thirteen.",
+"彼らは会う / 4時13分に。",
+"エ"
+]
+],
+"4-1": [
+[
+"A small piece of rubber / that you use / to clean pencil or pen marks / from paper.",
+"小さなゴム / あなたが使う / 鉛筆やペンのあとを消すために / 紙から。",
+"問題"
+],
+[
+"ruler / marker / brush / eraser",
+"定規 / マーカー / ブラシ・筆 / 消しゴム",
+"選択肢"
+]
+],
+"4-2": [
+[
+"A bird / that can't fly / and lives in New Zealand. / It is also a name / of a fruit.",
+"鳥 / 飛べない / そしてニュージーランドに住んでいる。 / それはまた名前でもある / 果物の。",
+"問題"
+],
+[
+"penguin / kiwi / duck / swallow",
+"ペンギン / キウイ / アヒル・カモ / ツバメ",
+"選択肢"
+]
+],
+"4-3": [
+[
+"Two pieces of bread / with cheese, ham, cooked egg etc. / between them.",
+"2枚のパン / チーズ・ハム・調理した卵などがある / それらの間に。",
+"問題"
+],
+[
+"sandwich / pancake / pizza / donut",
+"サンドイッチ / パンケーキ / ピザ / ドーナツ",
+"選択肢"
+]
+],
+"4-4": [
+[
+"A piece of furniture / for one person to sit on, / which has a back, a seat, / and four legs.",
+"1つの家具 / 1人がすわるための / それには背もたれ・座面がある / そして4本の脚が。",
+"問題"
+],
+[
+"desk / horse / baby / chair",
+"机 / 馬 / 赤ちゃん / いす",
+"選択肢"
+]
+],
+"5-1": [
+[
+"They play baseball / well.",
+"彼らは野球をする / 上手に。",
+"上"
+],
+[
+"They are / good baseball players.",
+"彼らは～です / 上手な野球選手。",
+"下"
+],
+[
+"well / good / better / best",
+"上手に / 上手な / より上手な / 最も上手な",
+"選択肢"
+]
+],
+"5-2": [
+[
+"I like to fish / in the sea.",
+"私は釣りをするのが好きだ / 海で。",
+"上"
+],
+[
+"I am fond of / fishing / in the sea.",
+"私は～が好きだ / 釣りをすること / 海で。",
+"下"
+],
+[
+"fun / found / fond / famous",
+"楽しみ / 見つけた（find の過去形） / （be fond of で）好きだ / 有名な",
+"選択肢"
+]
+],
+"5-3": [
+[
+"I didn't have a dictionary, / so / I didn't understand this word.",
+"私は辞書を持っていなかった、 / だから / この単語がわからなかった。",
+"上"
+],
+[
+"I didn't understand this word / because / I didn't have a dictionary.",
+"私はこの単語がわからなかった / なぜなら / 辞書を持っていなかったから。",
+"下"
+],
+[
+"so / because / but / if",
+"だから / なぜなら / しかし / もし～なら",
+"選択肢"
+]
+],
+"6-1": [
+[
+"You / will have to help / your father / tomorrow.",
+"あなたは / 手伝わなければならないだろう / お父さんを / 明日。",
+"答えの文"
+]
+],
+"6-2": [
+[
+"Who / goes / to school / with you / every day?",
+"だれが / 行きますか / 学校へ / あなたといっしょに / 毎日？",
+"答えの文"
+]
+],
+"6-3": [
+[
+"We / haven't done / our work / yet.",
+"私たちは / 終えていない / 私たちの仕事（宿題）を / まだ。",
+"答えの文"
+],
+[
+"still / already / yet / just",
+"まだ（今も） / もう・すでに / （否定文で）まだ / ちょうど",
+"選択肢"
+]
+],
+"7-1": [
+[
+"This is the window / broken / yesterday.",
+"これは窓です / 壊された / 昨日。",
+"答えの文"
+]
+],
+"7-2": [
+[
+"This is one / of the highest mountains / in Japan.",
+"これは1つです / 最も高い山の中の / 日本で。",
+"答えの文"
+]
+],
+"7-3": [
+[
+"What country / has your brother / been to?",
+"どの国に / あなたのお兄さんは / 行ったことがありますか？",
+"答えの文"
+]
+],
+"7-4": [
+[
+"She has a cat / which / is called / Mie.",
+"彼女は猫を飼っている / （その猫は） / 呼ばれている / ミーと。",
+"答えの文"
+]
+]
+};
+function slKey(t) { return String(t).replace(/<[^>]+>/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+[d1, d2, d3, d4, d5, d6, d7].forEach(function (d) {
+  if (d.passage) d.passage.lines.forEach(function (l) {
+    if (!l.en) return;
+    var m = SLASH[slKey(l.en)];
+    if (m) { l.en = m[0].replace("These monkeys / are special", "These monkeys are special"); l.ja = m[1]; }
+    else if (window.console) console.warn("スラッシュ訳なし", l.en);
+  });
+  d.qs.forEach(function (q, i) { q.tr = TR[d.n + "-" + (i + 1)] || []; });
+});
+
 window.APP = {
   id: "tokyoseitoku-2026-eigo",
   title: "東京成徳深谷 2026年度 英語",

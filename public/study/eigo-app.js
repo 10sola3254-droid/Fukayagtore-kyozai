@@ -43,6 +43,14 @@
     stp: function (arr) {
       return arr.map(function (x, i) { return '<div class="stp"><div class="n">' + (i + 1) + '</div><div class="b">' + x + "</div></div>"; }).join("");
     },
+    // スラッシュ訳：英語を " / " で区切り、区切りごとに下に日本語（先生の指示：2026-12-16）
+    sl: function (en, ja, lab, ev) {
+      var E = String(en).split(" / "), J = String(ja || "").split(" / ");
+      return '<div class="sl' + (ev ? " ev" : "") + '">' + (lab ? '<span class="lab">' + lab + "</span>" : "") +
+        E.map(function (e, i) {
+          return (i ? '<span class="s">/</span>' : "") + '<span class="u"><span class="e en">' + e + '</span><span class="j">' + (J[i] || "") + "</span></span>";
+        }).join("") + "</div>";
+    },
     clock: function (h, m, label, color) {
       var a = (m / 60) * 360, b = ((h % 12) / 12) * 360 + (m / 60) * 30;
       var tick = "";
@@ -62,6 +70,7 @@
   /* ---------- 共通 ---------- */
   var A, app, fx, KEY, store;
   function $(s, r) { return (r || document).querySelector(s); }
+  function plain(t) { return String(t).split(" / ").join(" "); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
@@ -156,13 +165,14 @@
       if (l.p) return '<div class="para">' + l.p + "</div>";
       if (l.html) return l.html;
       var ev = S.done && l.id && l.id.indexOf(q.i + 1) >= 0;
+      if (S.ja) return '<div' + (ev ? ' data-ev="1"' : "") + ">" + V.sl(l.en, l.ja, l.spk, ev) + "</div>";
       return '<div class="ln' + (ev ? " ev" : "") + '"' + (ev ? ' data-ev="1"' : "") + ">" + (l.spk ? '<span class="spk">' + l.spk + "</span>" : "") +
-        '<span class="en">' + l.en + '</span><span class="ja">' + l.ja + "</span></div>";
+        '<span class="en">' + plain(l.en) + '</span><span class="ja">' + plain(l.ja) + "</span></div>";
     }).join("");
     var words = d.words ? '<div style="margin-top:10px;font-size:14px;line-height:1.7"><b>単語ヒント</b>：' +
       d.words.map(function (w) { return '<span class="en">' + w[0] + "</span>（" + w[2] + "）"; }).join("　") + "</div>" : "";
     return '<div class="card pcol' + (S.popen ? "" : " closed") + '"><div class="passage' + (S.ja ? " showja" : "") + '" id="psg"><h3>📖 ' + d.passage.title + "</h3>" +
-      '<button class="mini' + (S.ja ? " on" : "") + '" data-act="ja">日本語訳も見る</button><button class="mini' + (S.wd ? " on" : "") + '" data-act="wd">単語ヒント</button>' +
+      '<button class="mini' + (S.ja ? " on" : "") + '" data-act="ja">スラッシュ訳を見る</button><button class="mini' + (S.wd ? " on" : "") + '" data-act="wd">単語ヒント</button>' +
       ln + (S.wd ? words : "") + "</div></div>";
   }
   function showQ() {
@@ -236,7 +246,7 @@
     if (q.d.passage && q.d.passage.lines.some(function (l) { return l.id && l.id.indexOf(q.i + 1) >= 0; })) {
       h += '<div style="font-weight:800;margin-top:6px">📖 本文の答えが書いてある所</div>';
       q.d.passage.lines.forEach(function (l) {
-        if (l.id && l.id.indexOf(q.i + 1) >= 0) h += '<div class="ev"><span class="en">' + (l.spk ? l.spk + " " : "") + l.en + '</span><span class="ja">' + l.ja + "</span></div>";
+        if (l.id && l.id.indexOf(q.i + 1) >= 0) h += V.sl(l.en, l.ja, l.spk, true);
       });
     }
     if (k.ox) h += '<ul class="oxl">' + k.ox.map(function (t, i) {
@@ -244,7 +254,28 @@
       return '<li class="' + (o ? "o" : "x") + '"><span class="m">' + (o ? "○" : "×") + "</span><span><b>" + KANA[i] + "</b>　" + t + "</span></li>";
     }).join("") + "</ul>";
     if (k.miss) h += '<div class="miss"><b>⚠ まちがえやすい！</b>　' + k.miss + "</div>";
+    h += trHTML(q);
     return h + "</div>";
+  }
+  // 英文の和訳（スラッシュ訳）：問題の英文・英語の選択肢、長文は本文ぜんぶ（先生の指示：2026-12-16）
+  function trHTML(q, part) {
+    var h = "";
+    if (part === "p") return passTrHTML(q);
+    if (q.tr && q.tr.length) {
+      h += '<div class="trbox"><h5>📝 英文の和訳（スラッシュ訳）</h5>' + q.tr.map(function (t) { return V.sl(t[0], t[1], t[2]); }).join("") + "</div>";
+    }
+    return h;
+  }
+  function passTrHTML(q) {
+    var h = "";
+    if (q.d.passage) {
+      h += '<details class="trbox card2" open><summary>📖 本文ぜんぶの和訳（スラッシュ訳）</summary>' + q.d.passage.lines.map(function (l) {
+        if (l.p) return '<div class="para">' + l.p + "</div>";
+        if (!l.en) return "";
+        return V.sl(l.en, l.ja, l.spk, l.id && l.id.indexOf(q.i + 1) >= 0);
+      }).join("") + "</details>";
+    }
+    return h;
   }
   function resultHTML(q) {
     var h = "";
@@ -256,6 +287,7 @@
     if (S.showMore) h += '<div class="more"><h4>🔍 さらに詳しい解説' + (q.g ? "（図でわかる文法）" : "") + "</h4>" + q.more + "</div>";
     if (!S.showKai && S.ok) h += '<button class="go sub" data-act="peek" style="margin-top:10px">解説も見る（見なくてもOK）</button>';
     h += '<button class="go next" data-act="next">' + (S.k + 1 < S.list.length ? "次の問題へ ▶" : "結果を見る 🏁") + "</button>";
+    if (S.showKai) h += trHTML(q, "p");
     return h;
   }
   function finish() {
