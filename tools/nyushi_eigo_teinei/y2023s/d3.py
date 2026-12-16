@@ -23,7 +23,7 @@ q1 = (qhead("大問3 問1", "なぜ洋傘が人気になった？ 英語で答�
  dougu("答え方", dt(["本文", "答え"], [["because of ＋ 名詞（～のために）", "Because of ＋ 名詞. か、Because ＋ だれが ＋ どうする."]])) +
  first("第4段落で <b>popular</b> をさがす。", "質問と同じ言葉の文に理由がある。") +
  step(1, "第4段落", pmap(PM, 3) +
-  wg("They|became ^popular|*because of|!their light weight|!and cool design,", "それら（洋傘）は|人気になった|～のために|軽さ|とかっこいいデザイン", "軽さとかっこいいデザインのために人気になった。")) +
+  wg("They|became|^popular|*because of|!their light weight|!and cool design,", "それら（洋傘）は|なった|人気に|～のために|軽さ|とかっこいいデザイン", "軽さとかっこいいデザインのために人気になった。")) +
  step(2, "Because の文にする", boxes([("Because", "", "a"), ("of", "", "a"), ("their", "それらの", "a"), ("light", "軽い", "a"), ("weight", "重さ", "a"), ("and", "と", "a"), ("cool", "かっこいい", "a"), ("design.", "デザイン", "a")])) +
  kotae("Because of their light weight and cool design.", ["<span class='r'>Because of their light weight and cool design.</span>"], note="Because they were light and had a cool design. も正解") +
  machi(["Because their light weight … と書く。→ 名詞だけなら Because <b>of</b>。", "light weight だけ。→ 理由は2つとも書く。"]))
@@ -60,7 +60,7 @@ q4 = (qhead("大問3 問4", "①〜③ に入る文を選ぶ", "各3点（9点�
  first("①〜③の前のつなぎの言葉に印をつける。", "つなぎの言葉で、入る文の種類が決まる。") +
  step(1, "① まとめ", pmap(PM, 4) + "<p>折りたたみ傘・ビニール傘を<b>日本の職人が作った</b> → まとめは <b>ウ</b>。</p>") +
  step(2, "② 傘を使わない理由", pmap(PM, 5) +
-  wg("it rains suddenly|and !stops after a short time.|… We don't use umbrellas|*because【 ② 】", "急に雨が降り|短い時間でやむ|傘は使わない|なぜなら", "急に降ってすぐやむ。だから傘を使わない。") + "<p>→ <b>カ</b>（すぐやむだろう）</p>") +
+  wg("it rains suddenly|!and stops after a short time.|… We don't use umbrellas|*because【 ② 】", "急に雨が降り|短い時間でやむ|傘は使わない|なぜなら", "急に降ってすぐやむ。だから傘を使わない。") + "<p>→ <b>カ</b>（すぐやむだろう）</p>") +
  step(3, "③ though の反対", pmap(PM, 6) +
   wg("people don't use umbrellas very often|when it rains,|*though【 ③ 】", "人々はあまり傘を使わない|雨が降っても|～だけれど", "雨が降ってもあまり傘を使わない、～だけれど。") +
   "<p>「あまり使わない」の反対向き → 「<b>日本と同じくらい雨が降る</b>けれど」→ <b>エ</b>。</p>") +

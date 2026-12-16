@@ -68,7 +68,7 @@ q5 = (qhead("大問4 問5", "本文3と合う文を選ぶ", "3点") +
  first("イとエはチケットの話。本文3で tickets をさがす。", "2つの選択肢を同じ所で一度に確かめられる。") +
  step(1, "本文3", pmap(PM, 2) +
   wg("Do we need to buy tickets for the tour?", "ツアーのチケットを買う必要はある？", "", spk="Yui") +
-  wg("!If you want to join it, yes.|Just walking around the campus|is ^free.", "参加したいなら、必要|キャンパスを歩き回るだけなら|無料", "参加するなら必要。歩くだけなら無料。", spk="Emma")) +
+  wg("!If you want to join it, yes.|Just walking around the campus|is|^free.", "参加したいなら、必要|キャンパスを歩き回るだけなら|～です|無料", "参加するなら必要。歩くだけなら無料。", spk="Emma")) +
  step(2, "選択肢を消す", ox([("ア", "Yui が動物園で1日", "×", "人", "動物園に行ったのは Ken"), ("イ", "歩くのにチケット", "×", "逆", "歩くだけなら free"),
                            ("ウ", "Emma は動物に興味", "×", "人", "Emma は伝統的な建物"), ("エ", "ツアーならチケット", "○", "○", "If you want to join it, yes.")])) +
  kotae("エ") +

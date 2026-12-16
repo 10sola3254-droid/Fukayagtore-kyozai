@@ -56,7 +56,7 @@ q4 = (qhead("大問3 問4", "何を着る？（　）に英語を書く", "4点"
  dougu("質問の言葉を使って答える", dt(["質問", "答え"], [["What do people <b>wear</b>?（何を着る？）", "They usually <b>wear</b> ～.（ふつう～を着る）"]])) +
  first("本文で <b>wear / wearing</b> をさがす。", "質問と同じ言葉の所に答えがある。") +
  step(1, "第2段落", pmap(PM, 1) +
-  wg("people|are ^wearing|!green clothes", "人々は|着ている|緑の服を", "人々は緑の服を着ている。")) +
+  wg("people|are|^wearing|!green clothes", "人々は|～している|着て|緑の服を", "人々は緑の服を着ている。")) +
  step(2, "マスに入れる", boxes([("They usually", "", "fix"), ("wear", "着る", "a"), ("green", "緑の", "a"), ("clothes", "服", "a"), (".", "", "fix")])) +
  kotae("wear green clothes", ["They usually（ <span class='r'>wear green clothes</span> ）."]) +
  machi(["green clothes だけ書く。→ 前に動詞がないので wear から。", "wearing と書く。→ usually のあとは wear。"]))
@@ -68,7 +68,7 @@ q5 = (qhead("大問3 問5", "本文と合う文を選ぶ", "4点") +
  dougu("消し方", "<p>本文と<b>逆</b>・本文に<b>ない</b> → ×。最後に残ったものが答え。</p>") +
  first("ウの joined the parade を第3段落でさがす。", "選択肢の言葉がそのまま本文にあると、見つけやすい。") +
  step(1, "第3段落", pmap(PM, 2) +
-  wg("I wore green clothes|and ^joined the parade|with my family.|… because I ^enjoyed traditional Irish music", "緑の服を着て|パレードに参加した|家族と|伝統的なアイルランドの音楽を楽しんだので",
+  wg("I wore green clothes|^and joined the parade|with my family.|^… because I enjoyed traditional Irish music", "緑の服を着て|パレードに参加した|家族と|伝統的なアイルランドの音楽を楽しんだので",
      "緑の服を着て家族とパレードに参加した。伝統的な音楽を楽しんだ。")) +
  step(2, "選択肢を消す", ox([("ア", "アイルランドだけ", "×", "逆", "ニューヨークでも行われる"), ("イ", "名前はこの日から", "×", "逆", "国全体が緑だから"),
                            ("ウ", "パレードに参加・音楽を楽しんだ", "○", "○", "上の文"), ("エ", "まだ人気でない", "×", "逆", "is becoming popular")])) +
