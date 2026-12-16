@@ -749,6 +749,8 @@ body.has-sheet { overflow: hidden; }
   font-size: 15px; font-weight: 800; color: var(--ink-soft); cursor: pointer; white-space: nowrap;
 }
 .set-tabs button[aria-selected="true"] { background: var(--c); color: #fff; box-shadow: 0 1px 3px rgba(20,30,60,.2); }
+.set-tabs button.qa-tablet { color: #d9480f; }
+.set-tabs button.qa-tablet[aria-selected="true"] { background: linear-gradient(90deg, #f76707, #f59f00); color: #fff; }
 .dl-btn {
   flex: none; margin-left: auto; min-height: 44px; padding: 0 12px; border-radius: 12px;
   display: inline-flex; align-items: center; gap: 4px;

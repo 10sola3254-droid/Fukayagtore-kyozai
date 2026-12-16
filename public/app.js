@@ -1201,7 +1201,7 @@
     if (list.length < 2) return "";
     return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニング・1問ずつ学習の切りかえ">' +
       list.map(function (x) {
-        return '<button type="button" role="tab" data-qa="' + x[0] + '" aria-selected="' + (p.now === x[0]) + '">' + x[1] + "</button>";
+        return '<button type="button" role="tab" data-qa="' + x[0] + '"' + (x[0] === "t" ? ' class="qa-tablet"' : "") + ' aria-selected="' + (p.now === x[0]) + '">' + x[1] + "</button>";
       }).join("") + "</div></div>";
   }
   function bindQaSwitch(r) {
