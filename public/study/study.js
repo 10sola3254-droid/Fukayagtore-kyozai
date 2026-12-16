@@ -178,7 +178,7 @@
     }
   }
   function answer() {
-    var q = S.list[S.i];
+    var q = S.list[S.i], s = secOf(q);
     var ok = S.sel === q.a;
     S.done = true;
     S.res.push({ q: q, ok: ok, unsure: S.unsure, pick: S.sel });
@@ -199,11 +199,13 @@
     else j = '<div class="judge ng"><div class="big">❌ ざんねん</div><div class="msg">正解は <b>' + CIRC[q.a] + " " + q.ch[q.a] + "</b>。解説を読もう。</div></div>";
     var a = j;
     if (!ok || S.unsure) {
-      a += '<div class="sec-h">📘 解説</div><div class="expl"><div class="lv1">' + q.lv1 + "</div></div>" +
+      a += trHTML(q) + '<div class="sec-h">📘 解説</div><div class="expl"><div class="lv1">' + q.lv1 + "</div></div>" +
         '<button class="more" id="more">🤔 まだわからない → もっとくわしい解説' + (q.zu ? "（図解つき）" : "") + '</button><div id="lv2"></div>';
     }
     $("#after").innerHTML = a;
     if (q.hint) { var pt = $("#pt"); if (pt) { pt.className = "hl" + q.hint; if (!ok || S.unsure) lightUp(q); } }
+    var ap = app.querySelector(".allp");
+    if (ap) ap.onclick = function () { ap.parentNode.querySelector(".allpb").innerHTML = '<div class="ph" style="margin-top:8px">' + esc(s.ptitle || "本文") + "</div>" + passageHTML(s); ap.parentNode.removeChild(ap); };
     var m = $("#more");
     if (m) m.onclick = function () {
       m.parentNode.removeChild(m);
@@ -218,6 +220,22 @@
     if (!ok || S.unsure) { if (w.indexOf(q.id) < 0) w.push(q.id); }
     else w = w.filter(function (x) { return x !== q.id; });
     put("weak", w);
+  }
+  // 解説といっしょに出す「英文と和訳」（スラッシュで区切った英文の下に日本語）：先生の指示 2026-12-16
+  function trHTML(q) {
+    var s = secOf(q), t = q.tr || { s: [], ch: [] };
+    var o = '<div class="sec-h">📝 英文と和訳</div><div class="trbox hl' + q.id.split("-")[1] + '">';
+    if (t.s.length) {
+      o += '<div class="trcap">' + (s.n === 3 ? "問題の英文（答えを入れた形）" : "この問題で読む本文") + "</div>";
+      t.s.forEach(function (i) { var x = s.sents[i]; if (x) o += sentHTML(x); });
+    }
+    if (t.ch.length) {
+      o += '<div class="trcap">選択肢の意味</div><table class="trch">' + t.ch.map(function (c) {
+        return '<tr><td class="sy">' + c[0] + '</td><td><span class="ce">' + c[1] + "</span>" + (c[2] ? '<span class="cj">' + c[2] + "</span>" : "") + "</td></tr>";
+      }).join("") + "</table>";
+    }
+    if (s.n !== 3) o += '<button class="tg allp" type="button">📄 本文ぜんぶのスラッシュ和訳を見る</button><div class="allpb"></div>';
+    return o + "</div>";
   }
   function next() {
     S.i++;

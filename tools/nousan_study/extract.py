@@ -39,6 +39,9 @@ for n in (3, 4, 5):
     def ans(a, note=""):
         cur.setdefault("ans", []).append(a)
         return orig["ans"](a, note)
+    def ox(rows, head=None):
+        cur.setdefault("ox", [list(r) for r in rows])
+        return orig["ox"](rows) if head is None else orig["ox"](rows, head)
     def qcard(nn, no, pt, ttl, body, color=None):
         p = cur.pop("prob")
         chs = cur.pop("choices", None)
@@ -49,7 +52,7 @@ for n in (3, 4, 5):
             p = p[:i]
         p = re.sub(r"(<br>\s*)+$", "", p.split(MARK)[0])
         q = dict(no=no, ttl=ttl, color=color or nn, prob=core.mk(p).strip(), choices=chs,
-                 ans=cur.pop("ans"), lv1=body)
+                 ans=cur.pop("ans"), lv1=body, ox=cur.pop("ox", []))
         rec["qs"].append(q)
         return ""
     def words(ws, title="この大問の単語"):
@@ -71,7 +74,7 @@ for n in (3, 4, 5):
         rec["passage_html"] = h
         rec["ptitle"] = title
         return h
-    for k, v in dict(ch=ch, chl=ch, prob=prob, ans=ans, qcard=qcard, words=words, passage=passage, sl=sl, para=para, note=note).items():
+    for k, v in dict(ox=ox, ch=ch, chl=ch, prob=prob, ans=ans, qcard=qcard, words=words, passage=passage, sl=sl, para=para, note=note).items():
         setattr(common, k, v)
     D = getattr(load(os.path.join(KW, f"y{key}"), f"d{n}", f"_kw{n}"), f"D{n}")
     rec.pop("cur")

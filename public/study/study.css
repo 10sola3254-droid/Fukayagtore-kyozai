@@ -206,3 +206,14 @@ b.ans { color:#D32F2F; }
 .lv2 .qhead, .lv2 .np { break-before:auto; }
 .lv1, .lv2, .lv1 .en, .lv2 .en, .lv1 *, .lv2 * { font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif; }
 @media (max-width:600px) { .psg .pbody { max-height:38vh; } }
+
+/* 解説の「英文と和訳」 */
+.trbox { border:2px solid #a5d6a7; border-radius:16px; padding:8px 12px; background:#fbfefb; }
+.trcap { font-size:13px; font-weight:bold; color:#2E7D32; margin:6px 0 4px; }
+.trch { border-collapse:collapse; width:100%; font-size:16px; }
+.trch td { border-bottom:1px solid #e3e8ef; padding:5px 4px; vertical-align:top; }
+.trch td.sy { width:30px; font-weight:bold; color:var(--blue); }
+.trch .ce { display:block; font-size:17px; }
+.trch .cj { display:block; font-size:13px; color:#555; }
+.allp { margin:10px 0 4px; }
+.allpb .m { background:none; box-shadow:none; }

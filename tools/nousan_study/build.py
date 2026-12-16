@@ -71,6 +71,28 @@ def plain(s):
     return s.replace(" / ", " ")
 
 
+def trans(n, i, q, ch, d, D):
+    """解説といっしょに出す「英文と和訳」：その問題の英文（大問3）／本文の問の色の文（長文）＋英語の選択肢の意味"""
+    if n == 3:
+        sents = [i - 1]
+    else:
+        sents = [j for j, s in enumerate(d.get("sents", [])) if re.search(rf"\[\[{i}:", s["en"])]
+    chs = []
+    oxm = {r[0]: r[1] for r in q.get("ox", [])}
+    for j, c in enumerate(ch):
+        if not re.search(r"[A-Za-z]{2}", re.sub(r"<[^>]+>", "", c)):
+            continue
+        m = re.sub(r"<[^>]+>", "", oxm.get(CIRC[j], ""))
+        en0 = re.sub(r"<[^>]+>", "", c).strip()
+        # 「Monday 月曜日」のように英語が先にあれば取る
+        if m.lower().startswith(en0.lower()[:max(3, len(en0) // 2)]) and re.match(r"[A-Za-z(]", m):
+            m = re.sub(r"^[A-Za-z0-9'’().,!?\-–—…/ ]+", "", m).strip()
+        if m and not re.search(r"[ぁ-んァ-ン一-龥]", m):
+            m = ""
+        chs.append([CIRC[j], c, zu.mk(m)])
+    return dict(s=sents, ch=chs)
+
+
 def official(year, kai):
     t = open(f"/mnt/project-files/農三_文字起こし/{year}/{year}_第{kai}回_解説解答.md").read()
     t = t[t.index("### 英語解答"):]
@@ -103,13 +125,14 @@ def build(key):
             no = f"大問{n} ({i})" if n == 3 else f"大問{n} {q['no']}"
             zh = D.ZU.get((n, i), "")
             hint = i if n != 3 and re.search(rf"\[\[{i}:", "".join(s["en"] for s in d.get("sents", []))) else 0
+            tr = trans(n, i, q, ch, d, D)
             for k, an in enumerate(q["ans"]):
                 a = CIRC.index(an.strip()[0])
                 mine.append(CIRC[a])
                 part = re.search(r"[（(]([あいうえ])[）)]", an) if len(q["ans"]) > 1 else None
                 pr = q["prob"] + (f"<br><b>→ （{part.group(1)}）に入るものを選ぼう。</b>" if part else "")
                 qs.append(dict(id=f"{n}-{i}" + (f"-{k + 1}" if part else ""), no=no + (f"（{part.group(1)}）" if part else ""), ttl=q["ttl"], prob=pr, ch=ch, a=a,
-                               lv1=q["lv1"], lv2=q["lv2"], zu=zh, hint=hint))
+                               lv1=q["lv1"], lv2=q["lv2"], zu=zh, hint=hint, tr=tr))
         if mine != off[n]:
             sys.exit(f"{key} 大問{n} 正答とちがう: {mine} {off[n]}")
         sec = dict(n=n, title=d["title"], qs=qs)
@@ -156,11 +179,11 @@ def build(key):
 <meta name="robots" content="noindex, nofollow">
 <title>{_h.escape(title)}</title>
 <link rel="stylesheet" href="lv.css?v=1">
-<link rel="stylesheet" href="study.css?v=1">
+<link rel="stylesheet" href="study.css?v=2">
 </head><body>
 <div id="app"></div>
 <script>var DATA = {js};</script>
-<script src="study.js?v=1"></script>
+<script src="study.js?v=2"></script>
 </body></html>
 """
     os.makedirs(PUB, exist_ok=True)
