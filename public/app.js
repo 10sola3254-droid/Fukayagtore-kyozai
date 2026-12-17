@@ -772,14 +772,26 @@
       if (r.subject === "公立入試対策" && DRILL_EIGO[row.year] && row.cells["英語"]) {
         row.cells["英語"] = row.cells["英語"].concat([{ url: DRILL_EIGO[row.year], label: "演習", isDrill: true }]);
       }
+      // 英語の「1問ずつ学習」（タブレット用・暗記チェッカー）も表から開けるように（先生の指示：2026-12-17）
+      if (r.subject === "私立入試対策" && row.cells["英語"]) {
+        var add = [];
+        row.cells["英語"].forEach(function (x) {
+          if (x.isRui || x.isDrill || !x.unit) return;
+          var pr = qaPair({ subject: r.subject, unit: x.unit, topic: x.topic });
+          if (!pr || !pr.t || add.some(function (y) { return y.topic === pr.t; })) return;
+          add.push({ unit: pr.tUnit, topic: pr.t, label: /^第/.test(x.label) ? x.label : "1問ずつ", isStudy: true });
+        });
+        if (add.length) row.cells["英語"] = row.cells["英語"].concat(add);
+      }
       if (Object.keys(row.cells).length) rows.push(row);
     });
     if (!rows.length) return null;
     var nQ = 0, nA = 0;
     var nR = 0;
-    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isDrill) return; if (x.isRui) nR++; else if (x.isQ) nQ++; else nA++; }); }); });
+    var nS = 0;
+    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isStudy) nS++; if (x.isDrill || x.isStudy) return; if (x.isRui) nR++; else if (x.isQ) nQ++; else nA++; }); }); });
     rows.sort(function (a, b) { return b.year - a.year; });
-    return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA, nR: nR };
+    return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA, nR: nR, nS: nS };
   }
   function quickGridHTML(r, folders) {
     var g = quickGrid(r, folders);
@@ -791,7 +803,8 @@
         : g.nQ === 0 ? "マスを押すと、くわしい解説が開きます。"
         : "マスを押すと問題が開きます（問題がないものは解説）。解説は、開いたあと上の［問題｜解説］で切りかえ。") +
         (g.nR ? "「類題」は大問別の類題プリントの一覧が開きます。" : "") +
-        (r.subject === "公立入試対策" && Object.keys(DRILL_EIGO).length ? "英語の「演習」は、タブレットで1問ずつ解く練習と単語チェッカーです。" : "") + "</p>" +
+        (r.subject === "公立入試対策" && Object.keys(DRILL_EIGO).length ? "英語の「演習」は、タブレットで1問ずつ解く練習と単語チェッカーです。" : "") +
+        (g.nS ? "英語の「📱」は、タブレットで1問ずつ解く練習と暗記チェッカーです。" : "") + "</p>" +
       '<table class="quick-table"><thead><tr><th scope="col">年度</th>';
     g.cols.forEach(function (k) { html += '<th scope="col">' + esc(k) + "</th>"; });
     html += "</tr></thead><tbody>";
@@ -805,6 +818,10 @@
           gridTargets.push(x);
           if (x.isDrill) {
             html += '<button type="button" class="quick-btn drill" data-g="' + (gridTargets.length - 1) + '" aria-label="' + esc(row.year + " 英語 タブレット演習・覚えるチェッカー") + '"><span aria-hidden="true">📱</span>演習</button>';
+            return;
+          }
+          if (x.isStudy) {
+            html += '<button type="button" class="quick-btn drill" data-g="' + (gridTargets.length - 1) + '" aria-label="' + esc(row.year + " 英語 " + x.unit.name + " 1問ずつ学習・暗記チェッカー") + '"><span aria-hidden="true">📱</span>' + esc(x.label === "1問ずつ" ? "1問ずつ" : x.label) + "</button>";
             return;
           }
           html += '<button type="button" class="quick-btn' + (x.isRui ? " rui" : "") + '" data-g="' + (gridTargets.length - 1) + '" aria-label="' +
