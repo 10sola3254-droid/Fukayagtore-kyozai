@@ -67,4 +67,4 @@ QS = [
 
 if __name__ == "__main__":
     import sys
-    render(META, [P], QS, sys.argv[1] if len(sys.argv) > 1 else "out/u08.pdf")
+    render(META, [P] + extra_pages(META["no"]), QS + extra_qs(META["no"]), sys.argv[1] if len(sys.argv) > 1 else "out/u08.pdf")

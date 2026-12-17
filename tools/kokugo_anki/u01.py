@@ -96,4 +96,4 @@ QS = [
 
 if __name__ == "__main__":
     import sys
-    render(META, [P1 + P2], QS, sys.argv[1] if len(sys.argv) > 1 else "out/kokugo-anki-01-kanji-onaji.pdf")
+    render(META, [P1 + P2] + extra_pages(META["no"]), QS + extra_qs(META["no"]), sys.argv[1] if len(sys.argv) > 1 else "out/kokugo-anki-01-kanji-onaji.pdf")

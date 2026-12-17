@@ -129,10 +129,26 @@ def memo(h, body): return f'<div class="memo"><div class="h">{md(h)}</div>{md(bo
 def warn(h, body): return f'<div class="warn"><div class="h">{md(h)}</div>{md(body)}</div>'
 def box(h, body): return f'<div class="box"><div class="h">{md(h)}</div>{md(body)}</div>'
 
-def src(items):
-    """正智深谷ではこう出た：[(年度回, 内容), ...]"""
+def src(items, school="正智深谷"):
+    """（学校）ではこう出た：[(年度回, 内容), ...]"""
     body = "".join(f'<span class="t">{a}</span>{md(b)}　' for a, b in items)
-    return f'<div class="src"><b>📝 正智深谷の入試ではこう出た</b><br>{body}</div>'
+    return f'<div class="src"><b>📝 {school}の入試ではこう出た</b><br>{body}</div>'
+
+
+def _adds():
+    """add_*.py（学校ごとの追加分。例 add_nousan.py＝東京農大三）の ADD = {"01": (ページのリスト, Qのリスト)} を集める"""
+    import glob, importlib, os as _os
+    here = _os.path.dirname(_os.path.abspath(__file__))
+    out = []
+    for f in sorted(glob.glob(_os.path.join(here, "add_*.py"))):
+        out.append(importlib.import_module(_os.path.basename(f)[:-3]).ADD)
+    return out
+
+def extra_pages(no):
+    return [p for a in _adds() for p in a.get(no, ([], []))[0]]
+
+def extra_qs(no):
+    return [q for a in _adds() for q in a.get(no, ([], []))[1]]
 
 def _choices(ch, col=False):
     if not ch: return ""
@@ -163,7 +179,7 @@ def render(meta, pages_explain, questions, out_pdf, q_per_page=None):
         hint = f'<div class="hint">{md(q["hint"])}</div>' if q["hint"] else ""
         qh.append(f'<div class="q"><span class="qn">問{n}</span>{s}{md(q["text"])}{_choices(q["choices"], q["col"])}{hint}<div class="ansline">答え <i></i></div></div>')
     total_html.append(f'<div class="page">{band("q", "確認問題")}'
-                      f'<div class="lead">解説を読んだら、答えを見ないで解こう。<span class="qs">20XX第N回</span>の札がついた問題は、正智深谷の入試で実際に出た問題（一部、形を整えています）。札のない問題は練習用に作った問題です。</div>'
+                      f'<div class="lead">解説を読んだら、答えを見ないで解こう。<span class="qs">20XX第N回</span>の札がついた問題は、入試で実際に出た問題（札に学校名がないものは正智深谷、「農三」は東京農大三）（一部、形を整えています）。札のない問題は練習用に作った問題です。</div>'
                       + "".join(qh) + "</div>")
     # 解答・解説
     ah = []
