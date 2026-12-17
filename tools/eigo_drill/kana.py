@@ -58,7 +58,7 @@ def arpa2kana(ph, word=""):
         else: ph2.append(p)
     ph = ph2
     sv = spell_vowels(word, ph) if word else None
-    out = []; i = 0; n = len(ph); vi = 0
+    out = []; i = 0; n = len(ph); vi = 0; si = None
     def vcol(p, col):
         nonlocal vi
         base = re.sub(r"\d", "", p); st = p[-1]
@@ -71,6 +71,7 @@ def arpa2kana(ph, word=""):
         if base in VOW:
             col, tail, longonly = VOW[base]; st = p[-1]
             col = vcol(p, col)
+            if st == "1": si = len(out)
             out.append(ROW[""][col] + _tail(base, tail, longonly, st, i, n)); i += 1; continue
         nxt = ph[i + 1] if i + 1 < n else None; nb = re.sub(r"\d", "", nxt) if nxt else None
         if base == "R" and (nb is None or nb not in VOW):
@@ -88,6 +89,7 @@ def arpa2kana(ph, word=""):
         if base not in ("Y", "") and nb == "Y" and i + 2 < n and re.sub(r"\d", "", ph[i + 2]) in VOW:
             v = ph[i + 2]; vb = re.sub(r"\d", "", v); col, tail, longonly = VOW[vb]; col = vcol(v, col)
             row = ROW.get(base, ROW[""]); k = (row[1] if isinstance(row, list) else row[1]) + SMALL.get(col, "")
+            if v[-1] == "1": si = len(out)
             out.append(k + _tail(vb, tail, longonly, v[-1], i + 2, n)); i += 3; continue
         if nb in VOW:
             col, tail, longonly = VOW[nb]; st = nxt[-1]
@@ -96,12 +98,16 @@ def arpa2kana(ph, word=""):
             row = ROW.get(base, ROW[""]); k = row[col]
             if nb == "ER" and st == "0": k = row[0] + ("ー" if row[0][-1] in "ァィゥェォャュョ" else "ァ"); tail = ""
             if nb == "IY" and st == "0" and i + 1 == n - 1: k = k + "ィ" if not k.endswith("ィ") else k; tail = ""
+            if st == "1": si = len(out)
             out.append(k + _tail(nb, tail, longonly, st, i + 1, n)); i += 2; continue
         if base in ("K", "P", "T", "CH", "JH") and out and i == n - 1:
             prev = re.sub(r"\d", "", ph[i - 1])
             if prev in SHORT: out[-1] += "ッ"
         out.append(ALONE.get(base, ""))
         i += 1
+    # 強く読むところを *…* でかこむ（アプリで太字）。1音節の語はかこまない
+    nv = sum(1 for p in ph if re.sub(r"\d", "", p) in VOW)
+    if si is not None and nv > 1: out[si] = "*" + out[si] + "*"
     return "".join(out)
 
 def _tail(v, tail, longonly, st, idx, n):
@@ -137,7 +143,13 @@ def build(words, base):
     out = {}
     for w in sorted(words):
         lw = w.lower().replace("’", "'")
-        k = FIX.get(lw) or base.get(lw) or cmu(lw)
+        k = FIX.get(lw) or base.get(lw)
+        c = cmu(lw)
+        if k and c and "*" in c and "*" not in k:
+            hit = c.split("*")[1]
+            for h in (hit, hit.rstrip("ーッ"), hit[:2], hit[:1]):
+                if h and h in k: k = k.replace(h, "*" + h + "*", 1); break
+        k = k or c
         if not k and lw.endswith("'s"): k = (base.get(lw[:-2]) or FIX.get(lw[:-2]) or cmu(lw[:-2]) or "") + "ズ" if (base.get(lw[:-2]) or FIX.get(lw[:-2]) or cmu(lw[:-2])) else None
         if k: out[lw] = k
     return out
