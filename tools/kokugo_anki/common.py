@@ -179,7 +179,7 @@ def render(meta, pages_explain, questions, out_pdf, q_per_page=None):
         hint = f'<div class="hint">{md(q["hint"])}</div>' if q["hint"] else ""
         qh.append(f'<div class="q"><span class="qn">問{n}</span>{s}{md(q["text"])}{_choices(q["choices"], q["col"])}{hint}<div class="ansline">答え <i></i></div></div>')
     total_html.append(f'<div class="page">{band("q", "確認問題")}'
-                      f'<div class="lead">解説を読んだら、答えを見ないで解こう。<span class="qs">20XX第N回</span>の札がついた問題は、入試で実際に出た問題（札に学校名がないものは正智深谷、「農三」は東京農大三）（一部、形を整えています）。札のない問題は練習用に作った問題です。</div>'
+                      f'<div class="lead">解説を読んだら、答えを見ないで解こう。<span class="qs">20XX第N回</span>の札がついた問題は、入試で実際に出た問題（札に学校名がないものは正智深谷、「農三」は東京農大三、「東京成徳」は東京成徳深谷）（一部、形を整えています）。札のない問題は練習用に作った問題です。</div>'
                       + "".join(qh) + "</div>")
     # 解答・解説
     ah = []
