@@ -1,0 +1,86 @@
+# -*- coding: utf-8 -*-
+# 2022年度：書く問題(大問5)の4択・英文のスラッシュ訳・暗記チェッカーの文法
+WRITE = {
+ "5-1": (["no", "any", "not", "some"], 0),
+ "5-2": (["starts", "start", "starting", "started"], 0),
+ "5-3": (["way", "road", "how", "place"], 0),
+}
+TR = {
+ "5-1": [["He didn't have any money / when he wanted / to buy something / to drink.", "彼はお金をまったく持っていなかった / 彼が～したいときに / 何かを買うこと / 飲むための"],
+         ["He had no money / when he wanted / to buy something / to drink.", "彼はお金がなかった / 彼が～したいときに / 何かを買うこと / 飲むための"]],
+ "5-2": [["When does the class start? / Do you know?", "授業はいつ始まりますか？ / 知っていますか？"],
+         ["Do you know / when the class starts?", "知っていますか / 授業がいつ始まるか"]],
+ "5-3": [["How can I get / to Fukaya Station?", "どうやって行けますか / 深谷駅へ"],
+         ["Can you tell me / the way / to Fukaya Station?", "教えてくれますか / 道を / 深谷駅への"]],
+ "6-1": [["Michael was loved / by many people.", "マイケルは愛されていた / 多くの人々に"]],
+ "6-2": [["Which do you like better, / soccer or baseball?", "どちらがより好きですか / サッカーと野球では"]],
+ "6-3": [["The boy / running along the street / is my son.", "その男の子は / 通りを走っている / 私の息子です"]],
+ "7-1": [["You have to be careful / when you use fire.", "気を付けなければならない / 火を使うときには"]],
+ "7-2": [["Playing the piano / is a lot of fun / for me.", "ピアノを弾くことは / とても楽しい / 私にとって"]],
+ "7-3": [["In Malaysia, / you will meet many people / speaking English.", "マレーシアでは / 多くの人々に会えるでしょう / 英語を話す"]],
+ "7-4": [["We call / our dog / Shiro.", "私たちは呼ぶ / 私たちの犬を / シロと"]],
+}
+GRAM = [
+ ("She has（　　）brothers.（兄弟がいない）", ["no", "not", "any", "nothing"], 0, "no ＋ 名詞 ＝「1つも～ない」。not any と同じ意味。", "He had no money."),
+ ("Do you know where he（　　）?", ["lives", "does live", "live", "is live"], 0, "文の中の疑問文（間接疑問）は〈疑問詞＋主語＋動詞〉の順。he なので lives。", "Do you know when the class starts?"),
+ ("Can you tell me the（　　）to the station?", ["way", "road", "how", "street"], 0, "the way to ～ ＝「～への道（行き方）」。", "Can you tell me the way to Fukaya Station?"),
+ ("This song（　　）by many young people.", ["is loved", "loves", "is loving", "loving"], 0, "受け身〈be動詞＋過去分詞〉＝「～される」。by ～ ＝「～によって」。", "Michael was loved by many people."),
+ ("（　　）is your bag, the red one or the blue one?", ["Which", "What", "Who", "Where"], 0, "決まったものの中から選ぶときは Which。A or B と一緒によく出る。", "Which do you like better, soccer or baseball?"),
+ ("The girl（　　）under the tree is Yuki.", ["sitting", "sits", "is sitting", "sat"], 0, "名詞＋～ing ＝「～している（名詞）」。後ろから名詞を説明する。", "The boy running along the street is my son."),
+ ("You（　　）to study hard.（勉強しなければならない）", ["have", "must", "should", "can"], 0, "have to ＋ 動詞の原形 ＝「～しなければならない」。must のあとに to は来ない。", "You have to be careful when you use fire."),
+ ("（　　）soccer is fun.（サッカーをすることは楽しい）", ["Playing", "Play", "Plays", "Played"], 0, "動詞の ing 形（動名詞）は「～すること」で主語になれる。", "Playing the piano is a lot of fun for me."),
+ ("We call（　　）Ken.（私たちは彼をケンと呼ぶ）", ["him", "he", "his", "to him"], 0, "call A B ＝「A を B と呼ぶ」。A には目的格（him・her・them）。", "We call our dog Shiro."),
+]
+MORE = {
+ "6-2": '<div class="cmp"><div class="x"><div class="h">What ＝ 何（決まっていない）</div><span class="en">What do you like?</span><br><small>何が好き？（答えは何でもよい）</small></div>'
+        '<div class="o"><div class="h">Which ＝ どちら（決まった中から選ぶ）</div><span class="en">Which do you like better, <span class="hl">soccer or baseball</span>?</span><br><small>サッカーと野球の<b>どちら</b>？</small></div></div>'
+        '<div class="blk"><div class="c k4"><b>Which</b><span>どちら</span></div><div class="c k3"><b>do you like</b><span>好きですか</span></div><div class="c k2"><b>better,</b><span>より</span></div><div class="op">→</div><div class="c k1"><b>A or B?</b><span>AとBでは</span></div></div>'
+        '<div class="pt">「A or B」が後ろにあったら、選ぶ問題 → <span class="red">Which</span>。How は「どうやって」、Where は「どこ」。</div>',
+}
+# 大問1〜4：問題の英文・英語の選択肢のスラッシュ訳（ラベルは conv.py が自動でつける）
+TRQ = {
+ "1-1": [("We are looking forward / to seeing you / on homestay / next spring.", "私たちは楽しみにしている / あなたに会うことを / ホームステイ中に / 来年の春")],
+ "1-2": [("Saturdays and Sundays", "土曜日と日曜日"), ("Saturdays only", "土曜日だけ"), ("next spring", "来年の春"), ("weekdays", "平日")],
+ "1-3": [("They like / to go shopping and traveling.", "彼らは好きだ / 買い物と旅行に行くことが"),
+         ("They like / to go swimming and surfing.", "彼らは好きだ / 泳ぎとサーフィンに行くことが"),
+         ("They watch / animal and animation movies.", "彼らは見る / 動物とアニメの映画を"),
+         ("They watch / Japanese movies and television / together.", "彼らは見る / 日本の映画とテレビを / いっしょに")],
+ "1-4": [("Action, adventure, animal, / and travel movies.", "アクション、冒険、動物 / そして旅行の映画"),
+         ("Action, animal, animation, / and travel movies.", "アクション、動物、アニメ / そして旅行の映画"),
+         ("Adventure, action, animation, / and Japanese movies.", "冒険、アクション、アニメ / そして日本の映画"),
+         ("Adventure, animation, Japanese animation, / and action movies.", "冒険、アニメ、日本のアニメ / そしてアクション映画")],
+ "1-5": [("Kylie loves / watching animation movies, / even Japanese ones.", "カイリーは大好き / アニメ映画を見ることが / 日本のものでさえ")],
+ "1-7": [("Kylie and Jason / will go to school / with you / when you stay.", "カイリーとジェイソンは / 学校へ行くでしょう / あなたと / あなたが滞在するとき")],
+ "1-8": [("An e-mail / about Australia", "Eメール / オーストラリアについての"), ("E-mailing / to Australia", "Eメールを送ること / オーストラリアへ"),
+         ("Homestay information", "ホームステイの情報"), ("What to bring / to Australia", "何を持っていくか / オーストラリアへ")],
+ "2-1": [("The dolphin is / a very popular animal / that lives / in the sea / around Japan.", "イルカは / とても人気のある動物だ / すんでいる / 海に / 日本のまわりの")],
+ "2-2": [("So, / dolphins are / as smart / as dogs.", "だから / イルカは / かしこい / 犬と同じくらい")],
+ "2-4": [("Have you ever heard / such a story?", "今までに聞いたことがありますか / そのような話を")],
+ "2-6": [("Scientists are trying / to understand / why dolphins help people, / but the mystery / is not clear yet.", "科学者たちは～しようとしている / 理解すること / なぜイルカが人を助けるのか / しかしそのなぞは / まだはっきりしない")],
+ "2-7": [("Dolphins are / the smartest animals / in the world.", "イルカは / いちばんかしこい動物だ / 世界で"),
+         ("Dolphins cannot understand / our words / at the moment.", "イルカは理解できない / 私たちの言葉を / 今のところ"),
+         ("A scientist helped dolphins / to understand / basic human language.", "ある科学者がイルカを手伝った / 理解するのを / 人間の基本的な言葉を"),
+         ("Scientists can understand / dolphins' ultrasonic waves.", "科学者は理解できる / イルカの超音波を"),
+         ("Most people think / dolphins in aquariums / have a happy life.", "ほとんどの人が思っている / 水族館のイルカは / 幸せな生活をしていると")],
+ "3-1": [("Why does Mick want / to go hiking?", "なぜミックは～したいのか / ハイキングに行くこと"),
+         ("Because he doesn't like / indoors.", "なぜなら彼は好きではないから / 室内が"),
+         ("Because he needs / some exercise.", "なぜなら彼は必要だから / 少し運動が"),
+         ("Because Linda doesn't like / movies.", "なぜならリンダは好きではないから / 映画が"),
+         ("Because the weather / is good.", "なぜなら天気が / よいから")],
+ "3-2": [("Who is Rodney?", "ロドニーとはだれか"),
+         ("Their friend / who just returned.", "彼らの友達 / ちょうど帰ってきた"),
+         ("Linda's friend / who loves movies too.", "リンダの友達 / 映画も大好きな"),
+         ("Their friend / from Australia.", "彼らの友達 / オーストラリア出身の"),
+         ("Mick's friend / who tells great stories.", "ミックの友達 / すばらしい話をする")],
+ "3-3": [("What will Linda do / before they meet / on Sunday?", "リンダは何をするか / 彼らが会う前に / 日曜日に"),
+         ("Call their friend.", "友達に電話する"), ("Choose a movie.", "映画を選ぶ"), ("Go to the café.", "カフェへ行く"), ("Go traveling.", "旅行に行く")],
+ "3-4": [("What kind of movie / is Mick interested in?", "どんな種類の映画に / ミックは興味があるか"),
+         ("A film / about men in danger.", "映画 / 危険の中にいる男たちについての"),
+         ("A film / about traveling.", "映画 / 旅についての"),
+         ("A movie / about two people / in love.", "映画 / 2人の人についての / 恋をしている"),
+         ("A movie / about Robinson Crusoe.", "映画 / ロビンソン・クルーソーについての")],
+ "4-1": [("a building / where people make something / like food or products", "建物 / 人々が何かを作る / 食べ物や製品のような")],
+ "4-2": [("a season / when you feel coldest / in Japan", "季節 / いちばん寒く感じる / 日本で")],
+ "4-3": [("a part of your head / that you hear something with", "頭の一部 / それで何かを聞く")],
+ "4-4": [("a thing / which shows the time", "もの / 時刻を示す")],
+}

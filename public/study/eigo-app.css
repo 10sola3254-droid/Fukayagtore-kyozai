@@ -219,3 +219,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .trbox .para { font-size: 12.5px; font-weight: 800; color: #fff; background: #868e96; display: inline-block; border-radius: 6px; padding: 1px 8px; margin: 8px 0 2px; }
 .passage .sl .u .e { font-size: 15.5px; }
 .trbox.card2 { margin-top: 16px; border: 3px solid #a5d8ff; border-radius: 18px; padding: 12px 14px; background: #f3f9ff; }
+
+/* 本文の表（2022〜2025 の案内文など） */
+.ptbl { overflow-x: auto; margin: 8px 0; }
+.ptbl table { border-collapse: collapse; font-size: 14.5px; min-width: 100%; }
+.ptbl th, .ptbl td { border: 2px solid #dee2e6; padding: 5px 7px; text-align: left; vertical-align: top; }
+.ptbl th { background: #edf2ff; }

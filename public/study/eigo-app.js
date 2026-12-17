@@ -163,7 +163,7 @@
     if (!d.passage) return "";
     var ln = d.passage.lines.map(function (l) {
       if (l.p) return '<div class="para">' + l.p + "</div>";
-      if (l.html) return l.html;
+      if (l.html) return S.done ? l.html.split('class="mq" data-q="' + (q.i + 1) + '"').join('class="mq hl" data-ev="1" data-q="' + (q.i + 1) + '"') : l.html;
       var ev = S.done && l.id && l.id.indexOf(q.i + 1) >= 0;
       if (S.ja) return '<div' + (ev ? ' data-ev="1"' : "") + ">" + V.sl(l.en, l.ja, l.spk, ev) + "</div>";
       return '<div class="ln' + (ev ? " ev" : "") + '"' + (ev ? ' data-ev="1"' : "") + ">" + (l.spk ? '<span class="spk">' + l.spk + "</span>" : "") +
@@ -316,7 +316,7 @@
   var C = null;   // { items, k, miss:[], phase:"test"|"learn"|"done", sel, round }
   function catOf(v) { return v.c === "連語" ? "熟語" : v.c; }
   function makeChoices(v) {
-    if (v.ch) return { ch: v.ch.slice(), a: v.a };
+    if (v.ch) { var cs = shuffle(v.ch.slice()); return { ch: cs, a: cs.indexOf(v.ch[v.a]) }; }
     var pool = A.vocab.filter(function (x) { return x !== v && catOf(x) === catOf(v) && !x.ch && x.ja !== v.ja; });
     var ds = shuffle(pool).slice(0, 3).map(function (x) { return x.ja; });
     var ch = shuffle(ds.concat([v.ja]));
