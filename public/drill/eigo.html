@@ -148,6 +148,9 @@ details.scr summary{font-weight:800;color:var(--pu);cursor:pointer;min-height:36
 .judge{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
 .judge button{min-height:64px;border-radius:16px;border:3px solid var(--line);background:#fff;font-size:16px;font-weight:800;color:var(--ink)}
 .judge .o{border-color:#86efac}.judge .h{border-color:#fcd34d}.judge .x{border-color:#fca5a5}
+.kws{display:inline-flex;flex-wrap:wrap;gap:2px 0;align-items:flex-end}
+.kw{display:inline-flex;flex-direction:column;align-items:center;margin:0 3px;line-height:1.25}
+.kw small{font-size:11.5px;color:#7c3aed;font-weight:800;letter-spacing:0;white-space:nowrap}
 .tip{background:#fffbe6;border-left:6px solid var(--yl);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:15px}
 .tip:before{content:"💡 "}
 /* 色ブロック（文法を目で見る） */
@@ -307,7 +310,7 @@ var CHEER_NG = ["おしい！解説を見よう", "だいじょうぶ、ここ�
 /* ---------- 画面の共通 ---------- */
 var backFn = null;
 document.getElementById("back").onclick = function(){ stopAudio(); if (backFn) backFn(); else goApp(); };
-function goApp(){ if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) >= 0) history.back(); else location.href = "../"; }
+function goApp(){ if (window.parent !== window){ home(); return; } if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) >= 0) history.back(); else location.href = "../"; }
 function setDock(html){ if (!html){ dock.hidden = true; dockIn.innerHTML = ""; return; } dock.hidden = false; dockIn.innerHTML = html; }
 function setTitle(a, b){ document.getElementById("ttl").innerHTML = esc(a) + "<small>" + esc(b || "") + "</small>"; }
 function top0(){ window.scrollTo(0, 0); }
@@ -635,6 +638,20 @@ function chkSetup(){
     chkQ();
   };
 }
+/* 英語に1語ずつ発音カタカナをつける（チェッカーで答えを出したとき） */
+function kanaOf(t){ var K = D.kana || {}; var k = t.toLowerCase().replace(/’/g, "'"); return K[k] || K[k.replace(/'s$/, "")] || ""; }
+function readOf(w){ var ws = (w.e || "").match(/[A-Za-z][A-Za-z'’]*/g) || [], ks = (w.k || "").split(/[ 　・]+/).filter(Boolean);
+  if (ws.length === ks.length && w.k) return w.k;
+  var r = ws.map(kanaOf); return r.every(Boolean) ? r.join(" ") : (w.k || r.join(" ")); }
+function kanaLine(text){
+  if (!/[A-Za-z]/.test(text)) return esc(text);
+  return '<span class="kws">' + String(text).split(/(\s+)/).map(function(tk){
+    if (/^\s+$/.test(tk) || !tk) return "";
+    var m = tk.match(/^([^A-Za-z]*)([A-Za-z][A-Za-z'’]*)(.*)$/);
+    if (!m) return '<span class="kw"><span>' + esc(tk) + "</span><small>&nbsp;</small></span>";
+    return '<span class="kw"><span>' + esc(tk) + "</span><small>" + (esc(kanaOf(m[2])) || "&nbsp;") + "</small></span>";
+  }).join("") + "</span>";
+}
 function makeChoices(w){
   if (w.t === "文法") return { q: w.q, ch: shuffle(w.ch.map(function(c, i){ return { t: c, ok: i === w.a }; })) };
   var ej = copt.dir === "ej";
@@ -658,7 +675,9 @@ function chkQ(){
     var k = +b.getAttribute("data-c"), ok = c.ch[k].ok;
     app.querySelectorAll(".ch").forEach(function(x){ var j = +x.getAttribute("data-c"); x.disabled = true; if (c.ch[j].ok) x.classList.add("ok"); else if (j === k) x.classList.add("ng"); else x.classList.add("dim"); });
     C.res[C.i] = ok;
-    if (!gram){ var kn = document.getElementById("kn"); kn.innerHTML = (copt.dir === "ej" ? "読み：" + esc(w.k) : esc(w.e) + "（" + esc(w.k) + "）") + "<br>" + sayBtn(w.e); bindSay(); }
+    app.querySelectorAll("#chs .ch").forEach(function(x){ var j = +x.getAttribute("data-c"), t = c.ch[j].t; if (/[A-Za-z]/.test(t)) x.lastElementChild.innerHTML = kanaLine(t); });
+    var qen = app.querySelector(".fc .en"); if (qen && /[A-Za-z]/.test(c.q) && (gram || copt.dir === "ej")) qen.innerHTML = kanaLine(c.q);
+    if (!gram){ var kn = document.getElementById("kn"); kn.innerHTML = (copt.dir === "ej" ? "" : '<div style="font-size:22px;font-weight:800;color:var(--ink)">' + kanaLine(w.e) + "</div>") + sayBtn(w.e); bindSay(); }
     var af = document.getElementById("after");
     if (ok){ C.ok++; C.combo++; beep("ok"); addXP(3); burst(pick(CHEER_OK), C.combo >= 3 ? "🔥" + C.combo + "連続！" : "+3");
       var mst = load("mst-" + SET, {}); mst[w.e || w.q] = 1; save("mst-" + SET, mst);
@@ -695,9 +714,9 @@ function learnCard(){
   setTitle(D.short + "　覚えよう", (C.li + 1) + " / " + C.L.length);
   var h = '<div class="cnt">覚えよう ' + (C.li + 1) + " / " + C.L.length + "</div>";
   if (gram){
-    h += '<div class="fc"><span class="typ t文法">文法</span><div class="en q">' + esc(w.q).replace("(　)", '<span style="color:var(--V);border-bottom:4px solid var(--V)">' + esc(w.ch[w.a]) + "</span>") + '</div><div class="mn" style="font-size:20px">' + esc(w.m) + '</div><div class="ex">' + w.ex + "</div></div>";
+    h += '<div class="fc"><span class="typ t文法">文法</span><div class="en q">' + esc(w.q).replace("(　)", '<span style="color:var(--V);border-bottom:4px solid var(--V)">' + esc(w.ch[w.a]) + "</span>") + '</div><div style="margin:8px 0;font-size:18px">' + kanaLine(w.q.replace("(　)", w.ch[w.a])) + "</div>" + sayBtn(w.q.replace("(　)", w.ch[w.a])) + '<div class="mn" style="font-size:20px">' + esc(w.m) + '</div><div class="ex">' + w.ex + "</div></div>";
   } else {
-    h += '<div class="fc"><span class="typ t' + w.t + '">' + w.t + '</span><div class="en">' + esc(w.e) + '</div><div class="kn">' + esc(w.k) + '</div><div class="mn">' + esc(w.m) + '</div>' + sayBtn(w.e) + '<div class="ex">' + w.ex + "</div></div>";
+    h += '<div class="fc"><span class="typ t' + w.t + '">' + w.t + '</span><div class="en">' + esc(w.e) + '</div><div class="kn">' + esc(readOf(w)) + '</div><div class="mn">' + esc(w.m) + '</div>' + sayBtn(w.e) + '<div class="ex">' + w.ex + "</div></div>";
     h += '<p class="memo">声に出して3回読んでから「覚えた！」</p>';
   }
   app.innerHTML = h; bindSay();
