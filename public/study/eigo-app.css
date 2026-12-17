@@ -225,3 +225,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ptbl table { border-collapse: collapse; font-size: 14.5px; min-width: 100%; }
 .ptbl th, .ptbl td { border: 2px solid #dee2e6; padding: 5px 7px; text-align: left; vertical-align: top; }
 .ptbl th { background: #edf2ff; }
+
+/* 発音（2026-12-17）：答えを出したあと、選択肢ごとに英語・カタカナ・🔊 */
+.ch.said { cursor: pointer; }
+.ch .pr { display: block; margin-top: 3px; font-size: 14px; color: #5b6080; font-weight: 700; }
+.ch .pr b { color: #d9480f; font-weight: 800; }
+.ch .pr i { font-style: normal; font-size: 13px; }
+.kana-big { font-size: 20px; color: #d9480f; font-weight: 900; }
+button.say { border: 0; background: #fff3bf; border-radius: 999px; width: 38px; height: 38px; font-size: 18px; vertical-align: middle; cursor: pointer; margin-left: 6px; }

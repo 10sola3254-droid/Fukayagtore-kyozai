@@ -2054,28 +2054,28 @@ window.APP = {
 "en": "from the top",
 "kana": "",
 "ja": "てっぺんから",
-"ex": "Haruto, a student from Tokyo, is excited about Emma's visit from France next month."
+"ex": "We can see the whole city from the top and take great photos."
 },
 {
 "c": "熟語",
 "en": "look forward to ～",
 "kana": "ルック フォーワード",
 "ja": "～を楽しみに待つ",
-"ex": "What do you think? I'm looking forward to hearing from you. Best, Haruto"
+"ex": ""
 },
 {
 "c": "熟語",
 "en": "be famous for ～",
 "kana": "フェイマス",
 "ja": "～で有名だ",
-"ex": "I've been thinking a lot about where we should go."
+"ex": ""
 },
 {
 "c": "熟語",
 "en": "electronics store",
 "kana": "イレクトラニクス",
 "ja": "電気店",
-"ex": "It's famous for anime, manga, and electronics stores."
+"ex": ""
 },
 {
 "c": "単語",
@@ -2096,7 +2096,7 @@ window.APP = {
 "en": "from above",
 "kana": "フラム アバヴ",
 "ja": "上から",
-"ex": "Haruto, a student from Tokyo, is excited about Emma's visit from France next month."
+"ex": "We must be moved to see Tokyo from above."
 },
 {
 "c": "熟語",
@@ -2124,7 +2124,7 @@ window.APP = {
 "en": "take place",
 "kana": "テイク プレイス",
 "ja": "行われる",
-"ex": "We can see the whole city from the top and take great photos."
+"ex": "This year, our special school sports day will take place in the school."
 },
 {
 "c": "単語",
@@ -2138,7 +2138,7 @@ window.APP = {
 "en": "take part in ～",
 "kana": "テイク パート",
 "ja": "～に参加する",
-"ex": "We can see the whole city from the top and take great photos."
+"ex": "You can choose ( ① ) sports events you would like to take part in."
 },
 {
 "c": "単語",
@@ -2159,7 +2159,7 @@ window.APP = {
 "en": "be made of ～",
 "kana": "メイド アヴ",
 "ja": "～で作られている",
-"ex": "I've been thinking a lot about where we should go."
+"ex": ""
 },
 {
 "c": "単語",
@@ -2194,35 +2194,35 @@ window.APP = {
 "en": "form",
 "kana": "フォーム",
 "ja": "用紙",
-"ex": "❖ You will need to give this form to your teacher by ( ③ )."
+"ex": "You will need to give this form to your teacher by ( ③ )."
 },
 {
 "c": "単語",
 "en": "application",
 "kana": "アプリケイション",
 "ja": "申し込み",
-"ex": "❖ If there are more than student applications for an event, a lottery will be used to choose names for each event."
+"ex": "If there are more than student applications for an event, a lottery will be used to choose names for each event."
 },
 {
 "c": "単語",
 "en": "lottery",
 "kana": "ラタリィ",
 "ja": "くじ引き",
-"ex": "❖ If there are more than student applications for an event, a lottery will be used to choose names for each event."
+"ex": "If there are more than student applications for an event, a lottery will be used to choose names for each event."
 },
 {
 "c": "単語",
 "en": "announce",
 "kana": "アナウンス",
 "ja": "発表する",
-"ex": "❖ The final places for each event will be announced on Monday, October 7."
+"ex": "The final places for each event will be announced on Monday, October 7."
 },
 {
 "c": "単語",
 "en": "final",
 "kana": "ファイナル",
 "ja": "最終の",
-"ex": "❖ The final places for each event will be announced on Monday, October 7."
+"ex": "The final places for each event will be announced on Monday, October 7."
 },
 {
 "c": "単語",
@@ -2250,7 +2250,7 @@ window.APP = {
 "en": "school trip",
 "kana": "スクール トリップ",
 "ja": "修学旅行",
-"ex": "This year, our special school sports day will take place in the school."
+"ex": "Have you chosen where you want to go on our school trip to Kyoto and Nara?"
 },
 {
 "c": "単語",
@@ -2327,21 +2327,21 @@ window.APP = {
 "en": "go shopping",
 "kana": "ゴウ シャピング",
 "ja": "買い物に行く",
-"ex": "They are sending emails each other to plan where to go in Tokyo."
+"ex": "We can buy some nice souvenirs there too. How about in the afternoon? We could go shopping. I also want to eat some Kyoto food."
 },
 {
 "c": "熟語",
 "en": "make 人 ～",
 "kana": "メイク",
 "ja": "人に～させる",
-"ex": "Let's make a plan that we both will enjoy."
+"ex": ""
 },
 {
 "c": "熟語",
 "en": "do well",
 "kana": "ドゥー ウェル",
 "ja": "よい成績をとる",
-"ex": "Hi Emma, I hope you're doing well!"
+"ex": ""
 },
 {
 "c": "単語",
@@ -2390,14 +2390,14 @@ window.APP = {
 "en": "one more day",
 "kana": "",
 "ja": "もう1日",
-"ex": "Look at the events in the table below and choose which ones you want to take part in."
+"ex": ""
 },
 {
 "c": "熟語",
 "en": "every four years",
 "kana": "",
 "ja": "4年ごとに",
-"ex": "Hey Kohei! We are doing everything I said! You made me choose everything!"
+"ex": ""
 },
 {
 "c": "単語",

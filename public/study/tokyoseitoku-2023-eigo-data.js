@@ -1867,7 +1867,7 @@ window.APP = {
 "en": "cell phone",
 "kana": "セル フォウン",
 "ja": "携帯電話",
-"ex": "I read online that 70 % of high school students in Japan use cell phones for 250 minutes a day."
+"ex": "Keiko! Are you still getting into ( ② ) using your cell phone?"
 },
 {
 "c": "単語",
@@ -1888,7 +1888,7 @@ window.APP = {
 "en": "get into trouble",
 "kana": "トラブル",
 "ja": "面倒なことになる",
-"ex": "Keiko! Are you still getting into ( ② ) using your cell phone?"
+"ex": ""
 },
 {
 "c": "単語",
@@ -1902,14 +1902,14 @@ window.APP = {
 "en": "in class",
 "kana": "イン クラス",
 "ja": "授業で",
-"ex": "Your teacher asked you to think about information for a debate class next week."
+"ex": "In England, many schools allow cell phones but not in class time."
 },
 {
 "c": "熟語",
 "en": "on the other hand",
 "kana": "アン ジ アザ ハンド",
 "ja": "その一方で",
-"ex": "You sent a message to a Japanese friend who is on a homestay in the U.K."
+"ex": "On the other hand, my homestay brother loves his cell phone."
 },
 {
 "c": "熟語",
@@ -1923,7 +1923,7 @@ window.APP = {
 "en": "be careful",
 "kana": "ケアフル",
 "ja": "気をつける",
-"ex": "I have to go now because I have a lot to do! I'll call you soon! Keiko"
+"ex": "My homestay parents ( ③ ) strict about cell phones, but I try to be careful."
 },
 {
 "c": "単語",
@@ -1958,7 +1958,7 @@ window.APP = {
 "en": "be interested in ～",
 "kana": "インタレスティド",
 "ja": "～に興味がある",
-"ex": "I have to go now because I have a lot to do! I'll call you soon! Keiko"
+"ex": ""
 },
 {
 "c": "単語",
@@ -1986,21 +1986,21 @@ window.APP = {
 "en": "maximum",
 "kana": "マクシマム",
 "ja": "最大の",
-"ex": "❖ There is a maximum number of spaces available. Only 30 students can go."
+"ex": "There is a maximum number of spaces available. Only 30 students can go."
 },
 {
 "c": "単語",
 "en": "available",
 "kana": "アヴェイラブル",
 "ja": "利用できる",
-"ex": "❖ There is a maximum number of spaces available. Only 30 students can go."
+"ex": "There is a maximum number of spaces available. Only 30 students can go."
 },
 {
 "c": "熟語",
 "en": "by ～",
 "kana": "バイ",
 "ja": "～までに",
-"ex": "❖ You will need to apply by the end of this month ( ② )."
+"ex": "You will need to apply by the end of this month ( ② )."
 },
 {
 "c": "単語",
@@ -2014,7 +2014,7 @@ window.APP = {
 "en": "lottery",
 "kana": "ラタリィ",
 "ja": "抽選",
-"ex": "❖ If there are more than 30 student applications, a lottery will be used to choose names."
+"ex": "If there are more than 30 student applications, a lottery will be used to choose names."
 },
 {
 "c": "単語",
@@ -2063,14 +2063,14 @@ window.APP = {
 "en": "cost",
 "kana": "コースト",
 "ja": "費用",
-"ex": "❖ The final cost of the excursion will be announced on May 30."
+"ex": "The final cost of the excursion will be announced on May 30."
 },
 {
 "c": "単語",
 "en": "share",
 "kana": "シェア",
 "ja": "いっしょに使う",
-"ex": "❖ 4-5 students will share a bedroom."
+"ex": "students will share a bedroom."
 },
 {
 "c": "単語",
@@ -2084,7 +2084,7 @@ window.APP = {
 "en": "homestay trip",
 "kana": "ホウムステイ トリップ",
 "ja": "ホームステイの旅",
-"ex": "You sent a message to a Japanese friend who is on a homestay in the U.K."
+"ex": "Have you decided which homestay trip you are going on?"
 },
 {
 "c": "単語",
@@ -2105,7 +2105,7 @@ window.APP = {
 "en": "You mean ～?",
 "kana": "ミーン",
 "ja": "～のこと？",
-"ex": "Your teacher asked you to think about information for a debate class next week."
+"ex": "You mean Australia? It's too cold in Austria for koalas!"
 },
 {
 "c": "単語",
@@ -2196,7 +2196,7 @@ window.APP = {
 "en": "write on ～",
 "kana": "ライト アン",
 "ja": "～に書く",
-"ex": "Please write your name and class number below if you are interested."
+"ex": ""
 },
 {
 "c": "単語",

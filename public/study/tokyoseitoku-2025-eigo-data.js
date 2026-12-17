@@ -1978,7 +1978,7 @@ window.APP = {
 "en": "in advance",
 "kana": "アドヴァンス",
 "ja": "前もって",
-"ex": "I found some information, but I don't know how to put it together in one talk."
+"ex": "Thank you so much in advance! Best, Meg"
 },
 {
 "c": "単語",
@@ -2069,7 +2069,7 @@ window.APP = {
 "en": "depend on ～",
 "kana": "ディペンド",
 "ja": "～による",
-"ex": "The trips ( ② ) 2 to 4 weeks, and the cost depends on the trip."
+"ex": ""
 },
 {
 "c": "単語",
@@ -2265,7 +2265,7 @@ window.APP = {
 "en": "save energy",
 "kana": "セイヴ エナジィ",
 "ja": "体力をとっておく",
-"ex": "True! We need to save our energy for studying later."
+"ex": ""
 },
 {
 "c": "熟語",
@@ -2314,7 +2314,7 @@ window.APP = {
 "en": "be made from ～",
 "kana": "メイド フラム",
 "ja": "～から作られる",
-"ex": "I'm writing because I need help with my school project."
+"ex": ""
 },
 {
 "c": "単語",

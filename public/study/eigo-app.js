@@ -316,17 +316,31 @@
   var C = null;   // { items, k, miss:[], phase:"test"|"learn"|"done", sel, round }
   function catOf(v) { return v.c === "連語" ? "熟語" : v.c; }
   function makeChoices(v) {
-    if (v.ch) { var cs = shuffle(v.ch.slice()); return { ch: cs, a: cs.indexOf(v.ch[v.a]) }; }
+    if (v.ch) { var cs = shuffle(v.ch.slice()); return { ch: cs, a: cs.indexOf(v.ch[v.a]), src: null }; }
     var pool = A.vocab.filter(function (x) { return x !== v && catOf(x) === catOf(v) && !x.ch && x.ja !== v.ja; });
-    var ds = shuffle(pool).slice(0, 3).map(function (x) { return x.ja; });
-    var ch = shuffle(ds.concat([v.ja]));
-    return { ch: ch, a: ch.indexOf(v.ja) };
+    var src = shuffle(shuffle(pool).slice(0, 3).concat([v]));
+    var ch = src.map(function (x) { return x.ja; });
+    return { ch: ch, a: src.indexOf(v), src: src };
   }
   function startCheck(cat, items) {
     var list = items || A.vocab.filter(function (v) { return cat === "all" || catOf(v) === cat; });
-    C = { all: list, items: shuffle(list).map(function (v) { var m = makeChoices(v); return { v: v, ch: m.ch, a: m.a }; }), k: 0, miss: [], phase: "test", sel: null, round: (C && items ? C.round + 1 : 1), cat: cat, ok: 0, first: !items };
+    C = { all: list, items: shuffle(list).map(function (v) { var m = makeChoices(v); return { v: v, ch: m.ch, a: m.a, src: m.src }; }), k: 0, miss: [], phase: "test", sel: null, round: (C && items ? C.round + 1 : 1), cat: cat, ok: 0, first: !items };
     if (!items) C.firstN = list.length;
     showC();
+  }
+  // 発音：カタカナ（データの kana、なければ eigo-kana.js の表）と、端末の読み上げ（speechSynthesis）
+  function kanaOf(v) { return window.eigoKana ? window.eigoKana(v.en, v.kana) : (v.kana || ""); }
+  function sayBtn(t) { return window.speechSynthesis ? ' <button class="say" data-act="say" data-t="' + esc(String(t).replace(/<[^>]+>/g, "")) + '" aria-label="発音を聞く">🔊</button>' : ""; }
+  function say(t) {
+    if (!window.speechSynthesis || !t) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(t).replace(/[～〜]/g, " "));
+      u.lang = "en-US"; u.rate = 0.85;
+      var vs = speechSynthesis.getVoices().filter(function (x) { return /^en[-_]US/i.test(x.lang); });
+      if (vs.length) u.voice = vs[0];
+      speechSynthesis.speak(u);
+    } catch (e) {}
   }
   function showC() {
     if (C.phase === "learn") return showLearn();
@@ -336,17 +350,23 @@
     var h = topBar('<span class="pill">' + (C.round > 1 ? "再テスト " : "") + (C.k + 1) + " / " + C.items.length + '</span><span class="pill">✅ ' + C.ok + "</span>") +
       '<div class="bar"><i style="width:' + pct + '%"></i></div><div class="card"><span class="tag ' + tag + '">' + v.c + "</span>";
     if (v.q) h += '<div class="prompt jp">' + v.q + "</div>";
-    else h += '<div class="prompt">' + v.en + '</div><div class="sub2">' + (C.done ? v.kana || "" : "この意味は？") + "</div>";
+    else h += '<div class="prompt">' + v.en + (C.done ? sayBtn(v.en) : "") + '</div><div class="sub2">' + (C.done ? '<span class="kana-big">' + esc(kanaOf(v)) + "</span>" : "この意味は？") + "</div>";
     h += '<div class="choices' + (it.ch.every(function (c) { return c.length < 18; }) ? " short" : "") + '">' + it.ch.map(function (c, ix) {
       var cl = "";
       if (C.done) cl = ix === it.a ? " ok" : ix === C.sel ? " ng" : " dim";
-      return '<button class="ch' + cl + '" data-act="csel" data-x="' + ix + '"' + (C.done ? " disabled" : "") + '><span class="k">' + KANA[ix] + "</span><span>" + c + "</span></button>";
+      if (C.done) {
+        // 答えを出したら、選択肢それぞれの英語と発音（先生の指示：2026-12-17）。タップで音声
+        var sv = it.src ? it.src[ix] : null, en = sv ? sv.en : c, kn = sv ? kanaOf(sv) : window.eigoKana(c);
+        return '<div class="ch' + cl + ' said" data-act="say" data-t="' + esc(en) + '" role="button" tabindex="0"><span class="k">' + KANA[ix] + "</span><span>" + c +
+          '<span class="pr">' + (sv ? '<span class="en">' + esc(en) + "</span>　" : "") + (kn ? "<b>" + esc(kn) + "</b>" : "") + ' <i>🔊</i></span></span></div>';
+      }
+      return '<button class="ch' + cl + '" data-act="csel" data-x="' + ix + '"><span class="k">' + KANA[ix] + "</span><span>" + c + "</span></button>";
     }).join("") + "</div>";
     if (C.done) {
       var ok = C.sel === it.a;
       h += '<div class="res ' + (ok ? "ok" : "ng") + '"><span class="big">' + (ok ? "⭕" : "❌") + "</span><span>" + (ok ? "正解！" : "答えは " + KANA[it.a] + "「" + it.ch[it.a] + "」") +
         "<small>" + (v.q ? (v.tip || "") : v.en + "　＝　" + v.ja) + "</small></span></div>" +
-        (v.ex ? '<div class="kai" style="font-size:16px"><span class="en">' + v.ex + "</span></div>" : "") +
+        (v.ex ? '<div class="kai" style="font-size:16px"><span class="en">' + v.ex + "</span>" + sayBtn(v.ex) + "</div>" : "") +
         '<button class="go next" data-act="cnext">' + (C.k + 1 < C.items.length ? "次へ ▶" : "結果へ 🏁") + "</button>";
     }
     app.innerHTML = h + "</div>";
@@ -381,11 +401,12 @@
     var h = topBar('<span class="pill">覚える ' + (C.lk + 1) + " / " + n + "</span>") +
       '<div class="bar"><i style="width:' + Math.round((C.lk / n) * 100) + '%"></i></div><div class="card flash">';
     if (v.q) {
-      h += '<span class="tag g">文法</span><div class="prompt jp" style="margin-top:10px">' + v.q + '</div><div class="mean">答え：' + v.ch[v.a] + "</div>" +
-        (v.tip ? '<div class="tip">💡 ' + v.tip + "</div>" : "") + (v.ex ? '<div class="ex en">' + v.ex + "</div>" : "");
+      h += '<span class="tag g">文法</span><div class="prompt jp" style="margin-top:10px">' + v.q + '</div><div class="mean">答え：' + v.ch[v.a] + sayBtn(v.ch[v.a]) + "</div>" +
+        (window.eigoKana(v.ch[v.a]) ? '<div class="kana">' + esc(window.eigoKana(v.ch[v.a])) + "</div>" : "") +
+        (v.tip ? '<div class="tip">💡 ' + v.tip + "</div>" : "") + (v.ex ? '<div class="ex en">' + v.ex + sayBtn(v.ex) + "</div>" : "");
     } else {
-      h += '<span class="tag ' + (v.c === "単語" ? "w" : "i") + '">' + v.c + '</span><div class="big" style="margin-top:10px">' + v.en + '</div><div class="kana">' + (v.kana || "") + "</div>" +
-        '<div class="mean">' + v.ja + "</div>" + (v.ex ? '<div class="ex en">' + v.ex + "</div>" : "") + (v.tip ? '<div class="tip">💡 ' + v.tip + "</div>" : "");
+      h += '<span class="tag ' + (v.c === "単語" ? "w" : "i") + '">' + v.c + '</span><div class="big" style="margin-top:10px">' + v.en + sayBtn(v.en) + '</div><div class="kana">' + esc(kanaOf(v)) + "</div>" +
+        '<div class="mean">' + v.ja + "</div>" + (v.ex ? '<div class="ex en">' + v.ex + sayBtn(v.ex) + "</div>" : "") + (v.tip ? '<div class="tip">💡 ' + v.tip + "</div>" : "");
     }
     h += '<p style="color:#5b6080;font-weight:700;margin-top:14px">声に出して3回となえよう！</p>' +
       '<button class="go next" data-act="lnext">' + (C.lk + 1 < n ? "覚えた！次へ ▶" : "覚えた！再テストへ 🔁") + "</button></div>";
@@ -418,6 +439,7 @@
       case "wd": S.wd = !S.wd; showQ(); break;
       case "check": startCheck(b.getAttribute("data-c")); scrollTo(0, 0); break;
       case "csel": cAnswer(+b.getAttribute("data-x")); break;
+      case "say": say(b.getAttribute("data-t")); break;
       case "cnext": cNext(); scrollTo(0, 0); break;
       case "learn": C.phase = "learn"; C.lk = 0; showLearn(); scrollTo(0, 0); break;
       case "lnext":

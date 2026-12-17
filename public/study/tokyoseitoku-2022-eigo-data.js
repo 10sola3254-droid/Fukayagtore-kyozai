@@ -1908,7 +1908,7 @@ window.APP = {
 "en": "look forward to ～ing",
 "kana": "ルック フォーワード",
 "ja": "～するのを楽しみにする",
-"ex": "We are looking forward to seeing you ( ① ) homestay next spring."
+"ex": ""
 },
 {
 "c": "熟語",
@@ -1929,7 +1929,7 @@ window.APP = {
 "en": "theme park",
 "kana": "スィーム パーク",
 "ja": "テーマパーク",
-"ex": "Sometimes we also go to the zoo, theme parks and shopping."
+"ex": ""
 },
 {
 "c": "熟語",
@@ -1985,7 +1985,7 @@ window.APP = {
 "en": "both A and B",
 "kana": "ボウス",
 "ja": "AもBも両方",
-"ex": "Both Kylie and Jason leave just after eight to go to school, but Kylie is always earlier than Jason."
+"ex": ""
 },
 {
 "c": "熟語",
@@ -2020,7 +2020,7 @@ window.APP = {
 "en": "dolphin",
 "kana": "ダルフィン",
 "ja": "イルカ",
-"ex": "❶ The dolphin is a very ( ① ) animal that lives in the sea around Japan."
+"ex": "The dolphin is a very ( ① ) animal that lives in the sea around Japan."
 },
 {
 "c": "単語",
@@ -2069,7 +2069,7 @@ window.APP = {
 "en": "needless to say",
 "kana": "ニードレス",
 "ja": "言うまでもなく",
-"ex": "❷ Needless to say, dolphins live in the sea."
+"ex": "Needless to say, dolphins live in the sea."
 },
 {
 "c": "単語",
@@ -2097,14 +2097,14 @@ window.APP = {
 "en": "in danger",
 "kana": "デインジャ",
 "ja": "危険な状態で",
-"ex": "Your homestay parents in Australia have answered your e-mail about your stay this spring."
+"ex": "They give off ultrasonic waves when their family or friends are in danger or want to communicate where food is."
 },
 {
 "c": "単語",
 "en": "surprisingly",
 "kana": "サプライズィングリィ",
 "ja": "おどろいたことに",
-"ex": "❸ Surprisingly, dolphins have helped people."
+"ex": "Surprisingly, dolphins have helped people."
 },
 {
 "c": "単語",
@@ -2125,7 +2125,7 @@ window.APP = {
 "en": "drive away",
 "kana": "ドライヴ アウェイ",
 "ja": "追い払う",
-"ex": "The shark was driven away by the dolphins."
+"ex": ""
 },
 {
 "c": "単語",
@@ -2153,21 +2153,21 @@ window.APP = {
 "en": "It's been a long time!",
 "kana": "ロング タイム",
 "ja": "ひさしぶり！",
-"ex": "It's been a long time! What do you want to do?"
+"ex": ""
 },
 {
 "c": "熟語",
 "en": "go hiking",
 "kana": "ハイキング",
 "ja": "ハイキングに行く",
-"ex": "First, at the weekends we often go to the beach."
+"ex": "If the weather is good, let's go hiking again. I need to lose some weight!"
 },
 {
 "c": "熟語",
 "en": "lose weight",
 "kana": "ルーズ ウェイト",
 "ja": "体重を減らす",
-"ex": "If the weather is good, let's go hiking again. I need to lose some weight!"
+"ex": ""
 },
 {
 "c": "単語",
@@ -2181,7 +2181,7 @@ window.APP = {
 "en": "see if ～",
 "kana": "スィー イフ",
 "ja": "～かどうか確かめる",
-"ex": "We are looking forward to seeing you ( ① ) homestay next spring."
+"ex": "No problem. Want to see if there are any good movies playing?"
 },
 {
 "c": "単語",
@@ -2195,14 +2195,14 @@ window.APP = {
 "en": "get back",
 "kana": "ゲット バック",
 "ja": "帰ってくる",
-"ex": "We all get home at about five o'clock in the evening."
+"ex": ""
 },
 {
 "c": "熟語",
 "en": "travel story",
 "kana": "トラヴェル ストーリィ",
 "ja": "旅の話",
-"ex": "Jason watches TV documentaries about travel and animals."
+"ex": ""
 },
 {
 "c": "単語",
@@ -2216,7 +2216,7 @@ window.APP = {
 "en": "have a bad time",
 "kana": "バッド タイム",
 "ja": "ひどい目にあう",
-"ex": "Your homestay parents in Australia have answered your e-mail about your stay this spring."
+"ex": ""
 },
 {
 "c": "熟語",
@@ -2265,7 +2265,7 @@ window.APP = {
 "en": "a part of ～",
 "kana": "パート",
 "ja": "～の一部",
-"ex": "Your homestay parents in Australia have answered your e-mail about your stay this spring."
+"ex": ""
 },
 {
 "c": "単語",

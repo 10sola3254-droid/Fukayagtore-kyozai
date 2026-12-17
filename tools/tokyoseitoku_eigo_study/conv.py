@@ -253,8 +253,8 @@ def build(year):
             key = re.sub(r"[～(（].*", "", en).strip().lower()
             for dd in daimon:
                 for l in dd.get("passage", {}).get("lines", []):
-                    if l.get("en") and key and re.search(r"\b" + re.escape(key.split()[0]), plain(l["en"]).lower()):
-                        exs = plain(l["en"]).replace(" / ", " "); break
+                    if l.get("en") and key and re.search(r"\b" + re.escape(key) + (r"\b" if " " in key else r"\w{0,3}\b"), plain(l["en"]).replace(" / ", " ").lower()):
+                        exs = re.sub(r"^[^A-Za-z\"'(]+", "", plain(l["en"]).replace(" / ", " ")); break
                 if exs: break
             vocab.append({"c": cat, "en": en, "kana": kana, "ja": ja, "ex": exs})
     for g in GRAM:
