@@ -217,3 +217,10 @@ b.ans { color:#D32F2F; }
 .trch .cj { display:block; font-size:13px; color:#555; }
 .allp { margin:10px 0 4px; }
 .allpb .m { background:none; box-shadow:none; }
+
+/* チェッカーの答え：英語の1語ずつの上にカタカナ発音（2026-12-17） */
+.memo ruby.kr { ruby-position: over; margin: 0 3px; }
+.memo ruby.kr rt { font-size: 11px; color: var(--blue2); font-weight: normal; letter-spacing: 0; }
+.memo .w ruby.kr rt { font-size: 13px; }
+.memo .ex { line-height: 2.3; }
+.memo .w, .memo .mean { line-height: 1.9; }

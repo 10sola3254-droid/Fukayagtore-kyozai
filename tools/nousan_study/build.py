@@ -170,7 +170,18 @@ def build(key):
         cat, q, a, ds, ex_, exja, tip = c
         assert a not in ds and len(ds) == 3, c
         chk.append(dict(cat=cat, q=q, a=a, ds=ds, ex=ex_, exja=exja, tip=tip))
-    data = dict(key=key, year=year, kai=kai, secs=secs, chk=chk)
+    # 覚えるチェッカーの答えで、英語の1語ずつに発音（カタカナ）を出す（2026-12-17 先生の指示）
+    KD = json.load(open(os.path.join(HERE, "kana_dict.json")))
+    kana = {}
+    for c in chk:
+        for f in ("q", "a", "ex"):
+            for w in re.findall(r"[A-Za-z][A-Za-z'’\-]*", re.sub(r"<[^>]+>", "", c.get(f, ""))):
+                n = w.replace("’", "'").lower().strip("'-")
+                if n in KD:
+                    kana[n] = KD[n]
+                elif not re.fullmatch(r"[AB]|ing|s|th", w):
+                    raise SystemExit(f"カタカナ発音がない語: {w}（tools/nousan_study/kana_dict.json に足す）")
+    data = dict(key=key, year=year, kai=kai, secs=secs, chk=chk, kana=kana)
     title = f"{year}年度 第{kai}回 東京農大三 英語 1問ずつ学習"
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     page = f"""<!doctype html>
@@ -179,11 +190,11 @@ def build(key):
 <meta name="robots" content="noindex, nofollow">
 <title>{_h.escape(title)}</title>
 <link rel="stylesheet" href="lv.css?v=1">
-<link rel="stylesheet" href="study.css?v=2">
+<link rel="stylesheet" href="study.css?v=3">
 </head><body>
 <div id="app"></div>
 <script>var DATA = {js};</script>
-<script src="study.js?v=2"></script>
+<script src="study.js?v=3"></script>
 </body></html>
 """
     os.makedirs(PUB, exist_ok=True)

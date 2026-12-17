@@ -268,7 +268,7 @@
     // 単語は「意味を選ぶ」。ほかの選択肢は同じ回の単語の意味から
     if (c.cat === "単語" && !c.ds) {
       var pool = D.chk.filter(function (x) { return x.cat === "単語" && x.a !== c.a && !x.ds; }).map(function (x) { return x.a; });
-      return { c: c, q: '<span>' + c.q + '</span><span class="kana">' + esc(c.kana || "") + "</span>", sub: "の意味は？", ch: shuffle([c.a].concat(shuffle(pool).slice(0, 3))) };
+      return { c: c, q: '<span>' + c.q + '</span><span class="kana">' + esc(kanaLine(c.q) || c.kana || "") + "</span>", sub: "の意味は？", ch: shuffle([c.a].concat(shuffle(pool).slice(0, 3))) };
     }
     return { c: c, q: c.q, sub: "", ch: shuffle([c.a].concat(c.ds)) };
   }
@@ -303,10 +303,27 @@
       };
     });
   }
+  // 英語の1語ずつの上に発音（カタカナ）を出す（2026-12-17 先生の指示：チェッカーの答えで発音）
+  function kanaRuby(h) {
+    var K = DATA.kana || {};
+    return String(h).split(/(<[^>]+>)/).map(function (seg) {
+      if (seg.charAt(0) === "<") return seg;
+      return seg.replace(/[A-Za-z][A-Za-z'’\-]*/g, function (w) {
+        if (/^[AB]$/.test(w)) return w;
+        var k = K[w.replace(/’/g, "'").toLowerCase().replace(/^['-]+|['-]+$/g, "")];
+        return k ? '<ruby class="kr">' + w + "<rt>" + k + "</rt></ruby>" : w;
+      });
+    }).join("");
+  }
+  function kanaLine(h) {
+    var K = DATA.kana || {};
+    return (String(h).replace(/<[^>]+>/g, "").match(/[A-Za-z][A-Za-z'’\-]*/g) || []).filter(function (w) { return !/^[AB]$/.test(w); })
+      .map(function (w) { return K[w.replace(/’/g, "'").toLowerCase().replace(/^['-]+|['-]+$/g, "")] || ""; }).filter(Boolean).join(" ");
+  }
   function memoHTML(c) {
-    var w = c.cat === "単語" && !c.ds ? '<div class="w">' + c.q + '</div><div class="kana">' + esc(c.kana || "") + "</div>" : '<div class="w" style="font-size:20px">' + c.q + "</div>";
-    return '<div class="memo">' + w + '<div class="mean">' + c.a + "</div>" +
-      (c.ex ? '<div class="ex">' + esc(c.ex) + "<small>" + esc(c.exja) + "</small></div>" : "") + (c.tip ? '<div class="tip">💡 ' + esc(c.tip) + "</div>" : "") + "</div>";
+    var w = c.cat === "単語" && !c.ds ? '<div class="w">' + kanaRuby(c.q) + "</div>" : '<div class="w" style="font-size:20px">' + kanaRuby(c.q) + "</div>";
+    return '<div class="memo">' + w + '<div class="mean">' + kanaRuby(c.a) + "</div>" +
+      (c.ex ? '<div class="ex">' + kanaRuby(esc(c.ex)) + "<small>" + esc(c.exja) + "</small></div>" : "") + (c.tip ? '<div class="tip">💡 ' + esc(c.tip) + "</div>" : "") + "</div>";
   }
   function chkResult() {
     var n = S.items.length, ok = n - S.miss.length;
