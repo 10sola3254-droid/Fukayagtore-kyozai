@@ -714,7 +714,7 @@
   var GRID_KYOKA = ["国語", "数学", "英語", "理科", "社会"];
   var gridTargets = [];
   // 英語 タブレット演習（drill/eigo.html）がある年度
-  var DRILL_EIGO = { "2026": "drill/eigo.html?y=2026" };
+  var DRILL_EIGO = { "2026": "drill/eigo.html?y=2026", "2025": "drill/eigo.html?y=2025", "2024": "drill/eigo.html?y=2024" };
   function quickGrid(r, folders) {
     if (r.subject === "公立入試対策") { if (r.folder) return null; }
     else if (r.subject === "私立入試対策") { if (!r.folder || r.folder.parent) return null; }

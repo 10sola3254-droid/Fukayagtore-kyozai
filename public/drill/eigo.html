@@ -119,6 +119,35 @@ b.r{color:var(--ng)} mark{background:#fff3a6;padding:0 2px;border-radius:3px;col
 .stp h5{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:center}
 .stp h5 .n{background:var(--pu);color:#fff;border-radius:9px;padding:1px 9px;font-size:13px}
 .stp p{margin:6px 0}
+/* 本文・放送文（スラッシュ訳：かたまりの下に日本語） */
+.sl{display:flex;flex-wrap:wrap;gap:4px 2px;margin:6px 0 10px;align-items:flex-start}
+.sl .spk{background:var(--pu);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:800;margin-right:4px;align-self:center}
+.sl .ck{display:inline-flex;flex-direction:column;padding:2px 6px;border-right:2px solid #d6d1f5}
+.sl .ck:last-child{border-right:0}
+.sl .e{font-size:17px;font-weight:700;line-height:1.45}
+.sl .j{font-size:12.5px;color:var(--mut);line-height:1.4}
+.para{display:inline-block;background:#efeaff;color:var(--pu);border-radius:8px;padding:1px 9px;font-size:13px;font-weight:800;margin:10px 0 2px}
+.sheet h4,.scr h4{margin:12px 0 4px;font-size:15px;color:var(--pu)}
+.hl{background:#fff3a8;border-radius:6px;padding:0 4px;font-weight:800}
+b.r,.r b{color:#dc2626}
+details.scr{background:#fff;border-radius:16px;border:2px solid var(--line);padding:8px 12px;margin-top:10px}
+details.scr summary{font-weight:800;color:var(--pu);cursor:pointer;min-height:36px;display:flex;align-items:center}
+.cks{display:flex;flex-wrap:wrap;gap:6px 4px;margin:6px 0;padding:10px 8px;background:#faf9ff;border-radius:14px}
+.cks .c{display:inline-flex;flex-direction:column;align-items:center;animation:drop .35s backwards}
+.cks .c b{color:#fff;border-radius:10px;padding:5px 10px;font-size:17px;white-space:nowrap}
+.cks .c small{font-size:12px;font-weight:800;margin-top:3px}
+.kt{font-size:18px;font-weight:800;background:#fff;border:3px dashed var(--pu2);border-radius:14px;padding:8px 12px;margin:6px 0}
+.exs{margin:6px 0;padding-left:0;list-style:none}.exs li{margin:4px 0}.exs small{display:block;color:var(--mut)}
+.gen{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.gen td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.gen .x{color:#dc2626;text-decoration:line-through;font-weight:700}.gen .o{color:#16a34a;font-weight:800}
+.gcard{background:linear-gradient(135deg,#f3f0ff,#fff);border:3px solid var(--pu2);border-radius:18px;padding:10px 12px;margin:8px 0}
+.gcard .gt{font-weight:900;color:var(--pu);font-size:17px}
+.gcard .gf{font-size:19px;font-weight:900;margin:4px 0;letter-spacing:.02em}
+.gcard .gf i{font-style:normal;color:#fff;background:var(--pk);border-radius:8px;padding:1px 8px;margin:0 2px}
+.model{background:#f0fdf4;border:3px solid #86efac;border-radius:16px;padding:10px 12px;margin-top:10px;font-size:17px;line-height:1.7}
+.judge{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.judge button{min-height:64px;border-radius:16px;border:3px solid var(--line);background:#fff;font-size:16px;font-weight:800;color:var(--ink)}
+.judge .o{border-color:#86efac}.judge .h{border-color:#fcd34d}.judge .x{border-color:#fca5a5}
 .tip{background:#fffbe6;border-left:6px solid var(--yl);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:15px}
 .tip:before{content:"💡 "}
 /* 色ブロック（文法を目で見る） */
@@ -208,11 +237,18 @@ b.r{color:var(--ng)} mark{background:#fff3a6;padding:0 2px;border-radius:3px;col
 "use strict";
 /* 年度ごとのセット（増やすときはここと data/ にファイルを足す） */
 var SETS = {
-  "2026": [["2026g", "学力検査"]]
+  "2026": [["2026g", "学力検査"], ["2026s", "学校選択"]],
+  "2025": [["2025g", "学力検査"], ["2025s", "学校選択"]],
+  "2024": [["2024g", "学力検査"], ["2024s", "学校選択"]],
+  "2023": [["2023g", "学力検査"], ["2023s", "学校選択"]],
+  "2022": [["2022g", "学力検査"], ["2022s", "学校選択"]],
+  "2021": [["2021g", "学力検査"], ["2021s", "学校選択"]]
 };
+/* このページに置いていない年度は出さない（講師アプリ用など） */
+if (window.DRILL_YEARS) Object.keys(SETS).forEach(function(y){ if (window.DRILL_YEARS.indexOf(y) < 0) delete SETS[y]; });
 var qs = new URLSearchParams(location.search);
 var YEAR = qs.get("y") || "2026";
-var list = SETS[YEAR] || SETS["2026"];
+var list = SETS[YEAR] || SETS[Object.keys(SETS).sort().pop()];
 var SET = qs.get("set") || list[0][0];
 var D = null;
 var app = document.getElementById("app"), dock = document.getElementById("dock"), dockIn = document.getElementById("dockIn");
@@ -279,7 +315,7 @@ function top0(){ window.scrollTo(0, 0); }
 /* ---------- データ読みこみ ---------- */
 function loadSet(id, cb){
   if (window.DRILL && window.DRILL[id]) return cb(window.DRILL[id]);
-  var s = document.createElement("script"); s.src = "data/" + id + ".js?v=1";
+  var s = document.createElement("script"); s.src = "data/" + id + ".js?v=2";
   s.onload = function(){ cb(window.DRILL[id]); };
   s.onerror = function(){ app.innerHTML = '<div class="card">データを読みこめませんでした。インターネットにつないで、もう一度開いてください。</div>'; };
   document.head.appendChild(s);
@@ -346,11 +382,14 @@ function showQ(){
   backFn = function(){ if (Q.res.length && !confirm("ここでやめますか？（ここまでの記録は残りません）")) return; home(); };
   var h = progHTML() + hudHTML() + '<div class="card">' + tagHTML(q) + '<div class="qtext">' + q.q + "</div>";
   if (q.audio) h += audHTML(q.audio);
-  if (q.img) h += '<img class="qimg" src="' + D.img + q.img + '" alt="問題の絵">';
+  if (q.img) [].concat(q.img).forEach(function(f){ h += '<img class="qimg" src="' + D.img + f + '" alt="問題の絵">'; });
   if (q.pass) h += '<button type="button" class="pbtn" data-pass="' + q.pass + '">📖 本文を見る</button>';
   h += "</div>";
   h += '<button type="button" class="unsure" id="um" aria-pressed="false"><span class="bx">✓</span><span>🤔 なんとなく（自信がない）<small>先にタップしてから答えると、正解でも解説が出る</small></span></button>';
-  if (q.type === "order"){
+  if (q.type === "self"){
+    h += '<div class="card ord" id="selfc"><div class="memo" style="text-align:left">紙かノートに自分の答えを書いてから「答えを見る」。そのあと、自分で ○ / 🤔 / × をつけよう。</div></div>';
+    setDock('<button type="button" class="go" id="selfGo">答えを見る 👀</button>');
+  } else if (q.type === "order"){
     h += '<div class="card ord">' + esc(q.pre) + ' <span class="slots" id="slots">' + q.ans.map(function(_, i){ return '<span class="slot" data-s="' + i + '">' + (i + 1) + "</span>"; }).join("") + "</span> " + esc(q.post) +
       '<div class="pool" id="pool">' + shuffle(q.words.map(function(w, i){ return i; })).map(function(i){ return '<button type="button" class="wchip" data-w="' + i + '">' + esc(q.words[i]) + "</button>"; }).join("") + "</div>" +
       '<div class="memo">語をタップして順にならべる（入れた語をタップすると外れる）</div></div>';
@@ -359,7 +398,7 @@ function showQ(){
     var ord = q.mix ? shuffle(q.ch.map(function(_, i){ return i; })) : q.ch.map(function(_, i){ return i; });
     var g4 = q.letters && q.ch.length === 4 && q.ch.every(function(c){ return c.length <= 2; });
     h += '<div class="chs' + (g4 ? " grid4" : "") + '" id="chs">' + ord.map(function(i, k){
-      return '<button type="button" class="ch" data-c="' + i + '"><span class="lt">' + (q.letters ? "" : LETTERS[k]) + "</span><span>" + q.ch[i] + "</span></button>";
+      return '<button type="button" class="ch" data-c="' + i + '"><span class="lt">' + (q.letters ? "" : (q.lab && !q.mix ? esc(q.lab[i]) : LETTERS[k])) + "</span><span>" + q.ch[i] + "</span></button>";
     }).join("") + "</div>";
     setDock("");
   }
@@ -367,7 +406,8 @@ function showQ(){
   bindAudio(); bindPass();
   var um = document.getElementById("um");
   um.onclick = function(){ var v = um.getAttribute("aria-pressed") !== "true"; um.setAttribute("aria-pressed", v); beep("tap"); };
-  if (q.type === "order") bindOrder(q, um);
+  if (q.type === "self") bindSelf(q, um);
+  else if (q.type === "order") bindOrder(q, um);
   else app.querySelectorAll(".ch").forEach(function(b){ b.onclick = function(){ answer(+b.getAttribute("data-c") === q.a, um.getAttribute("aria-pressed") === "true", +b.getAttribute("data-c")); }; });
 }
 function bindOrder(q, um){
@@ -388,6 +428,19 @@ function bindOrder(q, um){
     answer(ok, um.getAttribute("aria-pressed") === "true", null, words);
   };
 }
+function bindSelf(q, um){
+  document.getElementById("selfGo").onclick = function(){
+    var c = document.getElementById("selfc");
+    c.innerHTML = '<div class="model"><b>答えの例</b><br>' + q.model + '</div><div class="memo" style="text-align:left;margin-top:8px">自分の答えとくらべて、どうだった？（意味が合っていれば ○ でOK）</div>' +
+      '<div class="judge"><button type="button" class="o" data-j="o">⭕ できた</button><button type="button" class="h" data-j="h">🤔 あやしい</button><button type="button" class="x" data-j="x">❌ できなかった</button></div>';
+    setDock("");
+    c.querySelectorAll("[data-j]").forEach(function(b){ b.onclick = function(){
+      var j = b.getAttribute("data-j");
+      c.querySelectorAll("[data-j]").forEach(function(x){ x.disabled = true; x.style.opacity = x === b ? 1 : .35; });
+      answer(j !== "x", j === "h" || um.getAttribute("aria-pressed") === "true", null, null);
+    }; });
+  };
+}
 function answer(ok, unsure, ci, words){
   stopAudio();
   var q = Q.items[Q.i];
@@ -402,7 +455,7 @@ function answer(ok, unsure, ci, words){
   var gain = 0;
   if (ok){ Q.combo++; Q.maxCombo = Math.max(Q.maxCombo, Q.combo); gain = unsure ? 5 : 10 + Math.min(Q.combo - 1, 5) * 2; Q.pts += gain; addXP(gain); }
   else { Q.combo = 0; addXP(1); }
-  var ansText = q.type === "order" ? q.pre + " " + q.ans.join(" ") + " " + q.post : q.ch[q.a];
+  var ansText = q.type === "order" ? q.pre + " " + q.ans.join(" ") + " " + q.post : q.type === "self" ? "" : (q.ansText || q.ch[q.a]);
   if (ok && !unsure){
     beep("ok"); burst(pick(CHEER_OK), "+" + gain + (Q.combo >= 3 ? "　🔥" + Q.combo + "連続！" : ""));
     if (Q.combo >= 3 && Q.combo % 3 === 0) confetti(30);
@@ -414,10 +467,11 @@ function answer(ok, unsure, ci, words){
   beep(ok ? "ok" : "ng");
   var fb = document.createElement("div");
   fb.className = "fb " + (ok ? "hm" : "ng");
-  fb.innerHTML = '<div class="big">' + (ok ? "⭕ せいかい！<span style=\"font-size:15px\">でも🤔なんとなく だったので、解説で確かめよう（+" + gain + "）</span>" : "❌ " + esc(pick(CHEER_NG))) + "</div>" +
-    (ok ? "" : '<div class="ans">こたえ：' + (q.type === "order" ? esc(ansText) : q.ch[q.a]) + "</div>") +
-    '<div class="kai"><h4>📘 解説</h4>' + q.kai + "</div>";
-  var cardEnd = app.querySelector(q.type === "order" ? ".ord" : "#chs");
+  fb.innerHTML = '<div class="big">' + (ok ? (q.type === "self" ? "🤔 あやしい所を<span style=\"font-size:15px\">解説で確かめよう（+" + gain + "）</span>" : "⭕ せいかい！<span style=\"font-size:15px\">でも🤔なんとなく だったので、解説で確かめよう（+" + gain + "）</span>") : "❌ " + esc(pick(CHEER_NG))) + "</div>" +
+    (ok || q.type === "self" ? "" : '<div class="ans">こたえ：' + (q.type === "order" ? esc(ansText) : esc(ansText)) + "</div>") +
+    (q.kai ? '<div class="kai"><h4>📘 解説</h4>' + q.kai + "</div>" : "") +
+    (q.script ? '<details class="scr"><summary>📜 放送された英語と日本語の意味を見る</summary>' + q.script + "</details>" : "");
+  var cardEnd = app.querySelector(q.type === "order" || q.type === "self" ? ".ord" : "#chs");
   cardEnd.parentNode.insertBefore(fb, cardEnd.nextSibling);
   setTimeout(function(){ fb.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
   setDock('<button type="button" class="go" id="nx">わかった！ つぎへ ▶</button>' + (q.more ? '<button type="button" class="go sec" id="mr">🔍 まだわからない → ' + (q.gram ? "図で見る文法解説" : "もっとくわしく") + "</button>" : ""));
@@ -425,7 +479,7 @@ function answer(ok, unsure, ci, words){
   var mr = document.getElementById("mr");
   if (mr) mr.onclick = function(){
     var m = document.createElement("div"); m.className = "more";
-    m.innerHTML = "<h3>" + (q.gram ? "🧩 図で見る文法解説" : "🔍 もっとくわしい解説") + "</h3>" + moreHTML(q.more);
+    m.innerHTML = "<h3>" + (q.gram ? "🧩 図で見る文法解説" : "🔍 もっとくわしい解説") + "</h3>" + gramHTML(q.gp) + moreHTML(q.more);
     fb.parentNode.insertBefore(m, fb.nextSibling);
     setDock('<button type="button" class="go" id="nx">わかった！ つぎへ ▶</button>');
     document.getElementById("nx").onclick = next;
@@ -472,6 +526,36 @@ function blocks(s, frame){
     return '<span class="blk" style="' + st + ";color:" + col + '"><span class="w' + (frame ? " sl" : "") + '" style="background:' + col + '">' + esc(m[2]) + '</span><span class="r">' + ROLE[m[1]] + "</span></span>";
   }).join("") + "</div>";
 }
+var CKC = ["#2563eb", "#dc2626", "#16a34a", "#9333ea", "#ea580c"];
+/* 文法の型カード（図で見る文法解説の先頭に出す） */
+var GRAM = {
+  perfect: { t: "現在完了 ＝ have / has ＋ 過去分詞", f: "S ＋ <i>have/has</i> ＋ <i>過去分詞</i>", b: "S:I|V:have|V:lived|M:here|M:for three years", n: "「（今まで）ずっと～している／～したことがある／もう～した」。過去から今までをつなぐ形。has は主語が he・she・it など1人・1つのとき。" },
+  passive: { t: "受け身 ＝ be動詞 ＋ 過去分詞", f: "S ＋ <i>be動詞</i> ＋ <i>過去分詞</i>（＋ by ～）", b: "S:This song|V:is|V:loved|M:by many people", n: "「～される・～されている」。だれがしたかは by ～ で。" },
+  make_adj: { t: "make ＋ 人・もの ＋ ようす", f: "S ＋ make ＋ <i>人</i> ＋ <i>ようす</i>", b: "S:The song|V:makes|P:me|C:happy", n: "「人を～（の気持ち・ようす）にする」。me ＝ happy の関係。" },
+  tell_that: { t: "tell ＋ 人 ＋ that ～", f: "S ＋ tell ＋ <i>人</i> ＋ <i>that 文</i>", b: "S:She|V:told|P:me|O:that she was busy", n: "「人に～だと言う」。that のあとは S＋V の文がまるごと入る。" },
+  want_to: { t: "want ＋ 人 ＋ to ～", f: "S ＋ want ＋ <i>人</i> ＋ <i>to ＋ 動詞の原形</i>", b: "S:I|V:want|P:you|O:to help me", n: "「人に～してほしい」。tell 人 to ～（人に～するように言う）、ask 人 to ～（人に～するようにたのむ）も同じ形。" },
+  help_do: { t: "help ＋ 人 ＋ 動詞の原形", f: "S ＋ help ＋ <i>人</i> ＋ <i>動詞の原形</i>", b: "S:He|V:helped|P:me|O:carry the box", n: "「人が～するのを手伝う」。let 人 ～（人に～させてあげる）も同じ形。" },
+  how_to: { t: "疑問詞 ＋ to ～", f: "<i>how / what / where</i> ＋ <i>to ＋ 動詞の原形</i>", b: "S:I|V:know|O:how to cook curry", n: "how to ～＝～のしかた、what to ～＝何を～すればよいか、where to ～＝どこで（へ）～すればよいか。" },
+  comparative: { t: "比べる ＝ ～er than / more ～ than", f: "A ＋ be ＋ <i>～er</i> ＋ <i>than</i> B", b: "S:Tom|V:is|C:taller|M:than Ken", n: "長い語は more ～（more useful）。2つを比べて「BよりAのほうが～」。" },
+  superlative: { t: "いちばん ＝ the ～est / the most ～", f: "S ＋ be ＋ <i>the ～est</i> ＋ <i>in / of</i> ～", b: "S:Tom|V:is|C:the tallest|M:in our class", n: "in ＋ 場所・グループ、of ＋ 数（of the three）。" },
+  relative: { t: "人・もののあとに説明をつなぐ（who / which / that）", f: "<i>名詞</i> ＋ <i>who / which / that</i> ＋ （S）V ～", b: "S:The girl|T:who|V:is singing|X:→ 説明|V:is|C:Yumi", n: "名詞のすぐあとに「どんな人・ものか」を後ろから説明する。日本語にするときは後ろから訳す。" },
+  contact: { t: "名詞 ＋ S ＋ V（後ろから説明）", f: "<i>名詞</i> ＋ <i>S ＋ V</i>", b: "S:The book|O:I read yesterday|V:was|C:interesting", n: "「私がきのう読んだ本」。名詞のあとに S＋V を続けて説明する（that / which が消えた形）。" },
+  indirect: { t: "文の中の疑問文（間接疑問）", f: "S ＋ V ＋ <i>疑問詞</i> ＋ <i>S ＋ V</i>", b: "S:I|V:know|Q:where|S:he|V:lives", n: "文の中では「疑問詞 ＋ 主語 ＋ 動詞」のふつうの順。do / does / did は使わない。" },
+  gerund: { t: "～ing ＝「～すること」", f: "<i>動詞</i> / <i>前置詞</i> ＋ <i>～ing</i>", b: "S:I|V:enjoy|O:playing tennis", n: "enjoy・finish・stop のあと、for・of・about・by などの前置詞のあとは ～ing。start / like は to ～ も ～ing もOK。" },
+  it_to: { t: "It is ～ (for 人) to …", f: "<i>It</i> is ～ （for 人） <i>to ＋ 動詞の原形</i>", b: "S:It|V:is|C:important|P:for us|O:to read books", n: "「（人が）…することは～だ」。It は to 以下をさす仮の主語。" },
+  takes: { t: "It takes ＋ 時間 ＋ to ～", f: "<i>It takes</i> ＋ 時間 ＋ <i>to</i> ～", b: "S:It|V:takes|O:ten minutes|M:to walk there", n: "「～するのに（時間が）かかる」。" },
+  there_is: { t: "There is / are ＋ もの ＋ 場所", f: "<i>There is / are</i> ＋ もの ＋ 場所", b: "T:There|V:are|S:many shops|M:in the park", n: "「（場所）に～がある・いる」。後ろのものが2つ以上なら are。" },
+  s3: { t: "1人・1つ と 2つ以上（s のつけかた）", f: "he / she / it ＋ 動詞<i>s</i>　／　2つ以上の名詞<i>s</i>", b: "S:She|V:likes|O:dogs", n: "主語が he・she・it・名前1人で今のことなら動詞に s。名詞は2つ以上なら s（many・two のあと）。" },
+  request: { t: "たのむ・さそう言い方", f: "<i>Can you</i> ～? ／ <i>Will you</i> ～? ／ <i>Shall we</i> ～?", b: "Q:Can you|V:help|P:me|Q:?", n: "Can you ～?＝～してくれる？ Shall we ～?＝（いっしょに）～しようか。Why don't we ～?＝～しない？" },
+  be_going: { t: "未来 ＝ be going to / will ＋ 動詞の原形", f: "S ＋ <i>be going to / will</i> ＋ <i>動詞の原形</i>", b: "S:I|V:am going to|V:visit|O:Kyoto", n: "to と will のあとは必ず動詞の原形（s・ed をつけない）。" },
+  modal: { t: "助動詞 ＋ 動詞の原形", f: "<i>can / will / must / should</i> ＋ <i>動詞の原形</i>", b: "S:You|V:should|V:read|O:this book", n: "助動詞のあとの動詞は原形（s も ed もつけない）。have to ～＝～しなければならない。" },
+  conj: { t: "文と文をつなぐ（when / if / because）", f: "<i>When / If / Because</i> ＋ S ＋ V, ＋ S ＋ V", b: "T:When|S:I|V:got|M:home,|S:my mother|V:was cooking", n: "when＝～のとき、if＝もし～なら、because＝～だから。つなぎの後ろは S＋V の文。" }
+};
+function gramHTML(gp){
+  if (!gp || !gp.length) return "";
+  return gp.filter(function(k){ return GRAM[k]; }).map(function(k){ var g = GRAM[k];
+    return '<div class="gcard"><div class="gt">🧩 ' + esc(g.t) + '</div><div class="gf">' + g.f + "</div>" + blocks(g.b, false) + '<div style="font-size:15px">' + esc(g.n) + "</div></div>"; }).join("");
+}
 function moreHTML(steps){
   return steps.map(function(s, i){
     var h = '<div class="stp"><h5><span class="n">STEP ' + (i + 1) + "</span>" + esc(s.h) + "</h5>";
@@ -481,6 +565,11 @@ function moreHTML(steps){
     if (s.ox) h += '<div class="oxl">' + s.ox.map(function(r){ return '<div class="' + (r[1] ? "o" : "x") + '"><span class="m">' + (r[1] ? "○" : "×") + "</span><b>" + esc(r[0]) + "</b><small>" + esc(r[2]) + "</small></div>"; }).join("") + "</div>";
     if (s.rule) h += '<table class="rule">' + s.rule.map(function(r){ return "<tr><td>" + esc(r[0]) + '</td><td class="f">' + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("") + "</table>";
     if (s.time) h += '<div class="tl">' + s.time.map(function(r){ return '<div class="' + (r[2] ? "hit" : "") + '"><b>' + esc(r[0]) + "</b><span>" + esc(r[1]) + (r[2] ? "　← 質問はここ" : "") + "</span></div>"; }).join("") + "</div>";
+    if (s.ps) h += s.ps.map(function(p, k){ return '<p><b style="color:var(--pu)">' + "①②③④⑤⑥⑦⑧⑨"[k] + "</b> " + p + "</p>"; }).join("");
+    if (s.ck) h += s.ck.map(function(row){ var d = 0; return '<div class="cks">' + row.map(function(c){ var col = CKC[c[2] % CKC.length]; return '<span class="c" style="animation-delay:' + (d++ * 0.12) + "s;color:" + col + '"><b style="background:' + col + '">' + esc(c[0]) + "</b><small>" + esc(c[1]) + "</small></span>"; }).join("") + "</div>"; }).join("");
+    if (s.kt) h += s.kt.map(function(f){ return '<div class="kt">' + esc(f) + "</div>"; }).join("");
+    if (s.ex && s.ex.length) h += '<ul class="exs">' + s.ex.map(function(e){ return "<li>" + e[0] + "<small>" + e[1] + "</small></li>"; }).join("") + "</ul>";
+    if (s.gen) h += '<table class="gen">' + s.gen.map(function(r){ return '<tr><td class="x">' + esc(r[0]) + '</td><td class="o">→ ' + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("") + "</table>";
     if (s.p) h += "<p>" + s.p + "</p>";
     if (s.tip) h += '<div class="tip">' + s.tip + "</div>";
     return h + "</div>";
