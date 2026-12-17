@@ -64,8 +64,9 @@ BANDS = {'k': '解説', 'q': '確認問題', 'a': '解答・解説', 't': 'チ�
 
 
 class Doc:
-    def __init__(self, no, title, sub=''):
+    def __init__(self, no, title, sub='', short=''):
         self.no, self.title, self.sub, self.pages = no, title, sub, []
+        self.short = short or title.split('（')[0]
 
     def page(self, kind, body):
         self.pages.append((kind, body))
@@ -80,7 +81,7 @@ class Doc:
                 '<span class="ttl">国語%s　%s</span><span class="band %s">%s</span></div>'
                 '<div class="body">%s</div>'
                 '<div class="foot"><span>国語Gトレ　入試に出る暗記　%s　　© 学習空間　深谷上柴教室　無断転載・複製・配布を禁じます</span><b>p. %d / %d</b></div></div>'
-                % (self.no, self.title, cls, BANDS[kind], body, self.title, i + 1, n))
+                % (self.no, self.title, cls, BANDS[kind], body, self.short, i + 1, n))
         return ('<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s</body></html>'
                 % (_h.escape(self.title), CSS, ''.join(out)))
 
@@ -152,3 +153,12 @@ def arrow(x1, y1, x2, y2, color='#555', sw=3, head=10):
 
 
 def esc(t): return _h.escape(t)
+
+
+def kai_l(num, answer, st, ms=''):
+    """解答・解説の1問：番号＋答え（赤）＋ステップ＋間違えやすい"""
+    return ('<div class="q"><span class="qn">%s</span>答え　<span class="ans">%s</span></div>' % (num, answer)
+            + steps(st) + (miss(ms) if ms else ''))
+
+
+def dbl(t): return '<span style="text-decoration:underline double">%s</span>' % t
