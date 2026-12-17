@@ -494,7 +494,7 @@
       '<span class="chipx fire" id="combo"' + (s.combo >= 2 ? "" : ' style="display:none"') + ">🔥 " + s.combo + "</span>") +
       '<div class="bar"><i style="width:' + (s.i / s.list.length * 100) + '%"></i></div>' +
       '<div class="qcard"><div class="qtag t-' + (isWord ? "kaiwa" : "tekigo") + '">' + c.cat + (isWord ? "　意味はどれ？" : "") + "</div>" +
-      '<div class="kq' + (isWord ? "" : " small") + '">' + c.q + "</div>" + (c.say ? '<div style="text-align:center"><button class="say" id="say">🔊 発音を聞く</button></div>' : "") +
+      '<div class="kq' + (isWord ? "" : " small") + '">' + c.q + "</div>" + (c.kana ? '<div class="kqkana" id="kqk" hidden>' + esc(c.kana) + "</div>" : "") + (c.say ? '<div style="text-align:center"><button class="say" id="say">🔊 発音を聞く</button></div>' : "") +
       '<div class="opts" id="opts" style="margin-top:12px">' + order.map(function (i, k) {
         return '<button class="opt" data-i="' + i + '"><span class="lb">' + "ABCD"[k] + "</span><span>" + c.opts[i] + "</span></button>";
       }).join("") + '</div><div id="after"></div></div>';
@@ -506,8 +506,20 @@
   function ckAnswer(i) {
     var s = session, c = s.list[s.i], ok = i === c.a;
     $$("#opts .opt").forEach(function (b) {
-      var k = +b.getAttribute("data-i"); b.disabled = true;
+      var k = +b.getAttribute("data-i");
       if (k === c.a) b.classList.add("ok"); else if (k === i) b.classList.add("ng"); else b.classList.add("dim");
+      // 答えの画面：選択肢それぞれの発音（単語・熟語＝その意味の英語とカタカナ、文法＝英語の選択肢のカタカナ）
+      var en = "", ka = "";
+      if (c.ow && c.ow[k]) { en = c.ow[k][0]; ka = c.ow[k][1]; }
+      else if (c.ok && c.ok[k]) { en = c.opts[k].replace(/<[^>]+>/g, ""); ka = c.ok[k]; }
+      b.classList.add("done");
+      if (ka || en) {
+        var p = document.createElement("span"); p.className = "pron";
+        p.innerHTML = (c.ow ? "<b>" + esc(en) + "</b>" : "") + (ka ? '<span class="kana">' + esc(ka) + "</span>" : "") + ' <span class="spk">🔊</span>';
+        b.lastChild.appendChild(p);
+        var say = en.replace(/[^A-Za-z' ]+/g, " ").replace(/ +/g, " ").trim();
+        b.onclick = function () { speak(say); };
+      } else b.onclick = null;
     });
     var r = rec(); r.cards[c.id] = ok ? "ok" : "ng"; setRec(r);
     var A = $("#after"), last = s.i + 1 >= s.list.length;
@@ -516,17 +528,21 @@
       s.combo++; var g = 4 + Math.min(s.combo - 1, 5); s.gain += g; addXp(g);
       if (s.combo >= 3) SND.combo(); else SND.ok();
       if (s.combo === 10) { confetti(80); toast("🔥 10連続！"); }
-      A.innerHTML = '<div class="judge ok"><div class="big">⭕ ' + pick(CHEER_OK) + '<span class="gain">+' + g + " XP</span></div></div>";
+      A.innerHTML = '<div class="judge ok"><div class="big">⭕ ' + pick(CHEER_OK) + '<span class="gain">+' + g + " XP</span></div></div>" +
+        '<div class="ptip">🔊 選択肢をタップすると発音が聞けるよ</div>' +
+        '<button class="go blue" id="next" style="margin-top:10px">' + (last ? "結果を見る 🏁" : "次へ ▶") + "</button>";
       if (c.say) speak(c.say);
-      setTimeout(next, 900);
+      $("#next").onclick = function () { SND.tap(); next(); };
     } else {
       s.combo = 0; SND.ng(); s.wrong.push(c);
       A.innerHTML = '<div class="judge ng"><div class="big">❌ 正解は…</div></div><div class="kmemo">' + c.memo + "</div>" +
+        '<div class="ptip">🔊 選択肢をタップすると発音が聞けるよ</div>' +
         '<button class="go blue" id="next" style="margin-top:12px">' + (last ? "結果を見る 🏁" : "次へ ▶") + "</button>";
       if (c.say) speak(c.say);
       $("#next").onclick = function () { SND.tap(); next(); };
       setTimeout(function () { $("#next").scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
     }
+    var qk = $("#kqk"); if (qk) qk.hidden = false;
     var cb = $("#combo"); if (cb) { cb.style.display = s.combo >= 2 ? "" : "none"; cb.textContent = "🔥 " + s.combo; }
   }
   function ckResult() {

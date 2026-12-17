@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import extract, vis
 from slash_data import S as SLASH
+from kana_dic import kana_of
 import tk, cover
 PUB = os.path.join(HERE, "..", "..", "public", "study")
 BOOKS = ["y2023_1", "y2023_2", "y2024_1", "y2024_2", "y2025_1", "y2025_2", "y2026_1", "y2026_2"]
@@ -87,8 +88,13 @@ def checker(d, book):
                 others += [txt(v[2]) for kk, v in words.items() if kk != k and txt(v[2]) != txt(ja)]
             dis = rnd.sample(sorted(set(others)), 3)
             ex = example(d, txt(en))
+            # 答えの画面で、選択肢それぞれの「元の英語と発音」も見せる
+            src = {}
+            for kk, v in list(pool) + list(words.items()):
+                src.setdefault(txt(v[2]), (txt(v[0]), v[1]))
+            ow = [[txt(en), kana]] + [list(src[x]) for x in dis]
             cards.append({"cat": cat, "q": en, "say": re.sub(r"[～〜]", "", txt(en)).strip(), "kana": kana,
-                          "opts": [txt(ja)] + dis, "a": 0, "ex": ex,
+                          "opts": [txt(ja)] + dis, "a": 0, "ex": ex, "ow": ow,
                           "memo": f"<b>{en}</b>　<span class='kana'>{H.escape(kana)}</span><br>{ja}" + (f"<div class='ex'>{ex}</div>" if ex else "")})
     # 文法（適語選択・書きかえ）：入試問題の文をそのまま
     hints = []
@@ -116,6 +122,17 @@ def checker(d, book):
         en = re.sub(r"\(\s*[　 ]?\s*\)", f"<span class='ins'>{filled}</span>", en, count=1)
         cards.append({"cat": "文法", "q": f"<span class='ja'>{ja}</span><br><small>この文を英語にするときに使う形は？</small>", "say": "",
                       "opts": [h] + rnd.sample(others, 3), "a": 0, "memo": f"<div class='pt'>{h}</div><div class='fl'>{en}</div>"})
+    # 文法：英語の選択肢それぞれの発音（カタカナ）
+    for c in cards:
+        if c["cat"] == "文法":
+            ks = []
+            for o in c["opts"]:
+                k, miss = kana_of(o)
+                for w in miss:
+                    print("  ⚠ 発音なし:", w, "（kana_dic.py に足す）")
+                ks.append(k)
+            if any(ks):
+                c["ok"] = ks
     for i, c in enumerate(cards):
         c["id"] = i
     return cards
