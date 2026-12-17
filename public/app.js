@@ -10,12 +10,12 @@
   var SUBJECTS = [
     { name: "公立入試対策", icon: "入" },
     { name: "私立入試対策", icon: "私" },
+    { name: "定期試験対策", icon: "定" },
     { name: "理科", icon: "理" },
     { name: "数学", icon: "数" },
     { name: "英語", icon: "英" },
     { name: "国語", icon: "国" },
     { name: "社会", icon: "社" },
-    { name: "定期試験対策", icon: "定" },
     { name: "北辰対策", icon: "北" }
   ];
 
