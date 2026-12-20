@@ -23,10 +23,10 @@ for pn, pg in enumerate(d, 1):
         m = re.fullmatch(r'大問(\d)', t)
         if m and y < H * 0.9:
             # 次の行が「問M」なら小問の見出し
-            nxt = [l for l in lines if 0 < l[0] - y < 25 and abs(l[1] - x) < 20 and re.fullmatch(r'問(\d+)', l[2])]
+            nxt = [l for l in lines if 0 < l[0] - y < 25 and abs(l[1] - x) < 20 and re.fullmatch(r'問(\d+)[⑴⑵⑶]?', l[2])]
             dd = int(m.group(1))
             if nxt:
-                s = int(re.fullmatch(r'問(\d+)', nxt[0][2]).group(1))
+                s = int(re.fullmatch(r'問(\d+)[⑴⑵⑶]?', nxt[0][2]).group(1))
                 marks.append([pn, round(max(0, y - 6) / H, 4), dd, s])
                 cur = dd
         m2 = re.match(r'大問(\d)\u3000', t)
