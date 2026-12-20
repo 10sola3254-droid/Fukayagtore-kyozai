@@ -550,6 +550,8 @@
     });
     var html = notice + '<h1 class="screen-title">' + esc(f.name) + "：教材をえらぼう</h1>" +
       '<p class="screen-sub">テスト範囲のスタート（予想）から、学年の最後までの教材です。</p>';
+    var smart = r.folder.folders.filter(isSmartFolder)[0];
+    if (smart) html += smartFolderHTML(smart);   // 見つけやすいように、いちばん上に出す
     units.forEach(function (u, ui) {
       var topics = u.topics.slice().sort(function (a, b) { return a.order - b.order; });
       html += '<section class="grade-group"><h2 class="grade-label">' + esc(u.name) + '</h2><ul class="list">';
@@ -564,14 +566,211 @@
       });
       html += "</ul></section>";
     });
-    if (!units.length) html += '<p class="empty">このフォルダの教材は準備中です。</p>';
+    if (!units.length && !smart) html += '<p class="empty">このフォルダの教材は準備中です。</p>';
     view.innerHTML = html;
+    var sb = document.getElementById("smartBtn");
+    if (sb) sb.addEventListener("click", function () { go(r.subject, null, null, smart); });
     view.querySelectorAll(".item-btn[data-u]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (b.classList.contains("is-soon")) return;
         var u = units[Number(b.getAttribute("data-u"))];
         go(r.subject, u, u.topics[Number(b.getAttribute("data-t"))]);
       });
+    });
+  }
+
+  /* ---------------- 数学スマートワーク（先生の指示：2026-12-20） ----------------
+     materials.json：教科「定期試験対策」、フォルダ「中2 上柴中/数学スマートワーク」、単元「61 二等辺三角形の性質」、
+     細かい単元「問題（p.134〜135）」「くわしい解説」。学校ごとのテスト範囲の Section だけ書く（tools/smartwork/register.py）。
+     PDFと同じ名前の .daimon.json：marks・nav（大問＝1 STEP1・2 STEP2・3 Brush Up、小問＝(1)→10、(1)①→11）と
+     btn（[ページ, よこ, たて, 大問, 小問, 字]＝問題番号の横の「解説」「問題」ボタンの所）。 */
+  var SMART_NAME = "数学スマートワーク";
+  var SMART_GROUPS = [[56, "三角形の合同条件"], [59, "三角形の合同を使った証明"], [61, "二等辺三角形"], [66, "直角三角形"], [69, "平行四辺形"],
+    [73, "いろいろな四角形"], [77, "平行線と面積"], [80, "場合の数(1)"], [83, "場合の数(2)"], [86, "確率(1)"], [89, "確率(2)"], [92, "データの読み取り"]];
+  function isSmartFolder(f) { return !!(f && f.parent && norm(f.name) === norm(SMART_NAME)); }
+  function isSmart(r) { return !!(r && r.topic && r.unit && isSmartFolder(r.unit.folder)); }
+  function smartSec(u) { var m = norm(u.name).match(/^([0-9]+)\s*(.*)$/); return { no: m ? Number(m[1]) : 0, title: m ? m[2] : u.name }; }
+  function smartTopic(u, kind) {
+    return u.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === kind; })[0] || null;
+  }
+  function smartUnits(f) { return f.units.slice().sort(function (a, b) { return a.order - b.order; }); }
+  function smartFolderHTML(f) {
+    var us = smartUnits(f), a = us.length ? smartSec(us[0]).no : 0, max = us.reduce(function (m, u) { return Math.max(m, smartSec(u).no); }, 0);
+    return '<section class="grade-group"><h2 class="grade-label">数学（ワーク：問題とくわしい解説）</h2><ul class="list folder-list"><li>' +
+      '<button type="button" class="item-btn folder-btn" id="smartBtn"><span class="item-main"><span class="item-title">' +
+      '<span class="folder-icon" aria-hidden="true">📁</span>' + esc(f.name) + '</span><span class="item-note">Section ' + a + "〜" + max +
+      "・" + us.length + '単元（1問ずつ 問題⇔解説）</span></span><span class="item-right"><span class="chev" aria-hidden="true">›</span></span></button></li></ul></section>';
+  }
+  function renderSmart(r, notice) {
+    var us = smartUnits(r.folder);
+    var html = notice + '<h1 class="screen-title">' + esc(r.folder.parent.name) + "　" + esc(r.folder.name) + "：単元をえらぼう</h1>" +
+      '<p class="screen-sub">問題を解いて、わからない番号の「解説」を押すと、その番号の解説が開きます。</p>';
+    var label = "", prev = 0, open = false, back = false;
+    us.forEach(function (u, i) {
+      var s = smartSec(u), g = "";
+      if (s.no < prev) back = true;   // 番号がもどったら、そこから先は「前の範囲（復習）」
+      prev = s.no;
+      SMART_GROUPS.forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
+      if (back) g = "復習：前の範囲も出る（" + g + "）";
+      if (g !== label) { html += (open ? "</ul></section>" : "") + '<section class="grade-group"><h2 class="grade-label">' + esc(g) + '</h2><ul class="list sw-list">'; label = g; open = true; }
+      html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + s.no + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +
+        '<span class="sw-btns"><button type="button" class="sw-open" data-i="' + i + '" data-k="q">問題</button>' +
+        '<button type="button" class="sw-open is-a" data-i="' + i + '" data-k="a">解説</button></span></li>';
+    });
+    view.innerHTML = html + (open ? "</ul></section>" : "");
+    view.querySelectorAll(".sw-open").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var u = us[Number(b.getAttribute("data-i"))], t = smartTopic(u, b.getAttribute("data-k"));
+        if (t) go(r.subject, u, t);
+      });
+    });
+  }
+  // 教材画面：［‹ 前の単元｜ほかの問題へ いま 61 STEP2 (3) ▾｜次の単元 ›］
+  function smartNavHTML(r) {
+    var us = smartUnits(r.unit.folder), i = us.indexOf(r.unit);
+    return '<div class="set-row sw-nav" id="swNav">' +
+      '<button type="button" class="tool-btn sw-step" data-step="-1" aria-label="前の単元"' + (i <= 0 ? " disabled" : "") + ">‹</button>" +
+      '<button type="button" class="nav-open" id="swOpen" aria-expanded="false" aria-controls="swPanel"><span class="nav-open-t">ほかの問題へ</span>' +
+      '<span class="nav-now" id="swNow"></span><span class="nav-caret" aria-hidden="true">▾</span></button>' +
+      '<button type="button" class="tool-btn sw-step" data-step="1" aria-label="次の単元"' + (i >= us.length - 1 ? " disabled" : "") + ">›</button></div>" +
+      '<div class="nav-panel sw-panel" id="swPanel" hidden></div>';
+  }
+  function smartGo(r, unit, topic, at, w) {
+    // 履歴を積まずに入れかえる（「もどる」は単元の一覧へ）
+    var url = urlFor(r.subject, unit, topic);
+    if (at) url += "&page=" + at.page + (at.y > 0.005 ? "&y=" + at.y.toFixed(4) : "");
+    if (w) url += "&hl=" + w.d + "-" + (w.s || 0);
+    history.replaceState(history.state, "", url);
+    window.scrollTo(0, 0);
+    render(true);
+  }
+  function smartOpenAt(r, unit, topic, w) {
+    return loadDaimon(topic.url).then(function (mp) { smartGo(r, unit, topic, w && mp ? placeOf(mp, w) : null, w); });
+  }
+  // いま見ている問題。ジャンプした直後はその番号、動かしたら画面の上のほうの線にある番号
+  function smartWhere(task, mp) {
+    if (task.smartHold && Math.abs(window.scrollY - task.smartHold.y) < 40) return task.smartHold.w;
+    var tools = document.querySelector(".viewer-tools");
+    var top = tools ? tools.getBoundingClientRect().bottom : 0;
+    var line = top + (window.innerHeight - top) * 0.22, pos = null;
+    task.pages.forEach(function (p) {
+      var rc = p.box.getBoundingClientRect();
+      if (rc.height && rc.top <= line) pos = { page: p.num, y: Math.min(1, (line - rc.top) / rc.height) };
+    });
+    if (!pos || !mp || !mp.marks) return null;
+    var hit = null;
+    mp.marks.forEach(function (m) {
+      if (m[0] > pos.page || (m[0] === pos.page && m[1] > pos.y)) return;
+      // 横にならぶ問題（同じ高さ）は、左の番号にする
+      if (hit && hit[0] === m[0] && Math.abs(hit[1] - m[1]) < 0.006 && hit[2] === m[2] && hit[3]) return;
+      hit = m;
+    });
+    return hit ? { d: hit[2], s: hit[3] } : null;
+  }
+  function smartLabel(mp, w) {
+    if (!w || !mp || !mp.nav) return "";
+    var d = "", s = "";
+    mp.nav.forEach(function (m) { if (m[2] !== w.d) return; if (!m[3]) d = d || m[4]; else if (m[3] === w.s) s = s || m[4]; });
+    return d + (s ? " " + s : "");
+  }
+  function setupSmart(task, r) {
+    if (!isSmart(r)) return Promise.resolve();
+    var kind = qaKind(r.topic.title).kind, folder = r.unit.folder, us = smartUnits(folder), sec = smartSec(r.unit);
+    var hl = (new URLSearchParams(location.search).get("hl") || "").split("-").map(Number);
+    if (hl.length === 2) {
+      var q = new URLSearchParams(location.search); q.delete("hl");
+      history.replaceState(history.state, "", location.pathname + "?" + q.toString());
+    }
+    return loadDaimon(r.topic.url).then(function (mp) {
+      if (task.cancelled) return;
+      var openBtn = document.getElementById("swOpen"), panel = document.getElementById("swPanel"), now = document.getElementById("swNow");
+      if (!openBtn) return;
+      task.smartWhere = function () { return smartWhere(task, mp); };
+      function show() { now.textContent = sec.no + " " + smartLabel(mp, task.smartWhere()); }
+      task.smartLand = function () {   // ジャンプのあと：その番号を覚えて、黄色く光らせる
+        if (!hl[0]) { show(); return; }
+        var w = { d: hl[0], s: hl[1] || 0 };
+        task.smartHold = { w: w, y: window.scrollY };
+        flash(w); show();
+      };
+      function flash(w) {
+        var at = mp && placeOf(mp, w); if (!at) return;
+        var p = task.pages.filter(function (x) { return x.num === at.page; })[0]; if (!p) return;
+        var end = 1;
+        (mp.marks || []).forEach(function (m) { if (m[0] === at.page && m[1] > at.y + 0.012 && m[1] < end) end = m[1]; });
+        var e = document.createElement("div");
+        var bs = (mp.btn || []).filter(function (x) { return x[0] === at.page; });
+        var me = bs.filter(function (x) { return x[3] === w.d && x[4] === w.s; })[0];
+        var side = me && bs.filter(function (x) { return x !== me && Math.abs(x[2] - me[2]) < 0.02 && Math.abs(x[1] - me[1]) > 0.2; })[0];
+        if (side) { e.style.left = me[1] < side[1] ? "0" : "50%"; e.style.right = me[1] < side[1] ? "50%" : "0"; }   // 横にならぶ問題は、その半分だけ
+        e.className = "sw-flash"; e.style.top = at.y * 100 + "%"; e.style.height = Math.min(end - at.y, 0.3) * 100 + "%";
+        p.box.appendChild(e); setTimeout(function () { e.remove(); }, 1600);
+      }
+      // 問題番号の横の「解説」「問題」ボタン
+      var other = smartTopic(r.unit, kind === "q" ? "a" : "q");
+      if (other && mp && mp.btn) mp.btn.forEach(function (b) {
+        var p = task.pages.filter(function (x) { return x.num === b[0]; })[0]; if (!p) return;
+        var el = document.createElement("button");
+        el.type = "button"; el.className = "sw-pill" + (kind === "a" ? " to-q" : "");
+        el.textContent = kind === "q" ? "解説" : "問題";
+        el.setAttribute("aria-label", smartLabel(mp, { d: b[3], s: b[4] }) + (kind === "q" ? " の解説を見る" : " の問題を見る"));
+        el.style.left = b[1] * 100 + "%"; el.style.top = b[2] * 100 + "%";
+        el.addEventListener("click", function () { smartOpenAt(r, r.unit, other, { d: b[3], s: b[4] }); });
+        p.box.appendChild(el);
+      });
+      // ほかの問題へ：いまの単元の番号 ＋ ほかの単元（押すと番号がひらく）
+      function numsHTML(m) {
+        var gs = navModel(m) || [];
+        return gs.map(function (g) {
+          return '<div class="nav-group"><button type="button" class="nav-d" data-d="' + g.d + '" data-s="0">' + esc(g.label) + '</button><div class="nav-items">' +
+            g.items.map(function (it) { return '<button type="button" class="nav-s" data-d="' + g.d + '" data-s="' + it.s + '">' + esc(it.label) + "</button>"; }).join("") + "</div></div>";
+        }).join("");
+      }
+      function build() {
+        panel.innerHTML = us.map(function (u, i) {
+          var s = smartSec(u), me = u === r.unit;
+          return '<div class="sw-sec' + (me ? " is-me" : "") + '" data-i="' + i + '"><button type="button" class="sw-sec-btn" aria-expanded="' + me + '"><span class="topic-code">' + s.no +
+            "</span><span>" + esc(s.title) + (me ? "（いま）" : "") + '</span><span class="nav-caret" aria-hidden="true">▾</span></button><div class="sw-nums">' + (me ? numsHTML(mp) : "") + "</div></div>";
+        }).join("");
+      }
+      function setOpen(on) {
+        if (on && !panel.innerHTML) build();
+        panel.hidden = !on; openBtn.setAttribute("aria-expanded", String(on));
+        if (!on) return;
+        var w = task.smartWhere();
+        panel.querySelectorAll(".is-now").forEach(function (b) { b.classList.remove("is-now"); });
+        var me = panel.querySelector(".is-me");
+        if (w && me) { var b = me.querySelector('[data-d="' + w.d + '"][data-s="' + w.s + '"]'); if (b) b.classList.add("is-now"); }
+        if (me) panel.scrollTop = Math.max(0, me.offsetTop - 8);
+      }
+      openBtn.addEventListener("click", function () { setOpen(panel.hidden); });
+      panel.addEventListener("click", function (e) {
+        var box = e.target.closest(".sw-sec"); if (!box) return;
+        var u = us[Number(box.getAttribute("data-i"))], t = smartTopic(u, kind) || u.topics[0];
+        var n = e.target.closest("[data-d]");
+        if (n) { setOpen(false); smartOpenAt(r, u, t, { d: Number(n.getAttribute("data-d")), s: Number(n.getAttribute("data-s")) }); return; }
+        var sb = e.target.closest(".sw-sec-btn"); if (!sb) return;
+        var on = sb.getAttribute("aria-expanded") !== "true", nums = box.querySelector(".sw-nums");
+        sb.setAttribute("aria-expanded", String(on));
+        if (on && !nums.innerHTML) loadDaimon(t.url).then(function (m) { nums.innerHTML = numsHTML(m); });
+      });
+      document.querySelectorAll(".sw-step").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var u = us[us.indexOf(r.unit) + Number(b.getAttribute("data-step"))];
+          if (u) smartGo(r, u, smartTopic(u, kind) || u.topics[0], null, null);
+        });
+      });
+      function outside(e) { if (!panel.hidden && !panel.contains(e.target) && !openBtn.contains(e.target)) setOpen(false); }
+      function key(e) { if (e.key === "Escape") setOpen(false); }
+      var raf = 0;
+      function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; if (!task.cancelled) show(); }); }
+      document.addEventListener("pointerdown", outside, true);
+      document.addEventListener("keydown", key);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      task.observers.push({ disconnect: function () {
+        document.removeEventListener("pointerdown", outside, true); document.removeEventListener("keydown", key); window.removeEventListener("scroll", onScroll);
+      } });
+      show();
     });
   }
 
@@ -637,7 +836,8 @@
   });
 
   function renderUnits(r, notice) {
-    if (r.subject === TEIKI && r.folder && !r.folder.folders.length) { renderTeiki(r, notice); return; }
+    if (r.subject === TEIKI && isSmartFolder(r.folder)) { renderSmart(r, notice); return; }
+    if (r.subject === TEIKI && r.folder && r.folder.folders.every(isSmartFolder)) { renderTeiki(r, notice); return; }
     var solo = !r.folder && soloUnit(r.subject);
     if (solo) { renderTopics({ subject: r.subject, unit: solo }, notice, r.subject + "：単元をえらぼう"); return; }
     var units = r.folder ? r.folder.units : DATA[r.subject];
@@ -934,7 +1134,7 @@
       '<button type="button" class="tool-btn print-btn" id="printBtn" aria-label="印刷" disabled>' + PRINT_ICON_SVG + "<span>印刷</span></button>" +
       inkBarHTML() +
       qaSwitchHTML(r) +
-      navJumpHTML(r) +
+      (isSmart(r) ? smartNavHTML(r) : navJumpHTML(r)) +
       '<div class="set-row" id="setRow">' +
       '<div class="set-tabs" id="setTabs" role="tablist" aria-label="教材の種類" hidden></div>' +
       '<a class="dl-btn" id="dlBtn" href="' + esc(m.src) + '" download="' + esc(dlName(r.topic.title, "")) + '">' +
@@ -1053,6 +1253,9 @@
   //     私立「数学 問題用紙（入試問題）」⇔「数学 くわしい解説（…）」
   // 「問題＋くわしい解説」のような1冊にまとめた教材は対象外。
   var QA_SUBJECTS = ["公立入試対策", "私立入試対策", "北辰対策"];
+  function qaOK(r) {
+    return QA_SUBJECTS.indexOf(r.subject) >= 0 || !!(r.unit && isSmartFolder(r.unit.folder));   // 数学スマートワークも切りかえる
+  }
   function qaKind(title) {
     var t = String(title).trim();
     // 「（教科名）とてもていねいな解説…」は［やさしい解説］ボタン（先生の指示：2026-12-09 農三 数学）
@@ -1097,7 +1300,7 @@
     return same.length ? same[0] : es.length === 1 ? es[0] : null;
   }
   function qaPair(r) {
-    var mk = r.topic && r.subject && QA_SUBJECTS.indexOf(r.subject) >= 0 && qaKind(r.topic.title);
+    var mk = r.topic && qaOK(r) && qaKind(r.topic.title);
     if (mk && mk.kind === "e") {
       // やさしい解説の画面：同じ単元の問題を探し、問題⇔解説のペアに「やさしい解説」を足す
       var qs = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === "q"; });
@@ -1124,7 +1327,7 @@
     if (!p) {
       // リスニング・1問ずつ学習の画面：同じ単元の問題・解説とつなぐ
       var pk = isListening(r.topic) ? "l" : isStudy(r.topic) ? "t" : "";
-      if (!r.subject || !r.unit || !pk || QA_SUBJECTS.indexOf(r.subject) < 0) return null;
+      if (!r.subject || !r.unit || !pk || !qaOK(r)) return null;
       var q = null, a = null;
       r.unit.topics.forEach(function (t) {
         var k = t.url && qaKind(t.title);
@@ -1147,7 +1350,7 @@
     return p;
   }
   function qaPair2(r) {
-    if (!r.subject || !r.unit || !r.topic || QA_SUBJECTS.indexOf(r.subject) < 0) return null;
+    if (!r.subject || !r.unit || !r.topic || !qaOK(r)) return null;
     var me = qaKind(r.topic.title);
     if (!me) return null;
     var other = null;
@@ -1237,6 +1440,10 @@
       var to = p[k], toUnit = p[k + "Unit"];
       // 見ていた問題（大問・小問）と同じ所へジャンプ（先生の指示：2026-12-08 大問、2026-12-09 小問）
       var pos = currentPdfTask && currentPdfTask.pages.length ? currentPos(currentPdfTask) : null;
+      if (isSmart(r)) {   // スマートワーク：いま見ている番号と同じ番号へ
+        smartOpenAt(r, toUnit, to, currentPdfTask && currentPdfTask.smartWhere ? currentPdfTask.smartWhere() : null);
+        return;
+      }
       busy = true;
       jumpTarget(me, pos, to, p.now === "l" ? 1 : p.now === "t" ? 3 : 0).then(function (at) {
         busy = false;
@@ -1418,7 +1625,7 @@
           var pages = d.pages && d.pages.length ? d.pages : null;
           var marks = d.marks && d.marks.length ? d.marks : null;
           var nav = d.nav && d.nav.length ? d.nav : null;
-          return pages || marks || nav ? { pages: pages, marks: marks, nav: nav } : null;
+          return pages || marks || nav ? { pages: pages, marks: marks, nav: nav, btn: d.btn || null } : null;
         })
         .catch(function () { return null; });
     }
@@ -1725,10 +1932,11 @@
       if (pb) pb.disabled = !!m.noPrint;
       return setupPages(task, doc, stack, info, label).then(function () {
         setupInk(task);
-        return setupNavJump(task, r);
+        return isSmart(r) ? setupSmart(task, r) : setupNavJump(task, r);
       }).then(function () {
         if (task.cancelled) return;
         jumpToPageParam(task);
+        if (task.smartLand) requestAnimationFrame(function () { requestAnimationFrame(task.smartLand); });
         if (r) setupListenBar(task, r);
         return initQuiz(task, m);
       });

@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""くわしい解説を組む。 python3 build.py 出力フォルダ [--all 全部版.pdf] [Section番号…]
+  smart2-<sec>-kaisetsu.pdf ＋ .daimon.json（番号の位置）。ページ割りは下の JS（1問は1枚に収める／共通の問題文はくり返す）。"""
+import sys,importlib,os,json,re
+from lib import *
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from marks import table,DNAME,TITLES
+from playwright.sync_api import sync_playwright
+for i in range(1,7): importlib.import_module(f'c{i}')
+out=sys.argv[1];rest=sys.argv[2:];allp=None
+if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]
+T_=table();HERE=os.path.dirname(os.path.abspath(__file__))
+HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+'</style><body>'
+def src(s):
+    n,t,p,b=s;n=str(n)
+    b=re.sub(r'<svg ([^>]*?)width="([\d.]+)" height="([\d.]+)"(?![^>]*viewBox)',r'<svg \1viewBox="0 0 \2 \3" width="\2" height="\3"',b)
+    g=[[d,DNAME[d],[[c,l] for c,l,_,_ in L]] for d,_,L in T_[n]]
+    return f'<div class="src" data-sec="{n}" data-t="{T(t)}" data-p="{p}" data-g=\'{json.dumps(g,ensure_ascii=False)}\'>{b}</div>'
+JS=r'''(per)=>{
+ const warn=[],el=(c,h='')=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;return e};
+ const LIM=26+52+1005; let gp=0; const pos={};
+ const srcs=[...document.querySelectorAll('.src')];
+ for(const S of srcs){
+  const sec=S.dataset.sec,G=JSON.parse(S.dataset.g),pages=[];let P=null,In=null,lead=null;
+  const np=()=>{P=el('page','<div class="loc"></div>');In=el('in');P.append(In);document.body.append(P);pages.push(P)};
+  const fits=()=>{const l=In.lastElementChild;return !l||l.getBoundingClientRect().bottom-P.getBoundingClientRect().top<=LIM};
+  np();
+  let keep=[];                       // bw・共通文は次の問題と離さない
+  const qend=q=>{if(!q.querySelector(':scope>.end'))q.append(el('end','― '+q.dataset.n+' ここまで ―'))};
+  const again=p=>{const a=p.cloneNode(true);a.classList.add('again');a.querySelectorAll('.mk').forEach(m=>{const s=document.createElement('span');s.innerHTML=m.innerHTML;m.replaceWith(s)});return a};
+  const okl=b=>{const m=lead&&(lead.textContent.trim().match(/^\((\d)\)/)||[])[1];const n=((b.classList.contains('q')?b:b.querySelector('.q'))||{dataset:{}}).dataset.n||'';return lead&&(!m||n.startsWith('('+m+')'))},place=b=>{
+   In.append(b);if(fits())return;
+   // 公式だけ／注意だけのページを作らない：少しだけ小さくして同じページに入れる
+   const used=()=>{b.remove();const l=In.lastElementChild;const v=l?(l.getBoundingClientRect().bottom-P.getBoundingClientRect().top)/LIM:0;In.append(b);return v};
+   if(!b.classList.contains('q')&&!b.classList.contains('hq')||used()<.42){
+     for(const z of [.97,.94,.91,.885]){In.style.zoom=1.13*z;In.style.width=649/z+'px';if(fits())return}
+     In.style.zoom='';In.style.width=''}
+   if(In.children.length>keep.length+1){
+     b.remove();keep.forEach(k=>k.remove());np();
+     if(okl(b)&&!keep.includes(lead)&&(b.classList.contains('q')||b.classList.contains('hq')))In.append(again(lead));
+     keep.forEach(k=>In.append(k));In.append(b);if(fits())return;}
+   if(b.classList.contains('hq')){const qs=[...b.querySelectorAll('.q')];b.remove();for(const q of qs){place(q);keep=[]}return}
+   if(b.classList.contains('q')){
+     for(const z of [.97,.94]){b.style.zoom=z;if(fits())return}b.style.zoom='';
+     const ch=[...b.children],mkq=()=>{const c=b.cloneNode(false);In.append(c);return c};b.remove();
+     let cur=mkq(),n=0;
+     for(const c of ch){cur.append(c);if(!fits()&&n>0){
+        c.remove();np();if(okl(b))In.append(again(lead));cur=mkq();cur.classList.add('cont');cur.append(again(ch[0]));cur.append(c);
+        if(!fits())warn.push(sec+' '+b.dataset.d+b.dataset.n+' まだ大きい')}
+       n++}
+     return}
+   for(const z of [.97,.94,.9]){b.style.zoom=z;if(fits())return}
+   warn.push(sec+' '+b.className+' 大きい '+(b.textContent||'').slice(0,20))};
+  for(const b of [...S.children]){
+   b.querySelectorAll('.q').forEach(qend);if(b.classList.contains('q'))qend(b);
+   if(b.classList.contains('bw')){lead=null;keep=[b];In.append(b);continue}
+   if(b.classList.contains('ld')){keep=keep.filter(k=>k.classList.contains('bw'));lead=b;In.append(b);keep.push(b);if(!fits()){keep.forEach(k=>k.remove());np();keep.forEach(k=>In.append(k))}continue}
+   place(b);keep=[]}
+  if(!fits())warn.push(sec+' 最後はみ出し');
+  if(!In.children.length){P.remove();pages.pop()}
+  // 見出しの現在地・フッター
+  const flat=[];G.forEach(([d,n,L])=>{if(!L.length)flat.push([d,0]);else{const seen=new Set();L.forEach(([c])=>{const t=Math.floor(c/10);if(!seen.has(t)){seen.add(t);flat.push([d,t])}})}});
+  const idx=(d,t)=>flat.findIndex(f=>f[0]==d&&f[1]==t);
+  const on=pages.map(p=>{const s=new Set();
+    p.querySelectorAll('.q,[data-pc]').forEach(q=>{const d=+(q.dataset.d),cs=(q.dataset.c||q.dataset.pc).split(',').map(Number);cs.forEach(c=>{let i=idx(d,Math.floor(c/10));if(i<0&&c==0)flat.forEach((f,j)=>{if(f[0]==d)s.add(j)});if(i>=0)s.add(i)})});return s});
+  pos[sec]=[];let mx=-1;
+  pages.forEach((p,k)=>{gp++;const now=on[k];
+   let h=`<div class="t">${sec}　${S.dataset.t}</div>`;
+   G.forEach(([d,n,L])=>{const it=flat.map((f,i)=>[f,i]).filter(x=>x[0][0]==d);const act=it.some(x=>now.has(x[1]));
+     h+=`<div class="g d${d}${act?' on':''}"><b>${n}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
+   h+=`<div class="p">${k+1} / ${pages.length}</div>`;const loc=p.querySelector('.loc');loc.innerHTML=h;
+   const t=loc.querySelector('.t');let fs=16;while(loc.scrollWidth>loc.clientWidth&&fs>9){fs-=.5;t.style.fontSize=fs+'px';}
+   if(loc.scrollWidth>loc.clientWidth){t.style.whiteSpace='normal';t.style.fontSize='11px';t.style.lineHeight='1.2';t.style.flex='1 1 60px'}
+   if(loc.scrollWidth>loc.clientWidth)warn.push(sec+' 見出し帯はみ出し '+(loc.scrollWidth-loc.clientWidth));
+   now.forEach(i=>mx=Math.max(mx,i));
+   let nx='この Section はここまで。おつかれさま！';
+   const nq=pages[k+1];if(nq){const c=nq.querySelector('.q,[data-pc]');const D={1:'STEP1',2:'STEP2',3:'Brush Up'};
+     if(c){const nm=c.dataset.n||'';nx=(c.classList.contains('cont')?'つづき ▶ ':'つぎは ▶ ')+D[c.dataset.d]+(nm&&nm!=D[c.dataset.d]?' '+nm:'')}else nx='つづく ▶'}
+   p.append(el('ft',`<span>© 2026 学習空間 深谷上柴教室　無断転載・複製・配布を禁じます</span><span class="nx">${nx}</span><span class="pn">- ${per?k+1:gp} -</span>`));
+   const R=p.getBoundingClientRect();
+   p.querySelectorAll('a.mk,[data-pc] .sh i').forEach(m=>{const r=(m.querySelector('.no')||m).getBoundingClientRect(),q=m.closest('[data-pc],.q');const top=(m.closest('.q')||m.closest('.st')||m).getBoundingClientRect();
+     const dc=m.tagName=='A'?m.getAttribute('href').split('/').slice(-2):[q.dataset.d,String(+m.textContent.replace(/\D/g,'')*10)];
+     pos[sec].push([k+1,+dc[0],dc[1].split('-').map(Number),(r.right-R.left)/794,(r.top+r.height/2-R.top)/1122,(top.top-R.top)/1122])});
+   // はみ出し検査
+   p.querySelectorAll('.in svg,.in table,.in .tx,.in .q').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>R.left+794-28)warn.push(sec+' p'+(k+1)+' 右はみ出し '+Math.round(r.right-R.left-766)+' '+e.tagName+(e.textContent||'').slice(0,18))});
+  });
+  pos[sec].n=pages.length;pos[sec].push(['fill',...pages.map(p=>{const l=p.querySelector('.in').lastElementChild;return Math.round((l.getBoundingClientRect().bottom-p.getBoundingClientRect().top)/LIM*100)})]);
+ }
+ srcs.forEach(s=>s.remove());document.querySelectorAll('a.mk').forEach(a=>a.removeAttribute('href'));
+ return [pos,warn]}'''
+def jmarks(sec,L):
+    """問題の番号すべてに、解説の位置を必ず1つ割りあてる"""
+    pg=lambda d,c:next((x for x in L if x[1]==d and c in x[2]),None)
+    marks=[];nav=[];btn=[];miss=[];seen=set()
+    for d,_,items in T_[sec]:
+        ds=[x for x in L if x[1]==d]
+        if not ds: miss.append(f'{sec} {DNAME[d]} なし');continue
+        f=ds[0];y0=round(max(0,f[5]-.03),4);marks.append([f[0],y0,d,0]);nav.append([f[0],y0,d,0,DNAME[d]])
+        if not items: btn.append([f[0],round(f[3],4),round(f[4],4),d,0,DNAME[d]])
+        for c,lb,_,_ in items:
+            x=pg(d,c) or pg(d,c//10*10) or next((x for x in ds if any(k//10==c//10 for k in x[2])),None)
+            if not x:
+                x=next((x for x in ds if x[2]==[0]),None)
+                if not x: miss.append(f'{sec} {DNAME[d]} {lb}');x=f
+            m=round(max(0,x[5]-.006),4);marks.append([x[0],m,d,c]);nav.append([x[0],m,d,c,lb])
+            k=(x[0],x[4],x[3])
+            if k not in seen: seen.add(k);btn.append([x[0],round(x[3],4),round(x[4],4),d,c,lb])
+    n=max(x[0] for x in L);pages=[]
+    for p in range(1,n+1):
+        a=[m for m in marks if m[0]==p];pages.append(a[0][2] if a else (pages[-1] if pages else T_[sec][0][0]))
+    return {"keep":True,"pages":pages,"marks":marks,"nav":nav,"btn":btn},miss
+if __name__=='__main__':
+    secs=[s for s in SECS if not rest or str(s[0]) in rest];tot=0;bad=[]
+    with sync_playwright() as p:
+        b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--disable-background-networking','--disable-component-update','--disable-sync'])
+        g=b.new_page(viewport={'width':794,'height':1122});g.emulate_media(media='print')
+        def pdf(ss,title,path,per):
+            tmp='/tmp/smart_out.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+''.join(map(src,ss)));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
+            r=g.evaluate(JS,per);g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
+        for s in secs:
+            n=str(s[0]);f=f'{out}/smart2-{n}-kaisetsu'
+            pos,w=pdf([s],f'スマートワーク中2 Section {n} くわしい解説',f+'.pdf',True);L=pos[n];fill=L.pop()
+            j,miss=jmarks(n,L);json.dump(j,open(f+'.daimon.json','w'),ensure_ascii=False,separators=(',',':'))
+            tot+=len(fill)-1;print(n,fill[1:]);bad+=w+miss
+        print('計',tot,'ページ');print('\n'.join(bad) or '注意なし')
+        if allp: pdf(secs,'スマートワーク中2数学 証明〜箱ひげ図 くわしい解説',allp,False)
+        b.close()

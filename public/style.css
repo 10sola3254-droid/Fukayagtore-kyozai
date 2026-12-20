@@ -987,3 +987,34 @@ body.has-listen .pdf-pages { padding-bottom: calc(80px + env(safe-area-inset-bot
 .nav-d.is-now { box-shadow: 0 0 0 3px var(--c-soft); }
 .nav-d:active, .nav-s:active { transform: scale(.96); }
 @media print { .nav-row, .nav-panel { display: none !important; } }
+
+/* =========================================================
+   2026-12-20 定期試験対策：数学スマートワーク（問題⇔くわしい解説）
+   ========================================================= */
+.sw-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.sw-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.sw-name .topic-code { flex: none; margin: 0; }
+.sw-btns { flex: none; display: flex; gap: 6px; }
+.sw-open { min-width: 58px; min-height: 44px; padding: 0 10px; border: 2px solid var(--c); border-radius: 12px; background: #fff; color: var(--c); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.sw-open.is-a { background: var(--c); color: #fff; }
+.sw-open:active { transform: scale(.96); }
+.sw-nav .nav-open { padding: 0 10px; }
+.sw-step:disabled { opacity: .35; }
+.sw-sec + .sw-sec { border-top: 1px solid var(--line); }
+.sw-sec-btn { width: 100%; min-height: 44px; padding: 4px 2px; display: flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; }
+.sw-sec-btn .topic-code { flex: none; margin: 0; }
+.sw-sec-btn .nav-caret { margin-left: auto; }
+.sw-sec-btn[aria-expanded="true"] .nav-caret { transform: rotate(180deg); }
+.sw-sec-btn[aria-expanded="false"] + .sw-nums { display: none; }
+.sw-sec.is-me { background: var(--c-soft); border-radius: 12px; padding: 0 8px 6px; }
+.sw-panel .nav-d { min-width: 84px; }
+.sw-pill {
+  position: absolute; z-index: 6; transform: translate(-100%, -50%); margin-left: -1px; padding: 3px 5px; border: 0; border-radius: 7px;
+  background: #c62828; color: #fff; font: inherit; font-size: clamp(9px, 2.3cqw, 15px); line-height: 1.2; font-weight: 800; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 3px rgba(20,30,60,.3);
+}
+.sw-pill::after { content: ""; position: absolute; inset: -8px -4px; }   /* 指で押しやすいように広げる */
+.sw-pill.to-q { background: #1769aa; transform: translate(0, -50%); margin-left: 0; }
+body.ink-on:not(.ink-hand) .sw-pill { opacity: .3; pointer-events: none; }
+.sw-flash { position: absolute; left: 0; right: 0; z-index: 5; background: rgba(255,232,0,.3); pointer-events: none; animation: swflash 1.5s ease-out forwards; }
+@keyframes swflash { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@media print { .sw-pill, .sw-nav, .sw-flash { display: none !important; } }
