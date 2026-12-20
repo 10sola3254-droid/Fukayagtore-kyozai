@@ -346,6 +346,7 @@
   function parentOf(r) {
     // 定期試験対策：教材 → 学校・学年の画面へ（数学スマートワークの教材も同じ。タブは開いていた所のまま）
     if (r.topic && r.subject === TEIKI) return [r.subject, null, null, isSmartFolder(r.folder) ? r.folder.parent : r.folder];
+    if (isPick(r.subject)) return r.topic && !pickDirect(r.subject, r.unit) ? [r.subject, r.unit, null, null] : r.unit ? [r.subject, null, null, null] : [null, null, null, null];
     if (r.topic) return soloUnit(r.subject) === r.unit ? [r.subject, null, null, null] : [r.subject, r.unit, null, null];
     if (r.unit) return [r.subject, null, null, r.folder];
     if (r.folder) return [r.subject, null, null, r.folder.parent || null];
@@ -411,6 +412,12 @@
       history.replaceState(history.state, "", urlFor(r.subject));
       r = routeFromURL();
     }
+    notePickRoute(r);
+    // 5教科のフォルダのURLは、教科の画面のタブにする（前のURL・QRコードも同じ）
+    if (isPick(r.subject) && r.folder && !r.unit && !r.missing) {
+      history.replaceState({ app: true, depth: 1 }, "", urlFor(r.subject));
+      r = routeFromURL();
+    }
     document.body.setAttribute("data-subject", r.subject || "");
     var screen = r.topic ? "viewer" : r.unit ? "topics" : r.subject ? "units" : "home";   // フォルダの中も "units"
     document.body.setAttribute("data-screen", screen);
@@ -440,6 +447,7 @@
       var folders = FOLDERS[s.name] || [];
       var empty = units.length === 0 && folders.length === 0;
       var count = folders.length ? (folders.length + "フォルダ" + (units.length ? "・" + units.length + "単元" : "")) : units.length + "単元";
+      if (!empty && isPick(s.name)) count = pickCount(s.name) + "単元";
       html += '<li><button type="button" class="subject-btn' + (empty ? " is-empty" : "") + '" data-s="' + s.name + '"' +
         (empty ? ' aria-disabled="true"' : "") + ">" +
         '<span class="subject-icon" aria-hidden="true">' + s.icon + "</span>" +
@@ -928,10 +936,117 @@
     if (ev.key === "Escape" && !swapMenu.hidden) { closeSwap(); swapBtn.focus(); }
   });
 
+  /* ---------------- 理科・数学・英語・国語・社会：タブで選ぶ（先生の指示：2026-12-21 単元を選びやすく） ----------------
+       フォルダが2つ以上 → フォルダのタブ（英語［受験編｜定期試験］）、学年が2つ以上 → 学年のタブ、その下に単元。
+       教材が1つだけの単元は、押すとすぐ教材が開く。単元が1つだけの教科（理科・社会）は教材をそのまま出す。
+       理科は番号で学年と分野に分け（RIKA_PARTS）、「06 …（アプリ）」は「06 …」の横の［アプリ］ボタンにする。 */
+  var PICK_SUBJECTS = ["理科", "数学", "英語", "国語", "社会"];
+  var RIKA_PARTS = [[1, "中1", "生物"], [3, "中1", "化学"], [6, "中1", "物理"], [8, "中1", "地学"],
+    [10, "中2", "生物"], [13, "中2", "化学"], [15, "中2", "物理"], [17, "中2", "地学（天気）"],
+    [20, "中3", "生物"], [22, "中3", "化学"], [24, "中3", "物理"], [27, "中3", "地学（天体）"], [29, "中3", "自然・環境"], [31, "その他", ""]];
+  var PICK_OTHER = "長文・熟語など";
+  var pickTab = {};
+  try { pickTab = JSON.parse(sessionStorage.getItem("gtore-pick-tab")) || {}; } catch (e) {}
+  function savePickTab() { try { sessionStorage.setItem("gtore-pick-tab", JSON.stringify(pickTab)); } catch (e) {} }
+  function pickUnits(s) { return (DATA[s] || []).concat(allUnitsIn(FOLDERS[s] || [])); }
+  function isPick(s) {
+    return PICK_SUBJECTS.indexOf(s) >= 0 && !!DATA && pickUnits(s).length > 0 &&
+      (FOLDERS[s] || []).every(function (f) { return !f.folders.length; });
+  }
+  // 単元の画面をはさまずに教材を開く単元
+  function pickDirect(s, u) { return u.topics.length === 1 || pickUnits(s).length === 1; }
+  function pickGrade(u) { return gradeLabel(u.name) || PICK_OTHER; }
+  function rikaPart(t) {
+    var m = norm(t.title).match(/^(\d+)/), n = m ? Number(m[1]) : 99, hit = RIKA_PARTS[RIKA_PARTS.length - 1];
+    if (m) RIKA_PARTS.forEach(function (x) { if (n >= x[0]) hit = x; });
+    return { no: m ? m[1] : "", grade: hit[1], field: hit[2] };
+  }
+  function isAppTopic(t) { return /（アプリ）/.test(t.title); }
+  // 理科：［{ t: 教材, app: 同じ番号のアプリ }］
+  function rikaRows(u) {
+    var rows = [];
+    u.topics.forEach(function (t) {
+      var no = rikaPart(t).no;
+      var same = isAppTopic(t) && no && rows.filter(function (x) { return !x.app && !isAppTopic(x.t) && rikaPart(x.t).no === no; })[0];
+      if (same) same.app = t; else rows.push({ t: t, app: null });
+    });
+    return rows;
+  }
+  function pickCount(s) {
+    var us = pickUnits(s);
+    return us.length > 1 ? us.length : s === "理科" ? rikaRows(us[0]).length : us[0].topics.length;
+  }
+  // 開いている単元・教材に合わせてタブを覚える（「もどる」で同じタブにもどる）
+  function notePickRoute(r) {
+    if (!isPick(r.subject) || (!r.unit && !r.folder)) return;
+    var st = pickTab[r.subject] = pickTab[r.subject] || {};
+    if (r.folder) st.folder = r.folder.name;
+    if (r.topic && r.subject === "理科") st.grade = rikaPart(r.topic).grade;
+    else if (r.unit) st.grade = pickGrade(r.unit);
+    savePickTab();
+  }
+  function renderPick(r, notice) {
+    var s = r.subject, st = pickTab[s] = pickTab[s] || {};
+    var html = notice + '<h1 class="screen-title">' + esc(s) + "：単元をえらぼう</h1>";
+    // 1段目：フォルダ（フォルダに入っていない単元があれば「そのほか」）
+    var groups = (FOLDERS[s] || []).filter(function (f) { return f.units.length; }).map(function (f) { return { name: f.name, units: f.units }; });
+    if (DATA[s].length) groups.push({ name: groups.length ? "そのほか" : "", units: DATA[s] });
+    var g = groups.filter(function (x) { return x.name === st.folder; })[0] || groups[0];
+    if (groups.length > 1) html += teikiTabsHTML("teiki-grades pick-folders", "教材の種類", groups.map(function (x) { return x.name; }), g.name);
+    else if (g.name) html += '<p class="screen-sub">' + esc(g.name) + "</p>";
+    var one = g.units.length === 1 ? g.units[0] : null;
+    var rows = one ? (s === "理科" ? rikaRows(one) : one.topics.map(function (t) { return { t: t, app: null }; }))
+      : g.units.map(function (u, i) { return { u: u, i: i }; });
+    // 2段目：学年
+    var gradeOf = function (x) { return x.u ? pickGrade(x.u) : s === "理科" ? rikaPart(x.t).grade : pickGrade(one); };
+    var grades = [];
+    rows.forEach(function (x) { if (grades.indexOf(gradeOf(x)) < 0) grades.push(gradeOf(x)); });
+    grades.sort(function (a, b) { return (a === PICK_OTHER || a === "その他") - (b === PICK_OTHER || b === "その他") || (a < b ? -1 : a > b ? 1 : 0); });
+    var grade = grades.indexOf(st.grade) >= 0 ? st.grade : grades[0];
+    if (grades.length > 1) html += teikiTabsHTML((groups.length > 1 ? "teiki-kinds" : "teiki-grades") + " pick-grades", "学年", grades, grade);
+    else if (one && s !== "理科") html += '<h2 class="grade-label">' + esc(one.name) + "</h2>";
+    rows = rows.filter(function (x) { return gradeOf(x) === grade; });
+    // 見出し：理科は分野、数学は「単元」と「計算・テスト」
+    var headOf = function (x) {
+      if (x.t) return s === "理科" ? rikaPart(x.t).field : "";
+      return s === "数学" && /分数の計算|北辰/.test(x.u.name) ? "計算トレーニング・テスト" : "";
+    };
+    var nameOf = function (x) { return x.u.name.replace(/^(?:小|中|高)\s*[0-9]\s*/, "") || x.u.name; };
+    var two = rows.length && rows.every(function (x) { return x.u && nameOf(x).length <= 14; });   // 短い名前なら2列
+    var prev = null;
+    rows.forEach(function (x, i) {
+      var h = headOf(x);
+      if (h !== prev) { html += (prev === null ? "" : "</ul>") + (h ? '<h3 class="teiki-chap">' + esc(h) + "</h3>" : "") + '<ul class="pick-list' + (two ? " is-two" : "") + '">'; prev = h; }
+      var ts = x.u ? x.u.topics : [x.t], ready = ts.filter(function (t) { return !!resolveMaterial(t.url); }).length;
+      var sp = x.u ? { code: "", text: nameOf(x) } : splitTopic(x.t.title);
+      var note = ts.length > 1 ? "教材 " + ts.length + "つ" + (ready && ready < ts.length ? "（準備中 " + (ts.length - ready) + "）" : "") : "";
+      html += '<li><button type="button" class="item-btn' + (ready ? "" : " is-soon") + '" data-i="' + i + '"' + (ready ? "" : ' aria-disabled="true"') + '><span class="item-main">' +
+        (sp.code ? '<span class="topic-code">' + esc(sp.code) + "</span>" : "") + '<span class="item-title">' + esc(sp.text) + "</span>" +
+        (note ? '<span class="item-note">' + esc(note) + "</span>" : "") + '</span><span class="item-right">' +
+        (ready ? '<span class="chev" aria-hidden="true">›</span>' : '<span class="chip">準備中</span>') + "</span></button>" +
+        (x.app && resolveMaterial(x.app.url) ? '<button type="button" class="pick-app" data-i="' + i + '" aria-label="' + esc(x.app.title) + '">アプリ</button>' : "") + "</li>";
+    });
+    view.innerHTML = html + "</ul>";
+    bindTeikiTabs("pick-folders", function (n) { st.folder = n; savePickTab(); renderPick(r, ""); });
+    bindTeikiTabs("pick-grades", function (n) { st.grade = n; savePickTab(); renderPick(r, ""); });
+    view.querySelectorAll(".pick-list .item-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.classList.contains("is-soon")) return;
+        var x = rows[Number(b.getAttribute("data-i"))];
+        if (x.t) go(s, one, x.t);
+        else go(s, x.u, pickDirect(s, x.u) ? x.u.topics[0] : null);
+      });
+    });
+    view.querySelectorAll(".pick-app").forEach(function (b) {
+      b.addEventListener("click", function () { go(s, one, rows[Number(b.getAttribute("data-i"))].app); });
+    });
+  }
+
   function renderUnits(r, notice) {
     if (r.subject === TEIKI && !r.folder && teikiSchoolFolders().length) { renderTeikiSchools(r, notice); return; }
     if (r.subject === TEIKI && isSmartFolder(r.folder)) { renderSmart(r, notice); return; }
     if (r.subject === TEIKI && r.folder && r.folder.folders.every(isSmartFolder)) { renderTeiki(r, notice); return; }
+    if (isPick(r.subject)) { renderPick(r, notice); return; }
     var solo = !r.folder && soloUnit(r.subject);
     if (solo) { renderTopics({ subject: r.subject, unit: solo }, notice, r.subject + "：単元をえらぼう"); return; }
     var units = r.folder ? r.folder.units : DATA[r.subject];
