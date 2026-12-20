@@ -621,7 +621,7 @@
       .forEach(function (u) { add(teikiSubject(u.name), teikiKind(u.name), u); });
     if (smart) {
       var ma = by["数学"] = by["数学"] || [];
-      ma.splice(ma.length && ma[0].kind === "Gトレ教材" ? 1 : 0, 0, { kind: SMART_NAME, smart: true });
+      ma.unshift({ kind: SMART_NAME, smart: true });   // 数学はスマートワークを最初に開く（先生の指示：2026-12-21）
     }
     var subs = Object.keys(by).sort(function (a, b) {
       var x = TEIKI_SUBJECTS.indexOf(a), y = TEIKI_SUBJECTS.indexOf(b);
