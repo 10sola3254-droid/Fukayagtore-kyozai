@@ -2,9 +2,9 @@
 """リスニング台本のカタカナを「実際に聞こえる音」に近づけ、音がつながる・消える・変わる所に
 薄いブルーのマーカー（span.lk）を引く。
 
-使い方:  python3 tools/listen_kana/apply.py public/listen/nyushi-2026-eigo.html [ほかのページ…]
+使い方:  python3 tools/listen_kana/apply.py data_2026 public/listen/nyushi-2026-eigo.html [ほかのページ…]
 
-- 読みのデータは data_2026.py（1文＝英語と、1語ずつのカタカナ。[ ] でくくった語がマーカー）。
+- 読みのデータは data_YYYY.py（下書きは gen.py で自動）（1文＝英語と、1語ずつのカタカナ。[ ] でくくった語がマーカー）。
 - 同じ英文が別のページ（学校選択のリスニング）にあれば、同じ読みが入る（語の並びで照らし合わせる）。
 - 何度かけても同じ結果になる（前に付けた span.lk は外してから付けなおす）。
 - マーカーの色は各ページの CSS 変数 --lk（ここで1か所）。
@@ -93,20 +93,11 @@ def redo_en(inner, stream, stats):
             if g: stats["lk"] += 1
         else:
             raw = t[1]
-            if open_g and raw.startswith("<"):
-                # タグ（根拠マーカーなど）をまたぐときはいったん閉じる
-                out.append("</span><!--lk-->"); out.append(raw)
-                # 次の語が同じグループなら開きなおす
-                nxt = seg[wi][2] if wi < n else 0
-                if nxt == open_g:
-                    out.append('<span class="lk">')
-                else:
-                    open_g = 0
-            else:
-                nxt = seg[wi][2] if wi < n else 0
-                if open_g and nxt != open_g:
-                    out.append("</span><!--lk-->"); open_g = 0
-                out.append(raw)
+            nxt = seg[wi][2] if wi < n else 0
+            # 同じまとまりの語のあいだの空白だけマーカーの中に入れる。タグ（根拠・スラッシュ訳）の前では閉じ、次の語の前で開きなおす
+            if open_g and (raw.startswith("<") or nxt != open_g or raw.strip()):
+                out.append("</span><!--lk-->"); open_g = 0
+            out.append(raw)
     if open_g:
         out.append("</span><!--lk-->")
     stats["ok"] += 1
@@ -114,8 +105,10 @@ def redo_en(inner, stream, stats):
 
 
 def main():
-    stream = load_data("data_2026")
-    for f in sys.argv[1:]:
+    args = sys.argv[1:]
+    name = args.pop(0) if args and not args[0].endswith(".html") else "data_2026"
+    stream = load_data(name)
+    for f in args:
         s = open(f, encoding="utf-8").read()
         stats = {"ok": 0, "lk": 0, "miss": []}
         s = re.sub(r'(<div class="en">)(.*?)(</div>)',
