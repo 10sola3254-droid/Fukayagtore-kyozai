@@ -4,7 +4,9 @@ RT=formula('直角三角形の合同条件（直角三角形だけで使える�
  '<div style="display:flex;gap:14px;width:100%;justify-content:center">'+''.join('<div style="text-align:center">'+x+'</div>' for x in (
  fig('A 1.5,1.5;B 0,0;C 1.5,0',['ABC'],fill={'ABC':'y'},tick={'AB':1},ang={'ABC':'1o'},rt=['ACB'],hl={'AB':'r'},w=112,txt=[(.35,1.15,'斜辺','r')],nolab='ABC')+'<br>① 斜辺と1つの鋭角',
  fig('A 1.5,1.5;B 0,0;C 1.5,0',['ABC'],fill={'ABC':'y'},tick={'AB':1,'BC':2},rt=['ACB'],hl={'AB':'r'},w=112,txt=[(.35,1.15,'斜辺','r')],nolab='ABC')+'<br>② 斜辺と他の1辺'))+'</div>')
-def rq(no,ans,f,pp,n1,n2,memo,text=''): return q(no,text,ans,step(1,'直角をそろえて並べる','',pp+corr(n1,n2)+f'<div class="nt">{T(memo)}</div>'),f=f)
+def rq(no,ans,f,pp,n1,n2,memo,text=''):
+    if MODE['ez']: return __import__('ez').cg(no,text,ans,pp+corr(n1,n2),memo,f,True)
+    return q(no,text,ans,step(1,'直角をそろえて並べる','',pp+corr(n1,n2)+f'<div class="nt">{T(memo)}</div>'),f=f)
 J1,J2='直角三角形の斜辺と1つの鋭角がそれぞれ等しい','直角三角形の斜辺と他の1辺がそれぞれ等しい'
 K1='A 1.55,1.35;B 0,.55;D 2.2,.55;C 1.55,-.25'
 import math

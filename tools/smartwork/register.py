@@ -23,7 +23,8 @@ for f in schools:
     for s in secs:
         n = page_no(s); b = {"教科": "定期試験対策", "フォルダ": f + SUB, "単元": f"{s} {TITLES[s]}"}
         rows.append({**b, "細かい単元": f"問題（p.{n}〜{n+1}）", "URL": f"materials/smart2-{s}-mondai.pdf"})
-        rows.append({**b, "細かい単元": "くわしい解説", "URL": f"materials/smart2-{s}-kaisetsu.pdf"})
+        rows.append({**b, "細かい単元": "くわしい解説", "URL": f"materials/smart2-{s}-kaisetsu-r2.pdf"})
+        rows.append({**b, "細かい単元": "やさしい解説", "URL": f"materials/smart2-{s}-yasashii.pdf"})
 for r in rows: assert os.path.exists(os.path.join(ROOT, r["URL"])), r["URL"]
 d += rows
 with open(P, "w", encoding="utf-8") as o:

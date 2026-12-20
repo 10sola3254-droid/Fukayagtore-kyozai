@@ -599,12 +599,12 @@
     return '<section class="grade-group"><h2 class="grade-label">数学（ワーク：問題とくわしい解説）</h2><ul class="list folder-list"><li>' +
       '<button type="button" class="item-btn folder-btn" id="smartBtn"><span class="item-main"><span class="item-title">' +
       '<span class="folder-icon" aria-hidden="true">📁</span>' + esc(f.name) + '</span><span class="item-note">Section ' + a + "〜" + max +
-      "・" + us.length + '単元（1問ずつ 問題⇔解説）</span></span><span class="item-right"><span class="chev" aria-hidden="true">›</span></span></button></li></ul></section>';
+      "・" + us.length + '単元（問題⇔解説⇔やさしい解説）</span></span><span class="item-right"><span class="chev" aria-hidden="true">›</span></span></button></li></ul></section>';
   }
   function renderSmart(r, notice) {
     var us = smartUnits(r.folder);
     var html = notice + '<h1 class="screen-title">' + esc(r.folder.parent.name) + "　" + esc(r.folder.name) + "：単元をえらぼう</h1>" +
-      '<p class="screen-sub">問題を解いて、わからない番号の「解説」を押すと、その番号の解説が開きます。</p>';
+      '<p class="screen-sub">問題を解いて、わからない番号の「解説」を押すと、その番号の解説が開きます。解説でもわからないときは「やさしい」を押そう。</p>';
     var label = "", prev = 0, open = false, back = false;
     us.forEach(function (u, i) {
       var s = smartSec(u), g = "";
@@ -615,7 +615,8 @@
       if (g !== label) { html += (open ? "</ul></section>" : "") + '<section class="grade-group"><h2 class="grade-label">' + esc(g) + '</h2><ul class="list sw-list">'; label = g; open = true; }
       html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + s.no + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +
         '<span class="sw-btns"><button type="button" class="sw-open" data-i="' + i + '" data-k="q">問題</button>' +
-        '<button type="button" class="sw-open is-a" data-i="' + i + '" data-k="a">解説</button></span></li>';
+        '<button type="button" class="sw-open is-a" data-i="' + i + '" data-k="a">解説</button>' +
+        (smartTopic(u, "e") ? '<button type="button" class="sw-open is-e" data-i="' + i + '" data-k="e">やさしい</button>' : "") + "</span></li>";
     });
     view.innerHTML = html + (open ? "</ul></section>" : "");
     view.querySelectorAll(".sw-open").forEach(function (b) {
@@ -707,16 +708,24 @@
         p.box.appendChild(e); setTimeout(function () { e.remove(); }, 1600);
       }
       // 問題番号の横の「解説」「問題」ボタン
-      var other = smartTopic(r.unit, kind === "q" ? "a" : "q");
-      if (other && mp && mp.btn) mp.btn.forEach(function (b) {
+      // 問題 → ［解説］／解説 → ［問題］［やさしい］／やさしい解説 → ［問題］［解説］。どれも同じ番号へ（2026-12-20）
+      var PN = { q: "問題", a: "解説", e: "やさしい" }, PA = { q: " の問題を見る", a: " の解説を見る", e: " のやさしい解説を見る" };
+      var tos = (kind === "q" ? ["a"] : kind === "a" ? ["q", "e"] : ["q", "a"]).map(function (k) { return [k, smartTopic(r.unit, k)]; }).filter(function (x) { return x[1]; });
+      if (kind === "q" && !tos.length && smartTopic(r.unit, "e")) tos = [["e", smartTopic(r.unit, "e")]];
+      if (tos.length && mp && mp.btn) mp.btn.forEach(function (b) {
         var p = task.pages.filter(function (x) { return x.num === b[0]; })[0]; if (!p) return;
-        var el = document.createElement("button");
-        el.type = "button"; el.className = "sw-pill" + (kind === "a" ? " to-q" : "");
-        el.textContent = kind === "q" ? "解説" : "問題";
-        el.setAttribute("aria-label", smartLabel(mp, { d: b[3], s: b[4] }) + (kind === "q" ? " の解説を見る" : " の問題を見る"));
-        el.style.left = b[1] * 100 + "%"; el.style.top = b[2] * 100 + "%";
-        el.addEventListener("click", function () { smartOpenAt(r, r.unit, other, { d: b[3], s: b[4] }); });
-        p.box.appendChild(el);
+        var box = document.createElement("div");
+        box.className = "sw-pills" + (kind === "q" ? "" : " to-q");
+        box.style.left = b[1] * 100 + "%"; box.style.top = b[2] * 100 + "%";
+        tos.forEach(function (x) {
+          var el = document.createElement("button");
+          el.type = "button"; el.className = "sw-pill is-" + x[0];
+          el.textContent = PN[x[0]];
+          el.setAttribute("aria-label", smartLabel(mp, { d: b[3], s: b[4] }) + PA[x[0]]);
+          el.addEventListener("click", function () { smartOpenAt(r, r.unit, x[1], { d: b[3], s: b[4] }); });
+          box.appendChild(el);
+        });
+        p.box.appendChild(box);
       });
       // ほかの問題へ：いまの単元の番号 ＋ ほかの単元（押すと番号がひらく）
       function numsHTML(m) {

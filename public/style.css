@@ -997,6 +997,10 @@ body.has-listen .pdf-pages { padding-bottom: calc(80px + env(safe-area-inset-bot
 .sw-btns { flex: none; display: flex; gap: 6px; }
 .sw-open { min-width: 58px; min-height: 44px; padding: 0 10px; border: 2px solid var(--c); border-radius: 12px; background: #fff; color: var(--c); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .sw-open.is-a { background: var(--c); color: #fff; }
+.sw-open.is-e { border-color: #2e7d32; background: #2e7d32; color: #fff; }
+.sw-item { flex-wrap: wrap; }
+.sw-name { flex: 1 1 150px; }
+.sw-btns { margin-left: auto; }
 .sw-open:active { transform: scale(.96); }
 .sw-nav .nav-open { padding: 0 10px; }
 .sw-step:disabled { opacity: .35; }
@@ -1008,12 +1012,15 @@ body.has-listen .pdf-pages { padding-bottom: calc(80px + env(safe-area-inset-bot
 .sw-sec-btn[aria-expanded="false"] + .sw-nums { display: none; }
 .sw-sec.is-me { background: var(--c-soft); border-radius: 12px; padding: 0 8px 6px; }
 .sw-panel .nav-d { min-width: 84px; }
+.sw-pills { position: absolute; z-index: 6; transform: translate(-100%, -50%); margin-left: -1px; display: flex; gap: clamp(3px, .8cqw, 7px); }
+.sw-pills.to-q { transform: translate(0, -50%); margin-left: 0; }
 .sw-pill {
-  position: absolute; z-index: 6; transform: translate(-100%, -50%); margin-left: -1px; padding: 3px 5px; border: 0; border-radius: 7px;
+  position: relative; padding: 3px 5px; border: 0; border-radius: 7px;
   background: #c62828; color: #fff; font: inherit; font-size: clamp(9px, 2.3cqw, 15px); line-height: 1.2; font-weight: 800; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 3px rgba(20,30,60,.3);
 }
 .sw-pill::after { content: ""; position: absolute; inset: -8px -4px; }   /* 指で押しやすいように広げる */
-.sw-pill.to-q { background: #1769aa; transform: translate(0, -50%); margin-left: 0; }
+.sw-pill.is-q { background: #1769aa; }
+.sw-pill.is-e { background: #2e7d32; }
 body.ink-on:not(.ink-hand) .sw-pill { opacity: .3; pointer-events: none; }
 .sw-flash { position: absolute; left: 0; right: 0; z-index: 5; background: rgba(255,232,0,.3); pointer-events: none; animation: swflash 1.5s ease-out forwards; }
 @keyframes swflash { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }

@@ -17,6 +17,7 @@ def items(L,hit): # row of drawn things
     return f'<svg width="{len(L)*s}" height="42" style="font-size:15px">{o}</svg>',c
 cards=lambda ns:[(str(n),'card') for n in ns]
 def iq(no,text,L,hit,exp,memo=''):
+    if MODE['ez']: return __import__('ez').iq(items,no,text,L,hit,exp,memo)
     f,h=items(L,hit);n=len(L);chk((h,n),exp)
     return q(no,text,pans(h,n),step(1,'全部かいて、条件に合うものに赤〇','',f+f'<div class="tx" style="flex:1 1 100%;text-align:center">全部 {n}通り、赤〇 {h}通り　→　確率＝{prob_frac(h,n)}</div>'+(note(memo) if memo else '')))
 bl=lambda sp:[(f'{s}{i}','ball') for s,n in sp for i in range(1,n+1)]
@@ -36,6 +37,7 @@ sec(86,'確率の求め方','p.187',PF,brow(S1),
 # 87
 DP=formula('2つのさいころの確率','さいころ2つの目の出方は、全部で 6×6＝[[36（通り）]]。　確率＝'+fr('赤〇の数','36')+'\n表の中に計算した数を入れて、条件に合う数に赤〇をつける。')
 def dp(no,text,val,hit,exp,cap,names=('A','B')):
+    if MODE['ez']: return __import__('ez').dp(no,text,val,hit,exp,cap,names)
     d,c=dice(val,hit,cap,names=names);chk(c,exp);return q(no,text,pans(c,36),step(1,'表に数を入れて、赤〇を数える','',d+f'<div class="tx" style="flex:0 0 auto;text-align:center">赤〇 {c}<br>全部 36<br><br>確率<br>{prob_frac(c,36).replace("＝","<br>＝",1)}</div>'))
 d4,c4_=dice(W,lambda a,b:a+b==4,'表の中＝[[A＋B]]。4に〇');chk(c4_,3)
 sec(87,'さいころと確率','p.189',DP,brow(S1),
@@ -54,6 +56,7 @@ kf=formula('硬貨の確率','硬貨は[[1枚ずつ区別]]して、樹形図で
 c2=lambda hit:gen(coin,2,'rep',note=lambda p:f'（{p[0]}、{p[1]}）',hit=hit)
 c3=lambda hit:gen(coin,3,'rep',note=lambda p:'・'.join(p),hit=hit)
 def tp(no,text,t,exp,heads=None,memo='',lh=21,full=False,cw=48):
+    if MODE['ez']: return __import__('ez').tp(no,text,t,exp,heads,memo,lh,cw)
     h,n=cnt(t);chk((h,n),exp)
     return q(no,text,pans(h,n),step(1,'条件に合うものに赤〇','',tree(t,heads=heads,lh=lh,cw=cw)+f'<div class="tx" style="flex:1 1 100%;text-align:center">全部 {n}通り、赤〇 {h}通り　→　確率＝{prob_frac(h,n)}</div>'+(note(memo) if memo else '')))
 o='表'

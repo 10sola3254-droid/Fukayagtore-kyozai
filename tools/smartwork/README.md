@@ -8,8 +8,17 @@
 | `make_mondai.py 元.pdf ../../public/materials [--check 画像フォルダ]` | スキャン（1見開き2ページ×38）→ `smart2-NN-mondai.pdf` ＋ `.daimon.json` |
 | `src/c1.py`〜`c6.py` | 解説の中身（56–60／61–65／66–70／71–79／80–85／86–93） |
 | `src/lib.py` | 解説の部品（図・証明・樹形図・さいころ・四分位数・CSS） |
-| `src/build.py ../../../public/materials [--all 全部版.pdf] [NN …]` | 解説PDF（Section別）＋ `.daimon.json`。`src/` の中で実行。Chrome・BIZ UDPゴシック・playwright が必要 |
+| `src/build.py ../../../public/materials [--all 全部版.pdf] [NN …]` | 解説PDF（Section別。`smart2-NN-kaisetsu-r2.pdf`）＋ `.daimon.json`。`src/` の中で実行。Chrome・BIZ UDPゴシック・playwright が必要 |
 | `register.py` | materials.json に学校ごとのテスト範囲で登録（古い登録は入れかえ） |
 
 - 実行後に「注意」が出たら、その Section を画像で見る。`右はみ出し 1` ていどは問題なし。
 - 問題と解説の `.daimon.json` は、(大問, 小問) の組が必ず同じになる（どの番号からも飛べる）。
+
+## もっとやさしい解説（2026-12-20：くわしい解説でもわからない生徒用）
+
+- `cd src && python3 build.py 出力フォルダ --easy [--all 全部版.pdf] [NN …]` → `smart2-NN-yasashii.pdf` ＋ `.daimon.json`。中身は同じ c1〜c6.py から `ez.py` が組みかえる（答えは必ずくわしい解説と同じになる）。
+- 形：きかれていること → 考え方（たとえ）→ ことばカード（絵つき）→ コマ送り（1コマ＝1つのこと＋図）→ 答え → ひとことまとめ。
+  - 証明：ゴール → 2つの三角形に色 → 等しいところを1コマに1つ（わけをやさしい言葉で）→ 合同条件カード → 証明を書く → ゴール。
+  - 角度：わかった角を1コマに1つずつ図に書きこむ。＋−×が2つ以上の式は「計算の順番」を番号つきで出す。
+  - さいころ：表をかく → 数を書く → 赤〇 → 分数。樹形図：1つ目 → 枝をのばす → 赤〇 → 分数（約分のしかたも出す）。
+- Section ごとの「やさしく言うと・きかれていること・ひとことまとめ」は `ez.py` の `SEC`、ことばカードは `WORDS`。

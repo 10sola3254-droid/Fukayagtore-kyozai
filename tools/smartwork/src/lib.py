@@ -176,15 +176,20 @@ def codes(no):
     for a,b in re.findall(r'\((\d)\)([①-⑥]*)',no): out+=[int(a)*10+'①②③④⑤⑥'.index(c)+1 for c in b] or [int(a)*10]
     return out or [0]
 def mk(no): return f'<a class="mk" href="https://m.k/{CUR["d"]}/{"-".join(map(str,codes(no)))}">'
+MODE={'ez':False}
 def step(n,t,b,f=''): 
+    if MODE['ez']: return __import__('ez').step(n,t,b,f)
     return f'<div class="st"><div class="sh"><i>ステップ{n}</i>{T(t)}</div><div class="sb"><div class="tx">{T(b)}</div>{f}</div></div>'
 def miss(b): return f'<div class="ms"><b>間違えやすい！</b><br>{T(b)}</div>'
 def why(b): return f'<div class="wy"><b>最初の一手の理由：</b>{T(b)}</div>'
 def formula(t,b,f=''): return f'<div class="fm"><div class="fh">覚えよう（公式）　{T(t)}</div><div class="sb"><div class="tx">{T(b)}</div>{f}</div></div>'
 def use(b,t='この問題で使う型'): return f'<div class="us"><b>{t}</b><br>{T(b)}</div>'
-def two(*a,g='1fr 1fr'): return f'<div class="two{" hq" if len(a)>1 and all(x.startswith('<div class="q') for x in a) else ""}" style="grid-template-columns:{g}">'+''.join(f'<div>{x}</div>' for x in a)+'</div>'
+def two(*a,g='1fr 1fr'):
+    if MODE['ez']: return ''.join(a)
+    return f'<div class="two{" hq" if len(a)>1 and all(x.startswith('<div class="q') for x in a) else ""}" style="grid-template-columns:{g}">'+''.join(f'<div>{x}</div>' for x in a)+'</div>'
 def three(*a): return two(*a,g=' '.join(['1fr']*len(a)))
 def q(no,text,ans,*bl,f='',wide=False):
+    if MODE['ez']: return __import__('ez').q(no,text,ans,bl,f,wide)
     body="".join(bl);nm=no or DN[CUR['d']]
     if len(re.findall('<i>ステップ',body))==1: body=body.replace('<i>ステップ1</i>','<i>解き方</i>').replace('<i>ステップ2</i>','<i>解き方</i>')
     else: body=re.sub('<i>(ステップ.)</i>',lambda m:f'<i><em>{nm}</em> {m[1]}</i>',body) if len(nm)<9 else body
@@ -193,9 +198,12 @@ def q(no,text,ans,*bl,f='',wide=False):
     small=f'<small>{DN[CUR["d"]]}</small>' if no else ''
     return (f'<div class="q d{CUR["d"]}" data-d="{CUR["d"]}" data-c="{",".join(map(str,codes(no)))}" data-n="{nm}"><div class="pb{" wide" if wide else ""}"><div class="tx">{mk(no)}<i class="no">{small}{nm}</i></a>{T(text)}</div>{f}</div>'
             f'<div class="an"><i>{no if len(no)<9 else ""}{"の" if no and len(no)<9 else ""}答え</i><span>{a}</span></div>{body}</div>')
-def lead(t,f=''): return f'<div class="pb ld"><div class="tx">{T(t)}</div>{f}</div>'
+def lead(t,f=''):
+    CUR['lead']=(t,f)
+    if MODE['ez']: return ''
+    return f'<div class="pb ld"><div class="tx">{T(t)}</div>{f}</div>'
 def brow(n):
-    CUR['d']={'STEP1':1,'STEP2':2,'Brush Up':3}[n];return f'<div class="bw d{CUR["d"]}" data-d="{CUR["d"]}">{n}</div>'
+    CUR['d']={'STEP1':1,'STEP2':2,'Brush Up':3}[n];CUR['lead']=None;return f'<div class="bw d{CUR["d"]}" data-d="{CUR["d"]}">{n}</div>'
 N='①②③④⑤⑥'
 def lcol(w): return 'r' if w.startswith(('仮定','(1)より')) else 'g'
 def blank(a,b): return f'<b class="r bk"><small>{a}</small> {b}</b>'
@@ -230,6 +238,7 @@ def badges(lines,n1,n2):
             A.append(('a',f(m[1],n1),i,c));B.append(('a',f(m[2],n2),i,c))
     return A,B
 def proof(no,text,ans,base,mark,pr,wy,lines,end,ms,n1='',n2='',t1='図に印をつける',tail='',s2t='向きをそろえて並べる'):
+    if MODE['ez']: return __import__('ez').proof(no,text,ans,base,mark,pr,wy,lines,end,ms,n1,n2,tail)
     b=dict(base); m=dict(base);m.update(mark);b['h']=min(b.get('h') or 999,92);m['h']=min(m.get('h') or 999,134);m['w']=min(m.get('w',170)*1.1,200)
     A,B=badges(lines,n1,n2);seen=set();bs=[]
     com={int(x[2]) for x in A if any('共通' in l for l in [[l for l in lines if l[0]!='*'][x[2]-1]]) and x[0]=='a'}
@@ -302,7 +311,7 @@ def cnt(roots):
 card=lambda x:f'[{x}]'
 num=lambda p:''.join(map(str,p))
 # ---- dice
-def dice(val,hit,cap='',s=24,names=('A','B')):
+def dice(val,hit,cap='',s=24,names=('A','B'),show=2,ex=None):
     o=[];c=0;pr_=',' in str(val(1,1))
     if pr_: s=30
     for a in range(0,7):
@@ -312,9 +321,13 @@ def dice(val,hit,cap='',s=24,names=('A','B')):
             o.append(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" fill="{"#E3EAF5" if hd else "#fff"}" stroke="#444"/>')
             if a==0 and b==0: o.append(f'<line x1="{x}" y1="{y}" x2="{x+s}" y2="{y+s}" stroke="#444"/><text x="{x+s*.72}" y="{y+s*.3}" class="t" style="font-size:9px">{names[1]}</text><text x="{x+s*.28}" y="{y+s*.75}" class="t" style="font-size:9px">{names[0]}</text>')
             elif hd: o.append(f'<text x="{x+s/2}" y="{y+s/2+.5}" class="t" font-weight="bold" style="font-size:12px">{a or b}</text>')
+            elif show==0: pass
             else:
                 h=hit(a,b);c+=h
-                o.append(f'<text x="{x+s/2}" y="{y+s/2+.5}" class="t" style="font-size:{12.5 if len(str(val(a,b)))<3 else 11}px" fill="{"#000" if h else "#999"}" {"font-weight='bold'" if h else ""}>{str(val(a,b)).replace('-','−')}</text>')
+                if show==1:
+                    h=0
+                    if ex==(a,b): o.append(f'<rect x="{x+1}" y="{y+1}" width="{s-2}" height="{s-2}" fill="#FFE766"/>')
+                o.append(f'<text x="{x+s/2}" y="{y+s/2+.5}" class="t" style="font-size:{12.5 if len(str(val(a,b)))<3 else 11}px" fill="{"#000" if h or show==1 else "#999"}" {"font-weight='bold'" if h else ""}>{str(val(a,b)).replace('-','−')}</text>')
                 if h:o.append(f'<rect x="{x+1.6}" y="{y+1.6}" width="{s-3.2}" height="{s-3.2}" rx="{s/2-2}" fill="none" stroke="#C00000" stroke-width="2"/>')
     return f'<div class="dc"><svg width="{7*s+2}" height="{7*s+2}">{"".join(o)}</svg><div>{T(cap)}</div></div>',c
 # ---- data
@@ -409,7 +422,7 @@ table.tb{border-collapse:collapse;margin:2px auto}table.tb td,table.tb th{border
 .d1{--k:#1769AA;--kb:#EAF3FB}.d2{--k:#2E7D32;--kb:#EBF5EB}.d3{--k:#B35C00;--kb:#FDF2E4}
 .bw{background:var(--k);color:#fff;border:0;border-radius:6px;padding:2px 12px;font-size:16px;margin:2px 0 6px}
 .pb .no{background:var(--k);color:#fff;font-size:21px;line-height:1.25;border-radius:6px;padding:1px 9px;margin-right:8px;display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
-.q>.pb .mk .no{margin-right:54px}.hq .q>.pb .mk .no{margin-right:52px}.pair{max-width:100%;min-width:0}.pair svg[viewBox]{flex:0 1 auto;min-width:0}.no small{font-size:11.5px;font-weight:bold}.mk{text-decoration:none;color:inherit}
+.q>.pb .mk .no{margin-right:134px}.pair{max-width:100%;min-width:0}.pair svg[viewBox]{flex:0 1 auto;min-width:0}.no small{font-size:11.5px;font-weight:bold}.mk{text-decoration:none;color:inherit}
 .q .pb{background:var(--kb);border-color:transparent;font-size:13.6px}.pb.wide{flex-direction:column;align-items:stretch}.pb.wide svg{align-self:center}.pb.ld{font-size:13.6px}
 .sh i em{font-style:normal;background:#fff;color:#1F4E79;border-radius:3px;padding:0 4px;margin-right:3px}
 .again{border-style:dashed!important;background:#fff!important;border-color:#777!important}.again .tx:before{content:"問題（もう一度）";background:#777;color:#fff;border-radius:3px;padding:1px 7px;margin-right:7px;font-weight:bold;font-size:12px}
@@ -422,4 +435,7 @@ table.tb{border-collapse:collapse;margin:2px auto}table.tb td,table.tb th{border
 .two>div>.ms:only-child{height:calc(100% - 5px)}
 '''
 SECS=[]
-def sec(no,title,page,*b): SECS.append((no,title,page,''.join(b)))
+def sec(no,title,page,*b):
+    b=''.join(b)
+    if MODE['ez']: b=__import__('ez').sec(no,b)
+    SECS.append((no,title,page,b))

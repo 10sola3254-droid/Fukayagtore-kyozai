@@ -43,6 +43,7 @@ DF=formula('2つのさいころは「6×6の表」','たてに A の目、横に
 W=lambda a,b:a+b
 M=lambda a,b:a*b
 def dq(no,text,val,hit,exp,cap,unit='通り',extra=''):
+    if MODE['ez']: return __import__('ez').dq(no,text,val,hit,exp,cap,unit,extra)
     d,c=dice(val,hit,cap);chk(c,exp);return q(no,text,f'{c}{unit}',step(1,'表に数を入れて、赤〇をつける',extra,d))
 eo=lambda a,b:f'({a},{b})'
 sec(81,'さいころの目の出方','p.177',DF,brow(S1),lead('A、B 2つのさいころを投げるとき、次の場合は何通りあるか。表に〇印をつけて考えなさい。'),
@@ -78,6 +79,7 @@ CF=formula('組み合わせ（選ぶだけ・並べない）','選ぶだけの�
 pr=lambda p:f'（{p[0]}、{p[1]}）'
 comb=lambda it,d=2,note=pr,hit=None,lab=str:gen(it,d,'comb',note=note,hit=hit,lab=lab)
 def cq(no,text,ans,it,exp,memo,d=2,cw=48,note=None,hit=None,lab=str):
+    if MODE['ez']: return __import__('ez').cq5(no,text,ans,comb(it,d,note,hit,lab),exp,memo,cw)
     t=comb(it,d,note,hit,lab);chk(cnt(t)[1],exp);return q(no,text,ans,step(1,'後ろのものとだけ枝でつなぐ','',tree(t,cw=cw)+f'<div class="nt">{T(memo)}</div>'))
 sumn=lambda p:f'{p[0]}＋{p[1]}＝{p[0]+p[1]}'
 COL=['赤','白','青','黒','緑']

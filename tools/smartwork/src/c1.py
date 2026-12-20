@@ -31,7 +31,9 @@ sec(56,'合同な図形','p.123',
   f=fig(b56,['ABCD','EHGF'],len_={'EH':'8cm','GH':'7cm'},call={'BAD':'110°','ABC':'60°','BCD':'90°'},w=235)))
 # ---------------- 57
 T1='1.35,1.95 0,0 1.55,0'; T2='2.1,2 0,0 1.75,0'
-def cg(no,text,ans,pp,memo,f): return q(no,text,ans,step(1,'向きをそろえて、印をつける','',pp+f'<div class="nt">{T(memo)}</div>'),f=f)
+def cg(no,text,ans,pp,memo,f):
+    if MODE['ez']: return __import__('ez').cg(no,text,ans,pp,memo,f)
+    return q(no,text,ans,step(1,'向きをそろえて、印をつける','',pp+f'<div class="nt">{T(memo)}</div>'),f=f)
 sec(57,'三角形の合同条件','p.125',GJ,brow(S1),lead('次の図の2つの三角形は合同である。このことを記号≡を使って表しなさい。また、そのときに使った合同条件を答えなさい。'),
  two(cg('(1)','','△ABC≡△DEF<br>3辺がそれぞれ等しい',pair(T1,'ABC','DEF',tick={'AB':1,'BC':2,'CA':3},w=115)+corr('ABC','DEF'),'AB＝DE＝6cm、BC＝EF＝4cm、CA＝FD＝5cm',
    fig('A 1.35,1.95;B 0,0;C 1.55,0;D 4.35,1.95;E 3,0;F 4.55,0',['ABC','DEF'],len_={'AB':'6cm','BC':'4cm','CA':'5cm','DE':'6cm','EF':'4cm','FD':'5cm'},w=205)),

@@ -10,6 +10,7 @@ def tri(a,flip=False,ext=''):
     t=math.radians(a/2);x,y=math.sin(t)*3,math.cos(t)*3
     return f'A {x:.3f},{y:.3f};B 0,0;C {2*x:.3f},0'
 def ang_q(no,P,polys,given,found,steps,ans,segs=(),w=128,ms='',tick=True,h=112,text='',AB=('AB','AC')):
+    if MODE['ez']: return __import__('ez').ang_q(no,P,polys,given,found,steps,ans,segs,w,ms,tick,h,text,AB)
     tk={AB[0]:1,AB[1]:1} if tick else {}
     f1=fig(P,polys,segs,call={**given,**{k:v for k,v in found.items() if v.startswith('x:')}} if 0 else given,w=w,h=h,nolab=[p for p in 'XY' if p in P])
     f2=fig(P,polys,segs,tick=tk,call={**given,**found},ang={k:'1'+(v[0] if v[1]==':' else 'k') for k,v in {**given,**found}.items()},w=w,h=h+6,nolab=[p for p in 'XY' if p in P])
@@ -87,6 +88,7 @@ def nl(lo,hi,segs,marks=()):
 def venn(big,small,ex):
     return f'<svg width="290" height="92"><ellipse cx="145" cy="46" rx="140" ry="44" fill="#FFF6D8" stroke="#C07000" stroke-width="1.6"/><ellipse cx="88" cy="50" rx="72" ry="28" fill="#CBE3F7" stroke="#1769AA" stroke-width="1.6"/><text x="196" y="18" class="t" fill="#C07000" font-weight="bold" style="font-size:12.5px">{big}</text><text x="88" y="42" class="t" fill="#1769AA" font-weight="bold" style="font-size:12.5px">{small}</text><text x="88" y="61" class="t" style="font-size:12.5px">9、18、27</text><text x="215" y="56" class="t" fill="#C00000" font-weight="bold">{ex}</text></svg>'
 def gy(no,a,b,rev,ok,body,f='',full=''):
+    if MODE['ez']: return __import__('ez').gy(no,a,b,rev,ok,body,f,full)
     ar=f'<div style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;width:100%;margin:0 0 5px;line-height:1.3"><div style="text-align:center"><span style="display:inline-block;border:1.4px solid #1769AA;border-radius:4px;padding:1px 7px;background:#E8F2FB">{a}</span><br><b>↓ ならば</b><br><span style="display:inline-block;border:1.4px solid #C07000;border-radius:4px;padding:1px 7px;background:#FFF6E8">{b}</span></div><b class="r">⇅<br>入れかえる</b></div>'
     return q(no,full or f'{a} ならば、{b} である',f'逆：{rev}<br>{ok}',step(1,'逆が正しいか調べる',body,f)).replace('<div class="an">',ar+'<div class="an">',1)
 sec(64,'ことがらの逆','p.141',

@@ -29,6 +29,7 @@ sec(71,'平行四辺形になる条件','p.155',JK,brow(S1),lead('次の四角�
 P2='A .75,1.5;B 0,0;C 2,0;D 2.75,1.5;E 4,0'
 P4='A .8,1.6;B 0,0;C 2.4,0;D 3.2,1.6;O 1.6,.8;E .8,.4;F 2.4,1.2'
 def pj(no,text,base,mk,note,head,lines,end,ms,n1=1): 
+    if MODE['ez']: return __import__('ez').pj(no,text,base,mk,note,head,lines,end,ms)
     b=dict(base);m=dict(base);m.update(mk);b['h']=92;m['h']=136
     nm=re.search('四角形([A-Z]{4})',head);nm=nm[1] if nm else 'ABCD'
     A,B=badges(lines,nm,nm);seen=set();bs=[]
