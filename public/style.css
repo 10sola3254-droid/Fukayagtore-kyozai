@@ -1025,3 +1025,34 @@ body.ink-on:not(.ink-hand) .sw-pill { opacity: .3; pointer-events: none; }
 .sw-flash { position: absolute; left: 0; right: 0; z-index: 5; background: rgba(255,232,0,.3); pointer-events: none; animation: swflash 1.5s ease-out forwards; }
 @keyframes swflash { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
 @media print { .sw-pill, .sw-nav, .sw-flash { display: none !important; } }
+
+/* ---------- 定期試験対策：学年・教科・教材の種類のタブ（2026-12-21） ---------- */
+.teiki-grades, .teiki-tabs { display: flex; gap: 6px; }
+.teiki-grades button, .teiki-tabs button {
+  --t: var(--c);
+  flex: 1; min-width: 0; min-height: 52px; padding: 0 4px;
+  border: 2px solid var(--t); border-radius: 14px;
+  background: #fff; color: var(--t);
+  font-size: 18px; font-weight: 800; white-space: nowrap; cursor: pointer;
+}
+.teiki-grades { margin-bottom: 16px; }
+.teiki-tabs button { border-bottom: 0; border-radius: 14px 14px 0 0; }
+.teiki-tabs button[data-tab="英語"], .teiki-body[data-sub="英語"] { --t: var(--eng); --ts: #fdeaea; }
+.teiki-tabs button[data-tab="数学"], .teiki-body[data-sub="数学"] { --t: var(--math); --ts: #e6eeff; }
+.teiki-tabs button[data-tab="理科"], .teiki-body[data-sub="理科"] { --t: var(--sci); --ts: #fdeee3; }
+.teiki-tabs button[data-tab="社会"], .teiki-body[data-sub="社会"] { --t: var(--soc); --ts: #f0eafd; }
+.teiki-tabs button[data-tab="国語"], .teiki-body[data-sub="国語"] { --t: var(--jpn); --ts: #e5f4ea; }
+.teiki-grades button[aria-pressed="true"], .teiki-tabs button[aria-pressed="true"] { background: var(--t); color: #fff; }
+.teiki-body { --c: var(--t, var(--tei)); --c-soft: var(--ts, #e0f2f7); border-top: 4px solid var(--c); padding-top: 14px; }
+.teiki-kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.teiki-kinds button {
+  min-height: 44px; padding: 0 14px;
+  border: 2px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--ink);
+  font-size: 15px; font-weight: 800; cursor: pointer;
+}
+.teiki-kinds button[aria-pressed="true"] { border-color: var(--c); background: var(--c-soft); color: var(--c); }
+.teiki-body .screen-sub { margin-top: 0; }
+.teiki-chap { margin: 20px 2px 8px; font-size: 17px; font-weight: 800; color: var(--c); }
+.teiki-kinds + .teiki-chap { margin-top: 0; }
+.teiki-schools { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }

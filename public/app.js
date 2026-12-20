@@ -332,7 +332,8 @@
   function go(subject, unit, topic, folder) {
     var cur = routeFromURL();
     var d = depthOf(subject, unit, topic, folder);
-    var fromParent = d === depthOf(cur.subject, cur.unit, cur.topic, cur.folder) + 1;   // 1つ下の画面へ進んだとき
+    var up = parentOf({ subject: subject, unit: unit, topic: topic, folder: folder || (unit && unit.folder) || null });
+    var fromParent = !!subject && urlFor(up[0], up[1], up[2], up[3]) === urlFor(cur.subject, cur.unit, cur.topic, cur.folder);   // 1つ下の画面へ進んだとき
     history.pushState({ app: true, depth: d, fromParent: fromParent }, "", urlFor(subject, unit, topic, folder));
     render(true);
   }
@@ -341,15 +342,20 @@
     return (s ? 1 : 0) + folderChain(f).length + (u && u !== soloUnit(s) ? 1 : 0) + (t ? 1 : 0);
   }
 
+  // 1つ上の画面 [教科, 単元, 細かい単元, フォルダ]
+  function parentOf(r) {
+    // 定期試験対策：教材 → 学校・学年の画面へ（数学スマートワークの教材も同じ。タブは開いていた所のまま）
+    if (r.topic && r.subject === TEIKI) return [r.subject, null, null, isSmartFolder(r.folder) ? r.folder.parent : r.folder];
+    if (r.topic) return soloUnit(r.subject) === r.unit ? [r.subject, null, null, null] : [r.subject, r.unit, null, null];
+    if (r.unit) return [r.subject, null, null, r.folder];
+    if (r.folder) return [r.subject, null, null, r.folder.parent || null];
+    return [null, null, null, null];
+  }
+
   // 「もどる」ボタン：1つ上の画面へ
   function goUp() {
     var r = routeFromURL();
-    var parent;
-    if (r.topic && r.subject === TEIKI) parent = [r.subject, null, null, r.folder];   // 定期試験対策：教材 → 学校・学年の一覧へ
-    else if (r.topic) parent = soloUnit(r.subject) === r.unit ? [r.subject, null, null, null] : [r.subject, r.unit, null, null];
-    else if (r.unit) parent = [r.subject, null, null, r.folder];
-    else if (r.folder) parent = [r.subject, null, null, r.folder.parent || null];
-    else parent = [null, null, null, null];
+    var parent = parentOf(r);
     var st = history.state;
     if (st && st.app && st.depth === depthOf(r.subject, r.unit, r.topic, r.folder) && st.depth > 0 && st.fromParent) {
       history.back();
@@ -410,6 +416,7 @@
     document.body.setAttribute("data-screen", screen);
     setCrumbs(r);
     setSwap(r);
+    noteTeikiRoute(r);
 
     var notice = "";
     if (r.missing) notice = '<p class="notice">' + esc(r.missing) + " が見つかりませんでした。下から選んでください。</p>";
@@ -543,38 +550,116 @@
     if (i < 0) i = TEIKI_ORDER.indexOf(name.replace(/（.*$/, ""));
     return i < 0 ? 99 : i;
   }
-  function renderTeiki(r, notice) {
-    var f = r.folder;
-    var units = f.units.slice().sort(function (a, b) {
-      return teikiRank(a.name) - teikiRank(b.name) || a.order - b.order;
+  /* 学校・学年の画面はタブ式（先生の指示：2026-12-21 表示が多いので、タブを選んだら単元を選べるように）
+       学校の一覧：［中1｜中2］ → 学校 ／ 学校の中：［英語｜数学｜理科｜社会｜国語］ → 教材の種類 → 単元
+     選んだタブはこのタブを閉じるまで覚える（教材からもどったとき・他の学校へ切りかえたときも同じ所） */
+  var TEIKI_SUBJECTS = ["英語", "数学", "理科", "社会", "国語"];
+  var teikiTab = { grade: "", subject: "", kinds: {} };
+  try {
+    var savedTab = JSON.parse(sessionStorage.getItem("gtore-teiki-tab"));
+    if (savedTab && savedTab.kinds) teikiTab = savedTab;
+  } catch (e) {}
+  function saveTeikiTab() { try { sessionStorage.setItem("gtore-teiki-tab", JSON.stringify(teikiTab)); } catch (e) {} }
+  function teikiSubject(name) { return name.replace(/（.*$/, ""); }
+  // 「英語（教科書本文）」→「教科書本文」、「数学」→「Gトレ教材」、「英語（復習：前の範囲も出る）」→「復習（前の範囲）」
+  function teikiKind(name) {
+    var m = name.match(/（(.*)）$/);
+    if (!m) return "Gトレ教材";
+    if (/^復習/.test(m[1])) return "復習（前の範囲）";
+    return m[1].replace(/：復習$/, "の復習");
+  }
+  function teikiGrade(name) { var m = name.match(/^((?:小|中|高)\d)/); return m ? m[1] : "その他"; }
+  // 開いている学校・教材に合わせてタブを覚える（直接URLで開いても、「もどる」でその教科のタブになる）
+  function noteTeikiRoute(r) {
+    if (r.subject !== TEIKI || !r.folder) return;
+    var smart = isSmartFolder(r.folder);
+    teikiTab.grade = teikiGrade((smart ? r.folder.parent : r.folder).name);
+    if (r.unit) {
+      teikiTab.subject = smart ? "数学" : teikiSubject(r.unit.name);
+      teikiTab.kinds[teikiTab.subject] = smart ? SMART_NAME : teikiKind(r.unit.name);
+    }
+    saveTeikiTab();
+  }
+  function teikiTabsHTML(cls, label, names, cur) {
+    return '<div class="' + cls + '" role="group" aria-label="' + label + '">' + names.map(function (n) {
+      return '<button type="button" data-tab="' + esc(n) + '" aria-pressed="' + (n === cur) + '">' + esc(n === SMART_NAME ? "スマートワーク" : n) + "</button>";
+    }).join("") + "</div>";
+  }
+  // タブを押したとき：中身だけ入れかえ、押したボタンに戻す
+  function bindTeikiTabs(cls, pick) {
+    view.querySelectorAll("." + cls + " button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var n = b.getAttribute("data-tab");
+        pick(n); saveTeikiTab();
+        view.querySelectorAll("." + cls + " button").forEach(function (x) { if (x.getAttribute("data-tab") === n) x.focus({ preventScroll: true }); });
+      });
     });
-    var html = notice + '<h1 class="screen-title">' + esc(f.name) + "：教材をえらぼう</h1>" +
-      '<p class="screen-sub">テスト範囲のスタート（予想）から、学年の最後までの教材です。</p>';
-    var smart = r.folder.folders.filter(isSmartFolder)[0];
-    if (smart) html += smartFolderHTML(smart);   // 見つけやすいように、いちばん上に出す
-    units.forEach(function (u, ui) {
-      var topics = u.topics.slice().sort(function (a, b) { return a.order - b.order; });
-      html += '<section class="grade-group"><h2 class="grade-label">' + esc(u.name) + '</h2><ul class="list">';
+  }
+  function renderTeikiSchools(r, notice) {
+    var fs = teikiSchoolFolders(), grades = [];
+    fs.forEach(function (f) { var g = teikiGrade(f.name); if (grades.indexOf(g) < 0) grades.push(g); });
+    grades.sort();
+    var cur = grades.indexOf(teikiTab.grade) >= 0 ? teikiTab.grade : grades[0];
+    var list = fs.filter(function (f) { return teikiGrade(f.name) === cur; });
+    view.innerHTML = notice + '<h1 class="screen-title">' + esc(r.subject) + "：学校をえらぼう</h1>" +
+      teikiTabsHTML("teiki-grades", "学年", grades, cur) +
+      '<ul class="teiki-schools">' + list.map(function (f, i) {
+        return '<li><button type="button" class="item-btn" data-f="' + i + '"><span class="item-main"><span class="item-title">' +
+          esc(f.name.replace(/^(?:小|中|高)\d\s*/, "")) + '</span></span><span class="item-right"><span class="chev" aria-hidden="true">›</span></span></button></li>';
+      }).join("") + "</ul>";
+    bindTeikiTabs("teiki-grades", function (n) { teikiTab.grade = n; renderTeikiSchools(r, ""); });
+    view.querySelectorAll(".teiki-schools .item-btn").forEach(function (b) {
+      b.addEventListener("click", function () { go(r.subject, null, null, list[Number(b.getAttribute("data-f"))]); });
+    });
+  }
+  function renderTeiki(r, notice) {
+    var f = r.folder, smart = f.folders.filter(isSmartFolder)[0];
+    // 教科ごとに、教材の種類（Gトレ教材・スマートワーク・教科書本文・学校ワーク・復習）をまとめる
+    var by = {};
+    function add(sub, kind, item) { (by[sub] = by[sub] || []).push({ kind: kind, item: item }); }
+    f.units.slice().sort(function (a, b) { return teikiRank(a.name) - teikiRank(b.name) || a.order - b.order; })
+      .forEach(function (u) { add(teikiSubject(u.name), teikiKind(u.name), u); });
+    if (smart) {
+      var ma = by["数学"] = by["数学"] || [];
+      ma.splice(ma.length && ma[0].kind === "Gトレ教材" ? 1 : 0, 0, { kind: SMART_NAME, smart: true });
+    }
+    var subs = Object.keys(by).sort(function (a, b) {
+      var x = TEIKI_SUBJECTS.indexOf(a), y = TEIKI_SUBJECTS.indexOf(b);
+      return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
+    });
+    var html = notice + '<h1 class="screen-title">' + esc(f.name) + "：教科と単元をえらぼう</h1>";
+    if (!subs.length) { view.innerHTML = html + '<p class="empty">このフォルダの教材は準備中です。</p>'; return; }
+    var sub = subs.indexOf(teikiTab.subject) >= 0 ? teikiTab.subject : subs[0];
+    var kinds = by[sub];
+    var sel = kinds.filter(function (k) { return k.kind === teikiTab.kinds[sub]; })[0] || kinds[0];
+    html += teikiTabsHTML("teiki-tabs", "教科", subs, sub) + '<div class="teiki-body" data-sub="' + esc(sub) + '">';
+    html += kinds.length > 1 ? teikiTabsHTML("teiki-kinds", "教材の種類", kinds.map(function (k) { return k.kind; }), sel.kind)
+      : '<h2 class="grade-label">' + esc(sel.kind) + "</h2>";
+    var topics = [];
+    if (sel.smart) html += smartListHTML(smart);
+    else {
+      topics = sel.item.topics.slice().sort(function (a, b) { return a.order - b.order; });
+      var chap = function (t) { var m = norm(splitTopic(t.title).code || "").match(/^(\d+)章/); return m ? m[1] + "章" : ""; };
+      var byChap = topics.every(chap) && topics.some(function (t) { return chap(t) !== chap(topics[0]); });
+      var prev = null;
       topics.forEach(function (t, ti) {
-        var sp = splitTopic(t.title);
-        var ok = !!resolveMaterial(t.url);
-        html += '<li><button type="button" class="item-btn topic' + (ok ? "" : " is-soon") + '" data-u="' + ui + '" data-t="' + u.topics.indexOf(t) + '"' + (ok ? "" : ' aria-disabled="true"') + ">" +
+        var sp = splitTopic(t.title), ok = !!resolveMaterial(t.url), c = byChap ? chap(t) : "";
+        if (c !== prev) { html += (prev === null ? "" : "</ul>") + (c ? '<h3 class="teiki-chap">' + esc(c) + "</h3>" : "") + '<ul class="list">'; prev = c; }
+        html += '<li><button type="button" class="item-btn topic' + (ok ? "" : " is-soon") + '" data-t="' + ti + '"' + (ok ? "" : ' aria-disabled="true"') + ">" +
           '<span class="item-main">' + (sp.code ? '<span class="topic-code">' + esc(sp.code) + "</span>" : "") +
           '<span class="item-title">' + esc(sp.text) + "</span></span>" +
-          '<span class="item-right">' + (ok ? '<span class="open-pill">開く<span aria-hidden="true">›</span></span>' : '<span class="chip">準備中</span>') + "</span>" +
+          '<span class="item-right">' + (ok ? '<span class="chev" aria-hidden="true">›</span>' : '<span class="chip">準備中</span>') + "</span>" +
           "</button></li>";
       });
-      html += "</ul></section>";
-    });
-    if (!units.length && !smart) html += '<p class="empty">このフォルダの教材は準備中です。</p>';
-    view.innerHTML = html;
-    var sb = document.getElementById("smartBtn");
-    if (sb) sb.addEventListener("click", function () { go(r.subject, null, null, smart); });
-    view.querySelectorAll(".item-btn[data-u]").forEach(function (b) {
+      html += "</ul>";
+    }
+    view.innerHTML = html + "</div>";
+    bindTeikiTabs("teiki-tabs", function (n) { teikiTab.subject = n; renderTeiki(r, ""); });
+    bindTeikiTabs("teiki-kinds", function (n) { teikiTab.subject = sub; teikiTab.kinds[sub] = n; renderTeiki(r, ""); });
+    if (sel.smart) bindSmartList(r, smart);
+    view.querySelectorAll(".item-btn[data-t]").forEach(function (b) {
       b.addEventListener("click", function () {
-        if (b.classList.contains("is-soon")) return;
-        var u = units[Number(b.getAttribute("data-u"))];
-        go(r.subject, u, u.topics[Number(b.getAttribute("data-t"))]);
+        if (!b.classList.contains("is-soon")) go(r.subject, sel.item, topics[Number(b.getAttribute("data-t"))]);
       });
     });
   }
@@ -594,17 +679,13 @@
     return u.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === kind; })[0] || null;
   }
   function smartUnits(f) { return f.units.slice().sort(function (a, b) { return a.order - b.order; }); }
-  function smartFolderHTML(f) {
-    var us = smartUnits(f), a = us.length ? smartSec(us[0]).no : 0, max = us.reduce(function (m, u) { return Math.max(m, smartSec(u).no); }, 0);
-    return '<section class="grade-group"><h2 class="grade-label">数学（ワーク：問題とくわしい解説）</h2><ul class="list folder-list"><li>' +
-      '<button type="button" class="item-btn folder-btn" id="smartBtn"><span class="item-main"><span class="item-title">' +
-      '<span class="folder-icon" aria-hidden="true">📁</span>' + esc(f.name) + '</span><span class="item-note">Section ' + a + "〜" + max +
-      "・" + us.length + '単元（問題⇔解説⇔やさしい解説）</span></span><span class="item-right"><span class="chev" aria-hidden="true">›</span></span></button></li></ul></section>';
-  }
   function renderSmart(r, notice) {
-    var us = smartUnits(r.folder);
-    var html = notice + '<h1 class="screen-title">' + esc(r.folder.parent.name) + "　" + esc(r.folder.name) + "：単元をえらぼう</h1>" +
-      '<p class="screen-sub">問題を解いて、わからない番号の「解説」を押すと、その番号の解説が開きます。解説でもわからないときは「やさしい」を押そう。</p>';
+    view.innerHTML = notice + '<h1 class="screen-title">' + esc(r.folder.parent.name) + "　" + esc(r.folder.name) + "：単元をえらぼう</h1>" + smartListHTML(r.folder);
+    bindSmartList(r, r.folder);
+  }
+  function smartListHTML(f) {
+    var us = smartUnits(f);
+    var html = '<p class="screen-sub">問題を解いて、わからない番号の「解説」を押すと、その番号の解説が開きます。解説でもわからないときは「やさしい」を押そう。</p>';
     var label = "", prev = 0, open = false, back = false;
     us.forEach(function (u, i) {
       var s = smartSec(u), g = "";
@@ -618,7 +699,10 @@
         '<button type="button" class="sw-open is-a" data-i="' + i + '" data-k="a">解説</button>' +
         (smartTopic(u, "e") ? '<button type="button" class="sw-open is-e" data-i="' + i + '" data-k="e">やさしい</button>' : "") + "</span></li>";
     });
-    view.innerHTML = html + (open ? "</ul></section>" : "");
+    return html + (open ? "</ul></section>" : "");
+  }
+  function bindSmartList(r, f) {
+    var us = smartUnits(f);
     view.querySelectorAll(".sw-open").forEach(function (b) {
       b.addEventListener("click", function () {
         var u = us[Number(b.getAttribute("data-i"))], t = smartTopic(u, b.getAttribute("data-k"));
@@ -845,6 +929,7 @@
   });
 
   function renderUnits(r, notice) {
+    if (r.subject === TEIKI && !r.folder && teikiSchoolFolders().length) { renderTeikiSchools(r, notice); return; }
     if (r.subject === TEIKI && isSmartFolder(r.folder)) { renderSmart(r, notice); return; }
     if (r.subject === TEIKI && r.folder && r.folder.folders.every(isSmartFolder)) { renderTeiki(r, notice); return; }
     var solo = !r.folder && soloUnit(r.subject);
