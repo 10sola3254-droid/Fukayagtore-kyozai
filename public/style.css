@@ -20,6 +20,7 @@
   --tei: #0e7490;
   --nyu: #b45309;
   --shi: #be185d;
+  --ken: #4f46e5;
 
   /* 今いる教科の色（JSで切りかえ） */
   --c: var(--navy);
@@ -38,6 +39,7 @@ body[data-subject="定期試験対策"] { --c: var(--tei);  --c-soft: #e0f2f7; }
 body[data-subject="北辰対策"] { --c: var(--hok);  --c-soft: #e3f4f1; }
 body[data-subject="公立入試対策"] { --c: var(--nyu);  --c-soft: #fdf1e1; }
 body[data-subject="私立入試対策"] { --c: var(--shi);  --c-soft: #fce7f3; }
+body[data-subject="英検対策"] { --c: var(--ken);  --c-soft: #eef2ff; }
 
 * { box-sizing: border-box; }
 
@@ -243,6 +245,7 @@ body[data-screen="home"] .back-btn { display: none; }
 .subject-btn[data-s="北辰対策"] .subject-name { letter-spacing: .02em; }
 .subject-btn[data-s="公立入試対策"] { --sc: var(--nyu); }
 .subject-btn[data-s="私立入試対策"] { --sc: var(--shi); }
+.subject-btn[data-s="英検対策"] { --sc: var(--ken); }
 .subject-btn[data-s="私立入試対策"] .subject-name { letter-spacing: 0; font-size: 22px; white-space: nowrap; }
 .subject-btn[data-s="公立入試対策"] .subject-name { letter-spacing: 0; font-size: 22px; white-space: nowrap; }
 
