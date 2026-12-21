@@ -161,7 +161,9 @@ def lines(b):
         out += f'<div class="ln">{cnum(mark) if len(G) > 1 else ""}<div>{h}</div></div>'
     return out
 def koma(title, figh='', body='', wide=None, cls=''):
-    if wide is None: wide = bool(figh) and (svgw(figh) * 1.12 > 300 or 'class="tb' in figh or 'class="two' in figh)
+    if wide is None:
+        ws = [float(x) for x in re.findall(r'<svg[^>]*?\swidth="([\d.]+)"', figh)]; w = (max(ws, default=0) if 'flex-direction:column' in figh else sum(ws) + 26 * figh.count('<b>') * ('class="opr"' in figh))
+        wide = bool(figh) and (w * 1.25 > 296 or 'class="tb' in figh or 'class="two' in figh or 'data-wide' in figh)
     return (f'<div class="km{" wd" if wide else ""}{" " + cls if cls else ""}"><div class="kh">{KN}<b>{T(title)}</b></div>'
             f'<div class="kb">{f"<div class=\"kf\">{figh}</div>" if figh else ""}{f"<div class=\"kt\">{body}</div>" if body else ""}</div></div>')
 def step(n, t, b, f=''):
@@ -401,7 +403,7 @@ CSS = '''
 .kb{display:flex;align-items:center;gap:12px;padding:6px 10px}
 .kf{flex:0 0 auto;max-width:50%;text-align:center;min-width:0}.kt{flex:1 1 0;min-width:0;font-size:15px;line-height:1.6}
 .km.wd .kb{flex-direction:column;align-items:stretch;gap:5px}.km.wd .kf{max-width:100%}
-.kf svg.fig{zoom:1.12}.kf .pair svg.fig{zoom:1.1}.kf svg.tr,.kf .dc svg{zoom:1.12}
+.kf svg.fig{zoom:1.25}.kf .pair svg.fig{zoom:1.1}.kf svg.tr,.kf .dc svg{zoom:1.12}
 .ln{display:flex;gap:7px;margin:2px 0;align-items:flex-start}.ln>div{flex:1 1 0;min-width:0}
 i.c{font-style:normal;flex:0 0 auto;color:#fff;background:#1F4E79;border-radius:50%;width:20px;height:20px;font-size:12.5px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;margin:3px 2px 0 0;vertical-align:top;line-height:1}
 .nz{color:#2E7D32;font-size:13.6px;line-height:1.5}

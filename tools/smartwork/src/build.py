@@ -15,11 +15,12 @@ if SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさし�
     for i in range(1,6): importlib.import_module(f'k{i}')
 else:
     for i in range(1,7): importlib.import_module(f'c{i}')
-KS='kaisetsu' if SET=='1' else 'kaisetsu-r2';ALLT='平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
+KS='kaisetsu' if SET=='1' else 'kaisetsu-r2';YS='yasashii-r2' if SET=='1' else 'yasashii';      # 中1のやさしい解説は 2026-12-22 に全ステップ図入りに作り直した（-r2）
+ALLT='平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
 out=sys.argv[1];rest=sys.argv[2:];allp=None
 if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]
 T_=table();HERE=os.path.dirname(os.path.abspath(__file__))
-HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1 if SET=='1' else '')+'</style><body>'
+HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' else '')+'</style><body>'
 def src(s):
     n,t,p,b=s;n=str(n)
     b=re.sub(r'<svg ([^>]*?)width="([\d.]+)" height="([\d.]+)"(?![^>]*viewBox)',r'<svg \1viewBox="0 0 \2 \3" width="\2" height="\3"',b)
@@ -86,7 +87,7 @@ JS=r'''([per,BZ,BW,FT])=>{
    if(loc.scrollWidth>loc.clientWidth){t.style.whiteSpace='normal';t.style.fontSize='11px';t.style.lineHeight='1.2';t.style.flex='1 1 60px'}
    if(loc.scrollWidth>loc.clientWidth)warn.push(sec+' 見出し帯はみ出し '+(loc.scrollWidth-loc.clientWidth));
    now.forEach(i=>mx=Math.max(mx,i));
-   let nx='この Section はここまで。おつかれさま！';
+   let nx=FT?'この Section はここまで！':'この Section はここまで。おつかれさま！';
    const nq=pages[k+1];if(nq){const c=nq.querySelector('.q,[data-pc]');const D={1:'STEP1',2:'STEP2',3:'Brush Up'};
      if(c){const nm=c.dataset.n||'';nx=(c.classList.contains('cont')?'つづき ▶ ':'つぎは ▶ ')+D[c.dataset.d]+(nm&&nm!=D[c.dataset.d]?' '+nm:'')}else nx='つづく ▶'}
    p.append(el('ft',`<span>© 2026 学習空間 深谷上柴教室　無断転載・複製・配布を禁じます${FT?'　'+FT:''}</span><span class="nx">${nx}</span><span class="pn">- ${per?k+1:gp} -</span>`));
@@ -98,6 +99,10 @@ JS=r'''([per,BZ,BW,FT])=>{
    p.querySelectorAll('.in svg,.in table,.in .tx,.in .q').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>R.left+794-28)warn.push(sec+' p'+(k+1)+' 右はみ出し '+Math.round(r.right-R.left-766)+' '+e.tagName+(e.textContent||'').slice(0,18))});
   });
   pages.forEach((p,k)=>{const l=p.querySelector('.in').lastElementChild;if(l&&l.getBoundingClientRect().bottom-p.getBoundingClientRect().top>LIM+2)warn.push(sec+' p'+(k+1)+' 下はみ出し')});
+  if(FT)pages.forEach((p,k)=>p.querySelectorAll('.km').forEach(m=>{const K=m.getBoundingClientRect(),f=m.querySelector('.kf'),t=m.querySelector('.kt'),nm=' p'+(k+1)+' '+(m.textContent||'').slice(0,14);
+    m.querySelectorAll('.kf svg,.kf table,.kf .opr,.kf .bals').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>K.right+1||r.left<K.left-1)warn.push(sec+nm+' コマから図がはみ出し '+Math.round(Math.max(r.right-K.right,K.left-r.left)))});
+    if(!f&&FT.includes('中1'))warn.push(sec+nm+' 図のないコマ');
+    if(f&&t&&!m.classList.contains('wd')){const b=t.getBoundingClientRect();let mx=0;f.querySelectorAll('svg,table').forEach(e=>mx=Math.max(mx,e.getBoundingClientRect().right));if(mx>b.left+3)warn.push(sec+nm+' 図と文が重なる '+Math.round(mx-b.left))}}));
   pos[sec].n=pages.length;pos[sec].push(['fill',...pages.map(p=>{const l=p.querySelector('.in').lastElementChild;return Math.round((l.getBoundingClientRect().bottom-p.getBoundingClientRect().top)/LIM*100)})]);
  }
  srcs.forEach(s=>s.remove());document.querySelectorAll('a.mk').forEach(a=>a.removeAttribute('href'));
@@ -132,7 +137,7 @@ if __name__=='__main__':
             tmp='/tmp/smart_out.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+''.join(map(src,ss)));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
             r=g.evaluate(JS,[per]+([1.2,612,f'スマートワーク{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
         for s in secs:
-            n=str(s[0]);f=f'{out}/{PRE}-{n}-'+('yasashii' if EZM else KS)
+            n=str(s[0]);f=f'{out}/{PRE}-{n}-'+(YS if EZM else KS)
             pos,w=pdf([s],f'スマートワーク{GRADE} Section {n} '+('もっとやさしい解説' if EZM else 'くわしい解説'),f+'.pdf',True);L=pos[n];fill=L.pop()
             j,miss=jmarks(n,L);json.dump(j,open(f+'.daimon.json','w'),ensure_ascii=False,separators=(',',':'))
             tot+=len(fill)-1;print(n,fill[1:]);bad+=w+miss

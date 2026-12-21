@@ -81,7 +81,7 @@ def komas(items, cols=None, start=1):
     return out
 def kscene(sc, s=None, fin='完成！[[赤い線]]が答え', memo='', ez=.74, nz=.8, cols=None):
     """作図のコマ送り（koma.Scene）。s＝図の倍率"""
-    W, H = sc.W, sc.H; z = (ez / ZF['ez'] if MODE['ez'] else nz / ZF['n']) * (s or 1); it = []
+    W, H = sc.W, sc.H; z = (ez * .896 / ZF['ez'] if MODE['ez'] else nz / ZF['n']) * (s or 1); it = []      # .896＝1.12／1.25（やさしい解説の図の拡大ぶんをもどす）
     for k, stp in enumerate(sc.steps): it.append((stp['cap'].replace('<b>', '[[').replace('</b>', ']]'), '', sv(W, H, sc.frame(k), z)))
     it.append((fin, memo, sv(W, H, sc.frame(0, True), z)))
     n = len(it); return komas(it, cols or min(n, 3))
