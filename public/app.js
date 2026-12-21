@@ -680,6 +680,10 @@
   var SMART_NAME = "数学スマートワーク";
   var SMART_GROUPS = [[56, "三角形の合同条件"], [59, "三角形の合同を使った証明"], [61, "二等辺三角形"], [66, "直角三角形"], [69, "平行四辺形"],
     [73, "いろいろな四角形"], [77, "平行線と面積"], [80, "場合の数(1)"], [83, "場合の数(2)"], [86, "確率(1)"], [89, "確率(2)"], [92, "データの読み取り"]];
+  // 中1（Section 64〜102：平面図形・空間図形・データの活用。2026-12-21 追加）。Section の番号が中2と重なるので、学年で分ける
+  var SMART_GROUPS1 = [[64, "基本の作図"], [70, "作図の利用"], [75, "おうぎ形"], [78, "平面図形の移動"], [81, "いろいろな立体"], [86, "立体の表面積と体積"],
+    [90, "直線や平面の位置関係"], [93, "多面体"], [97, "データの活用(1)"], [100, "データの活用(2)"]];
+  function smartGroups(f) { return f && f.parent && /^中\s*1/.test(norm(f.parent.name)) ? SMART_GROUPS1 : SMART_GROUPS; }
   function isSmartFolder(f) { return !!(f && f.parent && norm(f.name) === norm(SMART_NAME)); }
   function isSmart(r) { return !!(r && r.topic && r.unit && isSmartFolder(r.unit.folder)); }
   function smartSec(u) { var m = norm(u.name).match(/^([0-9]+)\s*(.*)$/); return { no: m ? Number(m[1]) : 0, title: m ? m[2] : u.name }; }
@@ -699,7 +703,7 @@
       var s = smartSec(u), g = "";
       if (s.no < prev) back = true;   // 番号がもどったら、そこから先は「前の範囲（復習）」
       prev = s.no;
-      SMART_GROUPS.forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
+      smartGroups(f).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       if (back) g = "復習：前の範囲も出る（" + g + "）";
       if (g !== label) { html += (open ? "</ul></section>" : "") + '<section class="grade-group"><h2 class="grade-label">' + esc(g) + '</h2><ul class="list sw-list">'; label = g; open = true; }
       html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + s.no + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +

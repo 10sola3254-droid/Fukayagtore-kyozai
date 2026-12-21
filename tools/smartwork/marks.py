@@ -101,6 +101,12 @@ def label(n):
     return f"({a})" + (MARU[int(b) - 1] if b else "")
 
 
+import os
+SET = os.environ.get("SMART_SET", "2")     # 2＝中2（このファイル）、1＝中1（marks1.py）
+PRE, GRADE = "smart" + SET, "中" + SET
+if SET == "1": from marks1 import RAW, TITLES, page_no
+
+
 def table():
     """{sec: [(d, 見出しy, [(code, label, x, y)…])…]}"""
     out = {}

@@ -4,16 +4,16 @@
 import sys, os, io, json
 import pymupdf
 from PIL import Image, ImageDraw, ImageOps
-from marks import table, DNAME
+from marks import table, DNAME, SET, PRE, GRADE
 W, H = 910, 1286          # 110dpi の A4（marks.py の座標のもと）
-OX, OY = .03 * W, .03 * H
+OX, OY = (.03 * W, .03 * H) if SET == "2" else (0, 0)   # 中1 の座標はページ全体の画像のまま
 SC, MX, MY = .94, .06, .012   # 左に「解」ボタンの余白をとる
 
 
 def upright(page):
     pm = page.get_pixmap(dpi=165)
     im = Image.frombytes("RGB", (pm.width, pm.height), pm.samples)
-    return im.rotate(90, expand=True) if im.width > im.height else im
+    return im.rotate(90 if SET == "2" else 270, expand=True) if im.width > im.height else im
 
 
 def main():
@@ -27,7 +27,7 @@ def main():
             w, h = im.size
             land = doc[i * 2 + k].rect.width > doc[i * 2 + k].rect.height
             d = ImageDraw.Draw(im)      # スキャンアプリの透かしを消す
-            if land: d.rectangle([w * .955, 0, w, h * .2], fill="white")
+            if land: d.rectangle([w * .955, 0, w, h * .2] if SET == "2" else [0, h * .78, w * .04, h], fill="white")
             else: d.rectangle([w * .82, h * .968, w, h], fill="white")
             if k == 1: d.rectangle([0, 0, w * .26, h * .034], fill="white")   # 指の写りこみ
             b = io.BytesIO(); im.save(b, "JPEG", quality=62)
@@ -43,8 +43,8 @@ def main():
             for c, lb, x, yy in L:
                 m = max(0, fy(yy) - .014)
                 marks.append([2, m, d, c]); nav.append([2, m, d, c, lb]); btn.append([2, fx(x), fy(yy), d, c, lb])
-        name = f"smart2-{sec}-mondai"
-        new.set_metadata({"title": f"スマートワーク中2 Section {sec} 問題"})
+        name = f"{PRE}-{sec}-mondai"
+        new.set_metadata({"title": f"スマートワーク{GRADE} Section {sec} 問題"})
         new.save(f"{out}/{name}.pdf", garbage=4, deflate=True)
         json.dump({"keep": True, "pages": [ds[0][0], ds[0][0]], "marks": marks, "nav": nav, "btn": btn},
                   open(f"{out}/{name}.daimon.json", "w"), ensure_ascii=False, separators=(",", ":"))

@@ -8,13 +8,18 @@ if EZM: sys.argv.remove('--easy')
 lib.MODE['ez']=EZM
 from lib import *
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-from marks import table,DNAME,TITLES
+from marks import table,DNAME,TITLES,SET,PRE,GRADE
 from playwright.sync_api import sync_playwright
-for i in range(1,7): importlib.import_module(f'c{i}')
+if SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさしい解説の言葉は ez1
+    if EZM: importlib.import_module('ez1').setup()
+    for i in range(1,6): importlib.import_module(f'k{i}')
+else:
+    for i in range(1,7): importlib.import_module(f'c{i}')
+KS='kaisetsu' if SET=='1' else 'kaisetsu-r2';ALLT='平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
 out=sys.argv[1];rest=sys.argv[2:];allp=None
 if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]
 T_=table();HERE=os.path.dirname(os.path.abspath(__file__))
-HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+'</style><body>'
+HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1 if SET=='1' else '')+'</style><body>'
 def src(s):
     n,t,p,b=s;n=str(n)
     b=re.sub(r'<svg ([^>]*?)width="([\d.]+)" height="([\d.]+)"(?![^>]*viewBox)',r'<svg \1viewBox="0 0 \2 \3" width="\2" height="\3"',b)
@@ -37,8 +42,9 @@ JS=r'''([per,BZ,BW,FT])=>{
    // 公式だけ／注意だけのページを作らない：少しだけ小さくして同じページに入れる
    const used=()=>{b.remove();const l=In.lastElementChild;const v=l?(l.getBoundingClientRect().bottom-P.getBoundingClientRect().top)/LIM:0;In.append(b);return v};
    if(!b.classList.contains('q')&&!b.classList.contains('hq')||used()<.42){
+     const z0=In.style.zoom,w0=In.style.width;
      for(const z of [.97,.94,.91,.885]){In.style.zoom=BZ*z;In.style.width=BW/z+'px';if(fits())return}
-     In.style.zoom='';In.style.width=''}
+     In.style.zoom=z0;In.style.width=w0}
    const inpl=FT&&b.classList.contains('q')&&used()<.55&&b.getBoundingClientRect().height>LIM-175;
    if(!inpl&&In.children.length>keep.length+1){
      b.remove();keep.forEach(k=>k.remove());np();
@@ -50,7 +56,7 @@ JS=r'''([per,BZ,BW,FT])=>{
      const ch=[...b.children],mkq=()=>{const c=b.cloneNode(false);In.append(c);return c};b.remove();
      let cur=mkq(),n=0;
      for(const c of ch){cur.append(c);
-       if(FT&&!fits()&&n>0&&c.matches('.an,.hm,.ms')){for(const z of [.97,.94,.91,.88]){In.style.zoom=BZ*z;In.style.width=BW/z+'px';if(fits())break}if(!fits()){In.style.zoom='';In.style.width=''}}
+       if(FT&&!fits()&&n>0&&c.matches('.an,.hm,.ms')){const z0=In.style.zoom,w0=In.style.width;for(const z of [.97,.94,.91,.88]){In.style.zoom=BZ*z;In.style.width=BW/z+'px';if(fits())break}if(!fits()){In.style.zoom=z0;In.style.width=w0}}
        if(!fits()&&n>0){
         c.remove();np();if(okl(b))In.append(again(lead));cur=mkq();cur.classList.add('cont');cur.append(again(ch[0]));cur.append(c);
         if(!fits())warn.push(sec+' '+b.dataset.d+b.dataset.n+' まだ大きい')}
@@ -91,6 +97,7 @@ JS=r'''([per,BZ,BW,FT])=>{
    // はみ出し検査
    p.querySelectorAll('.in svg,.in table,.in .tx,.in .q').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>R.left+794-28)warn.push(sec+' p'+(k+1)+' 右はみ出し '+Math.round(r.right-R.left-766)+' '+e.tagName+(e.textContent||'').slice(0,18))});
   });
+  pages.forEach((p,k)=>{const l=p.querySelector('.in').lastElementChild;if(l&&l.getBoundingClientRect().bottom-p.getBoundingClientRect().top>LIM+2)warn.push(sec+' p'+(k+1)+' 下はみ出し')});
   pos[sec].n=pages.length;pos[sec].push(['fill',...pages.map(p=>{const l=p.querySelector('.in').lastElementChild;return Math.round((l.getBoundingClientRect().bottom-p.getBoundingClientRect().top)/LIM*100)})]);
  }
  srcs.forEach(s=>s.remove());document.querySelectorAll('a.mk').forEach(a=>a.removeAttribute('href'));
@@ -123,12 +130,12 @@ if __name__=='__main__':
         g=b.new_page(viewport={'width':794,'height':1122});g.emulate_media(media='print')
         def pdf(ss,title,path,per):
             tmp='/tmp/smart_out.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+''.join(map(src,ss)));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
-            r=g.evaluate(JS,[per]+([1.2,612,'スマートワーク中2 もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
+            r=g.evaluate(JS,[per]+([1.2,612,f'スマートワーク{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
         for s in secs:
-            n=str(s[0]);f=f'{out}/smart2-{n}-'+('yasashii' if EZM else 'kaisetsu-r2')
-            pos,w=pdf([s],f'スマートワーク中2 Section {n} '+('もっとやさしい解説' if EZM else 'くわしい解説'),f+'.pdf',True);L=pos[n];fill=L.pop()
+            n=str(s[0]);f=f'{out}/{PRE}-{n}-'+('yasashii' if EZM else KS)
+            pos,w=pdf([s],f'スマートワーク{GRADE} Section {n} '+('もっとやさしい解説' if EZM else 'くわしい解説'),f+'.pdf',True);L=pos[n];fill=L.pop()
             j,miss=jmarks(n,L);json.dump(j,open(f+'.daimon.json','w'),ensure_ascii=False,separators=(',',':'))
             tot+=len(fill)-1;print(n,fill[1:]);bad+=w+miss
         print('計',tot,'ページ');print('\n'.join(bad) or '注意なし')
-        if allp: pdf(secs,'スマートワーク中2数学 証明〜箱ひげ図 '+('もっとやさしい解説' if EZM else 'くわしい解説'),allp,False)
+        if allp: pdf(secs,f'スマートワーク{GRADE}数学 {ALLT} '+('もっとやさしい解説' if EZM else 'くわしい解説'),allp,False)
         b.close()

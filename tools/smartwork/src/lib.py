@@ -7,7 +7,7 @@ def T(s):
     s=re.sub(r'\{\{([^|{}]+)\|([^{}]+)\}\}',lambda m:fr(m[1],m[2]),s)
     s=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',s)
     s=re.sub(r'\[\[(.+?)\]\]',r'<b class="r">\1</b>',s)
-    s=re.sub(r'<<(.+?)>>',r'<span class="g">\1</span>',s,flags=re.S)
+    s=re.sub(r'<<(.+?)>>(?!>)',r'<span class="g">\1</span>',s,flags=re.S)
     s=re.sub(r'\[(\d)\]',r'<span class="cd">\1</span>',s)
     return s.replace('\n','<br>')
 def prob_frac(hit,tot):
