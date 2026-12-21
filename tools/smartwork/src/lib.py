@@ -177,6 +177,7 @@ def codes(no):
     return out or [0]
 def mk(no): return f'<a class="mk" href="https://m.k/{CUR["d"]}/{"-".join(map(str,codes(no)))}">'
 MODE={'ez':False}
+def E(a,b=''): return a if MODE['ez'] else b      # やさしい解説だけに入れるもの（くわしい解説では b）
 def step(n,t,b,f=''): 
     if MODE['ez']: return __import__('ez').step(n,t,b,f)
     return f'<div class="st"><div class="sh"><i>ステップ{n}</i>{T(t)}</div><div class="sb"><div class="tx">{T(b)}</div>{f}</div></div>'

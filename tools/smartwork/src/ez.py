@@ -274,8 +274,9 @@ def proof(no, text, ans, base, mark, pr, wy, lines_, end, ms, n1, n2, tail=''):
     F += fr_
     cc, cn = cond_cards(end)
     ks = ''.join('辺' if x[0] == 's' else '角' for x in A)
-    if cc: F.append(koma('合言葉（合同条件）をえらぶ', '', f'<div class="ln"><div>集めた①②③は「<b>{"・".join(ks)}</b>」' + ('（＋直角と斜辺）' if '斜辺' in cn else '') + f' → <b class="r">{cn}</b></div></div>{cc}'))
-    F.append(koma('証明を書く（コマの①②③を、順番に書くだけ）', '', L.tmpl(n1, n2, lines_, end)))
+    ma = dict(base); ma.update(mark); ma['w'] = m0['w']; ma.pop('h', None); ma['badge'] = bs; fall = fig(**ma)      # ①②③のしるしが全部入った図
+    if cc: F.append(koma('合言葉（合同条件）をえらぶ', fall, f'<div class="ln"><div>図の①②③は「<b>{"・".join(ks)}</b>」' + ('（＋直角と斜辺）' if '斜辺' in cn else '') + f' → <b class="r">{cn}</b></div></div>{cc}'))
+    F.append(koma('証明を書く（図の①②③を、順番に書くだけ）', fall, L.tmpl(n1, n2, lines_, end), wide=True))
     if not direct:
         pp = pr((A, B)) if callable(pr) else pr
         F.append(koma('ゴール！', pp, f'<div class="ln"><div>{cong}（ぴったり重なる）<br>→ 重なる辺・角は等しい<br>→ <b class="gl">{g}</b></div></div>'))
@@ -297,7 +298,8 @@ def pj(no, text, base, mk, note, head, lines_, end, ms):
     fr_, rest = line_frames(base, mk, lines_, bs)
     for i, k in enumerate(fr_): fr_[i] = k.replace('等しいところ ', 'わかること ')
     F += fr_
-    F.append(koma('証明を書く（コマの番号の順に書くだけ）', '', L.tmpl(head, '', lines_, end)))
+    ma = dict(base); ma.update(mk); ma['w'] = m0['w']; ma.pop('h', None); ma['badge'] = bs
+    F.append(koma('証明を書く（図の番号の順に書くだけ）', fig(**ma), L.tmpl(head, '', lines_, end), wide=True))
     return q(no, text, '下の証明', F + [L.miss(ms) if ms else ''], f=fig(**b), ask=f'「{g}」と言えるわけを、順番に説明する（＝証明）', nokg=True)
 
 # ---------------- 角度（わかった順に、1コマに1つずつ書きこむ）
@@ -327,15 +329,65 @@ def ang_q(no, P, polys, given, found, steps, ans, segs, w, ms, tick, h, text, AB
 def cg(no, text, ans, pp, memo, f, right=False):
     cc, cn = cond_cards(ans)
     F = [koma('直角をそろえて並べる' if right else '向きをそろえて並べて、同じしるしをさがす', pp, f'<div class="ln"><div>{T(memo)}</div></div>' if memo else '')]
-    if cc: F.append(koma('合言葉（合同条件）をえらぶ', '', f'<div class="ln"><div>等しいしるしの組み合わせ → <b class="r">{cn}</b></div></div>{cc}'))
+    if cc: F.append(koma('合言葉（合同条件）をえらぶ', cc, f'<div class="ln"><div>上の図のしるしと同じ形のカードをえらぶ<br>等しいしるしの組み合わせ → <b class="r">{cn}</b></div></div>', wide=True))
     return q(no, text, ans, F, f=f, ask='合同な三角形と、その合言葉（合同条件）を答える')
 def gy(no, a, b, rev, ok, body, f, full):
     bx = lambda t, c, bg: f'<span style="display:inline-block;border:1.6px solid {c};border-radius:5px;padding:1px 9px;background:{bg};font-weight:bold">{t}</span>'
     A = bx(a, '#1769AA', '#E8F2FB'); B = bx(b, '#C07000', '#FFF6E8')
-    F = [koma('「ならば」の前と後ろに分ける', '', f'<div class="ln"><div style="line-height:2">{A} ならば {B}<br><span class="nz">前（青）＝仮定　後ろ（オレンジ）＝結論</span></div></div>'),
-         koma('前と後ろを入れかえる → これが「逆」', '', f'<div class="ln"><div style="line-height:2">{B} ならば {A}</div></div>'),
+    F = [koma('「ならば」の前と後ろに分ける', gyfig(a, b), f'<div class="ln"><div style="line-height:2">{A} ならば {B}<br><span class="nz">前（青）＝仮定　後ろ（オレンジ）＝結論</span></div></div>'),
+         koma('前と後ろを入れかえる → これが「逆」', gyfig(a, b, True), f'<div class="ln"><div style="line-height:2">{B} ならば {A}</div></div>'),
          koma('逆が正しいか調べる', f, lines(body) + f'<div class="ln"><div>→ <b class="r">{ok}</b></div></div>')]
     return q(no, full or f'{a} ならば、{b} である', f'逆：{rev}<br>{ok}', F, ask='逆を作って、正しいかどうかを答える')
+
+# ---------------- 文字だけのコマをなくすための図（2026-12-22 先生の指示：ステップごとに図、わけが目で見てわかるように）
+def fracfig(h, n, what='赤〇'):
+    """n マスのうち h マスに色。約分できるときは、同じ数ずつ太い青わくでまとめる（約分のわけ）"""
+    g = math.gcd(h, n); cand = [c for c in range(g, 21, g) if n % c == 0 and c >= min(5, n)]
+    cols = n if n <= 12 else (cand[0] if cand else 10); u = 24 if cols <= 10 else (20 if cols <= 12 else (14 if cols <= 18 else 12.5)); rows = -(-n // cols)
+    o = ''.join(f'<rect x="{1 + (i % cols) * u:.1f}" y="{1 + (i // cols) * u:.1f}" width="{u}" height="{u}" fill="{"#F4B6B6" if i < h else "#fff"}" stroke="#555" stroke-width=".9"/>' for i in range(n))
+    if g > 1: o += ''.join(f'<rect x="{2.2 + (k * g % cols) * u:.1f}" y="{2.2 + (k * g // cols) * u:.1f}" width="{g * u - 2.4:.1f}" height="{u - 2.4:.1f}" rx="3" fill="none" stroke="#1769AA" stroke-width="2.4"/>' for k in range(n // g))
+    cap = f'{n}マスのうち <b class="r">{h}マス</b>に色' + (f'<br><b style="color:#1769AA">{g}マスずつ</b>まとめると<br>{n // g}組のうち <b class="r">{h // g}組</b>' if g > 1 else '')
+    return f'<svg width="{cols * u + 2:.0f}" height="{rows * u + 2:.0f}">{o}</svg><div class="nz" style="text-align:center">{cap}</div>'
+def numtree(t):
+    """樹形図の右はしに 1、2、3… と番号をふる（数えるコマ用）"""
+    k = [0]
+    def go(n):
+        if not n[1]: k[0] += 1; return (n[0], [], f'{k[0]}', False)
+        return (n[0], [go(c) for c in n[1]], n[2], False)
+    return [go(r) for r in t]
+def bfig(lines_, n1, n2, **kw):
+    """証明の①②③の番号札をつけた図"""
+    A, B = L.badges(lines_, n1, n2); seen = set(); bs = []
+    for x in A + B:
+        k = (x[0], frozenset((x[1][0], x[1][-1])), x[1][1] if x[0] == 'a' else '')
+        if k not in seen: seen.add(k); bs.append(x)
+    return fig(badge=bs, **kw)
+def _tw(s): return sum(13 if ord(c) > 0x2fff else 7.6 for c in s) + 20
+def gyfig(a, b, swap=False):
+    """「a ならば b」の前（青）と後ろ（オレンジ）。swap＝入れかえて逆をつくる図"""
+    a, b = plain(T(a)), plain(T(b)); w = max(_tw(a), _tw(b), 76)
+    def bx(x, y, t, c, bg, op=1): return f'<g opacity="{op}"><rect x="{x}" y="{y}" width="{w}" height="27" rx="5" fill="{bg}" stroke="{c}" stroke-width="1.9"/><text x="{x + w / 2}" y="{y + 14}" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#111">{t}</text></g>'
+    A = lambda x, y, op=1: bx(x, y, a, '#1769AA', '#E8F2FB', op); B = lambda x, y, op=1: bx(x, y, b, '#C07000', '#FFF6E8', op)
+    dn = lambda x, op=1: f'<g opacity="{op}"><line x1="{x}" y1="48" x2="{x}" y2="66" stroke="#444" stroke-width="1.6"/><path d="M{x - 5},64 L{x + 5},64 L{x},72 Z" fill="#444"/><text x="{x + 9}" y="59" font-size="11.5" fill="#444" dominant-baseline="central">ならば</text></g>'
+    tl = lambda x, y, t, c: f'<text x="{x}" y="{y}" font-size="11.5" font-weight="bold" fill="{c}" dominant-baseline="central">{t}</text>'
+    if not swap:
+        return f'<svg width="{w + 82:.0f}" height="104">' + A(2, 20) + dn(2 + w / 2) + B(2, 74) + tl(w + 8, 34, '前＝仮定', '#1769AA') + tl(w + 8, 88, '後ろ＝結論', '#C07000') + '</svg>'
+    X = w + 56; hd = lambda x, t: f'<text x="{x + w / 2}" y="9" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#555">{t}</text>'
+    cr = (f'<path d="M{4 + w},34 C{w + 34},34 {w + 26},88 {X - 9},88" fill="none" stroke="#1769AA" stroke-width="1.8"/><path d="M{X - 10},83 L{X - 10},93 L{X - 1},88 Z" fill="#1769AA"/>'
+          f'<path d="M{4 + w},88 C{w + 34},88 {w + 26},34 {X - 9},34" fill="none" stroke="#C07000" stroke-width="1.8"/><path d="M{X - 10},29 L{X - 10},39 L{X - 1},34 Z" fill="#C07000"/>')
+    return f'<svg width="{X + w + 4:.0f}" height="104">' + hd(2, 'もとの文') + hd(X, '逆') + A(2, 20, .55) + dn(2 + w / 2, .55) + B(2, 74, .55) + cr + B(X, 20) + dn(X + w / 2) + A(X, 74) + '</svg>'
+def bal(l, r): return f'<div class="bal"><div>{T(l)}</div><div>{T(r)}</div></div>'
+def balstep(l1, r1, op, l2, r2):
+    """てんびん：両方に同じことをしても、つり合ったまま"""
+    return f'<div class="bals">{bal(l1, r1)}<div class="balop">▼ {T(op)} ▼</div>{bal(l2, r2)}</div>'
+def jump(lo, hi, a, b, lab, la, lb):
+    """数直線の上を a から b へ動く（たし算・ひき算のわけ）"""
+    u = 26; X = lambda v: 14 + (v - lo) * u; y = 58; W = X(hi) + 14
+    o = f'<line x1="4" y1="{y}" x2="{W - 4}" y2="{y}" stroke="#333" stroke-width="1.5"/>' + ''.join(f'<line x1="{X(v)}" y1="{y - 5}" x2="{X(v)}" y2="{y + 5}" stroke="#333" stroke-width="1.2"/><text x="{X(v)}" y="{y + 15}" font-size="11" text-anchor="middle" fill="#333">{v}</text>' for v in range(lo, hi + 1))
+    o += f'<path d="M{X(a)},{y - 8} Q{(X(a) + X(b)) / 2},{y - 50} {X(b) + (3 if b < a else -3)},{y - 9}" fill="none" stroke="#C00000" stroke-width="2"/><path d="M{X(b) - 4},{y - 15} L{X(b) + 7},{y - 13} L{X(b)},{y - 5} Z" fill="#C00000"/>'
+    o += f'<text x="{(X(a) + X(b)) / 2}" y="{y - 38}" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#C00000">{lab}</text><circle cx="{X(a)}" cy="{y}" r="4" fill="#1769AA"/><circle cx="{X(b)}" cy="{y}" r="4" fill="#C00000"/>'
+    o += f'<text x="{X(a)}" y="{y + 30}" font-size="12" font-weight="bold" text-anchor="middle" fill="#1769AA">{la}</text><text x="{X(b)}" y="{y + 30}" font-size="12" font-weight="bold" text-anchor="middle" fill="#C00000">{lb}</text>'
+    return f'<svg width="{W:.0f}" height="{y + 38}">{o}</svg>'
 
 # ---------------- さいころの表
 def frac_koma(h, n, what='赤〇'):
@@ -344,9 +396,7 @@ def frac_koma(h, n, what='赤〇'):
     if g > 1: b += (f'<div class="cm"><b>約分</b>上と下を、同じ数 <b>{g}</b> でわる<br>上：{h} を {g} でわる → <b>{h // g}</b>　　下：{n} を {g} でわる → <b>{n // g}</b></div>'
                     f'<div class="ln"><div>{L.prob_frac(h, n)}</div></div>')
     else: b += '<div class="nz">← これ以上、同じ数でわれない。このまま答え</div>'
-    bar = ''
-    if n <= 12:
-        bar = '<svg width="%d" height="24">' % (n * 22 + 2) + ''.join(f'<rect x="{1 + i * 22}" y="1" width="22" height="22" fill="{"#F4B6B6" if i < h else "#fff"}" stroke="#444"/>' for i in range(n)) + f'</svg><div class="nz">{n}マスのうち {h}マス</div>'
+    bar = fracfig(h, n, what)
     return koma('分数にする', bar, b, wide=False)
 def _dice(val, hit, cap, names, text, extra=''):
     d0, _ = L.dice(val, hit, '', s=27, names=names, show=0); d1, _ = L.dice(val, hit, '', s=27, names=names, show=1, ex=(2, 3)); d2, c = L.dice(val, hit, '', s=27, names=names)
@@ -415,6 +465,12 @@ i.c{font-style:normal;flex:0 0 auto;color:#fff;background:#1F4E79;border-radius:
 .eq1{font-size:18px;font-weight:bold;display:flex;align-items:center;gap:8px;margin:2px 0}
 .rs{background:#EEF4FB;border-left:4px solid #1769AA;padding:2px 8px;font-size:13.8px;margin:3px 0;line-height:1.5}.rs>b{color:#1769AA;margin-right:8px}
 .prb{border:1.2px dashed #888;border-radius:6px;padding:2px 8px;font-size:13.6px;margin:0 0 3px;line-height:1.5}.prb>b{color:#555;font-size:12.5px}.pr small{color:#1769AA}
+.kf .cc{min-width:330px}.kf .nz{margin-top:2px}
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;position:relative;padding:0 8px 21px;font-size:14.5px;line-height:1.5;align-items:end}
+.bal>div{border:1.6px solid #1F4E79;border-radius:6px;background:#EEF5FC;padding:2px 9px;text-align:center;min-width:56px;font-weight:bold;white-space:nowrap}
+.bal:before{content:"";position:absolute;left:2px;right:2px;bottom:14px;height:4px;background:#555;border-radius:2px}
+.bal:after{content:"";position:absolute;left:calc(50% - 10px);bottom:0;border:10px solid transparent;border-bottom:14px solid #555;border-top:0}
+.bals{display:inline-block}.balop{text-align:center;color:#C07000;font-weight:bold;font-size:12.5px;margin:1px 0 3px}
 .cc{display:flex;gap:6px;margin:4px 0}.cc>div{flex:1;border:1.5px solid #bbb;border-radius:7px;text-align:center;font-size:12.5px;padding:3px;color:#888;line-height:1.35}.cc>div.on{border:2.6px solid #C00000;background:#FFF6B3;color:#111;font-weight:bold}.cc small{display:block;font-weight:normal}
 .q.ez .ms{font-size:14px}.q.ez .pf{font-size:14.5px}
 .end{display:none}
