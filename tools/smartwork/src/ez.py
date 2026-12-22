@@ -50,7 +50,7 @@ SEC = {
 }
 
 def sec(no, b):
-    y, ask, tip = SEC[int(no)]
+    y, ask, tip = SEC[no] if no in SEC else SEC[int(no)]
     b = b.replace('<!--ASK-->', T(ask)).replace('<!--TIP-->', T(tip)).replace('<!--KG-->', T(y))
     return f'<div class="yz"><b>やさしく言うと</b><div>{T(y)}</div></div>' + b
 
@@ -183,11 +183,11 @@ def q(no, text, ans, bl, f='', wide=False, ask=None, nokg=False):
     a = T(ans)
     if re.search(r'\(1\).*　+\(2\)', ans) and len(plain(a)) > 22: a = re.sub(r'　+(\(\d\))', r'<br>\1', a)
     code = ",".join(map(str, L.codes(no)))
-    return (f'<div class="q ez d{CUR["d"]}" data-d="{CUR["d"]}" data-c="{code}" data-n="{nm}">'
+    return (f'<div class="q ez d{CUR.get("col") or CUR["d"]}" data-d="{CUR["d"]}" data-c="{code}" data-n="{nm}">'
             f'<div class="pb{" wide" if wide else ""}"><div class="tx">{L.mk(no)}<i class="no">{small}{nm}</i></a>{T(full)}</div>{lf}{f}</div>'
-            f'<div class="ak"><b>きかれていること</b>{T(ask) if ask else ask_of(full)}</div>{"" if nokg else "<div class=kg><b>考え方</b><div><!--KG--></div></div>"}{words(plain(T(full)) + plain(body))}'
+            f'<div class="ak"><b>きかれていること</b>{T(ask) if ask else ask_of(full)}</div>{"" if nokg else "<div class=kg><b>考え方</b><div>"+(T(CUR['kg']) if CUR.get('kg') else '<!--KG-->')+"</div></div>"}{words(plain(T(full)) + plain(body))}'
             f'{body}<div class="an"><i>{no if len(no) < 9 else ""}{"の" if no and len(no) < 9 else ""}答え</i><span>{a}</span></div>'
-            f'<div class="hm"><b>ひとことまとめ</b><!--TIP--></div></div>')
+            f'<div class="hm"><b>ひとことまとめ</b>{T(CUR["tip"]) if CUR.get("tip") else "<!--TIP-->"}</div></div>')
 
 # ---------------- 証明（コマ送り）
 REASON = [('仮定', '問題文に書いてある'), ('共通な辺', '2つの三角形が、同じ辺をいっしょに使っている'), ('共通な角', '2つの三角形が、同じ角をいっしょに使っている'),

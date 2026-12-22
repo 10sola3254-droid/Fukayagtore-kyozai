@@ -584,7 +584,7 @@
     teikiTab.grade = teikiGrade((smart ? r.folder.parent : r.folder).name);
     if (r.unit) {
       teikiTab.subject = smart ? "数学" : teikiSubject(r.unit.name);
-      teikiTab.kinds[teikiTab.subject] = smart ? SMART_NAME : teikiKind(r.unit.name);
+      teikiTab.kinds[teikiTab.subject] = smart ? (isWorkFolder(r.folder) ? WORK_KIND : SMART_NAME) : teikiKind(r.unit.name);
     }
     saveTeikiTab();
   }
@@ -621,7 +621,7 @@
     });
   }
   function renderTeiki(r, notice) {
-    var f = r.folder, smart = f.folders.filter(isSmartFolder)[0];
+    var f = r.folder, smart = f.folders.filter(function (x) { return isSmartFolder(x) && !isWorkFolder(x); })[0], work = f.folders.filter(isWorkFolder)[0];
     // 教科ごとに、教材の種類（Gトレ教材・スマートワーク・教科書本文・学校ワーク・復習）をまとめる
     var by = {};
     function add(sub, kind, item) { (by[sub] = by[sub] || []).push({ kind: kind, item: item }); }
@@ -629,7 +629,11 @@
       .forEach(function (u) { add(teikiSubject(u.name), teikiKind(u.name), u); });
     if (smart) {
       var ma = by["数学"] = by["数学"] || [];
-      ma.unshift({ kind: SMART_NAME, smart: true });   // 数学はスマートワークを最初に開く（先生の指示：2026-12-21）
+      ma.unshift({ kind: SMART_NAME, smart: smart });   // 数学はスマートワークを最初に開く（先生の指示：2026-12-21）
+    }
+    if (work) {   // 学校ワーク：単元ごと（問題・解説・やさしい）を上に、章をまとめて開くPDFを下に
+      var wk = (by["数学"] = by["数学"] || []).filter(function (k) { return k.kind === WORK_KIND; })[0];
+      if (wk) wk.smart = work; else by["数学"].push({ kind: WORK_KIND, smart: work });
     }
     var subs = Object.keys(by).sort(function (a, b) {
       var x = TEIKI_SUBJECTS.indexOf(a), y = TEIKI_SUBJECTS.indexOf(b);
@@ -644,8 +648,9 @@
     html += kinds.length > 1 ? teikiTabsHTML("teiki-kinds", "教材の種類", kinds.map(function (k) { return k.kind; }), sel.kind)
       : '<h2 class="grade-label">' + esc(sel.kind) + "</h2>";
     var topics = [];
-    if (sel.smart) html += smartListHTML(smart);
-    else {
+    if (sel.smart) html += smartListHTML(sel.smart);
+    if (sel.item) {
+      if (sel.smart) html += '<h2 class="grade-label" style="margin-top:22px">章をまとめて開く（問題だけ）</h2>';
       topics = sel.item.topics.slice().sort(function (a, b) { return a.order - b.order; });
       var chap = function (t) { var m = norm(splitTopic(t.title).code || "").match(/^(\d+)章/); return m ? m[1] + "章" : ""; };
       var byChap = topics.every(chap) && topics.some(function (t) { return chap(t) !== chap(topics[0]); });
@@ -664,7 +669,7 @@
     view.innerHTML = html + "</div>";
     bindTeikiTabs("teiki-tabs", function (n) { teikiTab.subject = n; renderTeiki(r, ""); });
     bindTeikiTabs("teiki-kinds", function (n) { teikiTab.subject = sub; teikiTab.kinds[sub] = n; renderTeiki(r, ""); });
-    if (sel.smart) bindSmartList(r, smart);
+    if (sel.smart) bindSmartList(r, sel.smart);
     view.querySelectorAll(".item-btn[data-t]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (!b.classList.contains("is-soon")) go(r.subject, sel.item, topics[Number(b.getAttribute("data-t"))]);
@@ -678,15 +683,18 @@
      PDFと同じ名前の .daimon.json：marks・nav（大問＝1 STEP1・2 STEP2・3 Brush Up、小問＝(1)→10、(1)①→11）と
      btn（[ページ, よこ, たて, 大問, 小問, 字]＝問題番号の横の「解説」「問題」ボタンの所）。 */
   var SMART_NAME = "数学スマートワーク";
+  // 学校ワークも同じしくみ（先生の指示：2026-12-22）。フォルダ「中2 上柴中/数学学校ワーク」、単元「6-1 確率の求め方」（章-番号）。tools/smartwork/register_work.py
+  var WORK_NAME = "数学学校ワーク", WORK_KIND = "学校ワーク";
+  function isWorkFolder(f) { return !!(f && f.parent && norm(f.name) === norm(WORK_NAME)); }
   var SMART_GROUPS = [[56, "三角形の合同条件"], [59, "三角形の合同を使った証明"], [61, "二等辺三角形"], [66, "直角三角形"], [69, "平行四辺形"],
     [73, "いろいろな四角形"], [77, "平行線と面積"], [80, "場合の数(1)"], [83, "場合の数(2)"], [86, "確率(1)"], [89, "確率(2)"], [92, "データの読み取り"]];
   // 中1（Section 64〜102：平面図形・空間図形・データの活用。2026-12-21 追加）。Section の番号が中2と重なるので、学年で分ける
   var SMART_GROUPS1 = [[64, "基本の作図"], [70, "作図の利用"], [75, "おうぎ形"], [78, "平面図形の移動"], [81, "いろいろな立体"], [86, "立体の表面積と体積"],
     [90, "直線や平面の位置関係"], [93, "多面体"], [97, "データの活用(1)"], [100, "データの活用(2)"]];
   function smartGroups(f) { return f && f.parent && /^中\s*1/.test(norm(f.parent.name)) ? SMART_GROUPS1 : SMART_GROUPS; }
-  function isSmartFolder(f) { return !!(f && f.parent && norm(f.name) === norm(SMART_NAME)); }
+  function isSmartFolder(f) { return !!(f && f.parent && norm(f.name) === norm(SMART_NAME)) || isWorkFolder(f); }
   function isSmart(r) { return !!(r && r.topic && r.unit && isSmartFolder(r.unit.folder)); }
-  function smartSec(u) { var m = norm(u.name).match(/^([0-9]+)\s*(.*)$/); return { no: m ? Number(m[1]) : 0, title: m ? m[2] : u.name }; }
+  function smartSec(u) { var m = norm(u.name).match(/^([0-9]+)(-[0-9]+)?\s*(.*)$/); return { no: m ? Number(m[1]) : 0, code: m ? m[1] + (m[2] || "") : "", title: m ? u.name.replace(/^\s*[0-9０-９]+(-[0-9]+)?\s*/, "") : u.name }; }
   function smartTopic(u, kind) {
     return u.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === kind; })[0] || null;
   }
@@ -703,10 +711,11 @@
       var s = smartSec(u), g = "";
       if (s.no < prev) back = true;   // 番号がもどったら、そこから先は「前の範囲（復習）」
       prev = s.no;
-      smartGroups(f).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
+      if (isWorkFolder(f)) g = s.no + "章";
+      else smartGroups(f).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       if (back) g = "復習：前の範囲も出る（" + g + "）";
       if (g !== label) { html += (open ? "</ul></section>" : "") + '<section class="grade-group"><h2 class="grade-label">' + esc(g) + '</h2><ul class="list sw-list">'; label = g; open = true; }
-      html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + s.no + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +
+      html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + s.code + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +
         '<span class="sw-btns"><button type="button" class="sw-open" data-i="' + i + '" data-k="q">問題</button>' +
         '<button type="button" class="sw-open is-a" data-i="' + i + '" data-k="a">解説</button>' +
         (smartTopic(u, "e") ? '<button type="button" class="sw-open is-e" data-i="' + i + '" data-k="e">やさしい</button>' : "") + "</span></li>";
@@ -783,7 +792,7 @@
       var openBtn = document.getElementById("swOpen"), panel = document.getElementById("swPanel"), now = document.getElementById("swNow");
       if (!openBtn) return;
       task.smartWhere = function () { return smartWhere(task, mp); };
-      function show() { now.textContent = sec.no + " " + smartLabel(mp, task.smartWhere()); }
+      function show() { now.textContent = sec.code + " " + smartLabel(mp, task.smartWhere()); }
       task.smartLand = function () {   // ジャンプのあと：その番号を覚えて、黄色く光らせる
         if (!hl[0]) { show(); return; }
         var w = { d: hl[0], s: hl[1] || 0 };
@@ -834,7 +843,7 @@
       function build() {
         panel.innerHTML = us.map(function (u, i) {
           var s = smartSec(u), me = u === r.unit;
-          return '<div class="sw-sec' + (me ? " is-me" : "") + '" data-i="' + i + '"><button type="button" class="sw-sec-btn" aria-expanded="' + me + '"><span class="topic-code">' + s.no +
+          return '<div class="sw-sec' + (me ? " is-me" : "") + '" data-i="' + i + '"><button type="button" class="sw-sec-btn" aria-expanded="' + me + '"><span class="topic-code">' + s.code +
             "</span><span>" + esc(s.title) + (me ? "（いま）" : "") + '</span><span class="nav-caret" aria-hidden="true">▾</span></button><div class="sw-nums">' + (me ? numsHTML(mp) : "") + "</div></div>";
         }).join("");
       }

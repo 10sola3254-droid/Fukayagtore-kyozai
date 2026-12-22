@@ -197,12 +197,16 @@ def q(no,text,ans,*bl,f='',wide=False):
     a=T(ans)
     if re.search(r'\(1\).*　+\(2\)',ans) and len(re.sub('<.*?>','',a))>26: a=re.sub(r'　+(\(\d\))',r'<br>\1',a)
     small=f'<small>{DN[CUR["d"]]}</small>' if no else ''
-    return (f'<div class="q d{CUR["d"]}" data-d="{CUR["d"]}" data-c="{",".join(map(str,codes(no)))}" data-n="{nm}"><div class="pb{" wide" if wide else ""}"><div class="tx">{mk(no)}<i class="no">{small}{nm}</i></a>{T(text)}</div>{f}</div>'
+    return (f'<div class="q d{CUR.get("col") or CUR["d"]}" data-d="{CUR["d"]}" data-c="{",".join(map(str,codes(no)))}" data-n="{nm}"><div class="pb{" wide" if wide else ""}"><div class="tx">{mk(no)}<i class="no">{small}{nm}</i></a>{T(text)}</div>{f}</div>'
             f'<div class="an"><i>{no if len(no)<9 else ""}{"の" if no and len(no)<9 else ""}答え</i><span>{a}</span></div>{body}</div>')
 def lead(t,f=''):
     CUR['lead']=(t,f)
     if MODE['ez']: return ''
     return f'<div class="pb ld"><div class="tx">{T(t)}</div>{f}</div>'
+def big(d,name,title,tip=None,kg=None,col=None):
+    """学校ワークの大問の見出し。d＝大問の順番（marks と同じ）、name＝A1・B2・問3 など"""
+    CUR['d']=d;CUR['col']=col or {'A':1,'B':2,'C':3}.get(name[0],(d-1)%3+1);CUR['lead']=None;DN[d]=name;CUR['tip']=tip;CUR['kg']=kg
+    return f'<div class="bw d{CUR["col"]}" data-d="{d}">{name}　{T(title)}</div>'
 def brow(n):
     CUR['d']={'STEP1':1,'STEP2':2,'Brush Up':3}[n];CUR['lead']=None;return f'<div class="bw d{CUR["d"]}" data-d="{CUR["d"]}">{n}</div>'
 N='①②③④⑤⑥'

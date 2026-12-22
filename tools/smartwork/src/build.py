@@ -8,23 +8,25 @@ if EZM: sys.argv.remove('--easy')
 lib.MODE['ez']=EZM
 from lib import *
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-from marks import table,DNAME,TITLES,SET,PRE,GRADE
+from marks import table,TITLES,SET,PRE,GRADE,WORK,names
 from playwright.sync_api import sync_playwright
-if SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさしい解説の言葉は ez1
+if WORK:      # 学校ワーク：内容は w_○○.py
+    W_=importlib.import_module('w_'+SET);SECS[:]=[x for x in SECS if x[0] in TITLES]
+elif SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさしい解説の言葉は ez1
     if EZM: importlib.import_module('ez1').setup()
     for i in range(1,6): importlib.import_module(f'k{i}')
 else:
     for i in range(1,7): importlib.import_module(f'c{i}')
-KS='kaisetsu' if SET=='1' else 'kaisetsu-r2';YS='yasashii-r2';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
-ALLT='平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
+KS='kaisetsu' if SET=='1' or WORK else 'kaisetsu-r2';YS='yasashii' if WORK else 'yasashii-r2';BOOK='学校ワーク 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
+ALLT=W_.ALLT if WORK else '平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
 out=sys.argv[1];rest=sys.argv[2:];allp=None
 if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]
 T_=table();HERE=os.path.dirname(os.path.abspath(__file__))
-HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' else '')+'</style><body>'
+HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' or WORK else '')+'</style><body>'
 def src(s):
     n,t,p,b=s;n=str(n)
     b=re.sub(r'<svg ([^>]*?)width="([\d.]+)" height="([\d.]+)"(?![^>]*viewBox)',r'<svg \1viewBox="0 0 \2 \3" width="\2" height="\3"',b)
-    g=[[d,DNAME[d],[[c,l] for c,l,_,_ in L]] for d,_,L in T_[n]]
+    nm=names(n);g=[[d,nm[d][0],[[c,l] for c,l,_,_ in L],nm[d][1]] for d,_,L in T_[n]]
     return f'<div class="src" data-sec="{n}" data-t="{T(t)}" data-p="{p}" data-g=\'{json.dumps(g,ensure_ascii=False)}\'>{b}</div>'
 JS=r'''([per,BZ,BW,FT])=>{
  const warn=[],el=(c,h='')=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;return e};
@@ -80,15 +82,15 @@ JS=r'''([per,BZ,BW,FT])=>{
   pos[sec]=[];let mx=-1;
   pages.forEach((p,k)=>{gp++;const now=on[k];
    let h=`<div class="t">${sec}　${S.dataset.t}</div>`;
-   G.forEach(([d,n,L])=>{const it=flat.map((f,i)=>[f,i]).filter(x=>x[0][0]==d);const act=it.some(x=>now.has(x[1]));
-     h+=`<div class="g d${d}${act?' on':''}"><b>${n}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
+   G.forEach(([d,n,L,co])=>{const it=flat.map((f,i)=>[f,i]).filter(x=>x[0][0]==d);const act=it.some(x=>now.has(x[1]));
+     h+=`<div class="g d${co}${act?' on':''}"><b>${n}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
    h+=`<div class="p">${k+1} / ${pages.length}</div>`;const loc=p.querySelector('.loc');loc.innerHTML=h;
    const t=loc.querySelector('.t');let fs=16;while(loc.scrollWidth>loc.clientWidth&&fs>9){fs-=.5;t.style.fontSize=fs+'px';}
    if(loc.scrollWidth>loc.clientWidth){t.style.whiteSpace='normal';t.style.fontSize='11px';t.style.lineHeight='1.2';t.style.flex='1 1 60px'}
    if(loc.scrollWidth>loc.clientWidth)warn.push(sec+' 見出し帯はみ出し '+(loc.scrollWidth-loc.clientWidth));
    now.forEach(i=>mx=Math.max(mx,i));
-   let nx=FT?'この Section はここまで！':'この Section はここまで。おつかれさま！';
-   const nq=pages[k+1];if(nq){const c=nq.querySelector('.q,[data-pc]');const D={1:'STEP1',2:'STEP2',3:'Brush Up'};
+   const SN=per&&document.title.startsWith('学校ワーク')?'単元':' Section ';let nx=FT?`この${SN}はここまで！`:`この${SN}はここまで。おつかれさま！`;
+   const nq=pages[k+1];if(nq){const c=nq.querySelector('.q,[data-pc]');const D=Object.fromEntries(G.map(g=>[g[0],g[1]]));
      if(c){const nm=c.dataset.n||'';nx=(c.classList.contains('cont')?'つづき ▶ ':'つぎは ▶ ')+D[c.dataset.d]+(nm&&nm!=D[c.dataset.d]?' '+nm:'')}else nx='つづく ▶'}
    p.append(el('ft',`<span>© 2026 学習空間 深谷上柴教室　無断転載・複製・配布を禁じます${FT?'　'+FT:''}</span><span class="nx">${nx}</span><span class="pn">- ${per?k+1:gp} -</span>`));
    const R=p.getBoundingClientRect();
@@ -111,6 +113,7 @@ def jmarks(sec,L):
     """問題の番号すべてに、解説の位置を必ず1つ割りあてる"""
     pg=lambda d,c:next((x for x in L if x[1]==d and c in x[2]),None)
     marks=[];nav=[];btn=[];miss=[];seen=set()
+    DNAME={k:v[0] for k,v in names(sec).items()}
     for d,_,items in T_[sec]:
         ds=[x for x in L if x[1]==d]
         if not ds: miss.append(f'{sec} {DNAME[d]} なし');continue
@@ -135,12 +138,12 @@ if __name__=='__main__':
         g=b.new_page(viewport={'width':794,'height':1122});g.emulate_media(media='print')
         def pdf(ss,title,path,per):
             tmp='/tmp/smart_out.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+''.join(map(src,ss)));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
-            r=g.evaluate(JS,[per]+([1.2,612,f'スマートワーク{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
+            r=g.evaluate(JS,[per]+([1.2,612,f'{BOOK}{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
         for s in secs:
             n=str(s[0]);f=f'{out}/{PRE}-{n}-'+(YS if EZM else KS)
-            pos,w=pdf([s],f'スマートワーク{GRADE} Section {n} '+('もっとやさしい解説' if EZM else 'くわしい解説'),f+'.pdf',True);L=pos[n];fill=L.pop()
+            pos,w=pdf([s],f'{BOOK}{GRADE} '+('' if WORK else 'Section ')+f'{n} '+('もっとやさしい解説' if EZM else 'くわしい解説'),f+'.pdf',True);L=pos[n];fill=L.pop()
             j,miss=jmarks(n,L);json.dump(j,open(f+'.daimon.json','w'),ensure_ascii=False,separators=(',',':'))
             tot+=len(fill)-1;print(n,fill[1:]);bad+=w+miss
         print('計',tot,'ページ');print('\n'.join(bad) or '注意なし')
-        if allp: pdf(secs,f'スマートワーク{GRADE}数学 {ALLT} '+('もっとやさしい解説' if EZM else 'くわしい解説'),allp,False)
+        if allp: pdf(secs,f'{BOOK}{GRADE}数学 {ALLT} '+('もっとやさしい解説' if EZM else 'くわしい解説'),allp,False)
         b.close()

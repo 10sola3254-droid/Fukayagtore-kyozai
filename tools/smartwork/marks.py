@@ -104,10 +104,36 @@ def label(n):
 import os
 SET = os.environ.get("SMART_SET", "2")     # 2＝中2（このファイル）、1＝中1（marks1.py）
 PRE, GRADE = "smart" + SET, "中" + SET
+WORK = SET not in ("1", "2")     # 学校ワーク（wk_○○.py。2026-12-22 先生の指示）
+if WORK:
+    import importlib
+    W = importlib.import_module("wk_" + SET)
+    PRE, GRADE, TITLES = "work-" + SET, W.GRADE, {u[0]: u[1] for u in W.UNITS}
 if SET == "1": from marks1 import RAW, TITLES, page_no
 
 
+def names(sec):
+    """{大問の順番: (見出しの名前, 色 1〜3)}"""
+    if not WORK: return {d: (n, d) for d, n in DNAME.items()}
+    return {d: (b[0], {"A": 1, "B": 2, "C": 3}.get(b[0][0], (d - 1) % 3 + 1)) for d, b in enumerate(work_unit(sec), 1)}
+
+
+def work_unit(sec):
+    """[(名前, ページ, x, y, [(code, label, ページ, x, y)…])…]  座標は幅760pxの画像"""
+    out = []
+    for ln in dict((u[0], u[3]) for u in W.UNITS)[sec].strip().split("\n"):
+        head, _, items = ln.strip().partition(" ")
+        nm, pos = head.split("@"); p, x, y = map(int, pos.split(",")); L = []
+        for it in items.split():
+            n, xy = it.split(":"); v = list(map(int, xy.split(",")))
+            if len(v) == 3: p = v.pop(0)
+            L.append((code(n), label(n), p, *v))
+        out.append((nm, int(pos.split(",")[0]), x, y, L))
+    return out
+
+
 def table():
+    if WORK: return {u[0]: [(d, b[3], [(c, l, x, y) for c, l, _, x, y in b[4]]) for d, b in enumerate(work_unit(u[0]), 1)] for u in W.UNITS}
     """{sec: [(d, 見出しy, [(code, label, x, y)…])…]}"""
     out = {}
     for ln in RAW.strip().split("\n"):
