@@ -17,7 +17,9 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from marks import table,TITLES,SET,PRE,GRADE,WORK,names
 from playwright.sync_api import sync_playwright
 if WORK:      # 学校ワーク：内容は w_○○.py
-    W_=importlib.import_module('w_'+SET);SECS[:]=[x for x in SECS if x[0] in TITLES]
+    W_=importlib.import_module('w_'+SET)
+    if hasattr(W_,'RIKA'): __import__('rk').render()      # 理科
+    SECS[:]=[x for x in SECS if x[0] in TITLES]
 elif SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさしい解説の言葉は ez1
     if EZM: importlib.import_module('ez1').setup()
     for i in range(1,6): importlib.import_module(f'k{i}')
@@ -28,7 +30,7 @@ ALLT=W_.ALLT if WORK else '平面図形〜データの活用' if SET=='1' else '
 out=sys.argv[1];rest=sys.argv[2:];allp=None
 if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]
 T_=table();HERE=os.path.dirname(os.path.abspath(__file__))
-HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' or WORK else '')+'</style><body>'
+HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' or WORK else '')+(__import__('rk').CSS if WORK and hasattr(W_,'RIKA') else '')+'</style><body'+(' data-rika="1"' if WORK and hasattr(W_,'RIKA') else '')+'>'
 def src(s):
     n,t,p,b=s;n=str(n)
     b=re.sub(r'<svg ([^>]*?)width="([\d.]+)" height="([\d.]+)"(?![^>]*viewBox)',r'<svg \1viewBox="0 0 \2 \3" width="\2" height="\3"',b)
@@ -87,7 +89,7 @@ JS=r'''([per,BZ,BW,FT])=>{
     p.querySelectorAll('.q,[data-pc]').forEach(q=>{const d=+(q.dataset.d),cs=(q.dataset.c||q.dataset.pc).split(',').map(Number);cs.forEach(c=>{let i=idx(d,Math.floor(c/10));if(i<0&&c==0)flat.forEach((f,j)=>{if(f[0]==d)s.add(j)});if(i>=0)s.add(i)})});return s});
   pos[sec]=[];let mx=-1;
   pages.forEach((p,k)=>{gp++;const now=on[k];
-   let h=`<div class="t">${sec}　${S.dataset.t}</div>`;
+   let h=`<div class="t">${document.body.dataset.rika?'p.':''}${sec}　${S.dataset.t}</div>`;
    G.forEach(([d,n,L,co])=>{const it=flat.map((f,i)=>[f,i]).filter(x=>x[0][0]==d);const act=it.some(x=>now.has(x[1]));
      h+=`<div class="g d${co}${act?' on':''}"><b>${n}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
    h+=`<div class="p">${k+1} / ${pages.length}</div>`;const loc=p.querySelector('.loc');loc.innerHTML=h;

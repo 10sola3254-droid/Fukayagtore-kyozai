@@ -120,6 +120,7 @@ def names(sec):
 
 def work_unit(sec):
     """[(名前, ページ, x, y, [(code, label, ページ, x, y)…])…]  座標は幅760pxの画像"""
+    if hasattr(W, "ROWS"): return W.ROWS[sec]     # 理科（src/rk.py）：番号と位置は中身のファイルに書いてある
     out = []
     for ln in dict((u[0], u[3]) for u in W.UNITS)[sec].strip().split("\n"):
         head, _, items = ln.strip().partition(" ")
