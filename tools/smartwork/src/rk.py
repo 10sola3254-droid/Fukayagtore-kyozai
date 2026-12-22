@@ -17,7 +17,7 @@ MARU = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔
 def i(lab, x, y, ans, why=None, fig=None, easy=None, st=None, p=None, b=None, xr=None, tip=None, xl=None):
     d = U[-1]['D'][-1]; I = d['I']; key = ans if why is None else None
     if key is not None:
-        k = K[key]; why = k[0]; easy = easy or k[1]; fig = fig or k[2]
+        k = K[key if key in K else re.sub('（.*?）', '', key)]; why = k[0]; easy = easy or k[1]; fig = fig or k[2]
     m = re.match(r'\((\d+)\)([①-⑳]?)', lab)
     if not lab: code = 0
     elif m: code = int(m[1]) * 10 + (MARU.index(m[2]) + 1 if m[2] else 0)
