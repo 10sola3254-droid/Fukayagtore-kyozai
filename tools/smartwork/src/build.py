@@ -5,7 +5,9 @@ import sys,importlib,os,json,re
 def FIXH(h):
     # ▱ は字が小さいので大きくする。やさしい解説は答えがあとに出るので「下の証明」→「上の証明」
     h = h.replace('▱', '<span style="font-size:1.7em;line-height:.5;vertical-align:-.12em">▱</span>')
-    return h.replace('下の証明', '上の証明').replace('下の図の', '上の図の') if MODE['ez'] else h
+    if not MODE['ez']: return h
+    # 置きかえるのは「答え」の枠の中だけ（問題文の「下の図の」はそのまま）
+    return re.sub(r'<div class="an">.*?</div>', lambda m: m[0].replace('下の証明', '上の証明').replace('下の図', '上の図'), h, flags=re.S)
 import lib
 EZM='--easy' in sys.argv
 if EZM: sys.argv.remove('--easy')
@@ -65,7 +67,7 @@ JS=r'''([per,BZ,BW,FT])=>{
      for(const c of ch){cur.append(c);
        if(FT&&!fits()&&n>0&&c.matches('.an,.hm,.ms')){const z0=In.style.zoom,w0=In.style.width;for(const z of [.97,.94,.91,.88]){In.style.zoom=BZ*z;In.style.width=BW/z+'px';if(fits())break}if(!fits()){In.style.zoom=z0;In.style.width=w0}}
        if(!fits()&&n>0){
-        c.remove();np();if(okl(b))In.append(again(lead));cur=mkq();cur.classList.add('cont');cur.append(again(ch[0]));cur.append(c);
+        c.remove();const sb=cur.lastElementChild&&cur.lastElementChild.matches('.sbh')?cur.lastElementChild:null;if(sb)sb.remove();np();if(okl(b))In.append(again(lead));cur=mkq();cur.classList.add('cont');cur.append(again(ch[0]));if(sb)cur.append(sb);cur.append(c);
         if(!fits())warn.push(sec+' '+b.dataset.d+b.dataset.n+' まだ大きい')}
        n++}
      return}
@@ -108,7 +110,7 @@ JS=r'''([per,BZ,BW,FT])=>{
   if(FT)pages.forEach((p,k)=>p.querySelectorAll('.km').forEach(m=>{const K=m.getBoundingClientRect(),f=m.querySelector('.kf'),t=m.querySelector('.kt'),nm=' p'+(k+1)+' '+(m.textContent||'').slice(0,14);
     m.querySelectorAll('.kf svg,.kf table,.kf .opr,.kf .bals').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>K.right+1||r.left<K.left-1)warn.push(sec+nm+' コマから図がはみ出し '+Math.round(Math.max(r.right-K.right,K.left-r.left)))});
     if(!f)warn.push(sec+nm+' 図のないコマ');
-    if(f&&t&&!m.classList.contains('wd')){const b=t.getBoundingClientRect();let mx=0;f.querySelectorAll('svg,table').forEach(e=>mx=Math.max(mx,e.getBoundingClientRect().right));if(mx>b.left+3)warn.push(sec+nm+' 図と文が重なる '+Math.round(mx-b.left))}}));
+    if(f&&t&&!m.classList.contains('wd')&&!m.closest('.kp')){const b=t.getBoundingClientRect();let mx=0;f.querySelectorAll('svg,table').forEach(e=>mx=Math.max(mx,e.getBoundingClientRect().right));if(mx>b.left+3)warn.push(sec+nm+' 図と文が重なる '+Math.round(mx-b.left))}}));
   pos[sec].n=pages.length;pos[sec].push(['fill',...pages.map(p=>{const l=p.querySelector('.in').lastElementChild;return Math.round((l.getBoundingClientRect().bottom-p.getBoundingClientRect().top)/LIM*100)})]);
  }
  srcs.forEach(s=>s.remove());document.querySelectorAll('a.mk').forEach(a=>a.removeAttribute('href'));

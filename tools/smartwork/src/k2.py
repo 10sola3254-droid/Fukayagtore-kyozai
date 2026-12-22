@@ -211,7 +211,8 @@ def ring(r, R, a, t0, u=14, mode=0, z=1.0, lab=True):
     if mode in (1, 13): o += ln(p0, q0, GRN, 3.4) + ln(p1, q1, GRN, 3.4)
     if mode == 2: o += arc(c, R * u, a0, a1, sector=True, fill=FO, op=.8)
     if mode == 3: o += arc(c, R * u, a0, a1, sector=True, fill='#fff', col=GRY, w=1, dash='3 2') + arc(c, r * u, a0, a1, sector=True, fill=FO, op=.8)
-    if lab: o += (anga(c, a0, a1, 10, INK, f'{a}°', 10, lr=22 if a < 150 else 20) if a != 180 else '') + dim(p0, c, f'{r}cm', 12, size=10) + (dim(q0, p0, f'{R - r}cm', 12, size=10) if (r, R) == (3, 6) else dim(c, q1, f'{R}cm', 12, size=10))
+    if lab and r >= 5: o += anga(c, a0, a1, 14, INK, f'{a}°', 11, lr=32) + dim(p0, c, f'{r}cm', -13, size=11) + dim(c, q1, f'{R}cm', -13, size=11)      # 寸法線は外側に
+    elif lab: o += (anga(c, a0, a1, 10, INK, f'{a}°', 10, lr=22 if a < 150 else 20) if a != 180 else '') + dim(p0, c, f'{r}cm', 12, size=10) + (dim(q0, p0, f'{R - r}cm', 12, size=10) if (r, R) == (3, 6) else dim(c, q1, f'{R}cm', 12, size=10))
     xs = [c] + [pol(c, R * u, a0 + a * i / 24) for i in range(25)]
     return fit(o, xs, 28 if lab else 8, z)
 def per77(r, R, a, exp):

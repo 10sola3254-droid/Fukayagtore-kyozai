@@ -79,12 +79,18 @@ def komas(items, cols=None, start=1):
     for i in range(0, len(L), cols):
         row = L[i:i + cols]; out += two(*row, g=' '.join(['1fr'] * cols)) if len(row) > 1 or cols > 1 and i == 0 else row[0]
     return out
+PAIR = {'on': False}
 def kscene(sc, s=None, fin='完成！[[赤い線]]が答え', memo='', ez=.74, nz=.8, cols=None):
     """作図のコマ送り（koma.Scene）。s＝図の倍率"""
     W, H = sc.W, sc.H; z = (ez * .896 / ZF['ez'] if MODE['ez'] else nz / ZF['n']) * (s or 1); it = []      # .896＝1.12／1.25（やさしい解説の図の拡大ぶんをもどす）
     for k, stp in enumerate(sc.steps): it.append((stp['cap'].replace('<b>', '[[').replace('</b>', ']]'), '', sv(W, H, sc.frame(k), z)))
     it.append((fin, memo, sv(W, H, sc.frame(0, True), z)))
-    n = len(it); return komas(it, cols or min(n, 3))
+    n = len(it)
+    if MODE['ez'] and PAIR['on']:      # やさしい解説：作図のコマを2つずつ横にならべる（左 → 右の順）
+        z2 = min(.95, 312 / (1.12 * W)) * .896 / ZF['ez']; it = [(t, b, re.sub(r'width="[\d.]+" height="[\d.]+"', f'width="{W * z2:.0f}" height="{H * z2:.0f}"', f, count=1)) for t, b, f in it]
+        L = [komas([x], start=i + 1) for i, x in enumerate(it)]
+        return ''.join('<div class="kp">' + ''.join(L[i:i + 2]) + '</div>' for i in range(0, n, 2))
+    return komas(it, cols or min(n, 3))
 S = KM.S
 def scene(W, H, base, *steps):
     sc = KM.Scene(W, H, base)
@@ -270,6 +276,7 @@ def cut_to(target, over=28, back=None):
     return f
 
 CSS1 = '''
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;break-inside:avoid}.kp .kb{justify-content:center;flex-direction:column;align-items:center}.kp .kf{max-width:100%}.kp .km{min-width:0}.kp .kh b{font-size:.93em;line-height:1.3}
 .hq .q>.pb .mk{display:block;margin-bottom:3px}.sbh{font-weight:bold;color:#fff;background:#555;border-radius:4px;display:inline-block;padding:0 12px;margin:2px 0 4px;font-size:14px}.kfr{display:grid;gap:4px}
 table.tb.sm td,table.tb.sm th{padding:1px 5px;font-size:12.5px}
 '''
