@@ -29,6 +29,7 @@ def rows():
     return {u['no']: [(d['n'], d['p'], d['x'], d['y'], [(t['c'], t['l'], t['p'], t['x'], t['y']) for t in d['I'] if t['c']]) for d in u['D']] for u in U}
 def units(): return [(u['no'], u['t'], u['src'], '', u['pr']) for u in U]
 # ---------------- 問題文の切り出し
+HM = [700]     # 切り出した画像の高さの上限（1ページに入るように）
 def crop(src, x0, y0, x1, y1, w):
     """元のページの一部を画像で。座標は幅760px"""
     import pymupdf
@@ -37,7 +38,7 @@ def crop(src, x0, y0, x1, y1, w):
     if f not in _doc: _doc[f] = pymupdf.open(M + f)
     pg = _doc[f][p - 1]; s = pg.rect.width / 760; r = pymupdf.Rect(x0 * s, y0 * s, x1 * s, y1 * s) & pg.rect
     z = min(3, 1.75 * 760 / pg.rect.width); px = pg.get_pixmap(matrix=pymupdf.Matrix(z, z), clip=r); im = Image.frombytes('RGB', (px.width, px.height), px.samples)
-    o = io.BytesIO(); im.save(o, 'JPEG', quality=62, optimize=True); w = min(w, (x1 - x0) * 1.12)
+    o = io.BytesIO(); im.save(o, 'JPEG', quality=62, optimize=True); w = min(w, (x1 - x0) * 1.12, HM[0] * (x1 - x0) / (y1 - y0))
     return f'<img class="cr" style="width:{w:.0f}px" src="data:image/jpeg;base64,{base64.b64encode(o.getvalue()).decode()}">'
 def ybot(u, d, k=None):
     """大問（k＝None）・小問 k の下はし"""
@@ -86,6 +87,7 @@ def render():
             col = d['col'] or {'A': 1, 'B': 2, 'C': 3}.get(d['n'][0], (n - 1) % 3 + 1)
             b += f'<div class="bw d{col}" data-d="{n}">{d["n"]}　{T(d["t"])}</div>'
             if d['lead']:
+                HM[0] = (690 if n == 1 else 770) * (.93 if MODE['ez'] else 1) - 60 * len(d['f'])
                 im = crop(u['src'][d['p'] - 1], (d['xl'] or min([d['x']] + [t['x'] for t in d['I'] if t['p'] == d['p']]) - 13), d['y'] - 14, d['xr'], ybot(u, d), 575 if MODE['ez'] else 560)
                 b += f'<div class="rl"><b>問題</b>{im}{"".join(crop(u["src"][p - 1], *xy, 560) for p, *xy in d["f"])}</div>'
             b += ''.join(item(u, d, n, k) for k in range(len(d['I'])))
@@ -100,3 +102,16 @@ CSS = '''
 .q.ez>.rp{margin-bottom:3px;min-height:32px;padding:2px 8px}.q.ez .kf svg.fig{zoom:1.06}.q.ez .an{margin:3px 0 2px!important;padding:2px 10px!important}.q.ez .kb{padding:4px 10px}.kf .cr{margin:0 auto}
 '''
 CSS += '.q.ri .sb svg.fig{flex:0 1 auto;max-width:58%;height:auto}.q.ri .sb .tx{min-width:40%}'
+# ---------------- 同じ問題が別の学校のワークにもあるとき：中身は bank に1回だけ書き、位置だけ変えて use で置く
+BK = {}
+def bank(key, *items):
+    """items＝(ラベル, 答え[, なぜ, 図, やさしい]) か dict(l=…, a=…, st=…)"""
+    BK[key] = items
+def use(key, *pos, n=None):
+    """pos＝(x, y[, dict(xr=…, b=…, p=…, xl=…, lab=…)])。n＝使う番号（0から）"""
+    L = [BK[key][k] for k in n] if n else BK[key]; assert len(L) == len(pos), (key, len(L), len(pos))
+    for it, q in zip(L, pos):
+        kw = dict(q[2]) if len(q) > 2 else {}; lb = kw.pop('lab', it['l'] if isinstance(it, dict) else it[0])
+        if isinstance(it, dict): i(lb, q[0], q[1], it['a'], it.get('w', ''), it.get('f'), it.get('e'), it.get('st'), **kw)
+        elif len(it) == 2: i(lb, q[0], q[1], it[1], **kw)
+        else: i(lb, q[0], q[1], *it[1:], **kw)

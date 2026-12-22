@@ -842,6 +842,13 @@
           box.appendChild(el);
         });
         p.box.appendChild(box);
+        // 番号の行がつまっているとき（理科の一問一答など）は、1つおきに左へずらして、となりのボタンと重ならないようにする
+        var pv = kind === "q" && p.swLast, near = pv && b[2] > pv.b[2] && b[2] - pv.b[2] < 0.036 && Math.abs(b[1] - pv.b[1]) < 0.12;
+        if (near) {
+          box.classList.add("is-dense"); pv.box.classList.add("is-dense");
+          if (!pv.z) { var W = p.box.offsetWidth || 1; box.style.left = Math.max(box.offsetWidth / W, pv.b[1] - (box.offsetWidth + 3) / W) * 100 + "%"; }
+        }
+        p.swLast = { b: b, box: box, z: !!(near && !pv.z) };
       });
       // ほかの問題へ：いまの単元の番号 ＋ ほかの単元（押すと番号がひらく）
       function numsHTML(m) {

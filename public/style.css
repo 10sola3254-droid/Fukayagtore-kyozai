@@ -1019,6 +1019,7 @@ body.has-listen .pdf-pages { padding-bottom: calc(80px + env(safe-area-inset-bot
   background: #c62828; color: #fff; font: inherit; font-size: clamp(9px, 2.3cqw, 15px); line-height: 1.2; font-weight: 800; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 3px rgba(20,30,60,.3);
 }
 .sw-pill::after { content: ""; position: absolute; inset: -8px -4px; }   /* 指で押しやすいように広げる */
+.sw-pills.is-dense .sw-pill::after { inset: -2px; }
 .sw-pill.is-q { background: #1769aa; }
 .sw-pill.is-e { background: #2e7d32; }
 body.ink-on:not(.ink-hand) .sw-pill { opacity: .3; pointer-events: none; }
