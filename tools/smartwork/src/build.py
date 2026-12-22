@@ -2,6 +2,10 @@
 """くわしい解説を組む。 python3 build.py 出力フォルダ [--all 全部版.pdf] [Section番号…]
   smart2-<sec>-kaisetsu.pdf ＋ .daimon.json（番号の位置）。ページ割りは下の JS（1問は1枚に収める／共通の問題文はくり返す）。"""
 import sys,importlib,os,json,re
+def FIXH(h):
+    # ▱ は字が小さいので大きくする。やさしい解説は答えがあとに出るので「下の証明」→「上の証明」
+    h = h.replace('▱', '<span style="font-size:1.7em;line-height:.5;vertical-align:-.12em">▱</span>')
+    return h.replace('下の証明', '上の証明').replace('下の図の', '上の図の') if '--easy' in sys.argv else h
 import lib
 EZM='--easy' in sys.argv
 if EZM: sys.argv.remove('--easy')
@@ -140,7 +144,7 @@ if __name__=='__main__':
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--disable-background-networking','--disable-component-update','--disable-sync'])
         g=b.new_page(viewport={'width':794,'height':1122});g.emulate_media(media='print')
         def pdf(ss,title,path,per):
-            tmp='/tmp/smart_out.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+''.join(map(src,ss)));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
+            tmp='/tmp/smart_out.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+FIXH(''.join(map(src,ss))));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
             r=g.evaluate(JS,[per]+([1.2,612,f'{BOOK}{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
         for s in secs:
             n=str(s[0]);f=f'{out}/{PRE}-{n}-'+(YS if EZM else KS)
