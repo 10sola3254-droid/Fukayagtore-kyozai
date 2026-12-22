@@ -13,7 +13,7 @@ def tenki(w, d=None, f=0, hl='', z=1.0, u=1.0, note=True):
     on = lambda k: k in hl; o = ''.join(ln(pol((0, 0), 16, a), pol((0, 0), 62, a), '#B9C9DA', .9, '3 3') for a in [i * 22.5 for i in range(16)]); r = 13
     if d:
         a = 90 - D16[d] * 22.5; L = 62; e = pol((0, 0), L, a); o += ln(pol((0, 0), r, a), e, RED if on('向') else INK, 3)
-        for k in range(f): q = pol((0, 0), L - k * 8.5, a); v = pol((0, 0), 19, a - 62); o += ln(q, (q[0] + v[0], q[1] + v[1]), RED if on('力') else INK, 2.4)
+        for k in range(f): q = pol((0, 0), L - k % 6 * 8.5, a); v = pol((0, 0), 19, a - 62 if k < 6 else a + 62); o += ln(q, (q[0] + v[0], q[1] + v[1]), RED if on('力') else INK, 2.4)
     o += wsym((0, 0), w, r, RED if on('天') else INK) + tx(0, -76, '北', 12) + (tx(84, -30, f'天気：{w}', 13, RED if on('天') else INK, 'start', b=on('天')) + (tx(84, -8, f'風向：{d}', 13, RED if on('向') else INK, 'start', b=on('向')) + tx(84, 14, f'風力：{f}', 13, RED if on('力') else INK, 'start', b=on('力')) if d else '') if note else '')
     return fit(o, [(-70, -82), (180 if note else 70, 70)], 4, z)
 def symb(hl='', z=1.0, names='快晴 晴れ くもり 雨 雪'):
@@ -171,7 +171,7 @@ def shitsu(d, w, z=1.0):
 def shihyo(d, df, v, z=1.0, rows=None, cols=None):
     """湿度表。d＝乾球、df＝差、v＝湿度"""
     R = rows or {20: '100 91 81 73 64 56', 19: '100 90 81 72 63 54', 18: '100 90 80 71 62 53', 17: '100 90 80 70 61 51'}; C = cols or [0, 1, 2, 3, 4, 5]
-    h = '<table class="tb"><tr><th>乾球(℃)＼差(℃)</th>' + ''.join(f'<th{" style=background:#FFF6B3;color:#C00000" if c == df else ""}>{c:g}.0</th>' for c in C) + '</tr>'
+    h = '<table class="tb"><tr><th>乾球(℃)＼差(℃)</th>' + ''.join(f'<th{" style=background:#FFF6B3;color:#C00000" if c == df else ""}>{float(c)}</th>' for c in C) + '</tr>'
     return h + ''.join(f'<tr><th{" style=background:#FFF6B3;color:#C00000" if k == d else ""}>{k}</th>' + ''.join(f'<td{" style=background:#FFF6B3;color:#C00000;font-weight:bold" if k == d and c == df else ""}>{x}</td>' for c, x in zip(C, s.split())) + '</tr>' for k, s in R.items()) + '</table>'
 def cycle(z=1.0):
     o = path('M-120,34 L-10,34 L20,20 L60,-10 L90,14 L130,20 L130,54 L-120,54 Z', '#C9B48A') + path('M-120,30 L-14,30 L-10,34 L-14,54 L-120,54 Z', '#7FBCE0', '#5FA8CC') + ''.join(path(f'M{x - 26},-56 q-8,-14 10,-16 q6,-14 22,-6 q18,-4 16,12 q6,12 -10,12 Z', '#EEF1F5', GRY) for x in (-60, 56)) + arrow((-80, 22), (-80, -44), RED, 4, 8) + ''.join(ln((x, -48), (x - 5, -20), BLU, 1.8) for x in (48, 58, 68)) + arrow((-26, -62), (20, -62), ORG, 3, 7) + arrow((44, 14), (-6, 38), BLU, 3.4, 7) + tx(-52, -12, '蒸発', 13, RED, b=True) + tx(92, -30, '雨・雪', 13, BLU, b=True) + tx(-66, 44, '海', 13, '#fff', b=True) + tx(70, 40, '陸', 13, b=True) + ci((-108, -76), 11, ORG, 2, '#FFD257')
