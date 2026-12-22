@@ -130,6 +130,9 @@ def jmarks(sec,L):
     n=max(x[0] for x in L);pages=[]
     for p in range(1,n+1):
         a=[m for m in marks if m[0]==p];pages.append(a[0][2] if a else (pages[-1] if pages else T_[sec][0][0]))
+    if WORK:      # 解説と問題ページの番号が、ぴったり同じか
+        a={(d,c) for d,_,I in T_[sec] for c in ([i[0] for i in I] or [0])};b={(x[1],c) for x in L for c in (x[2] or [0])}
+        miss+=[f'{sec} 番号がちがう {DNAME.get(d,d)} {c}（{"解説" if (d,c) in a else "問題ページ"}にない）' for d,c in sorted(a^b)]
     return {"keep":True,"pages":pages,"marks":marks,"nav":nav,"btn":btn},miss
 if __name__=='__main__':
     secs=[s for s in SECS if not rest or str(s[0]) in rest];tot=0;bad=[]

@@ -9,7 +9,7 @@ out = sys.argv[1]; chk = sys.argv[2] if len(sys.argv) > 2 else None
 for no, title, src, _, pr in W.UNITS:
     new = pymupdf.open(); asp = []
     for f, p in src:
-        d = pymupdf.open(M + f); r = d[p - 1].rect; h = 595 * r.height / r.width; asp.append(r.width / r.height)
+        d = pymupdf.open(M + f); d[p - 1].remove_rotation(); r = d[p - 1].rect; h = 595 * r.height / r.width; asp.append(r.width / r.height)
         g = new.new_page(width=595, height=h); g.show_pdf_page(pymupdf.Rect(595 * MX, h * MY, 595 * (MX + SC), h * (MY + SC)), d, p - 1)
     fx = lambda x: round(MX + SC * x / 760, 4)
     fy = lambda p, y: round(MY + SC * y * asp[p - 1] / 760, 4)
