@@ -7,7 +7,7 @@ def FIXH(h):
     h = h.replace('▱', '<span style="font-size:1.7em;line-height:.5;vertical-align:-.12em">▱</span>')
     if not MODE['ez']: return h
     # 置きかえるのは「答え」の枠の中だけ（問題文の「下の図の」はそのまま）
-    return re.sub(r'<div class="an">.*?</div>', lambda m: m[0].replace('下の証明', '上の証明').replace('下の図', '上の図'), h, flags=re.S)
+    return re.sub(r'<div class="an">.*?</div>', lambda m: m[0].replace('下の証明', '上の証明').replace('下の図', '上の図').replace('下の表', '上の表'), h, flags=re.S)
 import lib
 EZM='--easy' in sys.argv
 if EZM: sys.argv.remove('--easy')
@@ -92,6 +92,7 @@ JS=r'''([per,BZ,BW,FT])=>{
      h+=`<div class="g d${co}${act?' on':''}"><b>${n}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
    h+=`<div class="p">${k+1} / ${pages.length}</div>`;const loc=p.querySelector('.loc');loc.innerHTML=h;
    const t=loc.querySelector('.t');let fs=16;while(loc.scrollWidth>loc.clientWidth&&fs>9){fs-=.5;t.style.fontSize=fs+'px';}
+   if(loc.scrollWidth>loc.clientWidth){loc.classList.add('tight');fs=13;t.style.fontSize='13px'}
    if(loc.scrollWidth>loc.clientWidth){t.style.whiteSpace='normal';t.style.fontSize='11px';t.style.lineHeight='1.2';t.style.flex='1 1 60px'}
    if(loc.scrollWidth>loc.clientWidth)warn.push(sec+' 見出し帯はみ出し '+(loc.scrollWidth-loc.clientWidth));
    now.forEach(i=>mx=Math.max(mx,i));

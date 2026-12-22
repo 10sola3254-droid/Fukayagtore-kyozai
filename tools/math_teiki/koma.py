@@ -90,13 +90,13 @@ def draw(op, mode):
         if mode == "past": c = "#7A8794"
         return T(x, y, s, size, c)
     if k == "ang":
-        _, v, p1, p2, s = op
+        _, v, p1, p2, s = op; s, _, R = s.partition('@'); R = float(R or 33)      # '30°@56'＝文字を中心から56の所に（前の角度と重ならないように）
         a1, a2 = ang(v, p1), ang(v, p2)
         d = (a2 - a1 + 540) % 360 - 180
-        pts = [(v[0] + 18 * math.cos(math.radians(a1 + d * t / 12)), v[1] + 18 * math.sin(math.radians(a1 + d * t / 12))) for t in range(13)]
+        pts = [(v[0] + (R - 15) * math.cos(math.radians(a1 + d * t / 12)), v[1] + (R - 15) * math.sin(math.radians(a1 + d * t / 12))) for t in range(13)]
         m = math.radians(a1 + d / 2)
         c = GRN if mode != "past" else "#7A8794"
-        return _poly(pts, c, 1.6) + T(v[0] + 33 * math.cos(m), v[1] + 33 * math.sin(m) + 4, s, 11, c)
+        return _poly(pts, c, 1.6) + T(v[0] + R * math.cos(m), v[1] + R * math.sin(m) + 4, s, 11, c)
     if k == "rm":
         _, v, p1, p2 = op
         return right_mark(v, p1, p2, 8, RED if mode != "past" else "#7A8794")

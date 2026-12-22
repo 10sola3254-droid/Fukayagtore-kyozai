@@ -225,7 +225,8 @@ def numline(lo, hi, step, marks=(), W=224, sub=None, fmt=lambda v: f'{v:g}', spa
         x = X(v); o += pg([(x, y - 3), (x - 5, y - 13), (x + 5, y - 13)], c, c, .5) + dt((x, y), c, 3.2) + tx(x, y - 22, t, 11, c, b=True, bg=True)
     if span:
         a, b, t = span; o += ln((X(a), y + 26), (X(b), y + 26), RED, 1.6) + ln((X(a), y + 22), (X(a), y + 30), RED, 1.6) + ln((X(b), y + 22), (X(b), y + 30), RED, 1.6) + tx((X(a) + X(b)) / 2, y + 38, t, 11, RED, b=True)
-    return fit(o, [(-10, 2), (W + 10, y + (46 if span else 24))], 8)
+    mw = [(X(v) - _w(t, 11) / 2, X(v) + _w(t, 11) / 2) for v, t, c in marks if t]      # 端の▼の文字が切れないように
+    return fit(o, [(min([-10] + [a for a, _ in mw]), 2), (max([W + 10] + [b for _, b in mw]), y + (46 if span else 24))], 8)
 def blocks(val, n, total=None, col=FY, w=None, unit=''):
     """同じ値の箱が n こ（値×こ数 のわけ）"""
     w = w or max(24, _w(val, 11) + 8); cols = min(n, 6 if w > 30 else 8); g = w + 3; o = ''

@@ -193,7 +193,7 @@ def tbl(rows, hl={}, cls='', w=None, head=1, col0=True):
     return f'<table class="tb {cls}"{f" style=\"width:{w}px\"" if w else ""}>{o}</table>'
 def hist(lo, stp, fq, ymax, ystep=2, unit='', yunit='(人)', u=26, yh=13, poly=False, hl=(), top=True, show=None, labels=None, red=()):
     """ヒストグラム。lo＝最初の階級の下、stp＝階級の幅、fq＝度数。hl＝色をつける柱。poly＝度数折れ線"""
-    n = len(fq); W = (n + 2) * u; H = ymax * yh; ox, oy = 34, H + 16; o = ''
+    n = len(fq); W = (n + 2) * u; H = ymax * yh; ox, oy = 34, H + 28; o = ''
     for v in range(0, ymax + 1, ystep):
         y = oy - v * yh; o += ln((ox, y), (ox + W, y), '#C5CFDA', .8) + tx(ox - 6, y, v, 11, a='end')
     o += ln((ox, oy), (ox, oy - H - 8)) + ln((ox, oy), (ox + W + 4, oy)) + tx(ox - 2, oy - H - 18, yunit, 11)

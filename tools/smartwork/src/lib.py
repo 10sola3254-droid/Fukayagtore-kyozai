@@ -418,6 +418,7 @@ table.tb{border-collapse:collapse;margin:2px auto}table.tb td,table.tb th{border
 .loc .t{background:#1F4E79;color:#fff;font-weight:bold;padding:0 11px;display:flex;align-items:center;white-space:nowrap;font-size:16px}
 .loc .g{display:flex;align-items:center;gap:3px;padding:0 7px;border-left:1.5px solid #cfd6e2;white-space:nowrap;color:#9aa3b2;font-size:12.5px}
 .loc .g b{font-size:13.5px;margin-right:2px}.loc .g span{border:1.2px solid #d5dae3;border-radius:5px;padding:0 3px;min-width:21px;text-align:center}
+.loc.tight .g{padding:0 3px;gap:1px;font-size:11px}.loc.tight .g b{font-size:12px;margin-right:1px}.loc.tight .g span{min-width:14px;padding:0}.loc.tight .t{padding:0 7px}.loc.tight .p{padding:0 5px;font-size:12px}
 .loc .g span.done{background:#eef1f5;color:#8b94a3}
 .loc .g.on{color:#222;background:#fff}.loc .g.on.d1 b{color:#1769AA}.loc .g.on.d2 b{color:#2E7D32}.loc .g.on.d3 b{color:#B35C00}
 .loc .d1 span.now{background:#1769AA;border-color:#1769AA;color:#fff;font-weight:bold}.loc .d2 span.now{background:#2E7D32;border-color:#2E7D32;color:#fff;font-weight:bold}.loc .d3 span.now{background:#B35C00;border-color:#B35C00;color:#fff;font-weight:bold}

@@ -249,9 +249,9 @@ sec(86, '角柱・円柱の表面積と体積', 'p.187', KV, brow(S1), lead('右
 # ===================== 87 角錐・円錐の体積
 KV3 = formula('角錐・円錐', '体積＝' + H3 + '×底面積×高さ\n<<同じ底面・同じ高さの柱の、ちょうど ' + H3 + '>>')
 def sqpy(a, h, la, lh, slant=None, **k):
-    return py([(0, 0), (a, 0), (a, a), (0, a)], (a / 2, a / 2, h), 'ABCD', parts=lambda s: s.D('A', 'B', la, -11) + s.D('B', 'C', la, -11) + ln(s.P('O'), s.P((a / 2, a / 2, 0)), NAV, 1.2, '3 2') + tx(s.P((a / 2, a / 2, h / 2))[0] + 14, s.P((a / 2, a / 2, h / 2))[1], lh, 11, NAV, b=True, bg=True) + rm(s.P((a / 2, a / 2, 0)), s.P((a / 2, a / 2, .25)), s.P((a / 2 + .25, a / 2, 0)), 6), **k)
+    return py([(0, 0), (a, 0), (a, a), (0, a)], (a / 2, a / 2, h), 'ABCD', parts=lambda s: s.D('A', 'B', la, 13) + s.D('B', 'C', la, 13) + ln(s.P('O'), s.P((a / 2, a / 2, 0)), NAV, 1.2, '3 2') + tx(s.P((a / 2, a / 2, h / 2))[0] + 14, s.P((a / 2, a / 2, h / 2))[1], lh, 11, NAV, b=True, bg=True) + rm(s.P((a / 2, a / 2, 0)), s.P((a / 2, a / 2, .25)), s.P((a / 2 + .25, a / 2, 0)), 6), **{'pad': 30, **k})
 def cn_(r, h, lr, lh, lm=None, sc=11, **k):
-    return cone(r * sc, h * sc, extra=lambda c0, ap: ln(c0, ap, NAV, 1.2, '3 2') + ln(c0, (r * sc, 0), NAV, 1.2, '3 2') + dt(c0) + (tx(-13, -h * sc / 2, lh, 11, NAV, b=True, bg=True) if lh else '') + tx(r * sc / 2, 9, lr, 11, NAV, b=True, bg=True) + (dim((-r * sc, 0), ap, lm, 12) if lm else '') + rm(c0, (0, -8), (8, 0), 6), **k)
+    return cone(r * sc, h * sc, extra=lambda c0, ap: ln(c0, ap, NAV, 1.2, '3 2') + ln(c0, (r * sc, 0), NAV, 1.2, '3 2') + dt(c0) + (tx(-13, -h * sc / 2, lh, 11, NAV, b=True, bg=True) if lh else '') + tx(r * sc / 2, 9, lr, 11, NAV, b=True, bg=True) + (dim((-r * sc, 0), ap, lm, -12) if lm else '') + rm(c0, (0, -8), (8, 0), 6), **{'pad': 34, **k})
 def v3(no, text, bname, bexpr, base, h, exp, f, pi_=False, ask='とがった立体の体積を出す', bk=None):
     V = Fr(base * h, 3); assert V == Fr(exp), (no, V); b = f'{base}π' if pi_ else str(base); v = pi(V) if pi_ else str(V)
     it = [(f'[[底面積]]（{bname}）', f'{bexpr}＝{b}（cm²）', ''), ('体積＝' + H3 + '×底面積×高さ', f'{H3}×{b}×{h}\n＝[[{v}（cm³）]]', '')]
@@ -274,7 +274,7 @@ sec(87, '角錐・円錐の体積', 'p.189', KV3, brow(S1), lead('次の立体�
 # ===================== 88 角錐・円錐の表面積
 KS3 = formula('角錐・円錐', '表面積＝底面積＋側面積　<<底面は1つ>>\n円錐の側面（おうぎ形）：半径＝母線、弧の長さ＝底面の円周')
 def sqs(a, m, la, lm, **k):
-    return py([(0, 0), (a, 0), (a, a), (0, a)], (a / 2, a / 2, 1.9), 'ABCD', parts=lambda s: s.D('A', 'B', la, -11) + ln(s.P('O'), s.mid('B', 'C'), NAV, 1.2, '3 2') + tx(s.mid('O', s.mid('B', 'C'))[0] + 17, s.mid('O', s.mid('B', 'C'))[1] - 4, lm, 11, NAV, b=True, bg=True), **k)
+    return py([(0, 0), (a, 0), (a, a), (0, a)], (a / 2, a / 2, 1.9), 'ABCD', parts=lambda s: s.D('A', 'B', la, 13) + ln(s.P('O'), s.mid('B', 'C'), NAV, 1.2, '3 2') + tx(s.mid('O', s.mid('B', 'C'))[0] + 17, s.mid('O', s.mid('B', 'C'))[1] - 4, lm, 11, NAV, b=True, bg=True), **{'pad': 30, **k})
 def s4(no, text, a, m, exp, f):
     base = a * a; one = Fr(a * m, 2); side = one * 4; assert base + side == exp
     if EZ(): return qv(no, text, f'{exp}cm²', KX.s4_items(a, m, exp), shrink(f, .62), ask='正四角錐の表面ぜんぶの面積を出す', kg='正四角錐の表面＝正方形1つ＋同じ三角形4つ。')
@@ -283,10 +283,10 @@ def cnet(m, r, a=None, mode=0, z=1.0, u=9, lab=('A', 'B', 'C')):
     a = a or 360 * r / m; A = (0, 0); R = m * u; t0 = 270 - a / 2; Bp, Cp = pol(A, R, t0), pol(A, R, t0 + a); O = (0, R * (1 if a < 180 else math.sin(math.radians((a - 180) / 2))) + r * u) if a < 181 else (0, R + r * u)
     O = (0, R + r * u); o = arc(A, R, t0, t0 + a, sector=True, fill=FB, op=.6) + ci(O, r * u, fill=FY, op=.7) + dt(O)
     if lab: o += tx(0, -10, lab[0], 13, b=True) + nm(Bp, lab[1], 'w', b=True) + nm(Cp, lab[2], 'e', b=True) + tx(O[0] + 9, O[1] + 3, 'O', 12)
-    if mode >= 1: o += dim(Bp, A, f'{m}cm', 12, RED)
+    if mode >= 1: o += dim(Bp, A, f'{m}cm', -12, RED)
     if mode >= 2: o += anga(A, t0, t0 + a, 14, RED, 'a°' if mode == 2 else f'{round(a)}°', 11, lr=27) + arc(A, R, t0, t0 + a, RED, 3) + ci(O, r * u, BLU, 3) + ln(O, (O[0] + r * u, O[1]), BLU, 1.4) + tx(O[0] + r * u / 2, O[1] - 8, f'{r}cm', 10, BLU, b=True)
     xs = [A, Bp, Cp, (0, R + 2 * r * u), (-r * u, R), (r * u, R)] + [pol(A, R, t0 + a * i / 12) for i in range(13)]
-    return fit(o, xs, 22, z)
+    return fit(o, xs, 28, z)
 def ang_eq(m, r):
     a = 360 * r // m
     if EZ(): return KX.ang_items(m, r, cnet(m, r, mode=2, z=.8))
