@@ -199,6 +199,7 @@ def q(no,text,ans,*bl,f='',wide=False):
     small=f'<small>{DN[CUR["d"]]}</small>' if no else ''
     return (f'<div class="q d{CUR.get("col") or CUR["d"]}" data-d="{CUR["d"]}" data-c="{",".join(map(str,codes(no)))}" data-n="{nm}"><div class="pb{" wide" if wide else ""}"><div class="tx">{mk(no)}<i class="no">{small}{nm}</i></a>{T(text)}</div>{f}</div>'
             f'<div class="an"><i>{no if len(no)<9 else ""}{"の" if no and len(no)<9 else ""}答え</i><span>{a}</span></div>{body}</div>')
+def WORKLEAD(): return bool(CUR.get('lead') and CUR['lead'][1])     # 共通の問題文に図がある → 問題の図を2回出さない
 def lead(t,f=''):
     CUR['lead']=(t,f)
     if MODE['ez']: return ''
@@ -255,7 +256,7 @@ def proof(no,text,ans,base,mark,pr,wy,lines,end,ms,n1='',n2='',t1='図に印を�
     if callable(pr): pr=pr((A,B))
     s2=step(2,s2t,'',pr+corr(n1,n2)+('<div class="nt">図の ① ② ③ ＝ 証明の ① ② ③（<b class="r">赤</b>：問題文からわかる　緑：自分で見つける）</div>'))
     s3=step(3,'証明のテンプレに入れる',tmpl(n1,n2,lines,end))
-    return q(no,text,ans,two(s1,s2,g='1fr 1.15fr'),s3,(miss(ms)+tail) if ms else tail,f=fig(**b))
+    return q(no,text,ans,two(s1,s2,g='1fr 1.15fr'),s3,(miss(ms)+tail) if ms else tail,f='' if WORKLEAD() else fig(**b))
 PPB=lambda *a,**k:(lambda bd:pair(*a,badge=bd,**{**k,'w':k.get('w',118)*1.18,'h':k.get('h',94)*1.15}))
 # ---- tree
 SYM={'○':'#C00000','×':'#1769AA','☆':'#C07000','●':'#1769AA'}

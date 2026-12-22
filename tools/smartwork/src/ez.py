@@ -62,12 +62,12 @@ WORDS = [
  ('錯角', '平行線にできる「Z」の形の角。等しい', lambda: mini('A 0,1;B 2,1;C 0,0;D 2,0;P 1.4,1;Q .6,0', segs=['AB', 'CD', 'PQ'], ang={'APQ': '1o', 'DQP': '1o'}, nolab='ABCDPQ')),
  ('同位角', '平行線の「同じ位置」の角。等しい', lambda: mini('A 0,1;B 2,1;C 0,0;D 2,0;P 1.3,1;Q .8,0;E 1.55,1.5;F .55,-.5', segs=['AB', 'CD', 'EF'], ang={'EPB': '1o', 'PQD': '1o'}, nolab='ABCDPQEF', h=70)),
  ('底角', '二等辺三角形の下の2つの角。等しい', lambda: mini(_T, polys=['ABC'], tick={'AB': 1, 'AC': 1}, ang={'ABC': '1o', 'ACB': '1o'}, nolab='ABC')),
- ('頂角', '二等辺三角形の、等しい辺ではさまれた角', lambda: mini(_T, polys=['ABC'], tick={'AB': 1, 'AC': 1}, ang={'BAC': '1r'}, nolab='ABC')),
+ ('(?<!対)頂角', '二等辺三角形の、等しい辺ではさまれた角', lambda: mini(_T, polys=['ABC'], tick={'AB': 1, 'AC': 1}, ang={'BAC': '1r'}, nolab='ABC')),
  ('斜辺', '直角の向かい側の、いちばん長い辺', lambda: mini('A 0,1;B 0,0;C 1.7,0', polys=['ABC'], rt=['ABC'], hl={'AC': 'r'}, nolab='ABC')),
  ('鋭角', '90°より小さい角', lambda: mini('A 0,1;B 0,0;C 1.7,0', polys=['ABC'], rt=['ABC'], ang={'ACB': '1o'}, nolab='ABC')),
  ('対辺', '向かい合う辺', lambda: mini(_P, polys=['ABCD'], hl={'AD': 'r', 'BC': 'r'}, nolab='ABCD')),
  ('対角線', '向かい合う頂点を結ぶ線', lambda: mini(_P, polys=['ABCD'], segs=['AC'], hl={'AC': 'r'}, nolab='ABCD')),
- ('対角', '向かい合う角', lambda: mini(_P, polys=['ABCD'], ang={'BAD': '1o', 'BCD': '1o'}, nolab='ABCD')),
+ ('対角(?!線)', '向かい合う角', lambda: mini(_P, polys=['ABCD'], ang={'BAD': '1o', 'BCD': '1o'}, nolab='ABCD')),
  ('中点', 'まん中の点。左右が同じ長さ', lambda: mini('A 0,0;M 1,0;B 2,0', segs=['AB'], tick={'AM': 1, 'MB': 1}, dots='M', h=30, nolab='AB')),
  ('二等分線', '角を、同じ大きさ2つに分ける線', lambda: mini('A 1.8,1;O 0,0;B 2,0;P 2,.52', segs=['OA', 'OB', 'OP'], ang={'AOP': '1o', 'POB': '1o'}, nolab='AOBP')),
  ('垂線|垂直|⊥', '90°（直角）に交わること', lambda: mini('A 0,0;B 2,0;H 1,0;P 1,1', segs=['AB', 'PH'], rt=['PHB'], nolab='ABHP')),
@@ -94,7 +94,7 @@ def words(s, n=4):
     hit = []
     for pat, exp, f in WORDS:
         m = re.search(pat, s)
-        if m: hit.append((m.start(), pat.split('|')[-1] if pat[0] in '∥≡' else pat.split('|')[0], exp, f))
+        if m: hit.append((m.start(), pat.split('|')[-1] if pat[0] in '∥≡' else re.sub(r'\(\?.*?\)', '', pat.split('|')[0]), exp, f))
     hit.sort(key=lambda x: x[0]); out = ''
     for _, name, exp, f in hit[:n]:
         if f and name not in _wc: _wc[name] = f()
@@ -211,6 +211,7 @@ def cond_cards(end):
              ('斜辺と他の1辺', lambda: mini(_R, polys=['ABC'], rt=['ABC'], hl={'AC': 'r'}, tick={'BC': 1}, nolab='ABC'), '直角＋斜辺＋辺'),
              ('斜辺と1つの鋭角', lambda: mini(_R, polys=['ABC'], rt=['ABC'], hl={'AC': 'r'}, ang={'ACB': '1o'}, nolab='ABC'), '直角＋斜辺＋角')]
     use = [4, 5] if hit >= 4 else [0, 1, 2]
+    if '組の' in e: cards = [(re.sub(r'^([123])辺', r'\1組の辺', c[0]), *c[1:]) if c else c for c in cards]      # 学校の書き方に合わせる
     global mini; _m = mini; mini = lambda P, **k: _m(P, w=112, h=76, **k)
     h = '<div class="cc">' + ''.join(f'<div class="{"on" if i == hit else ""}">{cards[i][1]()}<br>{cards[i][0]}<small>（{cards[i][2]}）</small></div>' for i in use) + '</div>'
     mini = _m
@@ -281,7 +282,7 @@ def proof(no, text, ans, base, mark, pr, wy, lines_, end, ms, n1, n2, tail=''):
         pp = pr((A, B)) if callable(pr) else pr
         F.append(koma('ゴール！', pp, f'<div class="ln"><div>{cong}（ぴったり重なる）<br>→ 重なる辺・角は等しい<br>→ <b class="gl">{g}</b></div></div>'))
     tl = (L.miss(ms) if ms else '') + tail
-    return q(no, text, ans, F + [tl], f=fig(**b), ask=f'「{g}」と言えるわけを、順番に説明する（＝証明）', nokg=True)
+    return q(no, text, ans, F + [tl], f='' if L.WORKLEAD() else fig(**b), ask=f'「{g}」と言えるわけを、順番に説明する（＝証明）', nokg=True)
 
 def pj(no, text, base, mk, note, head, lines_, end, ms):
     b = dict(base); b['h'] = 100
@@ -362,7 +363,7 @@ def bfig(lines_, n1, n2, **kw):
         k = (x[0], frozenset((x[1][0], x[1][-1])), x[1][1] if x[0] == 'a' else '')
         if k not in seen: seen.add(k); bs.append(x)
     return fig(badge=bs, **kw)
-def _tw(s): return sum(13 if ord(c) > 0x2fff else 7.6 for c in s) + 20
+def _tw(s): return sum(13 if ord(c) > 0x2fff else 13 if c in '△∠＝⊥∥' else 9.8 if c.isupper() else 7.8 for c in s) + 20
 def gyfig(a, b, swap=False):
     """「a ならば b」の前（青）と後ろ（オレンジ）。swap＝入れかえて逆をつくる図"""
     a, b = plain(T(a)), plain(T(b)); w = max(_tw(a), _tw(b), 76)
