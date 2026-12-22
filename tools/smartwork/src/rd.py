@@ -15,7 +15,7 @@ def cir(kind='1', a='', b='', E='', I='', z=1.0, el1='抵抗', el2=None, hl='', 
     """回路図。kind＝1（1個）/直/並。a・b＝部品の横の文字、E＝電源電圧、I＝全体の電流。hl に a/b/E/I/P。cur＝電流の矢印"""
     el2 = el2 or el1; R = lambda k: RED if k in hl else INK; H = 78 if kind != '並' else 66; o = pg([(0, 0), (W, 0), (W, H), (0, H)], c=INK, w=2)
     o += el('電池', W * (.34 if sw else .5), 0, 180 if 0 else 0) + (el('スイッチ', W * .7, 0) if sw else '') + (tx(W * (.34 if sw else .5), -22, E, 13.5, R('E'), b=True) if E else '')
-    if amp: o += el('電流計', W, H / 2, 90) + (tx(W + 17, H / 2, amp, 13, R('I'), 'start', b=True) if amp is not True else '')
+    if amp and amp != 'a': o += el('電流計', W, H / 2, 90) + (tx(W + 17, H / 2, amp, 13, R('I'), 'start', b=True) if amp is not True else '')
     if I and not amp: o += arrow((W, H * .28), (W, H * .72), R('I') if 'I' in hl else ORG, 3, 7) + tx(W + 10, H / 2, I, 13, R('I'), 'start', b=True)
     if kind == '1': o += el(el1, W / 2, H) + tx(W / 2, H + 21, a, 13, R('a'), b=True)
     if kind == '直':
@@ -23,11 +23,12 @@ def cir(kind='1', a='', b='', E='', I='', z=1.0, el1='抵抗', el2=None, hl='', 
     if kind == '並':
         x0, x1 = W * .2, W * .8; o += f'<rect x="{x0}" y="{H - 24}" width="{x1 - x0}" height="48" fill="#fff" stroke="{INK}" stroke-width="2"/>' + dt((x0, H), INK, 3.4) + dt((x1, H), INK, 3.4)
         for y, k, t, n in ((H - 24, el1, a, 'a'), (H + 24, el2, b, 'b')): o += el(k, W / 2, y) + tx(W / 2 - 26, y - 9, na if n == 'a' else nb, 12.5, b=True) + tx(W / 2 + 24, y + (-10 if n == 'a' else 14), t, 12.5, R(n), 'start', b=True)
+        if amp == 'a': o += el('電流計', W * .69, H - 24)      # 枝の中（上の道）に電流計
         H += 24
     if V == 'ab' or (V and kind == '並'):      # 2つ全体に電圧計
         p, q, m = (W * .1, W * .9, H) if kind == '直' else (W * .1, W * .9, H - 24); o += pg([(p, m), (p, H + 34), (q, H + 34), (q, m)], c=INK, w=2, close=False) + el('電圧計', W / 2, H + 34); H += 28
     elif V: x = W / 2 if kind == '1' else W * .28 if V == 'a' else W * .72; o += pg([(x - 27, H), (x - 27, H + 32), (x + 27, H + 32), (x + 27, H)], c=INK, w=2, close=False) + el('電圧計', x, H + 32); H += 26
-    return fit(o + (tx(W / 2, H + 40, note, 12.5, RED, b=True) if note else ''), [(-14, -30 if E else -14), (W + (62 if I or amp not in (None, True) else 16), H + (46 if note else 28 if (a or b) else 14))], 4, z)
+    return fit(o + (tx(W / 2, H + 40, note, 12.5, RED, b=True) if note else ''), [(-14, -30 if E else -14), (W + (62 if I or amp not in (None, True, 'a') else 16), H + (46 if note else 28 if (a or b) else 14))], 4, z)
 def ohm(k='電流', z=1.0): return hajiki(k.split('(')[0], z, ('電圧', '抵抗', '電流'))
 def watt(k='電力', z=1.0): return hajiki(k.split('(')[0], z, ('電力', '電圧', '電流'))
 def joule(k='熱量', z=1.0): return hajiki(k if k in ('電力', '時間') else '熱量', z, ('熱量', '電力', '時間'))
