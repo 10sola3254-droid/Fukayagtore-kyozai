@@ -17,7 +17,7 @@ def aq(no, text, ans, base, given, S, ms='', fk={}):
     for i, (t, b, add, *ex) in enumerate(S, 1):
         call = {k: (v if k in given else re.sub('^[rbgo]:', '', v)) for k, v in call.items()}; call.update(add); ang.update({k: '1' + (v[0] if v[1:2] == ':' else 'k') for k, v in call.items()})
         kw = dict(base); kw.update(ex[0] if ex else {}); kw['w'] = min(base.get('w', 180) * 1.05, 215)
-        out.append(step(i, t, b, fig(call=call, ang=ang, **kw)))
+        out.append(step(i, t, b, fig(**{'call': call, 'ang': ang, **kw})))
     return q(no, text, ans, *out, miss(ms) if ms else '', f=fig(call=given, **{**base, 'h': min(base.get('h', 150), 150)}))
 def bar180(segs, total='180°'): return V.stackbar(segs, W=230, total=total)
 # ---- 公式・流れ図・座標

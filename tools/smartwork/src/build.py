@@ -5,7 +5,7 @@ import sys,importlib,os,json,re
 def FIXH(h):
     # ▱ は字が小さいので大きくする。やさしい解説は答えがあとに出るので「下の証明」→「上の証明」
     h = h.replace('▱', '<span style="font-size:1.7em;line-height:.5;vertical-align:-.12em">▱</span>')
-    return h.replace('下の証明', '上の証明').replace('下の図の', '上の図の') if '--easy' in sys.argv else h
+    return h.replace('下の証明', '上の証明').replace('下の図の', '上の図の') if MODE['ez'] else h
 import lib
 EZM='--easy' in sys.argv
 if EZM: sys.argv.remove('--easy')
