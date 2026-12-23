@@ -18,3 +18,18 @@ def dic(s):
     for l in s.strip().split('\n'):
         if '::' not in l: continue
         w, d, *f = [t.strip() for t in l.split('::')]; k(w, d, None, f[0].replace('\\n', '\n') if f else None)
+def MZ(n, p, x, y, title, xr, b, ax, ay, dy, s, lb=None):
+    """「まず確認」：番号が解答らんに等間隔でならぶ所。大問の名前は「まず1」"""
+    HD('まず' + n, p, x, y, title, xr, b, col=1); COL('①', ax, ay, dy, s, lb=lb)
+def QQ(s, x, xs={}):
+    """1行に1問：'(1) 520 答え＝説明'（説明がなければ辞書）。ページが変わる問は '(2)@4,78 57 答え'"""
+    for l in s.strip().split('\n'):
+        a, y, t = l.strip().split(' ', 2); p = None; X = x
+        if '@' in a: a, q = a.split('@'); q = q.split(','); p = int(q[0]); X = int(q[1])
+        t, _, w = t.partition('＝＝'); f = None
+        if '〔' in w: w, f = w.rstrip('〕').split('〔')
+        Q(a, X, int(y), t.strip(), w.strip() or None, f, p=p)
+def SQ(t):
+    """図の中に番号がちらばる所：'① 162,227 答え＝＝説明' を1行に1つ"""
+    for l in t.strip().split('\n'):
+        a, xy, s = l.strip().split(' ', 2); x, y = map(int, xy.split(',')); s, _, w = s.partition('＝＝'); Q(a, x, y, s.strip(), w.strip() or None)
