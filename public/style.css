@@ -1012,6 +1012,8 @@ body.has-listen .pdf-pages { padding-bottom: calc(80px + env(safe-area-inset-bot
 .sw-sec-btn .nav-caret { margin-left: auto; }
 .sw-sec-btn[aria-expanded="true"] .nav-caret { transform: rotate(180deg); }
 .sw-sec-btn[aria-expanded="false"] + .sw-nums { display: none; }
+.sw-sec.is-one .nav-caret { font-size: 20px; transform: none; }
+.sw-sec.is-one .sw-nums { display: none; }
 .sw-sec.is-me { background: var(--c-soft); border-radius: 12px; padding: 0 8px 6px; }
 .sw-panel .nav-d { min-width: 84px; }
 .sw-flash { position: absolute; left: 0; right: 0; z-index: 5; background: rgba(255,232,0,.3); pointer-events: none; animation: swflash 1.5s ease-out forwards; }

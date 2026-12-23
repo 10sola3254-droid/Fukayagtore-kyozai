@@ -877,6 +877,13 @@
           return '<div class="sw-sec' + (me ? " is-me" : "") + '" data-i="' + i + '"><button type="button" class="sw-sec-btn" aria-expanded="' + me + '"><span class="topic-code">' + (isGKT(folder) && !s.no ? "全部" : s.code) +
             "</span><span>" + esc(s.title) + (me ? "（いま）" : "") + '</span><span class="nav-caret" aria-hidden="true">▾</span></button><div class="sw-nums">' + (me ? numsHTML(mp) : "") + "</div></div>";
         }).join("");
+        // 小問のない大問は、▾（ひらく）ではなく ›（すぐ移る）にする
+        if (isGKT(folder)) us.forEach(function (u, i) {
+          loadDaimon((smartTopic(u, kind) || smartTopic(u, "a") || u.topics[0]).url).then(function (m) {
+            var b = panel.querySelector('.sw-sec[data-i="' + i + '"]');
+            if (b && !navModel(m)) { b.classList.add("is-one"); b.querySelector(".nav-caret").textContent = "›"; b.querySelector(".sw-sec-btn").removeAttribute("aria-expanded"); }
+          });
+        });
       }
       function setOpen(on) {
         if (on && !panel.innerHTML) build();
@@ -895,9 +902,13 @@
         var n = e.target.closest("[data-d]");
         if (n) { setOpen(false); smartOpenAt(r, u, t, { d: Number(n.getAttribute("data-d")), s: Number(n.getAttribute("data-s")) }); return; }
         var sb = e.target.closest(".sw-sec-btn"); if (!sb) return;
-        var on = sb.getAttribute("aria-expanded") !== "true", nums = box.querySelector(".sw-nums");
-        sb.setAttribute("aria-expanded", String(on));
-        if (on && !nums.innerHTML) loadDaimon(t.url).then(function (m) { nums.innerHTML = numsHTML(m); });
+        loadDaimon(t.url).then(function (m) {
+          // 小問のない大問（GKTの大問1など）は、ひらく番号がないので、押したらすぐその問題へ（2026-12-24）
+          if (!navModel(m)) { setOpen(false); smartGo(r, u, t, null, null); return; }
+          var on = sb.getAttribute("aria-expanded") !== "true", nums = box.querySelector(".sw-nums");
+          sb.setAttribute("aria-expanded", String(on));
+          if (on && !nums.innerHTML) nums.innerHTML = numsHTML(m);
+        });
       });
       document.querySelectorAll(".sw-step").forEach(function (b) {
         b.addEventListener("click", function () {
