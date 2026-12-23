@@ -99,3 +99,12 @@
   3. `python3 src/kk_book.py k2y 教科書画像フォルダ 出力 [単元…]`（教科書。画像 `c/NNN.png` と `ocr/NNN.hocr`＝tesseract jpn_vert が必要。リポジトリには入れていない）。`CHKIMG=x.png` を付けると、マーカーの最初と最後の字を切り出した確認画像が出る。合わない所は `FIX` に手で書く。
   4. `python3 src/kk_text.py 教科書画像フォルダ 出力`（マーカーなしの教科書本文）
   5. public/materials へコピーして `python3 register_work.py`、`public/sw.js` の VERSION を上げる。
+
+## 英語スマートワーク（中1 e1・中2 e2。2026-12-23）
+
+1. `python3 eigo_prep.py 1|2 元のスキャン.pdf 出力.pdf`（向き・白さ・余白）→ `python3 eigo_clean.py 1|2 入力 出力`（残った黒いかけら・指。場所は中に書いてある）→ `public/materials/eigo-smart1.pdf`・`eigo-smart2.pdf`（組み立ての元。アプリの一覧には出さない）。
+2. `src/e1.txt`・`src/e2.txt` に1行1問で書く（書き方はファイルの先頭と `src/ek.py` の parse）。`@ページ:見出しのy 名前 #型`、本文は `P 英 / 英 = 日 / 日`、日本語・記号の答えは `>答え | わけ`。
+3. `python3 eigo_box.py 1|2`：番号の左の□をさがして `src/e1.pos.json` を作り、問題数と照合。合わない大問（△）は `src/e1.fix.json` に手で書く（座標は幅760px）。
+4. `python3 src/ekana.py` で全単語の読みを見て、直すものは `src/ekana.txt` に足す。
+5. `SMART_SET=e1 python3 src/build.py 出力 [--easy] [単元…]`（「注意なし」「要確認」を見る）→ `SMART_SET=e1 python3 make_work.py 出力 [確認画像]` → `public/materials/` に置く → `python3 register_work.py`。
+- 型を足すときは `src/ek.py` に `@g('名前')` の関数を作る（it → わけ, コマの題, 図のHTML）。主語・動詞の形は英文から自動で読む。

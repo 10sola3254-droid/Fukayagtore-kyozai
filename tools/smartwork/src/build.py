@@ -20,6 +20,7 @@ from playwright.sync_api import sync_playwright
 if WORK:      # 学校ワーク：内容は w_○○.py
     W_=importlib.import_module('w_'+SET)
     if hasattr(W_,'RIKA'): __import__('rk').render()      # 理科
+    if hasattr(W_,'EIGO'): __import__('ek').render()      # 英語（2026-12-23）
     SECS[:]=[x for x in SECS if x[0] in TITLES]
 elif SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさしい解説の言葉は ez1
     if EZM: importlib.import_module('ez1').setup()
@@ -28,23 +29,25 @@ else:
     for i in range(1,7): importlib.import_module(f'c{i}')
 RIKA=bool(WORK) and hasattr(W_,'RIKA')      # 理科：漢字すべてにふりがな（fk.py。2026-12-23）
 if RIKA: import fk
+EIGO=bool(WORK) and hasattr(W_,'EIGO')
 KS='kaisetsu-r2' if RIKA else 'kaisetsu' if SET=='1' or WORK else 'kaisetsu-r2';YS='yasashii-r2' if RIKA else 'yasashii' if WORK else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'BOOK','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
+if EIGO: BOOK='英語'+BOOK
 ALLT=W_.ALLT if WORK else '平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
 out=sys.argv[1];rest=sys.argv[2:];allp=None
 if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]
 T_=table();HERE=os.path.dirname(os.path.abspath(__file__))
-HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' or WORK else '')+(__import__('rk').CSS+fk.CSS if RIKA else '')+'</style><body'+(' data-rika="1"' if WORK and (hasattr(W_,'RIKA') or hasattr(W_,'KOKU') and 'gkt' not in SET) else '')+(' data-koku="1"' if WORK and hasattr(W_,'KOKU') else '')+'>'
+HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' or WORK else '')+(__import__('rk').CSS+fk.CSS if RIKA else '')+(__import__('rk').CSS+__import__('ek').CSS if EIGO else '')+'</style><body'+(' data-rika="1"' if WORK and (hasattr(W_,'RIKA') or hasattr(W_,'EIGO') or hasattr(W_,'KOKU') and 'gkt' not in SET) else '')+(' data-koku="1"' if WORK and hasattr(W_,'KOKU') else '')+'>'
 def src(s):
     n,t,p,b=s;n=str(n)
     b=re.sub(r'<svg ([^>]*?)width="([\d.]+)" height="([\d.]+)"(?![^>]*viewBox)',r'<svg \1viewBox="0 0 \2 \3" width="\2" height="\3"',b)
     nm=names(n);g=[[d,nm[d][0],[[c,l] for c,l,_,_ in L],nm[d][1]] for d,_,L in T_[n]]
-    return f'<div class="src" data-sec="{n}" data-t="{escape(fk.HT(T(t))) if RIKA else T(t)}" data-rb="{escape(json.dumps({v[0]:fk.HT(v[0]) for v in nm.values()},ensure_ascii=False)) if RIKA else ''}" data-p="{p}" data-g=\'{json.dumps(g,ensure_ascii=False)}\'>{b}</div>'
+    return f'<div class="src" data-sec="{n}" data-t="{escape(fk.HT(T(t))) if RIKA else T(t)}" data-rb="{escape(json.dumps({v[0]:fk.HT(v[0]) for v in nm.values()},ensure_ascii=False)) if RIKA else ''}" data-hb="{escape(json.dumps({v[0]:re.sub('練習(?=[❶❷])','',v[0]).replace('やって','や').replace('練習','練').replace('仕上','仕').replace('語句','語') for v in nm.values()},ensure_ascii=False)) if EIGO else ''}" data-ht="{re.sub(r'Real Life English (.).*',r'R.L.E.\1',re.sub(r'^(Unit \S+).*',r'\1',t)) if EIGO else ''}" data-p="{p}" data-g=\'{json.dumps(g,ensure_ascii=False)}\'>{b}</div>'
 JS=r'''([per,BZ,BW,FT])=>{
  const warn=[],el=(c,h='')=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;return e};
  const LIM=26+52+1005; let gp=0; const pos={};
  const srcs=[...document.querySelectorAll('.src')];
  for(const S of srcs){
-  const RB=JSON.parse(S.dataset.rb||'{}'),rb=x=>RB[x]||x,sec=S.dataset.sec,G=JSON.parse(S.dataset.g),pages=[];let P=null,In=null,lead=null;
+  const RB=JSON.parse(S.dataset.rb||'{}'),rb=x=>RB[x]||x,HB=JSON.parse(S.dataset.hb||'{}'),sec=S.dataset.sec,G=JSON.parse(S.dataset.g),pages=[];let P=null,In=null,lead=null;
   const np=()=>{P=el('page','<div class="loc"></div>');In=el('in');P.append(In);document.body.append(P);pages.push(P)};
   const fits=()=>{const l=In.lastElementChild;return !l||l.getBoundingClientRect().bottom-P.getBoundingClientRect().top<=LIM};
   np();
@@ -94,13 +97,14 @@ JS=r'''([per,BZ,BW,FT])=>{
   pages.forEach((p,k)=>{gp++;const now=on[k];
    let h=`<div class="t">${document.body.dataset.rika?`<span>p.${sec}　${S.dataset.t}</span>`:sec+'　'+S.dataset.t}</div>`;
    G.forEach(([d,n,L,co])=>{const it=flat.map((f,i)=>[f,i]).filter(x=>x[0][0]==d);const act=it.some(x=>now.has(x[1]));
-     h+=`<div class="g d${co}${act?' on':''}"><b>${rb(n)}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${document.body.dataset.koku?((L.find(x=>Math.floor(x[0]/10)==f[1])||[])[1]||String(f[1])).replace(/\(.*$/,''):f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
+     h+=`<div class="g d${co}${act?' on':''}"><b>${HB[n]||rb(n)}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${document.body.dataset.koku?((L.find(x=>Math.floor(x[0]/10)==f[1])||[])[1]||String(f[1])).replace(/\(.*$/,''):f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
    h+=`<div class="p">${k+1} / ${pages.length}</div>`;const loc=p.querySelector('.loc');loc.innerHTML=h;
-   const t=loc.querySelector('.t');let fs=16;while(loc.scrollWidth>loc.clientWidth&&fs>9){fs-=.5;t.style.fontSize=fs+'px';}
+   const t=loc.querySelector('.t');let fs=16;if(S.dataset.ht&&loc.scrollWidth>loc.clientWidth)t.innerHTML=`<span>p.${sec}　${S.dataset.ht}</span>`;while(loc.scrollWidth>loc.clientWidth&&fs>9){fs-=.5;t.style.fontSize=fs+'px';}
    if(loc.scrollWidth>loc.clientWidth){loc.classList.add('tight');fs=13;t.style.fontSize='13px'}
    if(loc.scrollWidth>loc.clientWidth){t.style.whiteSpace='normal';t.style.fontSize='11px';t.style.lineHeight='1.2';t.style.flex='1 1 60px'}
    if(loc.scrollWidth>loc.clientWidth)loc.querySelectorAll('.g:not(.on) span').forEach(e=>e.remove());  // 番号が多すぎる単元は、いまの大問の番号だけ出す
    if(loc.scrollWidth>loc.clientWidth)warn.push(sec+' 見出し帯はみ出し '+(loc.scrollWidth-loc.clientWidth));
+   if(S.dataset.ht){const o=t.innerHTML,f=t.style.cssText;t.innerHTML=`<span>p.${sec}　${S.dataset.t}</span>`;t.style.cssText='white-space:normal;font-size:12px;line-height:1.25;flex:1 1 60px;min-width:0';if(loc.scrollWidth>loc.clientWidth||t.scrollHeight>42){t.innerHTML=o;t.style.cssText=f}}
    now.forEach(i=>mx=Math.max(mx,i));
    const SN=per&&!document.title.startsWith('スマートワーク')?(document.title.includes('学力アップ')?'問題':'単元'):' Section ';const TG=S.dataset.rb&&SN=='単元'?'<ruby>単元<rt>たんげん</rt></ruby>':SN;let nx=FT?`この${TG}はここまで！`:`この${TG}はここまで。おつかれさま！`;
    const nq=pages[k+1];if(nq){const c=nq.querySelector('.q,[data-pc]');const D=Object.fromEntries(G.map(g=>[g[0],g[1]]));
@@ -155,7 +159,7 @@ if __name__=='__main__':
         def pdf(ss,title,path,per):
             tmp=f'/tmp/smart_out_{os.getpid()}.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+(fk.HT if RIKA else str)(FIXH(''.join(map(src,ss)))));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
             if RIKA: NB=g.evaluate(fk.SVGJS);print('図のふりがな',NB[0],'重なり',len(NB[1]),*NB[1],sep=' | ')
-            r=g.evaluate(JS,[per]+([1.2,612,f'{BOOK}{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
+            r=g.evaluate(JS,[per]+([1 if EIGO else 1.2,734 if EIGO else 612,f'{BOOK}{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
         for s in secs:
             n=str(s[0]);f=f'{out}/{PRE}-{n}-'+(YS if EZM else KS)
             pos,w=pdf([s],f'{BOOK}{GRADE} '+('' if WORK else 'Section ')+f'{n} '+('もっとやさしい解説' if EZM else 'くわしい解説'),f+'.pdf',True);L=pos[n];fill=L.pop()

@@ -1,0 +1,713 @@
+# 英語スマートワーク 中1。1行＝1問。 英文（ / で区切る。[ ] が答え） = 日本語（同じ数に区切る） #型 !ひとこと   // は次の文   > は日本語や記号の答え | わけ
+# == 単元番号|題|ページ|PDFのページ|要点     @ページ:見出しのy 名前 #型 (2＝見出しが2行)     P 本文
+== 144|Unit 8(1) want to ～「～したい」|p.144〜149|1-6|[[want to ＋ 動詞のもとの形]]＝「～したい」。\ntry to ～＝「～しようとする」、need to ～＝「～する必要がある」、like to ～＝「～することが好き」。
+@2:353 やって1A #want
+I / want [to] [study] / English. = 私は / 勉強したい / 英語を
+Jiro / wants [to] [sing] / well. = 次郎は / 歌いたい / じょうずに
+We / [want] [to] [play] / soccer / in the park. = 私たちは / したい / サッカーを / 公園で
+@2:573 やって1B #want
+I / [want to run] / with Mr. Sato. = 私は / 走りたい / 佐藤先生と
+[We] / [want to play] / the guitar. = 私たちは / ひきたい / ギターを
+[Kate] / [wants to swim] / in the swimming pool. = ケイトは / 泳ぎたい / プールで
+@2:880 やって2 #want
+I / [try] [to] speak / English. = 私は / 話そうとしている / 英語を
+She / [needs] [to] read / an English book. = 彼女は / 読む必要がある / 英語の本を
+He / [likes] [to] take / pictures. = 彼は / 撮ることが好きだ / 写真を
+@3:130 練習❶1A #want
+I / want [to] [use] / this desk. = 私は / 使いたい / この机を
+My brother / wants [to] [work] / in London. = 私の兄は / 働きたい / ロンドンで
+They / [want] [to] [have] / curry and rice / for lunch. = 彼らは / 食べたい / カレーライスを / 昼食に
+Meg / [wants] [to] [sing] / well. = メグは / 歌いたい / じょうずに
+Yuki / [wants] to [watch] / TV. = 有希は / 見たい / テレビを
+@3:470 練習❶1B #want
+I / [want to become] / a teacher. = 私は / なりたい / 先生に
+[We] / [want to play] / soccer. = 私たちは / したい / サッカーを
+[She] / [wants to study] / English. = 彼女は / 勉強したい / 英語を
+[They] / [want to practice] / rugby. = 彼らは / 練習したい / ラグビーを
+[He] / [wants to become] / [like] his brother. = 彼は / なりたい / お兄さんのように !この like は「好き」ではなく「～のように」。become like ～＝「～のようになる」
+@3:948 練習❶2 #want
+I / [try] [to] do / my best. = 私は / 尽くそうとしている / 最善を
+Bob / [likes] [to] write / kanji. = ボブは / 書くことが好きだ / 漢字を
+You / [need] [to] swim / fast. = あなたは / 泳ぐ必要がある / 速く
+@4:74 練習❷1A #want
+I / want [to] [buy] / a bag. = 私は / 買いたい / バッグを
+He / wants [to] [run] / in the park. = 彼は / 走りたい / 公園で
+Aya and Nana / [want] [to] [go] / to the restaurant. = 彩と奈々は / 行きたい / そのレストランに
+Lily / [wants] [to] [speak] / Japanese / well. = リリーは / 話したい / 日本語を / じょうずに
+Anna / [wants] to [study] / art. = アナは / 勉強したい / 美術を
+@4:402 練習❷1B #want
+I / [want to become] / a math teacher. = 私は / なりたい / 数学の先生に
+[We] / [want to play] / soccer. = 私たちは / したい / サッカーを
+[She] / [wants to see] / the rakugo performer. = 彼女は / 会いたい / その落語家に
+[They] / [want to know] / about Canada. = 彼らは / 知りたい / カナダについて
+[We] / [want to become] / [like] our teacher. = 私たちは / なりたい / 先生のように !この like は「～のように」。become like ～＝「～のようになる」
+@4:867 練習❷2 #want
+I / [like] [to] swim. = 私は / 泳ぐことが好きだ
+My grandfather / [tries] [to] write / a blog. = 私の祖父は / 書こうとしている / ブログを !try は y を i にかえて es → tries
+They / [need] [to] read / kanji. = 彼らは / 読む必要がある / 漢字を
+@5:76 語句 #voc
+She / is / my [cousin]. = 彼女は / ～です / 私のいとこ !cousin＝いとこ
+She / works / as a [volunteer]. = 彼女は / 働いている / ボランティアとして !volunteer＝ボランティア
+I / [respect] / my father. = 私は / 尊敬している / 父親を !respect＝～を尊敬する
+I / [teach] / music / at school. = 私は / 教えている / 音楽を / 学校で !teach＝～を教える
+You / are / like a [child]. = あなたは / ～です / 子供のよう !child＝子供（1人）
+Look at / those [children]. = 見て / あの子供たちを !children＝子供たち（child の複数形。childs とはしない）
+Do you want to go / to those [countries]? = あなたは行きたいですか / それらの国々に !countries＝国々（country の y を i にかえて es）
+He / is [always] kind. = 彼は / いつも親切です !always＝いつも
+Let's help / people / in [need]. = 助けましょう / 人々を / 困っている !in need＝困っている
+Do / your [best], / Ken. = 尽くしなさい / 最善を / 健 !do your best＝最善を尽くす
+@5:714 仕上1A #want
+I / want [to] [play] / the guitar. = 私は / ひきたい / ギターを
+Shin / wants [to] [write] / a blog. = 慎は / 書きたい / ブログを
+We / [want] [to] [practice] / tennis / in the park. = 私たちは / 練習したい / テニスを / 公園で
+Aya / [wants] [to] [go] / to Canada. = 彩は / 行きたい / カナダに
+Misa / [wants] [to] [study] / Chinese history. = 美沙は / 勉強したい / 中国の歴史を
+My brother / [wants] [to] [have] / lunch / with his friends. = 私の弟は / 食べたい / 昼食を / 友達と !has のもとの形は have
+@6:28 仕上1B #want
+I / [want to become] / a tour guide. = 私は / なりたい / ツアーガイドに
+[She] / [wants to see] / the artist. = 彼女は / 会いたい / その芸術家に
+[They] / [want to swim] / with Mr. Green. = 彼らは / 泳ぎたい / グリーン先生と
+[She] / [wants to walk] / in the park. = 彼女は / 歩きたい / 公園を
+[Haruki] / [wants to become] / [like] his cousin. = 春樹は / なりたい / いとこのように !この like は「～のように」
+@6:425 仕上2 #want
+Anna / [tries] [to] eat / sashimi. = アナは / 食べようとしている / 刺身を !try は y を i にかえて es → tries
+I / [need] [to] study / math / every day. = 私は / 勉強する必要がある / 数学を / 毎日
+He / [likes] [to] help / people. = 彼は / 助けることが好きだ / 人々を
+@6:604 仕上3 #read box
+P This is Mina, / my cousin. = こちらは美奈です / 私のいとこの
+P She works / in an ethnic restaurant / in our town. = 彼女は働いています / 民族料理のレストランで / 私たちの町の
+P She loves / Africa. = 彼女は大好きです / アフリカが
+P Every summer, / she visits Kenya / as a volunteer. = 毎年夏に / 彼女はケニアを訪れます / ボランティアとして
+P She wants to help / people in need. = 彼女は助けたいと思っています / 困っている人々を
+P Some children / can't go to school. = 一部の子供たちは / 学校に行くことができません
+P It's a big problem / in some countries. = それは大きな問題です / いくつかの国では
+P Mina teaches children / in Kenya. = 美奈は子供たちに教えています / ケニアで
+Mina / is / Jun's [cousin]. = 美奈は / ～です / 純のいとこ !本文1文め「This is Mina, my cousin.」。話しているのは純なので、my cousin＝純のいとこ
+>困っている人々を助けたいと思っている。 | 本文「She wants to help people in need.」がそのまま答え。want to help＝助けたい、people in need＝困っている人々。
+Is Mina / a teacher / for some children? = 美奈は～ですか / 先生 / 何人かの子供たちにとって // - [Yes], / she [is]. = はい / そうです // Does Mina visit / Kenya / every summer? = 美奈は訪れますか / ケニアを / 毎年夏に // - [Yes], / she [does]. = はい / 訪れます !①「Mina teaches children in Kenya.」②「Every summer, she visits Kenya」。Is ～? には is、Does ～? には does で答える
+== 150|Unit 8(2) What do you want to ～?|p.150〜155|7-11|「何を～したいですか」＝[[What do you want to ～?]]\n主語が1人（he・she・名前）なら [[What does]] ～ [[want]] to ～?　否定文は don't / doesn't want to ～。
+@8:284 やって1A #wantq
+[What] [do] / you [want] / to do? = 何を / あなたは～したいですか / すること // - I / [want] [to] play / the guitar. = 私は / ひきたい / ギターを
+[What] [does] / Nana [want] / to do? = 何を / 奈々は～したいですか / すること // - She / [wants] to [read] / a book. = 彼女は / 読みたい / 本を
+@8:472 やって1B #wantu
+[What] [do] / you want / to [eat]? = 何を / あなたは～したいですか / 食べること
+[What] [does] / Ryo want / to [drink]? = 何を / 良は～したいですか / 飲むこと
+[What] [does] / Saki [need] / to study? = 何を / 咲は～する必要がありますか / 勉強すること
+@8:663 やって1C #wantq
+Where / [do you want] / [to] go? = どこへ / あなたは～したいですか / 行くこと
+[When] / [does Shin want] / to sing? = いつ / 慎は～したいですか / 歌うこと
+@8:810 やって2 #wantn
+[I] / [do not try to eat] / [a fried egg.] = 私は / 食べようとしていない / 目玉焼きを
+[Nana] / [does not want to practice] / [soccer.] = 奈々は / 練習したいと思っていない / サッカーを
+@9:76 練習1A #wantq
+[What] [do] / [you] want / to do? = 何を / あなたは～したいですか / すること // - I / [want] [to] sing / with my friends. = 私は / 歌いたい / 友達と
+[What] [do] / Saki and Nana want / [to] do? = 何を / 咲と奈々は～したいですか / すること // - They / [want] [to] practice / tennis. = 彼女たちは / 練習したい / テニスを !咲と奈々＝2人なので do（does ではない）
+[What] [does] / your brother try / [to] do? = 何を / あなたのお兄さんは～しようとしていますか / すること // - He / [tries] [to] play / rugby. = 彼は / しようとしている / ラグビーを
+[What] [does] / Ms. Smith [want] / to do? = 何を / スミス先生は～したいですか / すること // - She / [wants] to [eat] / Japanese food. = 彼女は / 食べたい / 日本食を
+@9:470 練習1B #wantu
+[What] [do] / you want / to [play]? = 何を / あなたは～したいですか / すること（競技）
+[What] [does] / Shin want / to [see]? = 何を / 慎は～したいですか / 見ること
+[What] [does] / Aya [need] / to buy? = 何を / 彩は～する必要がありますか / 買うこと
+@9:692 練習1C #wantq
+Where / [do you want] / [to] live? = どこに / あなたは～したいですか / 住むこと
+[When] / [does Mari like] / to run? = いつ / 麻里は～するのが好きですか / 走ること
+[When] / [does your brother want] / to write a blog? = いつ / あなたのお兄さんは～したいですか / ブログを書くこと
+@9:938 練習2 #wantn
+[I] / [do not want to take] / [pictures.] = 私は / 撮りたいと思っていない / 写真を
+[Ryo] / [does not need to come] / [here.] = 良は / 来る必要はない / ここに
+[They] / [do not try to read] / [kanji.] = 彼らは / 読もうとしていない / 漢字を
+@10:75 語句 #voc
+[Let's] eat / some Japanese food. = 食べましょう / 日本食を !Let's ～＝～しましょう
+Can you eat / [all] that food? = あなたは食べられますか / その食べ物を全部 !all＝全部の
+I / [need] to walk / to school. = 私は / 歩いて行く必要がある / 学校に !need to ～＝～する必要がある
+We / try to [reduce] / paper waste. = 私たちは / 減らそうとしている / 紙のごみを !reduce＝～を減らす
+I / have / a [reusable] bag. = 私は / 持っている / 再利用できるかばんを !reusable＝再利用できる
+This / is / my [original] song. = これは / ～です / 私の独自の歌 !original＝独自の
+Do you like / [African] food? = あなたは好きですか / アフリカの食べ物が !African＝アフリカの（国や地域の言葉は大文字で始める）
+[Of] course. = もちろん !of course＝もちろん
+You're [right]. = あなたは正しいです !You're right.＝あなたの言うとおりです
+@10:645 仕上1A #wantq
+[What] [do] / you want / to [do]? = 何を / あなたは～したいですか / すること // - I / [want] [to] play / the piano. = 私は / ひきたい / ピアノを
+[What] [does] / your mother [want] / to do? = 何を / あなたのお母さんは～したいですか / すること // - She / [wants] to [walk] / in the park. = 彼女は / 歩きたい / 公園で
+[What] [do] / you [like] / to do? = 何を / あなたは～するのが好きですか / すること // - I / [like] to [watch] / TV. = 私は / 見るのが好きだ / テレビを
+What [does] / Mr. Brown [try] / to do? = 何を / ブラウン先生は～しようとしていますか / すること // - He / [tries] to [read] / Japanese. = 彼は / 読もうとしている / 日本語を
+What [does] / Misa [want] / to [do]? = 何を / 美沙は～したいですか / すること // - She / [wants] to [eat] / chicken curry. = 彼女は / 食べたい / チキンカレーを
+@11:29 仕上1B #wantu
+[What] [do] / you want / to [eat]? = 何を / あなたは～したいですか / 食べること
+[What] [does] / Diane [want] / to [write]? = 何を / ダイアンは～したいですか / 書くこと
+[What] [does] / Haruki [need] / to draw? = 何を / 春樹は～する必要がありますか / かくこと
+@11:240 仕上1C #wantq
+Where / [do you want] / [to] go? = どこへ / あなたは～したいですか / 行くこと
+[When] / [does your brother want] / to practice soccer? = いつ / あなたのお兄さんは～したいですか / サッカーを練習すること
+@11:421 仕上1D #wantyn
+[Do you want] / [to see him?] = あなたは～したいですか / 彼に会うこと
+[Does Yuki need] / [to read a book?] = 有希は～する必要がありますか / 本を読むこと
+@11:575 仕上2 #wantn
+[I] / [do not want to see] / [a dolphin show.] = 私は / 見たいと思っていない / イルカショーを
+[Riko] / [does not try to sing] / [well.] = 理子は / 歌おうとしていない / じょうずに
+@11:733 仕上3 #read box
+P In our restaurant, / we try to reduce / plastic waste. = 私たちのレストランでは / 減らそうとしています / プラスチックごみを
+P We use / paper straws. = 私たちは使います / 紙のストローを
+P We make / original reusable bags, / too. = 私たちは作ります / 独自の再利用できるバッグを / また
+P Do you want to see / one? = あなたは見たいですか / 1つ
+P Yes, / of course! = はい / もちろん
+>ウ | すぐ前に「プラスチックごみを減らそうとしている」とある → プラスチックのかわりに使うのは「紙（paper）」のストロー。
+>プラスチックごみを減らそうとしている。 | 本文「we try to reduce plastic waste」。try to ～＝～しようとする、reduce＝減らす、plastic waste＝プラスチックごみ。
+Do you want to see / an [original] [reusable] [bag]? = あなたは見たいですか / 独自の再利用できるバッグを1つ !one は、すぐ前に出てきた名詞のかわり。前の文の original reusable bags の1つ分 → 単数の bag にする
+== 156|Unit 8(3) look ＋ 形容詞「～に見える」|p.156〜161|12-16|[[look ＋ 様子を表す単語]]＝「～に見える」「～そうだ」。\n主語が1人・1つなら look[[s]]。be動詞（am・is・are）のところを look にかえるだけ。
+@13:293 やって1 #look
+You / [look] [hungry]. = あなたは / 空腹に見える
+They / [look] [happy]. = 彼らは / 幸せそうに見える
+The boys / [look] [busy]. = その少年たちは / 忙しそうに見える
+Your book / [looks] [nice]. = あなたの本は / すてきに見える
+@13:532 やって2 #look
+That boy / [looks sad]. = あの少年は / 悲しそうに見える
+They / [look free]. = 彼らは / ひまそうに見える
+It / [looks cold] / today. = （天気は） / 寒そうに見える / 今日は !天気・寒暖を言うときの主語は it。日本語には訳さない
+@13:728 やって3 #want
+I / [want] [to] play / soccer. = 私は / したい / サッカーを
+They / [try] [to] write / English. = 彼らは / 書こうとしている / 英語を
+We / [need] [to] have / breakfast. = 私たちは / 食べる必要がある / 朝食を
+Ken / [doesn't] [want] to buy / a camera. = 健は / 買いたいと思っていない / カメラを #wantn
+@14:72 練習1 #look
+You / [look] [angry]. = あなたは / 怒っているように見える
+Those guitars / [look] [nice]. = あれらのギターは / すてきに見える
+This dog / [looks] [cute]. = このイヌは / かわいく見える
+Mr. Sato / [looks] [hungry]. = 佐藤先生は / 空腹に見える
+@14:346 練習2 #look
+They / [look brave]. = 彼らは / 勇かんに見える
+That boy / [looks cool]. = あの少年は / かっこよく見える
+The juice / [looks delicious]. = そのジュースは / とてもおいしそうに見える
+It / [looks hot] / today. = （天気は） / 暑そうに見える / 今日は !天気・寒暖の主語は it
+@14:618 練習3 #want
+Tom / [wants] to [eat] / curry. = トムは / 食べたい / カレーを
+She / [tries] to [speak] / English. = 彼女は / 話そうとしている / 英語を !try は y を i にかえて es → tries
+He / [needs] to [walk] / to school. = 彼は / 歩いて行く必要がある / 学校へ
+[What] [do] / you want / to [do]? = 何を / あなたは～したいですか / すること #wantu !下線が「play tennis＝テニスをすること」という動作全体なので、動詞は do「する」にかえてたずねる
+@14:892 練習4 #look
+[Your sister] / [looks happy.] = あなたのお姉さんは / 幸せそうに見える
+[Anna] / [looks busy.] = アナは / 忙しそうに見える
+[I] / [want to take] / [pictures.] = 私は / 撮りたい / 写真を #want
+@15:76 語句 #voc
+They need to [get] / clean water. = 彼らは得る必要がある / きれいな水を !get＝～を得る、手に入れる
+Don't come / to places / like [these]. = 来てはいけません / 場所に / これらのような !these＝これら（this の複数形）
+I want to visit / the [village]. = 私は訪れたい / その村を !village＝村
+Do you [collect] / T-shirts? = あなたは集めていますか / Tシャツを !collect＝～を集める
+My house / is [far] / from my school. = 私の家は / 遠くにある / 学校から !far from ～＝～から遠い
+I want to join / the [group]. = 私は入りたい / そのグループに !group＝グループ
+They try to [build] / a new well. = 彼らは建てようとしている / 新しい井戸を !build＝～を建てる。この well は「井戸」
+They need / a lot of [money]. = 彼らは必要とする / たくさんのお金を !money＝お金（数えないので s はつけない）
+Are you [happy]? = あなたは幸せですか !happy＝幸せな
+Don't swim / in the [river]. = 泳がないで / 川で !river＝川
+My favorite subject / is math. = 私のお気に入りの教科は / 数学です // On the other [hand], / my sister / doesn't like it. = 一方 / 私の妹は / それが好きではありません !on the other hand＝一方で、これに反して
+They always walk / for a long [time]. = 彼らはいつも歩きます / 長い間 !for a long time＝長い間
+@15:829 仕上1 #look
+You / [look] [cool]. = あなたは / かっこよく見える
+This apple / [looks] [delicious]. = このリンゴは / とてもおいしそうに見える
+Your sisters / [look] kind. = あなたの姉妹は / 親切に見える !sisters＝2人以上なので look のまま
+She / [looks] angry. = 彼女は / 怒っているように見える
+It / [looks] cold / today. = （天気は） / 寒そうに見える / 今日は
+@16:33 仕上2 #look
+They / [look hungry]. = 彼らは / 空腹そうに見える
+This gym / [looks new]. = この体育館は / 新しそうに見える
+The guitar / [looks old]. = そのギターは / 古そうに見える
+[It] / [looks hot]. = （天気は） / 暑そうに見える !日本語に主語がない。天気・寒暖の文なので It を主語にする
+@16:290 仕上3 #want
+Meg / [wants] to [run] / fast. = メグは / 走りたい / 速く
+Yuki / [tries] to [go] / to school / by bike. = 有希は / 行こうとしている / 学校へ / 自転車で
+[What] [do] / you want / to [eat]? = 何を / あなたは～したいですか / 食べること #wantu
+@16:495 仕上4 #look
+[He] / [looks brave.] = 彼は / 勇かんに見える
+[They] / [look free.] = 彼らは / ひまそうに見える
+[Anna] / [needs to practice] / [the piano.] = アナは / 練習する必要がある / ピアノを #want
+@16:704 仕上5 #read box
+P The children in this picture / are getting clean water / from a well. = この写真の子供たちは / きれいな水を得ています / 井戸から
+P They look happy. = 彼らは幸せそうに見えます
+P On the other hand, / in some villages, / children collect water / at the river. = 一方 / 一部の村では / 子供たちは水を集めます / 川で
+P It is very far. = それはとても遠いです
+P They walk / for a long time / every day. = 彼らは歩きます / 長い間 / 毎日
+P They want to go to school, / but they do not have time. = 彼らは学校に行きたいです / でも時間がありません
+>イ | 本文「They look happy.」＝幸せそうに見える。look ＋ happy を見つける。
+>① ×　② ○ | ①写真の子供たちは from a well（井戸から）水を得ている。川からではないので ×。②「in some villages, children collect water at the river」と合うので ○。
+>（例）毎日、長い間歩いて、遠くの川へ水を集めに行かなければならないから。 | 下線部の前の3文に理由がある。川で水を集める → とても遠い → 毎日長い間歩く → だから時間がない。理由を答えるので、文の終わりは「～から。」
+== 162|Real Life English 4 レストラン（注文する）|p.162〜165|17-20|注文をとる：[[What would you like?]]「何になさいますか」→ [[I'd like ～.]]「～をお願いします」\nすすめる：[[Would you like ～?]]「～はいかがですか」→ Yes, please. / No, thank you.
+@18:276 やって1A #would
+What [would] / you like? = 何を / お望みですか // - I'd [like] / curry and rice. = 私は～をお願いします / カレーライスを
+What would / you [like]? = 何を / お望みですか // - [I'd] like / a steak. = 私は～をお願いします / ステーキを
+@18:434 やって1B #would
+[What] would you like / [to] drink? = 何がよろしいですか / 飲むのは !「飲み物は何に」＝What would you like to drink?
+Tea, / [please]. = 紅茶を / お願いします !品物, please.＝「～をお願いします」
+@18:590 やって2 #would 2
+[Would you like] / [some tea?] = いかがですか / お茶は
+[Would you like] / [some soup?] = いかがですか / スープは
+[Would you like] / [some dessert?] = いかがですか / デザートは
+@18:828 やって3 #would
+[Would] you [like] / some water? = いかがですか / 水は // - Yes, / [please]. = はい / お願いします
+[Would] [you] like / a salad? = いかがですか / サラダは // - [Yes], / please. = はい / お願いします
+Would [you] [like] / bean soup? = いかがですか / 豆のスープは // - No, / [thank] you. = いいえ / けっこうです
+@19:72 練習1A #would
+What [would] / you like? = 何を / お望みですか // - I'd [like] / meat pie. = 私は～をお願いします / ミートパイを
+[What] would / you like? = 何を / お望みですか // - [I'd] like / a salad. = 私は～をお願いします / サラダを
+[What] would / you [like]? = 何を / お望みですか // - [I'd] like / a steak. = 私は～をお願いします / ステーキを
+@19:293 練習1B #would
+[What] would you [like] / to drink? = 何がよろしいですか / 飲むのは
+Green tea, / [please]. = 緑茶を / お願いします !品物, please.＝「～をお願いします」
+@19:460 練習2 #would 2
+[Would you like] / [a salad?] = いかがですか / サラダは
+[Would you like] / [loco moco?] = いかがですか / ロコモコは
+[Would you like] / [some rice?] = いかがですか / ご飯は
+@19:712 練習3 #would
+[Would] you [like] / some tea? = いかがですか / お茶は // - Yes, / [please]. = はい / お願いします
+[Would] [you] like / some dessert? = いかがですか / デザートは // - No, thank [you]. / I'm [full]. = いいえ、けっこうです / 満腹です !I'm full.＝満腹です
+@19:882 練習4 #would
+[Would you like] / [some green tea]? = いかがですか / 緑茶は
+[What would] / [you like]? = 何を / お望みですか
+@20:69 語句 #voc
+[Just] water, / please. = 水だけ / お願いします !just＝～だけ
+Anything [else]? = ほかには何かいかがですか !else＝ほかに。Anything else?＝ほかに何か
+@20:221 仕上1A #would
+[What] [would] / you like? = 何を / お望みですか // - I'd [like] / curry and rice. = 私は～をお願いします / カレーライスを
+@20:325 仕上1B #would
+[What] [would] you like / to [drink]? = 何がよろしいですか / 飲むのは
+Milk, / [please]. = 牛乳を / お願いします !品物, please.＝「～をお願いします」
+@20:480 仕上2 #would 2
+[Would you like] / [some dessert?] = いかがですか / デザートは
+@20:607 仕上3 #would
+[Would] you [like] / some rice? = いかがですか / ご飯は // - Yes, / [please]. = はい / お願いします
+[Would] [you] like / some soup? = いかがですか / スープは // - No, [thank] you. / I'm [full]. = いいえ、けっこうです / 満腹です !I'm full.＝満腹です
+@20:763 仕上4 #read box
+P What would you like? = 何になさいますか
+P I'd like mushroom soup, / a steak, / and a salad. = 私はキノコスープをお願いします / ステーキ / そしてサラダを
+P What would you like / to drink? = 何がよろしいですか / 飲むのは
+P Just water, / please. = 水だけ / お願いします
+>ステーキ と サラダ | 本文「I'd like mushroom soup, a steak, and a salad.」。キノコスープのほかは a steak と a salad。
+What would / [you like] / [to drink]? = 何を / あなたはお望みですか / 飲むことを !答えが「Just water, please.（水だけ）」なので、飲み物をたずねる文にする #would
+== 168|Unit 9(1) 一般動詞の過去形「～しました」|p.168〜173|21-25|「～しました」＝動詞を[[過去形]]にする。\nふつうは [[ed]] をつける（play → played）。形がかわる動詞もある（go → [[went]]、see → [[saw]]、meet → [[met]]）。主語が he・she でも同じ形。
+@22:311 やって1A #past 2
+I / [played] / soccer / last Sunday. = 私は / しました / サッカーを / 先週の日曜日に
+I / [helped] / Ms. Green / last Sunday. = 私は / 手伝いました / グリーンさんを / 先週の日曜日に
+He / [opened] / this window / last Sunday. = 彼は / あけました / この窓を / 先週の日曜日に
+Saki / [visited] / my house / last Sunday. = 咲は / 訪れました / 私の家を / 先週の日曜日に
+@22:606 やって1B #pastd pic
+I / [watch a movie] / [every day]. = 私は / 映画を見ます / 毎日 // I / [watched a movie] / [last week]. = 私は / 映画を見ました / 先週
+Aya / [studies English] / [every day]. = 彩は / 英語を勉強します / 毎日 // Aya / [studied English] / [last week]. = 彩は / 英語を勉強しました / 先週
+@22:907 やって2 #past pick
+I / [met] / him / last Saturday. = 私は / 会いました / 彼に / 先週の土曜日に
+She / [saw] / pandas / last week. = 彼女は / 見ました / パンダを / 先週
+Bob / [went] / to the park / last Sunday. = ボブは / 行きました / 公園に / 先週の日曜日に
+@23:71 練習1A #past 2
+I / [enjoyed] / soccer / last Sunday. = 私は / 楽しみました / サッカーを / 先週の日曜日に
+They / [practiced] / tennis / last Sunday. = 彼らは / 練習しました / テニスを / 先週の日曜日に
+Saki / [cooked] / lunch / last Sunday. = 咲は / 料理しました / 昼食を / 先週の日曜日に
+He / [helped] / his mother / last Sunday. = 彼は / 手伝いました / お母さんを / 先週の日曜日に
+I / [stayed] / in Okinawa / last Sunday. = 私は / 滞在しました / 沖縄に / 先週の日曜日に
+We / [traveled] / in Osaka / last Sunday. = 私たちは / 旅行しました / 大阪を / 先週の日曜日に
+They / [borrowed] / books / last Sunday. = 彼らは / 借りました / 本を / 先週の日曜日に
+Ms. Brown / [walked] / in the park / last Sunday. = ブラウン先生は / 歩きました / その公園を / 先週の日曜日に
+@23:594 練習1B #pastd pic
+I / [play the guitar] / [every week]. = 私は / ギターをひきます / 毎週 // I / [played the guitar] / [last week]. = 私は / ギターをひきました / 先週
+He / [visits the zoo] / [every week]. = 彼は / 動物園を訪れます / 毎週 // He / [visited the zoo] / [last week]. = 彼は / 動物園を訪れました / 先週
+@23:901 練習2 #past pick
+I / [went] / to the museum / last Saturday. = 私は / 行きました / 博物館に / 先週の土曜日に
+She / [saw] / the movie / last Sunday. = 彼女は / 見ました / その映画を / 先週の日曜日に
+Anna / [met] / my mother / last week. = アナは / 会いました / 私の母に / 先週
+@24:69 語句 #voc
+I traveled in Kyoto / [during] the summer. = 私は京都を旅行しました / 夏の間に !during＝～の間に
+I walk / [for] 30 minutes / every day. = 私は歩きます / 30分間 / 毎日 !for ＋ 時間の長さ＝～の間
+That [mountain] / is beautiful. = あの山は / 美しいです !mountain＝山
+Do you enjoy / [snowboarding]? = あなたは楽しみますか / スノーボードを !snowboarding＝スノーボード（をすること）
+I want to [stay] / here. = 私は滞在したい / ここに !stay＝滞在する
+The winter [vacation] / started / last Friday. = 冬休みは / 始まりました / 先週の金曜日に !vacation＝休暇、休み
+We have dinner / at a restaurant / every [week]. = 私たちは夕食を食べます / レストランで / 毎週 !every week＝毎週
+What do you want to do / on Christmas [Day]? = あなたは何をしたいですか / クリスマスに !Christmas Day＝クリスマス（の日）
+Please [relax]. = どうぞくつろいでください !relax＝くつろぐ
+My town is famous / [for] clean water. = 私の町は有名です / きれいな水で !be famous for ～＝～で有名だ
+What do you do / at [home]? = あなたは何をしますか / 家で !at home＝家で
+@24:731 仕上1A #past 2
+I / [walked] / to the park / last Sunday. = 私は / 歩いて行きました / 公園へ / 先週の日曜日に
+They / [played] / soccer / last Sunday. = 彼らは / しました / サッカーを / 先週の日曜日に
+Meg / [used] / this desk / last Sunday. = メグは / 使いました / この机を / 先週の日曜日に
+Mr. Green / [tried] / natto / last Sunday. = グリーン先生は / 食べてみました / 納豆を / 先週の日曜日に
+My father / [watched] / rugby / last Sunday. = 私の父は / 見ました / ラグビーを / 先週の日曜日に
+@25:32 仕上1B #pastd pic
+I / [enjoy basketball] / [every day]. = 私は / バスケットボールを楽しみます / 毎日 // I / [enjoyed basketball] / [last week]. = 私は / バスケットボールを楽しみました / 先週
+Mr. Ito / [works at home] / [every day]. = 伊藤先生は / 家で仕事をします / 毎日 // Mr. Ito / [worked at home] / [last week]. = 伊藤先生は / 家で仕事をしました / 先週
+My father / [cooks lunch] / [every day]. = 私の父は / 昼食を料理します / 毎日 // My father / [cooked lunch] / [last week]. = 私の父は / 昼食を料理しました / 先週
+@25:433 仕上2 #past pick
+I / [met] / your sister / last week. = 私は / 会いました / あなたのお姉さんに / 先週
+We / [saw] / his cat / this morning. = 私たちは / 見ました / 彼のネコを / 今朝
+Ms. Smith / [went] / to school / by bike / last week. = スミス先生は / 行きました / 学校に / 自転車で / 先週
+@25:639 仕上3 #read box
+P I went back / to Canada / during the winter vacation. = 私は帰りました / カナダに / 冬休みの間に
+P I went to the mountains / and stayed in Whistler Village / for a week. = 私は山に行きました / そしてウィスラー村に滞在しました / 1週間
+P The village is famous / for winter sports. = その村は有名です / 冬のスポーツで
+P I enjoyed snowboarding / there. = 私はスノーボードを楽しみました / そこで
+P On Christmas Day, / I relaxed at home / with my family / in Vancouver. = クリスマスに / 私は家でくつろぎました / 家族と / バンクーバーの
+P On December 31st, / I met my friends / and watched an ice hockey game / with them. = 12月31日に / 私は友達に会いました / そしてアイスホッケーの試合を見ました / 彼らと
+>① went　② enjoyed | 冬休み（もう終わったこと）の話なので過去形にする。go は形がかわって went、enjoy は ed をつけて enjoyed。
+>イ | 本文「stayed in Whistler Village for a week」。for a week＝1週間。
+>① ×　② ○　③ × | 12月31日（On December 31st）の文を見る。①家でくつろいだのはクリスマス。②met my friends＝友達に会った → ○。③watched＝試合を「見た」。自分ではしていない。
+== 174|Unit 9(2) Did you ～?「～しましたか」|p.174〜179|26-30|過去の疑問文＝[[Did ＋ 主語 ＋ 動詞のもとの形 ～?]]\n答え方は Yes, ～ [[did]]. / No, ～ [[didn't]].　「何を～しましたか」は [[What did]] ～?
+@27:266 やって1 #pastq
+[Did] / you [play] / soccer / last Sunday? = ～しましたか / あなたは～する / サッカーを / 先週の日曜日に
+[Did] / you [watch] / TV / today? = ～しましたか / あなたは見る / テレビを / 今日
+[Did] / Ryo [use] / this bag / this morning? = ～しましたか / 良は使う / このバッグを / 今朝
+[Did] / she [eat] / breakfast / at seven? = ～しましたか / 彼女は食べる / 朝食を / 7時に
+[Did] / Ms. Green [write] / hiragana? = ～しましたか / グリーンさんは書く / ひらがなを
+@27:558 やって2 #dida
+Did you get / my card? = あなたは受け取りましたか / 私のはがきを // - [Yes,] / [I did.] = はい / 受け取りました
+Did you run / this morning? = あなたは走りましたか / 今朝 // - [No,] / [I didn't.] = いいえ / 走りませんでした
+Did Saki study / math / today? = 咲は勉強しましたか / 数学を / 今日 // - [Yes,] / [she did.] = はい / 勉強しました
+@27:750 やって3 #pastw
+[What] [did] / you watch? = 何を～しましたか / あなたは見る // - I / [watched] / a soccer game. = 私は / 見ました / サッカーの試合を
+[What] [did] / Mr. Green eat? = 何を～しましたか / グリーン先生は食べる // - He / [ate] / a steak. = 彼は / 食べました / ステーキを
+[Where] [did] / you [visit] / last Saturday? = どこを～しましたか / あなたは訪れる / 先週の土曜日に // - I / [visited] / Tokyo. = 私は / 訪れました / 東京を
+@28:71 練習1 #pastq
+[Did] / you [visit] / Akita / last week? = ～しましたか / あなたは訪れる / 秋田を / 先週
+[Did] / you [study] / English / today? = ～しましたか / あなたは勉強する / 英語を / 今日
+[Did] / Ms. Brown [try] / soba? = ～しましたか / ブラウン先生は食べてみる / そばを
+[Did] / she [see] / a cat / this morning? = ～しましたか / 彼女は見る / ネコを / 今朝
+[Did] / Aya [eat] / sushi / last Monday? = ～しましたか / 彩は食べる / すしを / 先週の月曜日に
+[Did] / he [clean] / his room / at ten? = ～しましたか / 彼はそうじする / 自分の部屋を / 10時に
+@28:462 練習2 #dida
+Did you read / a book / today? = あなたは読みましたか / 本を / 今日 // - [Yes,] / [I did.] = はい / 読みました
+Did they play / soccer / last Sunday? = 彼らはしましたか / サッカーを / 先週の日曜日に // - [No,] / [they didn't.] = いいえ / しませんでした
+Did Bob write / a blog / last Monday? = ボブは書きましたか / ブログを / 先週の月曜日に // - [No,] / [he didn't.] = いいえ / 書きませんでした
+Did Ms. Chen watch / TV / this morning? = チェン先生は見ましたか / テレビを / 今朝 // - [Yes,] / [she did.] = はい / 見ました
+@28:745 練習3 #pastw
+[What] [did] / you cook? = 何を～しましたか / あなたは料理する // - I / [cooked] / bean soup. = 私は / 料理しました / 豆スープを
+[What] [did] / your brother use? = 何を～しましたか / あなたの弟は使う // - He / [used] / his bike. = 彼は / 使いました / 自転車を
+[When] [did] / you write / cards? = いつ～しましたか / あなたは書く / はがきを // - I / [wrote] them / last week. = 私は / それらを書きました / 先週
+[Where] [did] / they go / last Sunday? = どこに～しましたか / 彼らは行く / 先週の日曜日に // - They / [went] / to the zoo. = 彼らは / 行きました / 動物園に
+@29:69 語句 #voc
+I went to Tokyo / with my [family]. = 私は東京に行きました / 家族と !family＝家族
+I / [ate] / chicken curry. = 私は / 食べました / チキンカレーを !ate＝eat（食べる）の過去形。had でもよい
+I / [tried] / natto. = 私は / 食べてみました / 納豆を !tried＝try（試しにやってみる）の過去形
+These are / [traditional] Japanese clothes. = これらは～です / 日本の伝統的な衣服 !traditional＝伝統的な
+New Year's Eve / is a [special] day. = 大みそかは / 特別な日です !special＝特別な
+I want to see / my [grandparents]. = 私は会いたい / 祖父母に !grandparents＝祖父母（2人なので s をつける）
+I / [wrote] / my name / on the notebook. = 私は / 書きました / 自分の名前を / ノートに !wrote＝write（書く）の過去形
+[How] nice! = なんてすてきなのでしょう !How ＋ 様子の単語!＝なんて～なのでしょう
+[Good] / for you! = よくやった / あなたは !Good for you!＝よくやったね
+Do you like / [rice] cakes? = あなたは好きですか / もちが !rice cake＝もち
+@29:676 仕上1 #pastq
+[Did] / you [play] / basketball / last Saturday? = ～しましたか / あなたは～する / バスケットボールを / 先週の土曜日に
+[Did] / Ken [want] / a new pen? = ～しましたか / 健はほしいと思う / 新しいペンを
+[Did] / Mr. Brown [watch] / a soccer game / last week? = ～しましたか / ブラウン先生は見る / サッカーの試合を / 先週
+[Did] / Anna [practice] / tennis / after school? = ～しましたか / アナは練習する / テニスを / 放課後に
+[Did] / your brother [need] / to study English? = ～しましたか / あなたの弟は必要とする / 英語を勉強することを
+[Did] / the girl [turn] / right / at the traffic light? = ～しましたか / その女の子は曲がる / 右に / 信号で
+[Did] / they [look] / at the picture? = ～しましたか / 彼らは見る / その写真を
+@30:30 仕上2 #dida
+Did you run / in the park / this morning? = あなたは走りましたか / 公園で / 今朝 // - [Yes,] / [I did.] = はい / 走りました
+Did Ryo watch / TV / today? = 良は見ましたか / テレビを / 今日 // - [No,] / [he didn't.] = いいえ / 見ませんでした
+Did Ms. Green make / breakfast? = グリーン先生は作りましたか / 朝食を // - [Yes,] / [she did.] = はい / 作りました
+Did your brothers take / pictures / there? = あなたの弟たちは撮りましたか / 写真を / そこで // - [No,] / [they didn't.] = いいえ / 撮りませんでした !your brothers（弟たち）→ 答えの文では they
+@30:301 仕上3 #pastw
+[What] [did] / you want / to buy? = 何を～しましたか / あなたは～したい / 買うこと // - I / [wanted] to buy / a cap. = 私は / 買いたかったです / 帽子を
+[What] [did] / your father write? = 何を～しましたか / あなたのお父さんは書く // - He / [wrote] / New Year's cards. = 彼は / 書きました / 年賀状を
+[Where] [did] / you see / him? = どこで～しましたか / あなたは見る / 彼を // - I / [saw] him / at the station. = 私は / 彼を見ました / 駅で
+[How] [did] / you go / to the station? = どのように～しましたか / あなたは行く / 駅へ // - I / [went] / to the station / by bike. = 私は / 行きました / 駅へ / 自転車で !how＝どのように（方法をたずねる）
+@30:681 仕上4 #read box
+P Did you eat / rice cakes? = あなたは食べましたか / おもちを
+P No, I didn't. = いいえ、食べませんでした
+P But we ate special soba / on New Year's Eve. = でも私たちは特別なそばを食べました / 大みそかに
+P How nice! / How about you, / Riko? = なんてすてき / あなたはどうですか / 理子
+P What did you do? = あなたは何をしましたか
+P I cleaned / my grandparents' house / with my family. = 私はそうじしました / 祖父母の家を / 家族と
+>didn't | Did you ～? に No で答える → No, I didn't.（did not の短い形）。空所は1つなので1語で書く。
+>special soba | アナの言葉「we ate special soba on New Year's Eve」。New Year's Eve＝大みそか。食べたもの2語をぬき出す。
+What did Riko do / with her family? = 理子は何をしましたか / 家族と // - [She cleaned] / [her grandparents' house] / [(with her family).] = 彼女はそうじしました / 祖父母の家を / （家族と） !本文は「I cleaned my ～」。理子のことを答えるので I → She、my → her にかえる
+== 180|Unit 9(3) didn't「～しませんでした」|p.180〜185|31-35|過去の否定文＝[[did not（didn't）＋ 動詞のもとの形]]\ndidn't のあとは、必ず[[もとの形]]にもどす（went → didn't go）。
+@32:363 やって1A #pastn
+I / [did] [not] clean / my room / last Saturday. = 私は / そうじしませんでした / 部屋を / 先週の土曜日に
+They / [did] [not] [watch] / soccer / last week. = 彼らは / 見ませんでした / サッカーを / 先週
+He / [didn't] [go] / to the park / last Sunday. = 彼は / 行きませんでした / 公園に / 先週の日曜日に
+Anna / [didn't] [see] / pandas / at the zoo. = アナは / 見ませんでした / パンダを / 動物園で
+@32:632 やって1B #pastn
+I / [did not have] / [breakfast] / this morning. = 私は / 食べませんでした / 朝食を / 今朝
+My mother / [didn't use] / [her] bike. = 私の母は / 使いませんでした / 自転車を
+Mr. Tani / [did not walk] / [to] school / today. = 谷先生は / 歩いて来ませんでした / 学校に / 今日
+@32:878 やって2 #past
+[I] / [studied] / [math] / [last Sunday.] = 私は / 勉強しました / 数学を / 先週の日曜日に
+[Did you meet] / [him] / [last week?] = あなたは会いましたか / 彼に / 先週 #pastq
+[My brother] / [did not write] / [New Year's cards.] = 私の弟は / 書きませんでした / 年賀状を #pastn
+@33:71 練習1A #pastn
+I / [did] [not] visit / Tokyo / last week. = 私は / 訪れませんでした / 東京を / 先週
+We / [did] [not] [help] / Ms. Sato / this morning. = 私たちは / 手伝いませんでした / 佐藤先生を / 今朝
+He / [didn't] [eat] / soba / for lunch / today. = 彼は / 食べませんでした / そばを / 昼食に / 今日
+My sister / [didn't] [get] up / at seven. = 私の妹は / 起きませんでした / 7時に
+They / [didn't] [see] / a movie / at home. = 彼らは / 見ませんでした / 映画を / 家で
+@33:397 練習1B #pastn
+I / [did not watch] / [TV] / today. = 私は / 見ませんでした / テレビを / 今日
+He / [didn't take] / [pictures] / there. = 彼は / 撮りませんでした / 写真を / そこで
+Misa / [did not practice] / [the piano] / last week. = 美沙は / 練習しませんでした / ピアノを / 先週
+Meg and Anna / [didn't come] / [to school] / last Thursday. = メグとアナは / 来ませんでした / 学校に / 先週の木曜日
+@33:728 練習2 #past
+[I] / [cleaned] / [my room] / [last Saturday.] = 私は / そうじしました / 部屋を / 先週の土曜日に
+[He] / [bought] / [some flowers] / [last Friday.] = 彼は / 買いました / 花を / 先週の金曜日に
+[My mother] / [did not eat] / [curry] / [for lunch.] = 私の母は / 食べませんでした / カレーを / 昼食に #pastn
+[Did many people come] / [to the park?] = 多くの人々が来ましたか / 公園に #pastq
+@34:71 語句 #voc
+I played / the [board] game. = 私はしました / そのボードゲームを !board game＝ボードゲーム
+I want to [spend] / this weekend / with my friends. = 私は過ごしたい / 今週末を / 友達と !spend＝（時を）過ごす
+I [spent] / New Year's Day / in America. = 私は過ごしました / 元日を / アメリカで !spent＝spend（過ごす）の過去形
+I [bought] / a map. = 私は買いました / 地図を !bought＝buy（買う）の過去形
+My mother / [read] / the newspaper. = 私の母は / 読みました / 新聞を !read の過去形は同じつづり。読み方だけ「レッド」にかわる
+Your [future] / is not bad. = あなたの未来は / 悪いものではありません !future＝未来
+It is not [so] cold / today. = そんなに寒くありません / 今日は !not so ～＝そんなに～ない
+We [came] / here / by bike. = 私たちは来ました / ここに / 自転車で !came＝come（来る）の過去形
+What is / your [wish]? = 何ですか / あなたの願い事は !wish＝願い、願い事
+I [had] / a wonderful time. = 私は過ごしました / すばらしい時を !had＝have の過去形。have a ～ time＝～な時を過ごす
+I [got] / the ticket. = 私は手に入れました / チケットを !got＝get（手に入れる）の過去形
+Did you [have] / a good time? = あなたは過ごしましたか / よい時間を !Did で始まる文なので、have はもとの形
+@34:796 仕上1A #pastn
+I / [did] [not] visit / Osaka / last month. = 私は / 訪れませんでした / 大阪を / 先月
+He / [did] [not] [watch] / rugby / at home. = 彼は / 見ませんでした / ラグビーを / 家で
+My grandparents / [didn't] [stay] / at my house. = 祖父母は / 滞在しませんでした / 私の家に
+He / [didn't] [come] / to school / at eight / this morning. = 彼は / 来ませんでした / 学校に / 8時に / 今朝
+Meg / [didn't] [go] / to the library / last Sunday. = メグは / 行きませんでした / 図書館へ / 先週の日曜日に
+@35:30 仕上1B #pastn
+I / [did not meet] / [him] / last Saturday. = 私は / 会いませんでした / 彼に / 先週の土曜日
+Eddy / [did not write] / [a blog] / last week. = エディは / 書きませんでした / ブログを / 先週
+We / [didn't take] / [pictures] / there. = 私たちは / 撮りませんでした / 写真を / そこで
+My father / [didn't make] / [breakfast] / [this] morning. = 私の父は / 作りませんでした / 朝食を / 今朝
+@35:331 仕上2 #past
+[I] / [studied] / [English] / [last weekend.] = 私は / 勉強しました / 英語を / 先週末に
+[My mother] / [read] / [this book] / [last Saturday.] = 私の母は / 読みました / この本を / 先週の土曜日に !reads の s をとる。read の過去形は同じつづりで「レッド」と読む
+[I] / [did not see] / [a movie] / [last Sunday.] = 私は / 見ませんでした / 映画を / 先週の日曜日に #pastn
+[Did they have] / [a good time?] = 彼らは過ごしましたか / よい時間を #pastq
+[What did he eat] / [for lunch] / [today?] = 彼は何を食べましたか / 昼食に / 今日 #pastw !下線の curry＝「何を」の答え → What を文の最初に置く
+@35:735 仕上3 #read box
+P On New Year's Day, / Jun, his grandparents, and I / went to a shrine. = 元日に / 純と祖父母と私は / 神社に行きました
+P Many people came / to the shrine. = 多くの人々が来ました / その神社に
+P I bought / a fortune slip. = 私は買いました / おみくじを
+P Jun read it / and said, = 純はそれを読みました / そして言いました
+P "It's sue-kichi. / Your future is not so bad." = それは末吉です / あなたの未来はそんなに悪くありません
+P I did not buy / a good luck charm, = 私は買いませんでした / お守りを
+P but I got a special wooden tablet / and wrote my wish / on it. = でも特別な絵馬を手に入れました / そして願い事を書きました / その上に
+>① came　② wrote | 元日の思い出（もう終わったこと）なので過去形。come → came、write → wrote。どちらも形がかわる動詞。
+>a fortune slip | 「買った」＝bought をさがす。「I bought a fortune slip.」の a fortune slip（おみくじ）が3語。
+Did Eddy buy / a good luck charm? = エディは買いましたか / お守りを // - [No,] / [he didn't (did not).] = いいえ / 買いませんでした !本文「I did not buy a good luck charm」。Eddy → he で答える
+== 188|Unit 10(1) was・were「～でした」|p.188〜193|36-40|「～でした」「～にいました」＝[[was]]・[[were]]。\nam・is → was、are → were。疑問文は [[Was・Were を前に]]出す。否定文は was・were のあとに [[not]]。
+@37:327 やって1 #bep 2
+I / [was] / a student / last year. = 私は / ～でした / 学生 / 去年
+We / [were] / free / last Sunday. = 私たちは / ～でした / ひま / 先週の日曜日
+He / [was] / in the park / this morning. = 彼は / いました / 公園に / 今朝
+@37:548 やって2 #bepq
+[Were] [you] / fifteen / last year? = あなたは～でしたか / 15歳 / 昨年
+[Were] [they] / angry / last Sunday? = 彼らは～でしたか / 怒って / 先週の日曜日に
+[Was] [she] / happy / this morning? = 彼女は～でしたか / うれしい / 今朝
+@37:747 やって3 #bepa
+Were you busy / today? = あなたは忙しかったですか / 今日 // - Yes, / [I] [was]. = はい / 忙しかったです // - No, / [I] [was] [not]. = いいえ / 忙しくなかったです !「あなたは」と聞かれたら「私は」で答える → I なので was
+Were they hungry / at noon / today? = 彼らは空腹でしたか / 正午に / 今日 // - Yes, / [they] [were]. = はい / 空腹でした // - No, / [they] [were] [not]. = いいえ / 空腹ではなかったです
+Was Meg at home / this morning? = メグは家にいましたか / 今朝 // - Yes, / [she] [was]. = はい / いました // - No, / [she] [was] [not]. = いいえ / いませんでした
+@38:70 練習1 #bep 2
+I / [was] / a tennis player / last year. = 私は / ～でした / テニスの選手 / 去年
+You / [were] / happy / this morning. = あなたは / ～でした / うれしい / 今朝
+We / [were] / at home / last Sunday. = 私たちは / いました / 家に / 先週の日曜日
+She / [was] / busy / last Friday. = 彼女は / ～でした / 忙しい / 先週の金曜日
+My parents / [were] / in Fukuoka / last month. = 私の両親は / いました / 福岡に / 先月
+@38:402 練習2 #bepq
+[Were] [you] / a teacher / last year? = あなたは～でしたか / 先生 / 昨年
+[Were] [they] / late / this morning? = 彼らは～でしたか / 遅刻 / 今朝
+[Was] [he] / in Kobe / last week? = 彼はいましたか / 神戸に / 先週
+[Was] [Meg] / free / today? = メグは～でしたか / ひま / 今日
+[Were] your sisters / at home / at 11:00? = あなたのお姉さんたちはいましたか / 家に / 11時に
+@38:712 練習3 #bepa
+Was this book / interesting? = この本は～でしたか / おもしろい // - Yes, / [it] [was]. = はい / おもしろかったです // - No, / [it] [was] [not]. = いいえ / おもしろくなかったです !this book（物1つ）→ 答えの文では it
+Were Ken and Yuji / busy? = 健と裕二は～でしたか / 忙しい // - Yes, / [they] [were]. = はい / 忙しかったです // - No, / [they] [weren't]. = いいえ / 忙しくなかったです !空所が2つしかないので were not を短くして weren't
+@38:917 練習4 #bepn
+[It was not] / hot / this morning. = （天気は）～ではありませんでした / 暑い / 今朝は
+[Were they] / [angry] / today? = 彼らは～でしたか / 怒って / 今日 #bepq
+@39:71 語句 #voc
+Do you [remember] / him? = あなたは覚えていますか / 彼のことを !remember＝～を覚えている、思い出す
+[Anyone] / can become a hero. = だれもが / ヒーローになることができます !anyone＝（ふつうの文で）だれでも
+They look / [bored]. = 彼らは見えます / 退屈そうに !bored＝退屈した
+Did you win / first [place]? = あなたは勝ち取りましたか / 1位を !first place＝1位
+He was nervous, / but I didn't [realize] that. = 彼は緊張していました / でも私はそれに気がつきませんでした !realize＝～に気がつく
+This is / my [mistake]. = これは～です / 私の誤り !mistake＝誤り、まちがい
+We [made] / a desk. = 私たちは作りました / 机を !made＝make（作る）の過去形
+I [won] / the contest. = 私は勝ちました / コンテストで !won＝win（勝つ）の過去形。読み方は「ワン」
+I started / [anyway]. = 私は始めました / とにかく !anyway＝とにかく
+What is / your [best] memory? = 何ですか / あなたのいちばんよい思い出は !best＝いちばんよい
+[At] first, / we practiced hard. = 最初は / 私たちは熱心に練習しました !at first＝最初は
+He doesn't [like] / singing. = 彼は好きではありません / 歌うことが !like ～ing＝～することが好き
+@39:797 仕上1 #bep 2
+I / [was] / busy / at noon / today. = 私は / ～でした / 忙しい / 正午に / 今日
+Meg and I / [were] / in the library / last Saturday. = メグと私は / いました / 図書館に / 先週の土曜日
+Yuki / [was] / hungry / this morning. = 有希は / ～でした / 空腹 / 今朝
+They / [were] / our teachers / last year. = 彼らは / ～でした / 私たちの先生 / 去年
+@40:29 仕上2 #bepq
+[Were] you / baseball fans? = あなたたちは～でしたか / 野球のファン
+[Were] [they] / soccer players / last year? = 彼らは～でしたか / サッカーの選手 / 昨年
+[Was] [Ken] / bored / in the evening? = 健は～でしたか / うんざりして / 夕方
+@40:233 仕上3 #bepa
+Was Ms. Green angry / today? = グリーンさんは怒っていましたか / 今日 // - Yes, / [she] [was]. = はい / 怒っていました // - No, / [she] [wasn't]. = いいえ / 怒っていませんでした !Ms.＝女性 → she。空所が2つなので wasn't
+Were your brothers free / last week? = あなたの兄弟はひまでしたか / 先週 // - Yes, / [they] [were]. = はい / ひまでした // - No, / [they] [weren't]. = いいえ / ひまではなかったです !空所が2つなので weren't
+@40:434 仕上4 #bepn
+[He was not] / in Class 1-3. = 彼は～ではありませんでした / 1年3組
+[Was the restaurant] / [crowded] / last Sunday? = そのレストランは～でしたか / こみ合って / 先週の日曜日に #bepq
+[Were Misa and Yuki] / [in the gym] / this morning? = 美沙と有希はいましたか / 体育館に / 今朝 #bepq
+@40:689 仕上5 #read box
+P Were you nervous / during the contest? = あなたは緊張していましたか / コンクールの間
+P No, I wasn't, / but I made some mistakes. = いいえ、していませんでした / でもいくつかまちがえました
+P Really? / Well, anyone can make mistakes. = 本当に / ええと、だれでもまちがえることはあります
+P We won / anyway. = 私たちは勝ちました / とにかく
+P We were so happy / after the contest. = 私たちはとてもうれしかったです / コンクールのあと
+P I know. / It's my best memory. = そうだね / それは私のいちばんよい思い出です
+P I like singing / now. = 私は歌うことが好きです / 今は
+>wasn't | Were you ～? に No で答える → No, I wasn't.（was not の短い形）。I なので weren't ではない。
+>We won anyway. | 結果＝勝ったか負けたか。won（勝った）がある文を、最初の We からピリオドまで全部書く。
+>① ×　② ○ | ①「I made some mistakes」＝いくつかまちがえた → ×。②「I like singing now.」＝今は歌うことが好き → ○。
+== 194|Unit 10(2) was・were ～ing「～していました」|p.194〜199|41-45|「（そのとき）～していました」＝[[was・were ＋ 動詞の ing 形]]。\nam・is → was、are → were にかえるだけ。疑問文は Was・Were を前に、否定文は [[was not・were not]] ＋ ～ing。
+@42:318 やって1 #pp
+I / [was] [reading] / a book. = 私は / 読んでいました / 本を
+We / [were] [eating] / lunch. = 私たちは / 食べていました / 昼食を
+She / [was] [playing] / the guitar. = 彼女は / ひいていました / ギターを
+@42:510 やって2 #ppq
+[Were you playing] / [tennis?] = あなたはしていましたか / テニスを // - [Yes,] / [I was.] = はい / していました
+[Was she drinking] / [tea?] = 彼女は飲んでいましたか / 紅茶を // - [Yes,] / [she was.] = はい / 飲んでいました
+[Was Tom using] / [a computer?] = トムは使っていましたか / コンピュータを // - [No,] / [he wasn't (was not).] = いいえ / 使っていませんでした
+@42:705 やって3 #ppw
+[What] / [were you doing] / then? = 何を / あなたはしていましたか / そのとき
+[What] / [was Aya doing] / at 9:00 / this morning? = 何を / 彩はしていましたか / 9時に / 今朝
+@42:882 やって4 #ppn 2
+I / [was] [not] walking / in the park / then. = 私は / 歩いていませんでした / 公園で / そのとき
+My sisters / [were] [not] singing / at noon. = 私の姉妹は / 歌っていませんでした / 正午に
+@43:70 練習1 #pp
+I / [was] [watching] / TV. = 私は / 見ていました / テレビを
+Aya and Saki / [were] [studying] / English. = 彩と咲は / 勉強していました / 英語を
+He / [was] [taking] / pictures. = 彼は / 撮っていました / 写真を
+My parents / [were] [working]. = 私の両親は / 仕事をしていました
+@43:341 練習2 #ppq
+[Were you singing?] = あなたは歌っていましたか // - [Yes,] / [I was.] = はい / 歌っていました
+[Was Lily speaking] / [Japanese?] = リリーは話していましたか / 日本語を // - [No,] / [she wasn't (was not).] = いいえ / 話していませんでした
+[Was Mr. Sato playing] / [the guitar?] = 佐藤さんはひいていましたか / ギターを // - [Yes,] / [he was.] = はい / ひいていました
+[Were your brothers swimming?] = あなたの弟たちは泳いでいましたか // - [No,] / [they weren't (were not).] = いいえ / 泳いでいませんでした
+@43:611 練習3 #ppw
+[What] / [were you reading] / then? = 何を / あなたは読んでいましたか / そのとき
+[What] / [was Nana doing] / at 10:00 / this morning? = 何を / 奈々はしていましたか / 10時に / 今朝
+@43:827 練習4 #ppn 2
+I / [was] [not] making / a cake / then. = 私は / 作っていませんでした / ケーキを / そのとき
+They / [were] [not] running / at noon / yesterday. = 彼らは / 走っていませんでした / 正午に / 昨日
+My mother / [wasn't] working / at home / at 6 a.m. = 私の母は / 働いていませんでした / 家で / 午前6時に !空所が1つなので was not を短くして wasn't
+@44:74 語句 #voc
+Let's play soccer / during lunch [break]. = サッカーをしましょう / 昼休みの間に !lunch break＝昼休み
+She was in the park / [then]. = 彼女は公園にいました / そのとき !then＝そのとき
+I'm looking / [for] Ms. Chen. = 私は見ています / チェン先生をさがして !look for ～＝～をさがす
+I met him / [yesterday]. = 私は彼に会いました / 昨日 !yesterday＝昨日
+My [heart] / was beating. = 私の心臓は / どきどきしていました !heart＝心臓、心
+I enjoy / [each] and every day. = 私は楽しみます / 毎日毎日を !each and every ～＝どの～も（1つ1つを強めた言い方）
+I can run / [fast]. = 私は走ることができます / 速く !fast＝速く
+I want to join / the volunteer group / with you [all]. = 私は参加したい / ボランティア団体に / みなさん全員と !you all＝みなさん全員
+[These] books / are interesting. = これらの本は / おもしろいです !these ＋ 複数の名詞＝これらの～
+I was in Class 1-2 / [this] year. = 私は1年2組でした / 今年 !this year＝今年
+I was nervous / on my [way] / to school. = 私は緊張していました / 途中で / 学校へ行く !on my way to ～＝～へ行く途中で
+This picture / [brings] back / wonderful memories. = この写真は / 思い出させます / すばらしい思い出を !bring back ～＝～を思い出させる。主語が1つの物なので s をつける
+@44:820 仕上1 #pp
+I / [was] [playing] / the piano. = 私は / ひいていました / ピアノを
+They / [were] [working] / here. = 彼らは / 働いていました / ここで
+He / [was] [running]. = 彼は / 走っていました
+Ms. Green / [was] [writing] / kanji. = グリーン先生は / 書いていました / 漢字を
+Mina and Yuki / [were] [making] / lunch. = 美奈と有希は / 作っていました / 昼食を
+@45:92 仕上2 #ppq
+[Were you reading] / [a book?] = あなたは読んでいましたか / 本を // - [Yes,] / [I was.] = はい / 読んでいました
+[Was Mai studying] / [English?] = 麻衣は勉強していましたか / 英語を // - [No,] / [she wasn't (was not).] = いいえ / 勉強していませんでした
+[Were your grandparents watching] / [TV?] = あなたの祖父母は見ていましたか / テレビを // - [No,] / [they weren't (were not).] = いいえ / 見ていませんでした
+@45:289 仕上3 #ppw
+[What] / [was he doing] / then? = 何を / 彼はしていましたか / そのとき
+[What] / [were your parents watching] / at 3 p.m. / yesterday? = 何を / あなたの両親は見ていましたか / 午後3時に / 昨日
+@45:496 仕上4 #ppn 2
+I / [was] [not] taking / a picture / then. = 私は / 撮っていませんでした / 写真を / そのとき
+We / [were] [not] cooking / at 9:00 / yesterday. = 私たちは / 料理をしていませんでした / 9時に / 昨日
+Misa / [wasn't] using / my umbrella. = 美沙は / 使っていませんでした / 私の傘を !空所が1つなので wasn't
+We / [weren't] [walking] / in the park. = 私たちは / 歩いていませんでした / 公園を !空所が2つ。walking も入れるので、were not は短くして weren't
+@45:783 仕上5 #read box
+P Hey, Jun. / I didn't see you / during lunch break. = やあ、純 / あなたを見かけませんでした / 昼休みの間
+P What were you doing? = 何をしていたのですか
+P I was playing soccer / then. = 私はサッカーをしていました / そのとき
+P Were you looking for me? = あなたは私をさがしていましたか
+P Yes. / I wanted to show this / to you. = はい / 私はこれを見せたかったのです / あなたに
+P It's a photo album / for this year. = それは写真アルバムです / 今年の
+P I made it / yesterday. = 私はそれを作りました / 昨日
+>サッカーをしていた。 | 純の言葉「I was playing soccer then.」。then＝そのとき＝昼休み。
+Anna was [looking] / for Jun / during lunch break. = アナはさがしていました / 純を / 昼休みの間 // Anna made / a [photo] [album] / yesterday. = アナは作りました / 写真アルバムを / 昨日 !①純の「Were you looking for me?」にアナが Yes. と答えている。②「It's a photo album … I made it yesterday.」の it＝a photo album
+== 200|Unit 10(3) There is ～.「～があります」|p.200〜205|46-50|「～があります・います」＝[[There is ＋ 1つのもの]] / [[There are ＋ 2つ以上のもの]]。\n「ありました」は There [[was]] / There [[were]]。疑問文は [[Is there ～?]] / [[Are there ～?]]
+@47:318 やって1 #th
+[There] [is] / a park / near my house. = あります / 公園が / 私の家の近くに
+[There] [are] / three girls / in the room. = います / 3人の女の子が / 部屋に
+[There] [are] / some dogs / under the bench. = います / 何匹かのイヌが / ベンチの下に
+[There] [was] / a guitar / by the tree. = ありました / 1本のギターが / 木のそばに
+@47:577 やって2 #thq
+[Is there] / [a boy] / under the tree? = いますか / 男の子が / 木の下に
+[Is there] / [a restaurant] / around here? = ありますか / レストランが / このあたりに
+[Are there] / [many people] / in the park? = いますか / たくさんの人が / 公園に !people＝「人々」。s がなくても2人以上なので are
+@47:869 やって3 #tha
+Is there / a station / near your house? = ありますか / 駅が / あなたの家の近くに // - Yes, / [there] [is]. = はい / あります // - No, / [there] [is] [not]. = いいえ / ありません
+Are there / any singers / on the stage? = いますか / 何人か歌手が / 舞台上に // - Yes, / [there] [are]. = はい / います // - No, / [there] [are] [not]. = いいえ / いません
+@48:75 練習1 #th
+[There] [is] / a station / near our school. = あります / 駅が / 私たちの学校の近くに
+[There] [are] / thirty students / in this class. = います / 30人の生徒が / このクラスには
+[There] [are] / some trees / by the lake. = あります / 何本かの木が / 湖のそばに
+[There] [was] / a bag / under the desk. = ありました / 1つのバッグが / 机の下に
+[There] [were] / three cats / in the park. = いました / 3匹のネコが / 公園に
+@48:405 練習2 #thq
+[Is there] / [a restaurant] / near the station? = ありますか / レストランが / 駅の近くに
+[Is there] / [a school] / by the river? = ありますか / 学校が / 川のそばに
+[Are there] / [any children] / on the stage? = いますか / 何人か子供が / 舞台上に !children は child の複数形なので are
+[Were there] / [any students] / in the classroom? = いましたか / 何人か生徒が / 教室に !「いましたか」＝過去 → were
+@48:796 練習3 #tha
+Is there / a large park / in your city? = ありますか / 大きな公園が / あなたの市に // - Yes, / [there] [is]. = はい / あります // - No, / [there] [is] [not]. = いいえ / ありません
+Are there / many people / in the gym? = いますか / たくさんの人が / 体育館に // - Yes, / [there] [are]. = はい / います // - No, / [there] [are] [not]. = いいえ / いません
+Is there / a museum / near your school? = ありますか / 博物館が / あなたの学校の近くに // - Yes, / [there] [is]. = はい / あります // - No, / [there] [isn't]. = いいえ / ありません !空所が2つなので is not を短くして isn't
+@49:75 語句 #voc
+I enjoyed / the [trip] / in London. = 私は楽しみました / 旅行を / ロンドンでの !trip＝旅行
+I visited / my grandparents / [in] August. = 私は訪ねました / 祖父母を / 8月に !in ＋ 月の名前＝～月に
+Is this / a hot [spring]? = これは～ですか / 温泉 !hot spring＝温泉
+[There's] / a dog / in the park. = います / 1匹のイヌが / 公園に !空所が1つなので There is を短くして There's
+We stayed there / [for] two nights. = 私たちはそこに滞在しました / 二晩 !for ＋ 期間＝～の間
+The [main] event / is a campfire. = 主なイベントは / キャンプファイアです !main＝主な
+There are / beautiful flowers / [around] the lake. = あります / 美しい花々が / 湖のまわりに !around＝～のまわりに
+We enjoyed talking / a [lot]. = 私たちは話して楽しみました / たくさん !a lot＝たくさん
+Let's [set] up / our tent / here. = 建てましょう / テントを / ここに !set up ～＝～を建てる
+He [isn't] / from Osaka. = 彼は～ではありません / 大阪の出身 !空所が1つなので is not を短くして isn't
+They [aren't] / baseball fans. = 彼らは～ではありません / 野球のファン !空所が1つなので are not を短くして aren't
+@49:774 仕上1 #th
+[There] [is] / a stadium / in my city. = あります / スタジアムが / 私の市には
+[There] [are] / three restaurants / around here. = あります / 3軒のレストランが / このあたりに
+[There] [are] / three cats / on the bed. = います / 3匹のネコが / ベッドの上に
+[There] [was] / a bike / under that tree. = ありました / 自転車が / あの木の下に
+[There] [were] / many textbooks / on my desk. = ありました / たくさんの教科書が / 私の机の上に
+@50:36 仕上2 #thq
+[Is there] / [a dog] / under the bench? = いますか / イヌが / ベンチの下に
+[Is there] / [a library] / near your school? = ありますか / 図書館が / あなたたちの学校の近くに
+[Are there] / [any restaurants] / on the street? = ありますか / 何軒かレストランが / その通りに
+[Were there] / [many performers] / [by] the tree? = いましたか / たくさんの演技者が / 木のそばに !by ～＝～のそばに
+@50:366 仕上3 #tha
+Is there / a bench / under the tree? = ありますか / ベンチが / 木の下に // - Yes, / [there] [is]. = はい / あります // - No, / [there] [isn't]. = いいえ / ありません
+Are there / many children / in the park? = いますか / たくさんの子供が / 公園に // - Yes, / [there] [are]. = はい / います // - No, / [there] [aren't]. = いいえ / いません
+Is there / an umbrella / in your bag? = ありますか / 傘が / あなたのバッグの中に // - Yes, / [there] [is]. = はい / あります // - No, / [there] [isn't]. = いいえ / ありません
+@50:630 仕上4 #read box
+P I remember / our school camping trip / in July. = 私は思い出します / 学校のキャンプ旅行を / 7月の
+P We went / to Lake Sakura. = 私たちは行きました / サクラ湖に
+P There is a campground / near the lake. = キャンプ場があります / 湖の近くに
+P The campground / is large and clean. = そのキャンプ場は / 大きくてきれいです
+P There is a hot spring, / too. = 温泉があります / また
+P We set up our tents / and stayed for two nights. = 私たちはテントを建てました / そして二晩泊まりました
+P The main event / on the second evening / was a campfire. = 主なイベントは / 2日目の夜の / キャンプファイアでした
+When did Anna go / to Lake Sakura? = アナはいつ行きましたか / サクラ湖に // - She went there / in [July]. = 彼女はそこに行きました / 7月に !本文1文め「our school camping trip in July」
+There are / a [campground] / and a [hot] spring / near Lake Sakura. = あります / キャンプ場が / そして温泉が / サクラ湖の近くに !「There is a campground near the lake.」と「There is a hot spring, too.」をまとめた文
+>キャンプファイア | 最後の文「The main event on the second evening was a campfire.」。the second evening＝2日目の夜。
+== 206|Real Life English 6 病院で（症状を伝える）|p.206〜207|51-52|[[What's wrong?]]「どうしましたか」→ [[I have a ＋ 症状.]]「～がします」\n指示するときは動詞で始める：[[Take]] this medicine.「この薬を飲みなさい」
+@52:325 やって1 #hosp pic
+[What's] wrong? = どうしましたか // - I [have] / a headache. = 私はあります / 頭痛が
+What's [wrong]? = どうしましたか // - I [have] / a [fever]. = 私はあります / 熱が
+[What's] wrong? = どうしましたか // - I [have] / a [stomachache]. = 私はあります / 腹痛が
+[What's] [wrong]? = どうしましたか // - I [have] / a [toothache]. = 私はあります / 歯痛が
+@52:745 やって2 #hosp2
+[When did] / [the headache start]? = いつ～しましたか / 頭痛が始まる #pastw !過去の疑問文。When のあとは did ＋ 主語 ＋ 動詞のもとの形
+[I have] / [a pain] / here. = 私はあります / 痛みが / ここに !have a pain＝痛みがある。「ここが痛い」は「ここに痛みを持っている」と考える
+@52:976 やって3 #hosp3
+[Take] / this medicine. = 飲みなさい / この薬を !「薬を飲む」は drink ではなく take を使う
+[Take] / a [rest], / Ken. = とりなさい / 休みを / 健 !take a rest＝ひと休みする

@@ -28,7 +28,7 @@ for no, title, src, _, pr in W.UNITS:
         if not L: btn.append([p, fx(x), fy(p, y), d, 0, nm])
         for c, lb, q, a, b in L:
             m = max(0, round(fy(q, b) - .014, 4)); marks.append([q, m, d, c]); nav.append([q, m, d, c, lb]); btn.append([q, fx(a), fy(q, b), d, c, lb])
-    for p in range(1, len(src) + 1): a = [m[2] for m in marks if m[0] == p]; pages.append(a[0] if a else pages[-1])
+    for p in range(1, len(src) + 1): a = [m[2] for m in marks if m[0] == p]; pages.append(a[0] if a else pages[-1] if pages else 1)
     new.set_metadata({"title": f"{getattr(W, 'BOOK', '学校ワーク')} {W.GRADE}{getattr(W, "SUBJ", "数学")} {no} {title} 問題"}); new.save(f"{out}/{PRE}-{no}-mondai.pdf", garbage=4, deflate=True)
     json.dump({"keep": True, "pages": pages, "marks": marks, "nav": nav, "btn": btn}, open(f"{out}/{PRE}-{no}-mondai.daimon.json", "w"), ensure_ascii=False, separators=(",", ":"))
     if chk:

@@ -1,0 +1,807 @@
+# 英語スマートワーク 中2。書き方は e1.txt と同じ。日本語のほうに [ ] があれば、日本語が答え
+== 120|Unit 5(1) how to ～・what to ～「～のし方」「何を～すべきか」|p.120〜125|1-5|[[how to ＋ 動詞のもとの形]]＝「～のし方」「どうやって～するか」。\n[[what to ～]]＝何を～すべきか、[[when to ～]]＝いつ～すべきか、[[where to ～]]＝どこで（へ）～すべきか。
+@2:285 やって1A #qto
+I know / how to play baseball. = 私は知っています / [野球のし方] を
+We know / what to buy. = 私たちはわかっています / [何を買うべきか]
+@2:452 やって1B #qto
+I know / [what to see] / [in America]. = 私はわかっています / 何を見るべきか / アメリカで
+He knows / [what to read] / [today]. = 彼はわかっています / 何を読むべきか / 今日
+Takeshi knows / [how to run] / [fast]. = 武史は知っています / 走る方法を / 速く
+@2:675 やって2 #qton
+[I do not know] / [how to take pictures.] = 私は知りません / 写真の撮り方を
+[I do not know] / [what to do] / [tomorrow.] = 私はわかりません / 何をすべきか / 明日
+@2:846 やって3 #qto 2
+She knows / [where] to buy / milk. = 彼女は知っています / どこで買うべきか / 牛乳を
+Mr. Brown knows / [how] to write / hiragana. = ブラウンさんは知っています / 書き方を / ひらがなの
+I don't know / [what] to bring / to school. = 私はわかりません / 何を持っていくべきか / 学校に
+@3:72 練習1A #qto
+I know / how to swim. = 私は知っています / [泳ぎ方（泳ぐ方法）] を
+Bill knows / what to read. = ビルはわかっています / [何を読むべきか]
+Hitomi knows / how to play the piano. = 仁美は知っています / [ピアノのひき方] を
+@3:281 練習1B #qto
+We know / [what to do] / [today]. = 私たちはわかっています / 何をすべきか / 今日
+She knows / [how to play the guitar]. = 彼女は知っています / ギターのひき方を
+I know / [how to dance] / [well]. = 私は知っています / おどる方法を / じょうずに
+He knows / [what to buy] / [for the party]. = 彼はわかっています / 何を買うべきか / パーティーに向けて
+@3:545 練習2 #qton
+[I do not know] / [what to say] / [to Mark.] = 私はわかりません / 何を言うべきか / マークに
+[He does not know] / [how to use a computer.] = 彼は知りません / コンピュータの使い方を
+@3:702 練習3 #qto 2
+Ms. Tanaka knows / [where] to buy / a ticket. = 田中さんはわかっています / どこで買うべきか / チケットを
+I know / [how] to play tennis. = 私は知っています / テニスのし方を
+They didn't know / [when] to leave / home. = 彼らはわかりませんでした / いつ出発するべきか / 家を
+She knows / [what] to study / for the future. = 彼女はわかっています / 何を勉強すべきか / 将来に向けて
+@3:993 練習4 #qto
+[I know] / [how to make an apple pie.] = 私は知っています / アップルパイの作り方を
+@4:72 語句 #voc
+This is / a universal design [product]. = これは～です / ユニバーサルデザイン製品 !product＝製品
+You [can] see / Tokyo Tower / from here. = あなたたちは見ることができます / 東京タワーを / ここから !can ＋ 動詞のもとの形＝～できる
+He [will] arrive / at the museum / soon. = 彼は着くでしょう / 博物館に / まもなく !will ＋ 動詞のもとの形＝～するでしょう
+You cannot use / that [automatic] door / now. = あなたは使うことができません / あの自動ドアを / 今 !automatic＝自動の
+Everyone can use / the sports [facility]. = だれでも利用することができます / そのスポーツ施設を !facility＝施設、設備
+She put / a [bottle] / on the table. = 彼女は置きました / びんを / テーブルの上に !bottle＝びん
+I went / to the [public] museum / yesterday. = 私は行きました / 公立博物館に / 昨日 !public＝公の、公共の
+Where is / the [city] [hall]? = どこですか / 市役所は !city hall＝市役所
+I like / the [design] / of that shirt. = 私は好きです / デザインが / あのシャツの !design＝デザイン
+You must not [touch] / the picture. = あなたはさわってはいけません / その絵に !touch＝～にさわる
+My father bought me / an [adjustable] chair. = 父は私に買ってくれました / 調節可能ないすを !adjustable＝調節できる
+@4:734 仕上1A #qto
+Fred knows / what to write. = フレッドはわかっています / [何を書くべきか]
+They didn't know / how to play the guitar. = 彼らは知りませんでした / [ギターのひき方] を
+@4:902 仕上1B #qto
+He knows / [how to teach English]. = 彼は知っています / 英語の教え方を
+I know / [what to do] / [for the speech]. = 私はわかっています / 何をすべきか / スピーチに備えて
+Do you know / [how to set up a tent]? = あなたは知っていますか / テントの建て方を !set up ～＝～を建てる
+@5:33 仕上2 #qton
+[I do not know] / [what to study] / [today.] = 私はわかりません / 何を勉強するべきか / 今日
+[She does not know] / [how to use a dictionary.] = 彼女は知りません / 辞書の使い方を
+@5:195 仕上3 #qto
+Saki doesn't know / [what] [to] [eat] / for dinner. = 咲はわかりません / 何を食べるべきか / 夕食に !have でもよい
+Do you know / [when] [to] [go] / there? = あなたは知っていますか / いつ行くべきか / そこへ
+I want to know / [where] [to] [practice] / the violin. = 私は知りたいです / どこで練習するべきか / バイオリンを
+@5:413 仕上4 #qto
+[He does not know] / [how to eat natto.] = 彼は知りません / 納豆の食べ方を #qton
+[I know] / [when to travel] / [to Hokkaido.] = 私は知っています / いつ旅行すべきか / 北海道へ
+@5:579 仕上5 #read box
+P At this event, / you can see and touch / many products / with a universal design. = このイベントでは / 見たりさわったりできます / 多くの製品を / ユニバーサルデザインの
+P You will learn / how to use them. = あなたは学ぶでしょう / それらの使い方を
+P You will also learn / where to find facilities / with a universal design / in our city. = また学ぶでしょう / どこで施設を見つけられるかを / ユニバーサルデザインの / 私たちの市で
+P DATE October 10 = 日付 10月10日
+P TIME 9:00 a.m. - 5:00 p.m. = 時間 午前9時～午後5時
+P PLACE Midori City Hall = 場所 みどり市役所
+>many products with a universal design | them（それら）は、すぐ前に出てきた「2つ以上のもの」をさす。前の文の many products with a universal design（ユニバーサルデザインの多くの製品）が6語。
+You will also learn / [where to find] / facilities with a universal design / in our city. = また学ぶでしょう / どこで見つけるべきか / ユニバーサルデザインの施設を / 私たちの市で #qto
+Can people touch / the products / at the event? = 人々はさわることができますか / 製品に / イベントで // - [Yes], / they [can]. = はい / できます // What time / does the event start? = 何時に / イベントは始まりますか // - It starts / [at] [nine]. = 始まります / 9時に !Ⓐ「you can see and touch many products」。Can ～? には can で答える。Ⓑ TIME の 9:00 a.m.。「数字も英語で」なので nine
+== 126|Unit 5(2) 人に how to ～を見せる・I am sure that ～|p.126〜131|6-10|[[show・tell ＋ 人 ＋ how to ～]]＝「人に～のし方を見せる・教える」。人を先に言う。\n[[I am sure that ～]]＝「～だと確信している」、[[I am glad that ～]]＝「～してうれしい」。
+@7:442 やって1A #qh
+I can show / [you] / [how to] cook. = 私は見せることができます / あなたに / 料理のし方を
+Ann told / [me] / [how to] read the sentence. = アンは教えてくれました / 私に / その文の読み方を
+@7:606 やって1B #qh 2
+I will tell / [you] / [what] to [buy]. = 私は教えましょう / あなたに / 何を買うべきか
+I will tell / [him] / [where] to [go]. = 私は教えるつもりです / 彼に / どこへ行くべきか
+Please tell / [me] / [when] to [visit] Kyoto. = どうぞ教えてください / 私に / いつ京都を訪れるべきか
+@7:857 やって2 #sure
+[I am sure that] / [she is our new teacher.] = 私は確信しています / 彼女が私たちの新しい先生だと
+[We are sure that] / [Japan is a wonderful country.] = 私たちは確信しています / 日本がすばらしい国だと
+@8:67 練習1A #qh
+I can show / [them] / [how to] dance. = 私は見せることができます / 彼らに / おどり方を
+Meg showed / [me] / [how to] use a computer. = メグは見せてくれました / 私に / コンピュータの使い方を
+I showed / [her] / [how to] study. = 私は見せました / 彼女に / 勉強のし方を
+@8:281 練習1B #qh 2
+I will tell / [you] / [what] to [do]. = 私は教えましょう / あなたに / 何をするべきか
+Please tell / [me] / [where] to [play] soccer. = どうぞ教えてください / 私に / どこでサッカーをするべきか
+My father showed / [me] / [how] to [ride] a bike. = 父は見せてくれました / 私に / 自転車の乗り方を
+She told / [us] / [when] to [finish] our homework. = 彼女は教えてくれました / 私たちに / いつ宿題を終えればよいか
+@8:573 練習2 #sure
+[I am sure that] / [you will have a good time.] = 私は確信しています / あなたが楽しい時を過ごすだろうと
+[We are sure that] / [you can do it.] = 私たちは確信しています / あなたにはそれができると
+[I am glad that] / [our team won first place.] = 私はうれしいです / 私たちのチームが1等賞を獲得して
+[We are glad that] / [you like this present.] = 私たちはうれしいです / あなたがこのプレゼントを気に入ってくれて
+@8:946 練習3 #qh
+[He showed] / [me] / [how to play the guitar.] = 彼は見せてくれました / 私に / ギターのひき方を
+@9:71 語句 #voc
+Your [baby] / is cute. = あなたの赤ん坊は / かわいいです !baby＝赤ん坊
+I talked / with a [staff] member / at the museum. = 私は話しました / 職員の一員と / 博物館で !staff＝職員、従業員
+The baseball player / is [left-handed]. = その野球選手は / 左利きです !left-handed＝左利きの
+That man / looks [young]. = あの男性は / 若く見えます !young＝若い
+She is / an [American] writer. = 彼女は～です / アメリカ人の作家 !American＝アメリカ（人）の
+He ran / down the [stairs]. = 彼は走りました / 階段を下へ !stairs＝階段（ふつう s をつける）
+This dictionary / is [useful] / for students. = この辞書は / 役に立ちます / 学生にとって !useful＝役に立つ
+I like reading books / from my [childhood]. = 私は本を読むのが好きです / 子供のころの !childhood＝子供のころ
+He has / the [ability] / to speak some languages. = 彼は持っています / 能力を / いくつかの言語を話す !ability＝能力
+Could you carry / my [baggage]? = 運んでくださいませんか / 私の手荷物を !baggage＝手荷物
+[Both] Tom and I / can run fast. = トムも私も両方とも / 速く走ることができます !both A and B＝A も B も両方とも
+I'll go fishing / regardless [of] the weather. = 私はつりに行くつもりです / 天気にかかわらず !regardless of ～＝～にかかわらず
+[Thanks] to her, / I was able to finish / my homework. = 彼女のおかげで / 私は終えることができました / 宿題を !thanks to ～＝～のおかげで
+This song was popular / in the [1990s]. = この歌は人気がありました / 1990年代に !1990s＝1990年代（年 ＋ s）
+@9:907 仕上1A #qh
+Bob will show / [us] / [how to] catch a ball. = ボブは見せてくれるでしょう / 私たちに / ボールのとり方を
+I showed / [my grandfather] / [how to] use a computer. = 私は見せました / 祖父に / コンピュータの使い方を
+Can you tell / [me] / [how to] make this cake? = 教えてくれませんか / 私に / このケーキの作り方を
+@10:33 仕上1B #qh 2
+She told / [me] / [where] to [buy] clothes. = 彼女は教えてくれました / 私に / どこで衣服を買うべきか
+I will tell / [you] / [what] to [eat] / at this restaurant. = 私は教えましょう / あなたに / 何を食べるべきか / このレストランで
+@10:218 仕上2 #sure
+[I am sure that] / [you can do your best.] = 私は確信しています / あなたが最善を尽くすことができると
+[I am glad that] / [you and Saki came to see me.] = 私はうれしいです / あなたと咲が私に会いに来てくれて
+@10:434 仕上3 #qh
+[I can show] / [you] / [how to play the violin.] = 私は見せることができます / あなたに / バイオリンのひき方を
+[I am sure that] / [she is from America.] = 私は確信しています / 彼女はアメリカ出身だと #sure
+@10:599 仕上4 #read box
+P Look over here. = こちらを見てください
+P I can show you / how to use these products / with a universal design. = 私はあなたに見せることができます / これらの製品の使い方を / ユニバーサルデザインの
+P Are these scissors? = これらははさみですか
+P Yes, they are. = はい、そうです
+P Thanks to their shape, / you can cut the paper easily. = その形のおかげで / あなたは紙を簡単に切ることができます
+P Oh, I can also tap them / like castanets. = ああ、私はたたくこともできます / カスタネットのように
+P Both left- and right-handed people / can use them. = 左利きの人も右利きの人も両方 / それらを使うことができます
+I can / [show you] / [how to use] these products / with a universal design. = 私は～できます / あなたに見せること / これらの製品の使い方を / ユニバーサルデザインの #qh
+>ウ | thanks to ～＝「～のおかげで」。ひとまとまりで覚える連語。「その形のおかげで、紙を簡単に切れる」。
+>ア、イ、ウ | 最後の文「Both left- and right-handed people can use them.」。left-handed＝左利き、right-handed＝右利き。左手でも右手でも使えるので、両利きの人も使える → 3つとも。
+== 132|Unit 6(1) 比較級・最上級（-er／-est）|p.132〜137|11-15|2つを比べて「～よりも…」＝[[-er ＋ than ～]]。\n3つ以上で「いちばん…」＝[[the ＋ -est]]。「～の中で」は、場所・グループなら [[in]]、数・all なら [[of]]。
+@12:176 やって1 #er 2
+My bag / is [newer] [than] / yours. = 私のバッグは / ～よりも新しいです / あなたの
+Hokkaido / is [colder] [than] / Tokyo. = 北海道は / ～よりも寒いです / 東京
+Canada / is [larger] [than] / Japan. = カナダは / ～よりも広いです / 日本
+I / swim [faster] [than] / Yumi. = 私は / ～よりも速く泳ぎます / 由美
+Koalas / are [bigger] [than] / rabbits. = コアラは / ～よりも大きいです / ウサギ
+@12:510 やって2 #est 2
+This computer / is [the] [lightest] / of the four. = このコンピュータは / いちばん軽いです / 4つの中で
+This park / is [the] [smallest] / in our city. = この公園は / いちばん小さいです / 私たちの市で
+English / is [the] [easiest] / of the three subjects. = 英語は / いちばんやさしいです / 3つの教科の中で
+My mother / is [the] [busiest] / in my family. = 私の母は / いちばん忙しいです / 家族で
+@12:797 やって3 #inof
+This dog / is the biggest / [of] the four. = このイヌは / いちばん大きいです / 4匹の中で
+Haruki / studies the hardest / [in] his class. = 春樹は / いちばん熱心に勉強します / 彼のクラスで
+This sweater / is the cutest / [of] all the sweaters. = このセーターは / いちばんかわいいです / 全てのセーターの中で
+Mt. Fuji / is the highest / [in] Japan. = 富士山は / いちばん高いです / 日本で
+@13:70 練習1 #er 2
+My bike / is [older] [than] / hers. = 私の自転車は / ～よりも古いです / 彼女の
+Your room / is [nicer] [than] / mine. = あなたの部屋は / ～よりもすてきです / 私の
+The Ishikari River / is [longer] [than] / the Nagara River. = 石狩川は / ～よりも長いです / 長良川
+Is Tokyo / [hotter] [than] / London / in August? = 東京は～ですか / ～よりも暑い / ロンドン / 8月に
+@13:366 練習2 #est 2
+My bag / is [the] [biggest] / of the three. = 私のバッグは / いちばん大きいです / 3つの中で
+This hospital / is [the] [newest] / in my town. = この病院は / いちばん新しいです / 私の町で
+This elephant / is [the] [heaviest] / of all the animals in the zoo. = このゾウは / いちばん重いです / 動物園の全ての動物の中で
+Is Canada / [the] [largest] / in the world? = カナダは～ですか / いちばん広い / 世界で
+@13:663 練習3 #inof
+February / is the shortest / [of] all the months. = 2月は / いちばん短いです / 全ての月の中で
+Mr. Tanaka / is the busiest / [in] our school. = 田中先生は / いちばん忙しいです / 私たちの学校で
+I / leave home the earliest / [in] my family. = 私は / いちばん早く家を出ます / 家族の中で
+She / is the youngest / [of] the five. = 彼女は / いちばん若いです / 5人の中で
+@13:935 練習4 #er
+English / [is easier than] / math. = 英語は / ～よりも簡単です / 数学
+This train / [is the fastest] / [of] the five. = この電車は / いちばん速いです / 5つの中で #est
+@14:74 語句 #voc
+There is / a tennis [court] / in our school. = あります / テニスコートが / 私たちの学校に !court＝（テニスなどの）コート
+This book / is full of [trivia]. = この本は / 雑学的な知識でいっぱいです !trivia＝雑学的な知識
+I like watching / a [quiz] show / on TV. = 私は見るのが好きです / クイズ番組を / テレビで !quiz＝クイズ
+[Which] is lighter, / this bag or that one? = どちらが軽いですか / このバッグとあのバッグとでは !which＝どちらが。Which is ～er, A or B?＝A と B ではどちらがより～ですか
+@14:358 仕上1 #er 2
+Your room / is [cleaner] [than] / mine. = あなたの部屋は / ～よりもきれいです / 私の
+This cake / is [sweeter] [than] / that one. = このケーキは / ～よりも甘いです / あのケーキ
+This woman / is [busier] [than] / that man. = この女性は / ～よりも忙しいです / あの男性
+I / will practice [harder] [than] / my brother. = 私は / ～よりも熱心に練習するつもりです / 兄
+Today / is [colder] [than] / yesterday. = 今日は / ～よりも寒いです / 昨日
+This car / is [bigger] [than] / that one. = この車は / ～よりも大きいです / あの車
+@14:788 仕上2 #est 2
+My mother / gets up [the] [earliest] / in my family. = 私の母は / いちばん早く起きます / 家族で
+I think / our town is [the] [hottest] / in Japan. = 私は思います / 私たちの町がいちばん暑いと / 日本で
+This door / is [the] [largest] / of the four. = このドアは / いちばん大きいです / 4枚の中で
+I know / I am [the] [happiest] / of all. = 私はわかっています / 私がいちばん幸せだと / みんなの中で
+That picture / is [the] [oldest] / in this museum. = あの絵は / いちばん古いです / この美術館の中で
+@15:33 仕上3 #inof
+This apple / is the smallest / [in] the box. = このリンゴは / いちばん小さいです / 箱の中で
+He / runs the fastest / [of] all my classmates. = 彼は / いちばん速く走ります / 全ての私の同級生の中で
+@15:187 仕上4 #er
+He / [is younger than] / [you]. = 彼は / ～よりも若いです / あなた
+This shop / [is the nicest] / [in] our town. = この店は / いちばんすてきです / 私たちの町で #est
+My ruler / [is longer than] / [yours]. = 私の定規は / ～よりも長いです / あなたの
+This mountain / [is the highest] / [in our country]. = この山は / いちばん高いです / 私たちの国で #est
+@15:553 仕上5 #er
+[His dog] / [is smaller than] / [mine.] = 彼のイヌは / ～よりも小さいです / 私の（イヌ） !mine＝私のもの（ここでは my dog）
+[You] / [are the bravest] / [of the three.] = あなたは / いちばん勇かんです / 3人の中で #est
+@15:715 仕上6 #read box
+P Which is smaller, / a basketball or a volleyball? = どちらが小さいですか / バスケットボールとバレーボールでは
+P A volleyball / is smaller than a basketball. = バレーボールは / バスケットボールよりも小さいです
+P Which is the smallest / of these three? = どれがいちばん小さいですか / これら3つの中で
+P A volleyball / is the smallest / of the three. = バレーボールが / いちばん小さいです / 3つの中で
+>or | Which is ～er, A or B?＝「A と B ではどちらがより～ですか」。2つから選ばせるときは or（または）。
+A volleyball / [is smaller than] / a basketball. = バレーボールは / ～よりも小さいです / バスケットボール #er
+A soccer ball / is [bigger] than / a volleyball. = サッカーボールは / ～よりも大きいです / バレーボール #er !バレーボールが3つの中でいちばん小さい → サッカーボールはバレーボールより大きい。larger でもよい
+== 138|Unit 6(2) more・the most（長い単語の比較）|p.138〜143|16-20|つづりの長い単語は、前に [[more]]／[[the most]] をつける（形はかえない）。\n「～よりも…」＝[[more ＋ 単語 ＋ than ～]]、「いちばん…」＝[[the most ＋ 単語]]。
+@17:213 やって1A #more 2
+This blog / is [more] [interesting] [than] / that one. = このブログは / ～よりもおもしろいです / あのブログ
+Soccer / is [more] [popular] [than] / basketball. = サッカーは / ～よりも人気があります / バスケットボール
+Mt. Fuji / is [more] [famous] [than] / Mt. Ibuki. = 富士山は / ～よりも有名です / 伊吹山
+Fall / is [more] [beautiful] [than] / spring. = 秋は / ～よりも美しいです / 春
+I think / tennis is [more] [exciting] [than] / baseball. = 私は思います / テニスは～よりもわくわくさせると / 野球
+@17:575 やって1B #more
+This song / [is more popular than] / that one. = この歌は / ～よりも人気があります / あの歌
+Math / [is more difficult than] / English. = 数学は / ～よりも難しいです / 英語
+@17:746 やって2 #most 2
+This park / is [the] [most] [beautiful] / in our country. = この公園は / いちばん美しいです / 私たちの国で
+Science / is [the] [most] [difficult] subject. = 理科は / いちばん難しい教科です
+This dictionary / is [the] [most] [useful] / of all. = この辞書は / いちばん役に立ちます / 全ての中で
+This ramen / is [the] [most] [delicious] / in the restaurant. = このラーメンは / いちばんおいしいです / レストランの中で
+He / is [the] [most] [wonderful] chef / in Japan. = 彼は / いちばんすばらしいシェフです / 日本で
+@18:109 練習1A #more 2
+This book / is [more] [difficult] [than] / that one. = この本は / ～よりも難しいです / あの本
+Your idea / is [more] [wonderful] [than] / mine. = あなたの考えは / ～よりもすばらしいです / 私の
+I think / sushi is [more] [delicious] [than] / tempura. = 私は思います / すしは～よりもおいしいと / てんぷら
+Jim / rides a bike / [more] [carefully] [than] / Kate. = ジムは / 自転車に乗ります / ～よりも注意深く / ケイト
+@18:381 練習1B #more
+This car / [is more popular than] / that one. = この車は / ～よりも人気があります / あの車
+Today's game / [is more exciting than] / yesterday's game. = 今日の試合は / ～よりもわくわくします / 昨日の試合
+I think / Japanese is [more interesting than] / English. = 私は思います / 国語は～よりもおもしろいと / 英語
+@18:577 練習2 #most 2
+His song / is [the] [most] [popular] / in our school. = 彼の歌は / いちばん人気があります / 私たちの学校で
+His picture / is [the] [most] [beautiful] / of all the pictures. = 彼の写真が / いちばん美しいです / 全ての写真の中で
+He / is [the] [most] [famous] writer / in Japan. = 彼は / いちばん有名な作家です / 日本で
+I think / Blue Dolphin is [the] [most] [exciting] movie. = 私は思います / 「ブルー・ドルフィン」がいちばんわくわくさせる映画だと
+She / speaks [the] [most] [clearly] / in our class. = 彼女は / いちばんはっきり話します / 私たちのクラスの中で
+@18:905 練習3 #more
+[Tablets] / [are more useful than] / [smartphones.] = タブレット型コンピュータは / ～よりも役に立ちます / スマートフォン
+[This rule] / [is the most important] / [of the three.] = このルールは / いちばん重要です / 3つの中で #most
+@19:73 語句 #voc
+I think / his [strategy] is great. = 私は思います / 彼の戦略はすばらしいと !strategy＝戦略、作戦
+He did / a [survey] / about club activities. = 彼はしました / 調査を / クラブ活動に関する !survey＝調査
+The doctor / has great ability / and [skill]. = その医師は / すぐれた才能を持っています / そして技術を !skill＝腕前、技術
+She is good / at [curling]. = 彼女は得意です / カーリングが !curling＝カーリング
+Math / is more difficult / than [other] subjects. = 数学は / より難しいです / ほかの科目よりも !other＝ほかの
+@19:417 仕上1A #more 2
+This bird / is [more] [beautiful] [than] / that one. = この鳥は / ～よりも美しいです / あの鳥
+This product / is [more] [useful] [than] / that one. = この製品は / ～よりも役に立ちます / あの製品
+Steak / is [more] [delicious] [than] / salad. = ステーキは / ～よりもおいしいです / サラダ
+My grandmother / walks [more] [carefully] [than] / I. = 祖母は / ～よりも注意深く歩きます / 私
+Playing the violin / is [more] [difficult] [than] / playing the guitar. = バイオリンをひくことは / ～よりも難しいです / ギターをひくこと
+@19:792 仕上1B #more
+Fishing / [is more popular than] / camping. = つりは / ～よりも人気があります / キャンプ
+This book / [is more interesting than] / that one. = この本は / ～よりもおもしろいです / あの本
+Rugby / [is more exciting than] / soccer. = ラグビーは / ～よりもわくわくします / サッカー
+I think / Japan [is more wonderful than] / other countries. = 私は思います / 日本は～よりもすばらしいと / ほかの国
+She answered / the question / [more clearly than] / her sister. = 彼女は答えました / 質問に / ～よりもはっきり / 彼女の姉
+@20:29 仕上2 #most 2
+I think / Japanese is [the] [most] [important] subject. = 私は思います / 国語がいちばん重要な教科だと
+This museum / is [the] [most] [famous] / in London. = この博物館は / いちばん有名です / ロンドンで
+I think / soccer is [the] [most] [exciting] sport. = 私は思います / サッカーが最もわくわくするスポーツだと
+He / is [the] [most] [careful] driver / of the five. = 彼は / いちばん注意深い運転手です / 5人の中で
+I / can explain it / [the] [most] [clearly] / in the class. = 私は / それを説明することができます / いちばんはっきりと / クラスの中で
+@20:355 仕上3 #more
+[This movie] / [is more exciting than] / [that one.] = この映画は / ～よりもわくわくします / あの映画
+[This dictionary] / [is the most useful] / [of all.] = この辞書は / いちばん役に立ちます / 全ての中で #most
+@20:508 仕上4 #read box
+P What is your favorite sport? = あなたのいちばん好きなスポーツは何ですか
+P I like curling. / It's popular / in the U.K. = 私はカーリングが好きです / それは人気があります / イギリスで
+P I see. / Why do you like it? = なるほど / なぜそれが好きなのですか
+P It's more interesting / than other sports. = それはよりおもしろいです / ほかのスポーツよりも
+P It's a game / of great strategy and skill. = それは試合です / すぐれた戦略と技術の
+P I think / curling is the most interesting sport / of all. = 私は思います / カーリングはいちばんおもしろいスポーツだと / 全ての中で
+>curling | it は、すぐ前に出てきた1つのもの。アナが「I like curling.」と言い、エディが「なぜそれが好きなの？」と聞いている。
+>② more　③ of | ②うしろに than があり、interesting は長い単語 → more interesting than ～。③うしろが all（全て）→「～の中で」は of。
+Is curling / the most interesting sport / for Anna? = カーリングは～ですか / いちばんおもしろいスポーツ / アナにとって // - [Yes], / it [is]. = はい / そうです !本文の最後の文「I think curling is the most interesting sport of all.」。Is ～? には is で答える
+>戦略 と 技術 | 本文「It's a game of great strategy and skill.」。strategy＝戦略、skill＝技術（腕前）。
+== 144|Unit 6(3) better・the best「よりよい」「いちばんよい」|p.144〜149|21-25|good・well は形がかわる：good／well → [[better]]（より～）→ [[the best]]（いちばん～）。\n「B よりも A が好き」＝like A [[better than]] B。「A がいちばん好き」＝like A [[the best]]。
+@22:274 やって1 #bet
+This guitar / is [better] [than] / that one. = このギターは / ～よりもよいです / あのギター
+His English / is [better] [than] / mine. = 彼の英語は / ～よりもよいです / 私の
+Your plan / is [better] [than] / Ryo's. = あなたの計画は / ～よりもよいです / 亮の
+She / is a [better] tennis player / [than] Nami. = 彼女は / よりじょうずなテニス選手です / 奈美よりも
+@22:531 やって2 #best
+This / is [the] [best] song. = これは / いちばんよい歌です
+This / is [the] [best] camera. = これは / いちばんよいカメラです
+He / is [the] [best] soccer player / in the world. = 彼は / いちばんじょうずなサッカー選手です / 世界で
+Summer / is [the] [best] season / for swimming. = 夏は / いちばんよい季節です / 泳ぐのに
+@22:796 やって3 #like
+I like / [summer] / [the best] / of all. = 私は好きです / 夏が / いちばん / 全ての中で
+She likes / [dogs] / [better than] / cats. = 彼女は好きです / イヌが / ～よりも / ネコ
+Ken / draws pictures / [the best] / [in his class]. = 健は / 絵をかきます / いちばんじょうずに / クラスで #best
+@23:68 練習1 #bet
+Your computer / is [better] [than] / mine. = あなたのコンピュータは / ～よりもよいです / 私の
+His car / is [better] [than] / my father's. = 彼の車は / ～よりもよいです / 私の父の
+You / are a [better] baseball player / [than] Yuji. = あなたは / よりじょうずな野球選手です / 裕二よりも
+Tomorrow / will be a [better] day / [than] today. = 明日は / よりよい日になるでしょう / 今日よりも
+@23:334 練習2 #best
+This / is [the] [best] bike. = これは / いちばんよい自転車です
+She / is [the] [best] comedian. = 彼女は / いちばんおもしろいコメディアンです
+Kei / is [the] [best] tennis player / in our school. = 圭は / いちばんじょうずなテニス選手です / 私たちの学校で
+April / is [the] [best] month / for making new friends. = 4月は / いちばんよい月です / 新しい友達をつくるのに
+@23:604 練習3 #like
+I like / [curry] / [the best] / of all. = 私は好きです / カレーが / いちばん / 全ての中で
+She likes / [koalas] / [better than] / pandas. = 彼女は好きです / コアラが / ～よりも / パンダ
+Bob / dances / [the best] / [of the five]. = ボブは / おどります / いちばんじょうずに / 5人の中で #best
+You / swim / [better than] / [I]. = あなたは / 泳ぎます / ～よりもじょうずに / 私 #bet
+@23:984 練習4 #like
+[I like] / [winter] / [better than] / [summer.] = 私は好きです / 冬が / ～よりも / 夏
+@24:73 語句 #voc
+[Half] of our classmates / go to school / by bus. = 同級生のうちの半分は / 学校に行きます / バスで !half＝半分。half of ～＝～の半分
+Our teacher showed us / a [graph]. = 先生は私たちに見せました / グラフを !graph＝グラフ
+[According] to this map, / we must turn right / at the next traffic light. = この地図によると / 私たちは右に曲がらなければなりません / 次の信号で !according to ～＝～によれば
+In [conclusion], / it is important / to help each other. = 最後に / 大切です / おたがいに助け合うことが !in conclusion＝最後に、結論として
+I was [surprised] / that they won the game. = 私は驚きました / 彼らがその試合に勝ったことに !be surprised that ～＝～ということに驚く
+As [for] Jim, / he is always kind / to everyone. = ジムについて言えば / 彼はいつも親切です / だれにでも !as for ～＝～について言えば
+There are / [more] than 400 people / at the gym. = います / 400人より多くの人々が / 体育館には !more than ～＝～より多くの
+Mr. Hara loves sports, / [such] as soccer, swimming, and snowboarding. = 原さんはスポーツが大好きです / サッカーや水泳やスノーボードのような !A such as B＝B のような A
+@24:584 仕上1 #bet
+I think / that bike is [better] [than] / this one. = 私は思います / あの自転車は～よりもよいと / この自転車
+Ken / is a [better] runner / [than] Ryo. = 健は / よりよい走者です / 亮よりも
+Is this bag / [better] [than] / that one? = このかばんは～ですか / ～よりもよい / あのかばん
+I think / Ms. Kato is a [better] doctor / [than] other doctors. = 私は思います / 加藤先生はよりよい医者だと / ほかの医者よりも
+@24:872 仕上2 #best
+That / is [the] [best] restaurant / around here. = あれは / いちばんよいレストランです / このあたりで
+She / is [the] [best] basketball player / in our team. = 彼女は / いちばんじょうずなバスケットボール選手です / 私たちのチームで
+This cap / is [the] [best] / of the five. = この帽子が / いちばんよいです / 5つの中で
+Ms. Smith / is [the] [best] teacher / in this school. = スミス先生は / いちばんよい先生です / この学校で
+@25:34 仕上3 #like
+I like / [America] / [the best] / of all countries. = 私は好きです / アメリカが / いちばん / 全ての国の中で
+Koji likes / [playing the guitar] / [better than] / playing the piano. = 浩二は好きです / ギターをひくことが / ～よりも / ピアノをひくこと
+Who cooks / [the best] / [in your family]? = だれが料理をしますか / いちばんじょうずに / あなたの家族では #best
+@25:327 仕上4 #bet
+[This piano] / [is better than] / [that one.] = このピアノは / ～よりもよいです / あのピアノ
+[He likes] / [English] / [the best] / [of all subjects.] = 彼は好きです / 英語が / いちばん / 全ての教科の中で #like
+@25:487 仕上5 #read box
+P Please look at these graphs. = これらのグラフを見てください
+P According to our results, / 80 percent of our classmates / like sports. = 結果によると / 同級生の80パーセントが / スポーツが好きです
+P As for favorite sports, / 12 of our classmates / like basketball the best. = 好きなスポーツについて言えば / 同級生の12人が / バスケットボールがいちばん好きです
+P Seven of them / like tennis the best, / and soccer got the same number. = 彼らのうち7人が / テニスがいちばん好きです / そしてサッカーは同じ人数でした
+P Six like other sports, / such as baseball, volleyball, or curling. = 6人はほかのスポーツが好きです / 野球・バレーボール・カーリングのような
+P In conclusion, / we found that / basketball is the most popular sport / in our class. = 結論として / 私たちはわかりました / バスケットボールがいちばん人気のあるスポーツだと / 私たちのクラスで
+P However, / more than half of our classmates / like other sports better than basketball. = しかしながら / 同級生の半分より多くが / バスケットボールよりもほかのスポーツが好きです
+P We were surprised / that soccer is not the most popular sport / in our class. = 私たちは驚きました / サッカーがいちばん人気のあるスポーツではないことに / 私たちのクラスで
+>ウ | 人数を順に読む。バスケ＝12、テニス＝Seven（7）、サッカー＝the same number（同じ人数＝7）、その他＝Six（6）→ 12・7・7・6 のグラフ。
+more than half of our classmates / like other sports / [better than basketball]. = 同級生の半分より多くが / ほかのスポーツが好きです / バスケットボールよりも #like
+== 150|Unit 6(4) as ～ as「同じくらい～」|p.150〜155|26-30|[[as ＋ もとの形 ＋ as ～]]＝「～と同じくらい…」。\n[[not as ＋ もとの形 ＋ as ～]]＝「～ほど…ではない」。er・est はつけない。
+@27:286 やって1 #as 2
+This school / is [as] [old] [as] / that one. = この学校は / ～と同じくらい古いです / あの学校
+English / is [as] [interesting] [as] / math. = 英語は / ～と同じくらいおもしろいです / 数学
+I / get up [as] [early] [as] / Becky. = 私は / ～と同じくらい早く起きます / ベッキー
+@27:531 やって2 #asn
+I'm / [not as tired as] / my mother. = 私は～です / ～ほど疲れていない / 母
+This book / is [not as famous as] / that one. = この本は / ～ほど有名ではありません / あの本
+Kota / doesn't [study as hard as] / Saki. = 光太は / ～ほど熱心に勉強しません / 咲
+@27:847 やって3 #er
+His bike / is [newer] than / mine. = 彼の自転車は / ～よりも新しいです / 私の
+This car / is the [most popular] / in Japan. = この車は / いちばん人気があります / 日本で #most
+Alex / is the [best] player / in our school. = アレックスは / いちばんよい選手です / 私たちの学校で #best
+This river / is as [long] as / the Shonai River. = この川は / ～と同じくらい長いです / 庄内川 #as
+@28:69 練習1 #as 2
+My bag / is [as] [big] [as] / yours. = 私のバッグは / ～と同じくらい大きいです / あなたの
+Her hair / is [as] [long] [as] / yours. = 彼女の髪は / ～と同じくらい長いです / あなたの
+Nana / walks [as] [fast] [as] / Aya. = 奈々は / ～と同じくらい速く歩きます / 彩
+My brother / eats [as] [much] [as] / my father. = 私の弟は / ～と同じくらいたくさん食べます / 父
+@28:363 練習2 #asn
+My sister / is [not as busy as] / my brother. = 私の姉は / ～ほど忙しくありません / 兄
+That flower / is [not as beautiful as] / this one. = あの花は / ～ほど美しくありません / この花
+I / can't [speak English] / [as well as] / Ken. = 私は / 英語を話すことができません / ～ほどじょうずに / 健
+She / doesn't [get up] / [as early as] / I. = 彼女は / 起きません / ～ほど早く / 私
+@28:740 練習3 #er
+Her computer / is [smaller] than / yours. = 彼女のコンピュータは / ～よりも小さいです / あなたの
+This movie / is the [most interesting] / this year. = この映画は / いちばんおもしろいです / 今年 #most
+This / is the [best] T-shirt / for me. = これは / いちばんよいTシャツです / 私にとって #best
+@28:956 練習4 #as
+[This writer] / [is as popular as] / [that one.] = この作家は / ～と同じくらい人気があります / あの作家
+@29:68 語句 #voc
+He always writes / small [letters]. = 彼はいつも書きます / 小さい文字を !letter＝文字（2文字以上なので s）
+I think / Nami is a good [speaker]. = 私は思います / 奈美はじょうずに話す人だと !speaker＝話す人
+She [spoke] / Chinese / well. = 彼女は話しました / 中国語を / じょうずに !spoke＝speak（話す）の過去形
+Please give me / your [feedback] / on my speech. = 私にください / あなたの意見を / 私のスピーチについて !feedback＝意見、フィードバック
+Do you have / any [comments]? = ありますか / 何かコメントは !comment＝コメント（any のあとは複数形）
+She had / a very good [delivery] / during her speech. = 彼女は～でした / とてもよい話しぶり / スピーチの間 !delivery＝話しぶり
+I made / these [slides] / with Tom. = 私は作りました / これらのスライドを / トムと !slide＝スライド（these のあとなので s）
+The [content] / of his presentation / was great. = 内容は / 彼のプレゼンテーションの / すばらしかったです !content＝内容、中身
+I'm not good / at making eye [contact] / with others. = 私は得意ではありません / アイコンタクトをするのが / ほかの人と !eye contact＝アイコンタクト
+What was / the [topic] / of her speech? = 何でしたか / トピックは / 彼女のスピーチの !topic＝話題、トピック
+How did you collect / the [data]? = あなたはどうやって集めましたか / そのデータを !data＝データ、資料
+This is / the [second] most interesting story / for me. = これは～です / 2番めにおもしろい物語 / 私にとって !the second ＋ 最上級＝2番めに～
+Now I feel / [like] talking to someone. = 今、私は～な気がします / だれかに話しかけたい !feel like ～ing＝～したい気がする
+I was glad / [to] get a new bike. = 私はうれしかったです / 新しい自転車を手に入れて !be glad to ～＝～してうれしい
+@29:864 仕上1 #as 2
+This mountain / is [as] [high] [as] / Mt. Aso. = この山は / ～と同じくらい高いです / 阿蘇山
+I think / English is [as] [important] [as] / Japanese. = 私は思います / 英語は～と同じくらい重要だと / 国語
+@30:33 仕上2 #asn
+My dog / is [not as young as] / yours. = 私のイヌは / ～ほど若くありません / あなたの
+I / don't [run as fast as] / Ken. = 私は / ～ほど速く走りません / 健
+@30:249 仕上3 #er
+This pencil / is the [shortest] / of all the pencils. = このえんぴつは / いちばん短いです / 全てのえんぴつの中で #est
+My tablet / is [bigger] than / yours. = 私のタブレットは / ～よりも大きいです / あなたのもの
+Mike thinks / sushi is [more delicious] than / sukiyaki. = マイクは思っています / すしは～よりもおいしいと / すきやき #more
+You / play the guitar / [better] than / your father. = あなたは / ギターをひきます / ～よりもじょうずに / あなたのお父さん #bet
+@30:520 仕上4 #as
+[This watch] / [is as old as] / [that one.] = この腕時計は / ～と同じくらい古いです / あの腕時計
+[I] / [am not as hungry as] / [you.] = 私は / ～ほど空腹ではありません / あなた #asn
+@30:686 仕上5 #read box
+P Your topic was good. = あなたのトピックはよかったです
+P I like soccer / the best. = 私はサッカーが好きです / いちばん
+P In our class, / it is the second most popular sport, / and it is as popular as tennis. = 私たちのクラスでは / それは2番めに人気のあるスポーツです / そしてテニスと同じくらい人気があります
+P I am glad / to know that. = 私はうれしいです / それを知って
+P Now I feel like talking / about my favorite soccer player / with my classmates. = 今、私は話したい気がします / 大好きなサッカー選手について / 同級生と
+P You spoke clearly. = あなたははっきり話しました
+P You also used graphs / to show your data. = あなたはまたグラフを使いました / データを示すために
+P I could easily understand / the results of your survey. = 私は簡単に理解することができました / あなたの調査の結果を
+>トピック（話題） | 最初の文「Your topic was good.」。topic＝トピック、話題。
+>ウ | 前に the がある → 「いちばん」の形。like ～ the best＝「～がいちばん好き」。
+>グラフ | 本文「You also used graphs to show your data.」。to show your data＝データを示すために、graphs＝グラフ。
+== 156|Real Life English 6 電車の乗りかえ（道案内）|p.156〜159|31-34|ていねいに頼む：[[Could you ～?]]「～してくださいませんか」\n行き方をたずねる：[[Could you tell me how to get to ～?]]　答え：[[Take]] the ～ Line.（～線に乗ってください）／ [[change trains]]（乗りかえる）
+@32:196 やって1A #could
+[Could] [you] / take a picture? = ～してくださいませんか / 写真を撮る
+[Could] [you] / help me / this evening? = ～してくださいませんか / 私を手伝う / 今晩
+Could you / [tell] [me] / your favorite singer? = ～してくださいませんか / 私に教える / あなたのいちばん好きな歌手を
+Could you / [tell] [me] / your idea? = ～してくださいませんか / 私に教える / あなたの考えを
+Could you tell me / [how] [to] play the guitar? = 私に教えてくださいませんか / ギターのひき方を
+Could you tell me / [how] [to] [get] / to Kyoto Station? = 私に教えてくださいませんか / 行き方を / 京都駅への
+@32:586 やって1B #train
+Could you tell me / how to get to Nagoya? = 私に教えてくださいませんか / 名古屋への行き方を // - Sure. / [Take] the Higashiyama Line. = もちろん / 東山線に乗ってください
+Could you tell me / how to get to Haneda? = 私に教えてくださいませんか / 羽田への行き方を // - [Take] the Ginza Line / to Shinbashi, / and [change] [trains] there. = 銀座線に乗ってください / 新橋まで / そしてそこで電車を乗りかえてください
+@32:844 やって2 #way
+[It'll take about] / fifteen minutes. = ～ぐらいかかるでしょう / 15分 !take＝（時間が）かかる。It'll＝It will
+[Shall I go] / with you? = 行きましょうか / あなたといっしょに !Shall I ～?＝（私が）～しましょうか
+Which [line] / [should I] take? = どの線に / 私は乗ればよいですか !which line＝どの線。should I ～?＝私は～すればよいですか
+@33:69 練習1A #could
+[Could] [you] / play the guitar? = ～してくださいませんか / ギターをひく
+[Could] [you] / come to my house? = ～してくださいませんか / 私の家に来る
+Could you / [tell] [me] / about your country? = ～してくださいませんか / 私に教える / あなたの国について
+Could you / [tell] [me] / her birthday? = ～してくださいませんか / 私に教える / 彼女の誕生日を
+Could you tell me / [what] [to] read? = 私に教えてくださいませんか / 何を読むべきかを
+Could you tell me / [how] [to] swim? = 私に教えてくださいませんか / 泳ぎ方を
+Could you tell me / [how] [to] [get] / to Yokohama Station? = 私に教えてくださいませんか / 行き方を / 横浜駅への
+@33:497 練習1B #train
+Could you tell me / how to get to Roppongi? = 私に教えてくださいませんか / 六本木への行き方を // - Sure. / [Take] the Oedo [Line]. = もちろん / 大江戸線に乗ってください
+Could you tell me / how to get to Akihabara? = 私に教えてくださいませんか / 秋葉原への行き方を // - [Take] the Ginza Line / to Ueno, / and [change] [trains] there. = 銀座線に乗ってください / 上野まで / そしてそこで電車を乗りかえてください
+@33:742 練習2 #way
+[Shall I take] / a picture? = 撮りましょうか / 写真を !Shall I ～?＝（私が）～しましょうか
+Which [train] / [should I] take? = どの電車に / 私は乗ればよいですか !which train＝どの電車
+@33:958 練習3 #could
+[Could you tell me] / [how to get] / [to the museum?] = 私に教えてくださいませんか / 行き方を / 博物館への
+@34:71 語句 #voc
+[Goodbye]. = さようなら !goodbye＝さようなら
+Are you going / in the same [direction]? = あなたは行きますか / 同じ方向に !direction＝方向
+[Shall] I carry / your baggage? = 運びましょうか / あなたの手荷物を !Shall I ～?＝（私が）～しましょうか
+@34:287 仕上1A #could
+[Could] [you] [write] / your name / here? = 書いてくださいませんか / あなたの名前を / ここに
+Could you [tell] me / [how] [to] get / to Sapporo? = 私に教えてくださいませんか / 行き方を / 札幌への
+@34:450 仕上1B #train
+Could you tell me / how to get to Ueno? = 私に教えてくださいませんか / 上野への行き方を // - All right. / [Take] the Ginza [Line]. = いいですよ / 銀座線に乗ってください // Ueno Station / is four [stops] / from here. = 上野駅は / 4駅です / ここから !stop＝停車駅。4駅なので s をつけて stops（stations でもよい）
+@34:616 仕上2 #way
+[Which line] / [should I] take? = どの線に / 私は乗ればよいですか !which line＝どの線
+[It'll take about] / an hour. = ～ぐらいかかるでしょう / 1時間 !take＝（時間が）かかる
+@34:843 仕上3 #read box
+P Excuse me. = すみません
+P Could you tell me / how to get / to Asakusa Station? = 私に教えてくださいませんか / 行き方を / 浅草駅への
+P Sure. / Take the JR Yamanote Line / to Kanda, / and change trains there. = もちろん / JR山手線に乗ってください / 神田まで / そしてそこで電車を乗りかえてください
+[Could you tell me] / [how to get] / to Asakusa Station? = 私に教えてくださいませんか / 行き方を / 浅草駅への #could
+>神田 | 「Take the JR Yamanote Line to Kanda, and change trains there.」。there（そこで）＝Kanda（神田）。change trains＝電車を乗りかえる。
+== 170|Unit 7(1) 受け身「～されます」「～されました」|p.170〜175|35-39|「～される・されている」＝[[am・is・are ＋ 過去分詞]]。「～された」＝[[was・were ＋ 過去分詞]]。\n過去分詞は、ふつう過去形と同じ（played・used）。
+@36:281 やって1 #pas 2
+Baseball / [is] [played] / in Japan. = 野球は / プレーされます / 日本で
+This room / [is] [used] / every day. = この部屋は / 利用されます / 毎日
+These songs / [are] [loved] / around the world. = これらの歌は / 愛されています / 世界のあちこちで
+Some chairs / [are] [needed] / for the party. = いくつかのいすが / 必要とされます / パーティーのために
+@36:583 やって2 #pas 2
+This pizza / [was] [cooked] / this morning. = このピザは / 料理されました / 今朝
+My father's car / [was] [washed] / last weekend. = 私の父の車は / 洗われました / 先週末に
+These books / [were] [used] / to learn about Japan. = これらの本は / 使われました / 日本について学ぶために
+@36:838 やって3 #form
+I / [play] / soccer / every day. = 私は / します / サッカーを / 毎日
+Becky / [plays] / soccer / on Sundays. = ベッキーは / します / サッカーを / 日曜日に
+We / [played] / soccer / yesterday afternoon. = 私たちは / しました / サッカーを / 昨日の午後
+Soccer / is [played] / around the world. = サッカーは / プレーされています / 世界のあちこちで
+@37:70 練習1 #pas 2
+The baseball player / [is] [liked] / in America. = その野球選手は / 好かれています / アメリカで
+These dictionaries / [are] [used] / every day. = これらの辞書は / 使われます / 毎日
+This room / [is] [cleaned] / every weekend. = この部屋は / そうじされます / 毎週末
+The festival / [is] [enjoyed] / in July. = その祭りは / 楽しまれます / 7月に
+These windows / [are] [opened] / every morning. = これらの窓は / あけられます / 毎朝
+@37:416 練習2 #pas 2
+This video / [was] [watched] / around the world. = この映像は / 見られました / 世界のあちこちで
+These plans / [were] [decided] / last week. = これらの計画は / 決められました / 先週
+Some boxes / [were] [carried] / to the classroom. = いくつかの箱が / 運ばれました / 教室に
+A car / [was] [parked] / in front of my house. = 1台の車が / 駐車されました / 私の家の前に
+@37:714 練習3 #form
+We / [visit] / Kyoto / every year. = 私たちは / 訪れます / 京都を / 毎年
+Ms. Brown / often [visits] / Takayama. = ブラウンさんは / よく訪れます / 高山を
+They / [visited] / Sendai / last month. = 彼らは / 訪れました / 仙台を / 先月
+Okinawa / is [visited] / to enjoy the local food. = 沖縄は / 訪問されます / 地元の食べ物を楽しむために
+@37:988 練習4 #pas
+These [pens] / [were collected] / to draw pictures. = これらのペンは / 集められました / 絵をかくために
+@38:72 語句 #voc
+My mother likes / [natural] food. = 私の母は好きです / 自然食が !natural＝自然の
+Mr. Naito [decided] / to work in Canada. = 内藤さんは決めました / カナダで働くことを !decide to ～＝～しようと決める（過去形 decided）
+Here are / three [types] of cars. = ここにあります / 3タイプの車が !type＝型、タイプ（3つなので s）
+Sam is liked / [as] a soccer player. = サムは好かれています / サッカー選手として !as ～＝～として
+How many World [Heritage] sites / does Japan have? = いくつの世界遺産を / 日本は持っていますか !World Heritage site＝世界遺産
+Our school has / a [cultural] festival / in October. = 私たちの学校にはあります / 文化祭が / 10月に !cultural＝文化の（culture festival でもよい）
+I don't know / these [selection] [standards]. = 私は知りません / それらの選定基準を !selection＝選択、standard＝基準（these なので s）
+He was late / for the [conference]. = 彼は遅刻しました / 会議に !conference＝会議
+She was [selected] / as a member of the team. = 彼女は選ばれました / チームの一員に !select＝～を選ぶ。「選ばれた」なので was ＋ selected
+This is / the [general] problem. = これは～です / 一般的な問題 !general＝一般的な
+There [are] / many places to visit / in Hokkaido. = あります / 訪れるべき場所がたくさん / 北海道には !places＝2つ以上なので There are
+@38:753 仕上1 #pas 2
+Three apples / [are] [needed] / to make an apple pie. = 3個のリンゴが / 必要とされます / アップルパイを作るために
+His car / [is] [washed] / every Sunday. = 彼の車は / 洗われます / 毎週日曜日に
+These games / [are] [enjoyed] / in the world. = これらのゲームは / 楽しまれています / 世界で
+The zoo / [is] [opened] / at nine / on weekends. = その動物園は / あけられます / 9時に / 週末は
+This movie / [is] [watched] / in Japan and Canada. = この映画は / 見られています / 日本とカナダで
+@39:33 仕上2 #pas 2
+This standard / [was] [decided] / carefully. = この基準は / 決められました / 注意深く
+We / [were] [thanked] a lot / when we helped him. = 私たちは / とても感謝されました / 彼を手伝ったとき
+These rooms / [were] [cleaned] / yesterday. = これらの部屋は / そうじされました / 昨日
+@39:278 仕上3 #form
+I / [use] / this book / to learn history. = 私は / 使います / この本を / 歴史を学ぶために
+My father / [uses] / this computer. = 私の父は / 使います / このコンピュータを
+Meg / [used] / the bike / yesterday. = メグは / 使いました / その自転車を / 昨日
+I / am [using] / this dictionary / now. = 私は / 使っています / この辞書を / 今
+These books / are [used] / to study English. = これらの本は / 使われます / 英語を勉強するために
+@39:607 仕上4 #pas
+This [song] / [is loved] / around the world. = この歌は / 愛されています / 世界のあちこちで
+The [video] / [was watched] / in America. = その動画は / 見られました / アメリカで
+@39:780 仕上5 #read box
+P There are many unique and precious places / in the world. = たくさんの独特で貴重な場所があります / 世界には
+P Some of them are selected / as World Heritage sites. = それらのいくつかは選ばれています / 世界遺産として
+P There are three types / of World Heritage sites / — natural, cultural, and mixed. = 3つのタイプがあります / 世界遺産には / 自然・文化・複合
+[There are] / [many unique and precious places] / in the world. = あります / たくさんの独特で貴重な場所が / 世界に !There are ＋ 2つ以上のもの。「多くの → 独特で貴重な → 場所」の順にならべる #th
+>selected | 前に are があり「選ばれている」という意味 → are ＋ 過去分詞（受け身）。select に ed をつける。
+>自然・文化・複合 | 最後の文「natural, cultural, and mixed」。natural＝自然の、cultural＝文化の、mixed＝混ざった（複合）。
+== 176|Unit 7(2) ～と呼ばれる・受け身の疑問文と否定文|p.176〜181|40-44|「～と呼ばれている」＝[[be動詞 ＋ called ＋ 名前]]。\n疑問文は [[be動詞を前に]]：Is it called ～? → Yes, it is.／No, it isn't.　否定文は [[be動詞 ＋ not]] ＋ 過去分詞。
+@41:237 やって1 #call
+I / [am] [called] [John]. = 私は / ジョンと呼ばれています
+The dog / [is] [called] [Tetsu]. = そのイヌは / テツと呼ばれています
+@41:404 やって2 #pasq
+[Is] soccer / [played] / around the world? = サッカーは～ですか / プレーされて / 世界のあちこちで
+[Are] these dictionaries / [used] / in your class? = これらの辞書は～ですか / 使われて / あなたたちのクラスで
+[Was] this room / [cleaned] / yesterday? = この部屋は～でしたか / そうじされて / 昨日
+@41:726 やって3 #pasa
+Is English used / in your country? = 英語は使われていますか / あなたの国で // - Yes, / [it] [is]. = はい / 使われています // - No, / [it] [isn't]. = いいえ / 使われていません
+Were these singers loved / in Japan? = これらの歌手は愛されましたか / 日本で // - Yes, / [they] [were]. = はい / 愛されました // - No, / [they] [weren't]. = いいえ / 愛されませんでした
+@41:967 やって4 #pasn
+[This shop] / [is not opened] / [on Monday.] = この店は / あけられていません / 月曜日に
+[Dinner] / [was not cooked] / [yesterday.] = 夕食は / 料理されませんでした / 昨日
+@42:69 練習1 #call
+The cat / [is] [called] [Kuro]. = そのネコは / クロと呼ばれています
+These birds / [are] [called] [suzume] / in Japanese. = これらの鳥は / スズメと呼ばれています / 日本語で
+@42:231 練習2 #pasq
+[Are] those songs / [loved] / all over the world? = それらの歌は～ですか / 愛されて / 世界のいたるところで
+[Was] he / [known] / as a famous writer? = 彼は～でしたか / 知られて / 有名な作家として
+When / [were] these plans / [decided]? = いつ / これらの計画は～でしたか / 決められて !下線が last month（先月）＝「いつ」の答え。When のあとは、ふつうの疑問文と同じ順番
+@42:532 練習3 #pasa
+Is the stadium used / for concerts? = そのスタジアムは使われますか / コンサートに // - Yes, / [it] [is]. = はい / 使われます // - No, / [it] [isn't]. = いいえ / 使われません
+Was he selected / as a starter? = 彼は選ばれましたか / 先発メンバーとして // - Yes, / [he] [was]. = はい / 選ばれました // - No, / [he] [wasn't]. = いいえ / 選ばれませんでした
+Were they thanked a lot / then? = 彼らはとても感謝されましたか / そのとき // - Yes, / [they] [were]. = はい / 感謝されました // - No, / [they] [weren't]. = いいえ / 感謝されませんでした
+@42:828 練習4 #pasn
+[Baseball] / [is not played] / [in this country.] = 野球は / プレーされていません / この国で
+[My ball] / [was not found] / [there.] = 私のボールは / 見つけられませんでした / そこで !found＝find（見つける）の過去分詞
+@42:998 練習5 #call
+[She] / [is called Meg.] = 彼女は / メグと呼ばれています
+@43:75 語句 #voc
+My [hometown] / is a small village. = 私の故郷は / 小さな村です !hometown＝故郷
+You can see / the [plant] / in South Africa. = あなたは見ることができます / その植物を / 南アフリカ共和国で !plant＝植物
+There are no hospitals / in the [region]. = 病院がひとつもありません / その地域には !region＝地方、地域
+This is / the smallest [species] of bird / in Japan. = これは～です / 最も小さい種の鳥 / 日本で !species＝（生物の）種
+She made / a [floral] clock. = 彼女は作りました / 花の時計を !floral＝花の
+We talked / about [diversity]. = 私たちは話しました / 多様性について !diversity＝多様性
+This picture / is [fantastic]. = この絵は / すばらしいです !fantastic＝すばらしい
+My country / is [known] / for its beautiful sea. = 私の国は / 知られています / 美しい海で !be known for ～＝～で知られている（known＝know の過去分詞）
+[How] is / your life here? = どうですか / ここでの生活は !How is ～?＝～はどうですか
+There are / [more] than thirty members / in our team. = います / 30人より多いメンバーが / 私たちのチームには !more than ～＝～より多い
+@43:714 仕上1 #call
+He / [is] sometimes [called] [Taku]. = 彼は / ときどきタクと呼ばれています !sometimes（ときどき）は be動詞のうしろに入る
+I / [was] [called] [Mai] / before. = 私は / マイと呼ばれていました / 以前 !「呼ばれていました」＝過去 → was
+[What] / [is] your sister [called]? = 何と / あなたのお姉さんは呼ばれていますか !名前の部分をたずねるので What を文の最初に置く
+@43:945 仕上2 #pasq
+[Is] Ms. Cook / [liked] / as an English teacher? = クック先生は～ですか / 好かれて / 英語の先生として
+[Where] / [was] the box / [carried]? = どこに / その箱は～でしたか / 運ばれて !下線が to the classroom（教室に）＝「どこに」の答え → Where を最初に置く
+@44:33 仕上3 #pasa
+Is Ayako called / Aya-chan? = 亜矢子は呼ばれていますか / あやちゃんと // - Yes, / [she] [is]. = はい / 呼ばれています // - No, / [she] [isn't]. = いいえ / 呼ばれていません
+Were these pictures found / in the U.K.? = これらの絵は見つけられましたか / イギリスで // - Yes, / [they] [were]. = はい / 見つけられました // - No, / [they] [weren't]. = いいえ / 見つけられませんでした
+@44:247 仕上4 #pasn
+[This restaurant] / [is not opened] / [on weekends.] = このレストランは / あけられていません / 週末に
+[These rooms] / [were not used] / [last week.] = これらの部屋は / 利用されませんでした / 先週
+[That clock] / [was not adjusted] / [yesterday.] = その時計は / 調節されませんでした / 昨日
+@44:463 仕上5 #call
+[This rabbit] / [is called Mimi.] = このウサギは / ミミと呼ばれています
+[Was the festival] / [enjoyed?] = その祭りは～でしたか / 楽しまれて #pasq
+@44:629 仕上6 #read box
+P How was your time / in South Africa, / Eddy? = 時間はどうでしたか / 南アフリカでの / エディ
+P It was fantastic! = それはすばらしかったです
+P I visited a World Heritage site / near my hometown. = 私は世界遺産を訪れました / 故郷の近くの
+P What is it called? = それは何と呼ばれていますか
+P It is called / the Cape Floral Region. = それは呼ばれています / ケープ植物区と
+P It is known / for plant diversity. = それは知られています / 植物の多様性で
+>イ | エディが「It was fantastic!（すばらしかった）」と感想を答えている → 感想をたずねる How was ～?「～はどうでしたか」。
+[What] / [is it called]? = 何と / それは呼ばれていますか #call !答えが「It is called the Cape Floral Region.」。名前をたずねるので What を最初に、あとは疑問文の順番 is it called
+>known | 前に is があり「知られている」という意味 → is ＋ 過去分詞。know の過去分詞は known。
+Did Eddy have / a good time / in South Africa? = エディは過ごしましたか / 楽しい時を / 南アフリカで // - [Yes], / he [did]. = はい / 過ごしました // Where did Eddy visit / in South Africa? = エディはどこを訪れましたか / 南アフリカで // - He visited / a [World] [Heritage] [site]. = 彼は訪れました / 世界遺産を !Ⓐ「It was fantastic!」＝楽しかった → Yes。Did ～? には did で答える。Ⓑ「I visited a World Heritage site near my hometown.」
+== 182|Unit 7(3) by ～「～によって…される」|p.182〜187|45-49|「～によって」は、文のうしろに [[by ＋ する人]]。\nふつうの文の「～を」を前に出して主語にする：Many people visit Kyoto. → Kyoto [[is visited by]] many people.
+@46:301 やって1 #by 2
+Soccer / [is] [played] / [by] many people. = サッカーは / プレーされます / 多くの人々によって
+This car / [is] [washed] / [by] Mr. Naito. = この車は / 洗われます / 内藤さんによって
+Computers / [are] [used] / [by] the students. = コンピュータは / 使われます / 生徒たちによって
+The dog / [is] [loved] / [by] Ken. = そのイヌは / 愛されています / 健によって
+These windows / [are] [opened] / [by] my sister. = これらの窓は / あけられます / 私の姉によって
+@46:650 やって2 #pasq
+[Are his songs] / [liked] / [by the girls?] = 彼の歌は～ですか / 好まれて / 少女たちによって
+[Is Kyoto] / [visited] / [by many people?] = 京都は～ですか / 訪れられて / 多くの人々によって
+[Was your house] / [built] / [by your father?] = あなたの家は～でしたか / 建てられて / あなたのお父さんによって
+@46:868 やって3 #pasn
+[Lunch] / [is not cooked] / [by my mother.] = 昼食は / 料理されません / 私の母によって
+[The old coin] / [was not found] / [by Tom.] = その古いコインは / 見つけられませんでした / トムによって
+[These desks] / [were not carried] / [by the students] / [last Monday.] = これらの机は / 運ばれませんでした / 生徒たちによって / この前の月曜日に
+@47:73 練習1 #by 2
+The city / [is] [visited] / [by] many foreign people. = その都市は / 訪れられます / 多くの外国人によって
+The tennis player / [is] [loved] / [by] Japanese people. = そのテニス選手は / 愛されています / 日本人によって
+These bags / [are] [used] / [by] my brother. = これらのバッグは / 使われます / 私の兄によって
+The classrooms / [are] [cleaned] / [by] the students. = 教室は / そうじされます / 生徒によって
+I / [am] [called] Sho / [by] my parents. = 私は / ショウと呼ばれています / 両親によって !名前（Sho）は called のすぐあと。by ～ はそのうしろ
+@47:438 練習2 #pasq
+[Is this dictionary] / [used] / [by Mai?] = この辞書は～ですか / 使われて / 麻衣によって
+[Was the butterfly] / [found] / [by Mr. Cook?] = そのチョウは～でしたか / 見つけられて / クックさんによって
+[Are those festivals] / [enjoyed] / [by many people?] = それらの祭りは～ですか / 楽しまれて / 多くの人々によって
+@47:662 練習3 #pasn
+[Badminton] / [is not practiced] / [by the students.] = バドミントンは / 練習されません / 生徒たちによって
+[These dishes] / [were not washed] / [by Meg.] = これらの皿は / 洗われませんでした / メグによって
+[These books] / [are not borrowed] / [by children.] = これらの本は / 借りられません / 子供たちによって
+@47:888 練習4 #by
+[Ms. Brown] / [is liked] / [by her students.] = ブラウン先生は / 好かれています / 彼女の生徒によって
+[Was the baseball game] / [watched] / [by many people?] = その野球の試合は～でしたか / 見られて / 多くの人々によって #pasq
+[These games] / [are not played] / [by children.] = これらのゲームは / 遊ばれていません / 子供たちによって #pasn
+@48:72 語句 #voc
+I read / a book / about [Emperor] Shah Jahan. = 私は読みました / 本を / 皇帝シャー・ジャハーンに関する !emperor＝皇帝（名前の前なので大文字で始める）
+Is this / a [marble] floor? = これは～ですか / 大理石の床 !marble＝大理石（の）
+I'm interested / in [architecture]. = 私は興味があります / 建築に !architecture＝建築
+What do you think / about the [government] of Japan? = あなたはどう思いますか / 日本の政府について !government＝政府
+She has / a watch / with a [jewel]. = 彼女は持っています / 腕時計を / 宝石のついた !jewel＝宝石
+He bought / some flowers / for his [wife]. = 彼は買いました / 花を / 妻のために !wife＝妻
+[Pollution] / is a big problem. = 公害は / 大きな問題です !pollution＝汚染、公害
+What can we do / to [protect] animals? = 私たちは何ができるでしょうか / 動物たちを守るために !protect＝～を守る
+We need to get / more [materials]. = 私たちは手に入れる必要があります / もっと多くの材料を !material＝材料（多くのなので s）
+They built / a hospital / in [memory] of the doctor. = 彼らは建てました / 病院を / その医師を記念して !in memory of ～＝～を記念して
+We had to stay / at home / [because] of rain. = 私たちはいなければなりませんでした / 家に / 雨のために !because of ～＝～のために（理由）
+He is one / of the [most] popular baseball players. = 彼はひとりです / 最も人気のある野球選手の !one of the ＋ 最上級 ＋ 複数形＝最も～なひとり
+That mountain / is [covered] with snow. = あの山は / 雪でおおわれています !be covered with ～＝～でおおわれている
+@48:853 仕上1 #by 2
+Some animals / [are] [saved] / [by] the group. = いくつかの動物は / 救われています / その団体によって
+Breakfast / [is] [cooked] / [by] Ellen / every day. = 朝食は / 作られます / エレンによって / 毎日
+Many houses / [are] [built] / [by] my grandfather. = 多くの家が / 建てられます / 私の祖父によって !build の過去分詞は built
+@49:33 仕上2 #pasq
+[Is this desk] / [used] / [by Yuji?] = この机は～ですか / 使われて / 裕二によって // - [No,] / [it isn't (is not).] = いいえ / 使われていません
+[Was the concert] / [enjoyed] / [by many children?] = そのコンサートは～でしたか / 楽しまれて / 多くの子供たちによって // - [Yes,] / [it was.] = はい / 楽しまれました
+@49:264 仕上3 #pasn
+[This movie] / [is not watched] / [by elderly people.] = この映画は / 見られません / 年配の人々によって
+[I] / [am not called Taku] / [by my friends.] = 私は / タクと呼ばれていません / 友達に
+@49:423 仕上4 #by
+[This classroom] / [is used] / [by the students.] = この教室は / 使われます / 生徒たちによって
+[When] / [was the cat] / [found] / [by Ken?] = いつ / そのネコは～でしたか / 見つけられて / 健によって #pasq !「いつ」＝When を最初に、あとは疑問文の順番
+@49:584 仕上5 #read box
+P The Taj Mahal is one / of the most popular World Heritage sites. = タージ・マハルは1つです / 最も人気のある世界遺産の
+P It was built / by Emperor Shah Jahan / in memory of his wife / more than 350 years ago. = それは建てられました / 皇帝シャー・ジャハーンによって / 妻を記念して / 350年より前に
+P Now, / it is loved / by many people. = 今 / それは愛されています / 多くの人々によって
+P The Taj Mahal is known / for its unique architecture. = タージ・マハルは知られています / その独特な建築で
+P The building is covered / with white marble. = その建物はおおわれています / 白い大理石で
+P There are beautiful jewels / on the walls. = 美しい宝石があります / 壁に
+P Some researchers say that / about 1,000 elephants carried these materials / from far away. = 一部の研究者は言います / 約1,000頭のゾウがこれらの材料を運んだと / 遠くから
+>① built　② known | 前に was・is がある → 受け身なので過去分詞。build → built、know → known。どちらも形がかわる動詞。
+>ウ | be covered with ～＝「～でおおわれている」。ひとまとまりで覚える連語。
+>ウ | ア「one of the most popular World Heritage sites」＝世界遺産 → ×。イ 宝石は on the walls（壁に）あり、床ではない → ×。ウ「about 1,000 elephants carried these materials」＝約1,000頭のゾウが材料を運んだ → ○。
+== 188|Unit 7(4) 助動詞つきの受け身 will be ～ed|p.188〜193|50-54|[[will・can・must ＋ be ＋ 過去分詞]]。助動詞のあとの be動詞は、いつも [[be]]。\nwill be ～＝「～されるだろう」、can be ～＝「～されることができる」、must be ～＝「～されなければならない」。
+@51:317 やって1 #aux
+Mt. Aso / [can be seen] / from here. = 阿蘇山は / 見られます / ここから
+The city / [will be visited] / by many people. = その都市は / 訪れられるでしょう / 多くの人々に
+Today's dinner / [will be cooked] / by my father. = 今日の夕食は / 作られるでしょう / 私の父によって
+@51:529 やって2 #pas 2
+This pen / [is] [used] / every day. = このペンは / 使われています / 毎日
+The writer / [was] [loved] / in America. = その作家は / 愛されました / アメリカで
+@51:719 やって3 #pasn
+[This desk] / [is not used] / [by Nami.] = この机は / 使われていません / 奈美によって
+[The mountain] / [was not covered] / [with snow.] = その山は / おおわれていませんでした / 雪で
+@51:886 やって4 #pasq
+[Were these books] / [liked] / [by children?] = これらの本は～でしたか / 好まれて / 子供たちに
+[Is this movie] / [watched] / [in India?] = この映画は～ですか / 見られて / インドで
+@52:69 練習1 #aux
+A lot of jewels / [can be seen] / at the museum. = 多くの宝石が / 見られます / その博物館で
+A new station / [will be built] / near here. = 新しい駅が / 建てられるでしょう / この近くに
+The work / [can be finished] / in an hour. = その仕事は / 終えられることができます / 1時間で
+The result of the contest / [will be known] / tomorrow. = そのコンテストの結果は / 知られるでしょう / 明日
+This room / [must be cleaned] / soon. = この部屋は / そうじされなければなりません / すぐに
+@52:387 練習2 #pas 2
+English / [is] [used] / in many countries. = 英語は / 使われています / 多くの国で
+Those shops / [were] [visited] / [by] many people. = それらの店は / 訪れられました / 多くの人々に #by
+I / [am] [called] Kei / [by] my classmates. = 私は / ケイと呼ばれています / 同級生に #by !名前（Kei）は called のすぐあと
+@52:629 練習3 #pasn
+[The stadium] / [is not used] / [for concerts.] = そのスタジアムは / 使われません / コンサートのために
+[The bookstore] / [was not opened] / [yesterday.] = その書店は / あけられていませんでした / 昨日
+@52:790 練習4 #pasq
+[Is his car] / [washed] / [every Sunday?] = 彼の車は～ですか / 洗われて / 日曜日ごとに
+[Were those pens] / [collected] / [by John?] = それらのペンは～でしたか / 集められて / ジョンによって
+@52:954 練習5 #aux
+[The sun] / [can be seen] / today. = 太陽が / 見られます / 今日は
+@53:70 語句 #voc
+I got up / before [sunrise]. = 私は起きました / 日の出前に !sunrise＝日の出
+The temple / was [listed] / as a World Heritage site. = その寺は / 登録されました / 世界遺産に !list＝～をリストに載せる（登録する）。was ＋ listed
+Do you like / to [climb] mountains? = あなたは好きですか / 山にのぼるのが !climb＝～にのぼる（b は読まない）
+They walked / along the mountain [trail] / carefully. = 彼らは歩きました / 山の小道に沿って / 注意深く !trail＝小道
+That [cloud] / looks like a dog. = あの雲は / イヌのように見えます !cloud＝雲
+You can see / the [crater] of Mt. Aso / from here. = あなたは見ることができます / 阿蘇山の噴火口を / ここから !crater＝噴火口、クレーター
+Our city is visited / by many [tourists]. = 私たちの市は訪れられます / 多くの観光客に !tourist＝観光客（多くのなので s）
+She [recently] came back / to Canada. = 彼女は最近戻りました / カナダに !recently＝最近
+I will remember / this experience / [forever]. = 私は覚えておきます / この経験を / 永遠に !forever＝永遠に
+This [campaign] / is important / to the company. = このキャンペーンは / 重要です / その会社にとって !campaign＝キャンペーン
+More [and] more foreign people / visit Japan. = ますます多くの外国人が / 日本を訪れています !more and more ～＝ますます多くの～
+I added / a small [amount] of milk / to my coffee. = 私は加えました / 少量のミルクを / コーヒーに !a small amount of ～＝少量の～
+@53:768 仕上1 #aux
+A lot of beautiful flowers / [can be seen] / in the park. = たくさんの美しい花が / 見られます / その公園で
+A bookstore / [will be built] / in front of the station. = 書店が / 建てられるでしょう / 駅前に
+Dinner / [will be cooked] / [by] my sister / this evening. = 夕食は / 料理されるでしょう / 私の姉によって / 今晩 !「姉によって」なので by も書く
+Many kinds of trains / [can be seen] / at Tokyo Station. = たくさんの種類の電車が / 見られます / 東京駅で
+Nature of the world / [must be protected]. = 世界の自然は / 保護されなければなりません
+@54:30 仕上2 #by 2
+I / [am] [helped] / [by] Tom / every day. = 私は / 手伝われます（手伝ってもらいます） / トムによって / 毎日
+Those dogs / [were] [called] Taro and Jiro. = それらのイヌは / タロウとジロウと呼ばれました #call
+@54:207 仕上3 #pasn
+[Baseball] / [is not played] / [in this country.] = 野球は / プレーされていません / この国で
+@54:311 仕上4 #pasq
+[Are these rooms] / [used] / [every day?] = これらの部屋は～ですか / 利用されて / 毎日 // - [Yes,] / [they are.] = はい / 利用されています
+@54:441 仕上5 #aux
+[The beautiful sunrise] / [can be seen] / from the beach. = 美しい日の出が / 見られます / そのビーチから
+[These chairs] / [will be carried] / to the gym. = これらのいすは / 運ばれるでしょう / 体育館に
+@54:601 仕上6 #read box
+P Mt. Fuji was listed / as a cultural World Heritage site / in 2013. = 富士山は登録されました / 世界文化遺産に / 2013年に
+P It is the highest mountain / in Japan. = それはいちばん高い山です / 日本で
+P It often appears / in pictures, paintings, and stories. = それはよく現れます / 写真や絵画や物語に
+P It can be seen / on the walls of public baths. = それは見られます / 公衆浴場の壁に
+P More and more tourists climb Mt. Fuji / every year. = ますます多くの観光客が富士山にのぼります / 毎年
+P They can enjoy a wonderful sunrise / and a sea of clouds. = 彼らはすばらしい日の出を楽しむことができます / そして雲海を
+P Some of them walk / around the crater. = 彼らの一部は歩きます / 噴火口のまわりを
+P However, / Mt. Fuji has a big problem. = しかしながら / 富士山は大きな問題をかかえています
+P A large amount of garbage is left / on the mountain trails / by tourists. = 大量のごみが残されています / 山の小道に / 観光客によって
+>① highest　② seen　④ left | ①前に the、うしろに in Japan →「いちばん高い」＝highest。②can be のうしろ → 過去分詞 seen。④前に is、うしろに by tourists → 受け身の過去分詞。leave → left。
+>イ | 前は「すばらしい日の出や雲海を楽しめる」というよい話、うしろは「大きな問題がある」という悪い話 → 反対の内容をつなぐ However（しかしながら）。
+>Ⓐ ×　Ⓑ × | Ⓐ「日本人だけによってのぼられる」とは書いていない。「More and more tourists（ますます多くの観光客）」がのぼる → ×。Ⓑ「Some of them walk around the crater.」＝噴火口のまわりを歩く人もいる → ×。
+== 194|Real Life English 7 買い物（申し出る・要望を伝える）|p.194〜197|55-58|店員：[[May I help you?]]「何かおさがしですか」→ 客：[[Yes, please.]] ／ [[I'm looking for ～.]]「～をさがしています」\n値段：[[How much is ～?]]　試着：[[Can I try this on?]]　買う：[[I'll take it.]]
+@56:212 やって1 #shop
+[May] [I] / help you? = ～してもよいですか / あなたを手伝う !May I help you?＝店員が客に言う「何かおさがしですか」。Can I ～? でもよい
+[Yes], / [please]. = はい / お願いします !手伝ってほしいときの答え方
+I'm / [looking] [for] / a tablet. = 私は / さがしています / タブレット型コンピュータを !look for ～＝～をさがす
+@56:415 やって2 #much
+[How] [much] / is this notebook? = いくら / このノートは～ですか // - [It's] twenty rupees. = 20ルピーです
+[How] [much] / is that bag? = いくら / あのバッグは～ですか // - [It's] fifty dollars. = 50ドルです
+@56:623 やって3 #shop
+Can I / [try] this [on]? = ～してもよいですか / これを試着する !try ～ on＝～を試着する（this は try と on の間）
+What [color] / are you / [looking] [for]? = 何色を / あなたは～いますか / さがして !what color＝何色。look for ～＝～をさがす
+Thank you. / I'll [take] it. = ありがとう / それをください（買います） !I'll take it.＝「それをください（それにします）」。買うと決めたときの言い方
+@56:916 やって4 #one
+>cap | マイク「I'm looking for a cap.（帽子をさがしています）」→ 店員「How about this one?（これはどうですか）」。one は、すぐ前に出てきた cap のかわり。同じ単語をくり返さないために使う。
+@57:63 練習1 #shop
+[May] I / [help] you? = ～してもよいですか / あなたを手伝う !May I help you?＝「何かおさがしですか」
+[Yes], / [please]. = はい / お願いします !手伝ってほしいときの答え方
+I'm / [looking] [for] / a present / for my mother. = 私は / さがしています / プレゼントを / 母への !look for ～＝～をさがす
+@57:266 練習2 #much
+[How] [much] / is this dictionary? = いくら / この辞書は～ですか // - [It's] thirty dollars. = 30ドルです
+@57:393 練習3 #shop
+What [size] / are you / [looking] [for]? = どのサイズを / あなたは～いますか / さがして !what size＝どのサイズ
+Do you [have] / a [smaller] cap? = ありますか / もう少し小さい帽子は !Do you have ～?＝～はありますか。「もう少し小さい」＝smaller（small ＋ er）
+Can I / [try] this [on]? = ～してもよいですか / これを試着する !try ～ on＝～を試着する
+@57:674 練習4 #one
+>T-shirt | ジェーン「I don't like this T-shirt.」→ 店員「How about that one?（あれはどうですか）」。one＝T-shirt のかわり。
+>bag | ジェーン「My bag is too old.」→ 彩「Do you want a new one?（新しいのがほしいの？）」。one＝bag のかわり。
+@57:829 練習5 #shop
+I'm / [looking for a book] / about history. = 私は / 本をさがしています / 歴史に関する !look for ～＝～をさがす。「さがしています」なので I'm looking for ～
+It / [looks nice on] you. = それは / あなたに似合って見えます !look nice on 人＝人に似合う。on は「身につけて」のイメージ
+@58:76 語句 #voc
+The [price] of this book / is eight dollars. = この本の値段は / 8ドルです !price＝値段
+There was only / one [customer] / at the shop. = ～だけいました / 1人の客が / 店に !customer＝客
+We can buy / various [goods] / at the supermarket. = 私たちは買うことができます / いろいろな品物を / スーパーマーケットで !goods＝商品、品物（いつも s をつける）
+@58:289 仕上1 #shop
+I'm / [looking] [for] / a black bag. = 私は / さがしています / 黒いかばんを !look for ～＝～をさがす
+@58:398 仕上2 #much
+[How] [much] / is this umbrella? = いくら / この傘は～ですか // - [It's] twenty dollars. = 20ドルです
+@58:538 仕上3 #shop
+Do you [have] / a [bigger] T-shirt? = ありますか / もう少し大きいTシャツは !「もう少し大きい」＝bigger（g を重ねて er）。larger でもよい
+@58:678 仕上4 #one
+>cup | ブラウンさん「This cup is too big.」→ 店員「I'll show you a smaller one.（もっと小さいのをお見せします）」。one＝cup のかわり。
+@58:789 仕上5 #read box
+P Hello. / May I help you? = こんにちは / 何かおさがしですか
+P Yes, please. / I'm looking for a sari. = はい、お願いします / 私はサリーをさがしています
+P How about / this one? = どうですか / これは
+P That looks nice. = それはすてきに見えます
+>ア | look for ～＝「～をさがす」。店で「～をさがしています」＝I'm looking for ～.
+>sari | one は、すぐ前に出てきた名詞のかわり。「I'm looking for a sari.」の sari（サリー）。

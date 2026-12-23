@@ -693,10 +693,11 @@
   var WORK_KIND = "学校ワーク";
   // 社会は「中2 上柴中/地理学校ワーク」「…/歴史学校ワーク」（先生の指示：2026-12-23）。タブは［地理・学校ワーク］［歴史・学校ワーク］
   // 冬休み課題（川本中2年 理科）・GKT学力アップ問題集（中2 数学・国語）も同じしくみ（先生の指示：2026-12-23）。種類の名前は、フォルダ名から教科をとった残り
-  var WORK_RE = /^(英語|数学|理科|社会|国語|地理|歴史)(学校ワーク|冬休み課題|学力アップ問題集)$/;
-  function isWorkFolder(f) { return !!(f && f.parent && WORK_RE.test(norm(f.name))); }
+  var WORK_RE = /^(?!数学スマート)(英語|数学|理科|社会|国語|地理|歴史)(学校ワーク|冬休み課題|学力アップ問題集|スマートワーク)$/;
+  function isWorkFolder(f) { return !!(f && f.parent && WORK_RE.test(norm(f.name))); }   // 「英語スマートワーク」もここ（数学スマートワークは別：SMART_NAME）
+  function isEigoSmart(f) { return isWorkFolder(f) && /^英語スマートワーク$/.test(norm(f.name)); }
   function isShakaiWork(f) { return isWorkFolder(f) && /^(地理|歴史)/.test(norm(f.name)); }
-  function isRikaWork(f) { return isWorkFolder(f) && (/^(理科|地理|歴史)/.test(norm(f.name)) || /^国語学校ワーク/.test(norm(f.name))); }   // 単元の番号＝はじめのページ番号のもの
+  function isRikaWork(f) { return isWorkFolder(f) && (/^(理科|地理|歴史)/.test(norm(f.name)) || /^(国語学校|英語スマート)ワーク/.test(norm(f.name))); }   // 単元の番号＝はじめのページ番号のもの
   function workKind(f) { var m = norm(f.name).match(WORK_RE); return m[2] === "学力アップ問題集" ? "GKT 冬休みの宿題" : (isShakaiWork(f) ? m[1] + "・" : "") + m[2]; }
   function isGKT(f) { return isWorkFolder(f) && /学力アップ問題集$/.test(norm(f.name)); }
   function smartSubject(f) { return isShakaiWork(f) ? "社会" : isWorkFolder(f) ? norm(f.name).match(WORK_RE)[1] : "数学"; }
@@ -724,6 +725,9 @@
     "中1 幡羅中 歴史": [[36, "中世の日本"], [62, "近世の日本"], [68, "重要用語チェック"], [76, "練習問題（記述）"]],
     "中2 上柴中 地理": [[28, "中国・四国地方"], [36, "近畿地方"], [42, "中部地方"], [48, "まとめ①・資料の読み取り"], [52, "関東地方"], [58, "東北地方"], [64, "北海道地方"], [70, "まとめ②・資料の読み取り"], [78, "重要用語マスター"]]
   };
+  // 英語スマートワーク（NEW HORIZON 準拠。2026-12-23 先生の指示）：はじめのページ番号 → 見出し
+  var EIGO_SMART_GROUPS = { 1: [[144, "Unit 8　want to ～・look ＋ 形容詞"], [162, "Real Life English 4　レストラン"], [168, "Unit 9　一般動詞の過去形"], [188, "Unit 10　was・were・過去進行形・There is"], [206, "Real Life English 6　病院"]],
+    2: [[120, "Unit 5　how to ～・I'm sure that ～"], [132, "Unit 6　比較"], [156, "Real Life English 6　電車の乗りかえ"], [170, "Unit 7　受け身"], [194, "Real Life English 7　買い物"]] };
   var SMART_GROUPS = [[56, "三角形の合同条件"], [59, "三角形の合同を使った証明"], [61, "二等辺三角形"], [66, "直角三角形"], [69, "平行四辺形"],
     [73, "いろいろな四角形"], [77, "平行線と面積"], [80, "場合の数(1)"], [83, "場合の数(2)"], [86, "確率(1)"], [89, "確率(2)"], [92, "データの読み取り"]];
   // 中1（Section 64〜102：平面図形・空間図形・データの活用。2026-12-21 追加）。Section の番号が中2と重なるので、学年で分ける
@@ -756,6 +760,7 @@
       prev = s.no;
       if (isGKT(f)) g = smartSubject(f) === "数学" ? (s.no < 30 ? "データの活用" : "図形の証明") : "大問1〜19";
       else if (isWorkFolder(f) && workKind(f) === "冬休み課題") g = "冬休み課題（実戦問題）";
+      else if (isEigoSmart(f)) (EIGO_SMART_GROUPS[/^中\s*1/.test(norm(f.parent.name)) ? 1 : 2]).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name) + (isShakaiWork(f) || smartSubject(f) === "国語" ? " " + norm(f.name).slice(0, 2) : "")] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       else if (isWorkFolder(f)) g = s.no + "章";
       else smartGroups(f).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });

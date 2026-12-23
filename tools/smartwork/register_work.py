@@ -3,7 +3,7 @@
    章をまとめたPDF（単元「数学（学校ワーク）」）は、そのまま残す。"""
 import json, os, glob, importlib, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ROOT = os.path.join(HERE, "../../public"); P = os.path.join(ROOT, "materials.json"); SUB = tuple(f"/{s}{k}" for s in ("数学", "理科", "国語", "地理", "歴史") for k in ("学校ワーク", "冬休み課題", "学力アップ問題集"))
+ROOT = os.path.join(HERE, "../../public"); P = os.path.join(ROOT, "materials.json"); SUB = tuple(f"/{s}{k}" for s in ("数学", "理科", "国語", "地理", "歴史") for k in ("学校ワーク", "冬休み課題", "学力アップ問題集")) + ("/英語スマートワーク",)
 # 問題だけをまとめて開くPDF：(学校, 単元, 細かい単元, ファイル)
 sys.path.insert(0, HERE + "/src"); from gktw import CHU2
 GKT = "GKT 冬休みの宿題"          # 種類のタブの名前（app.js の workKind と同じにする）
