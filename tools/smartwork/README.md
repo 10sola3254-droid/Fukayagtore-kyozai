@@ -88,3 +88,14 @@
   - 上柴中2年の7章・まとめ（p.76〜104）は、問題だけのページがアプリにないので未作成。
 - **ふりがな** `src/sr.py`：小学校で習わない・むずかしい漢字に自動でつける。読みは `src/sr_dic.txt`（言葉 読み）が優先、ない言葉は fugashi。人名・地名・歴史の言葉は必ず辞書に入れる。
 - 作る：`SMART_SET=h2e python3 make_work.py 出力` → `src/build.py 出力`（地理は `--easy` も）→「注意なし」→ `public/materials/` へ → `register_work.py`。必要：fugashi・unidic-lite。
+
+## 国語の学校ワーク（中2。2026-12-23）
+
+- `wk_k2y.py`＝よくわかる国語の学習2（上柴・幡羅・藤沢・明戸・南・川本・三尻。答えはワークの解答と照合ずみ）、`wk_k2h.py`＝江南中のワーク（答えは自分で解いたもの）。中身は `src/dk2y1〜3.py`・`src/dk2h.py`、形の説明は `src/kk.py` のはじめ。
+- 根拠は `V 教科書のページ|本文==マーカー==`。同じデータから、解説の「教科書の根拠」と、教科書画像のマーカー・番号札の両方を作る。
+- 順番：
+  1. `SMART_SET=k2y python3 make_work.py 出力`（問題）
+  2. `SMART_SET=k2y python3 src/build.py 出力`（くわしい解説。「注意なし」にする）
+  3. `python3 src/kk_book.py k2y 教科書画像フォルダ 出力 [単元…]`（教科書。画像 `c/NNN.png` と `ocr/NNN.hocr`＝tesseract jpn_vert が必要。リポジトリには入れていない）。`CHKIMG=x.png` を付けると、マーカーの最初と最後の字を切り出した確認画像が出る。合わない所は `FIX` に手で書く。
+  4. `python3 src/kk_text.py 教科書画像フォルダ 出力`（マーカーなしの教科書本文）
+  5. public/materials へコピーして `python3 register_work.py`、`public/sw.js` の VERSION を上げる。

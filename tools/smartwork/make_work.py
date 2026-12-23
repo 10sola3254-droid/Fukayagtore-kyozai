@@ -10,7 +10,16 @@ for no, title, src, _, pr in W.UNITS:
     new = pymupdf.open(); asp = []
     for f, p in src:
         d = pymupdf.open(M + f); d[p - 1].remove_rotation(); r = d[p - 1].rect; h = 595 * r.height / r.width; asp.append(r.width / r.height)
-        g = new.new_page(width=595, height=h); g.show_pdf_page(pymupdf.Rect(595 * MX, h * MY, 595 * (MX + SC), h * (MY + SC)), d, p - 1)
+        g = new.new_page(width=595, height=h)
+        if PRE.startswith("work-k2"):          # 国語：暗く写ったページは、紙の色で割って白くする（中身は変えない）
+            import numpy as np, cv2
+            m = d[p - 1].get_pixmap(dpi=170); a = np.frombuffer(m.samples, np.uint8).reshape(m.height, m.width, m.n)[..., :3]
+            if np.median(a) < 185:
+                bg = cv2.GaussianBlur(cv2.morphologyEx(cv2.resize(a, None, fx=.125, fy=.125, interpolation=cv2.INTER_AREA), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), (0, 0), 6); half = len(a) // 2 // 8
+                bg = np.maximum(bg, np.minimum(np.median(bg[:half].reshape(-1, 3), 0), 255) * .75)          # 写真の所は明るくしすぎない
+                w = np.clip(a.astype(np.float32) / cv2.resize(bg.astype(np.float32), (m.width, m.height)) * 258, 0, 255).astype(np.uint8)
+                g.insert_image(pymupdf.Rect(595 * MX, h * MY, 595 * (MX + SC), h * (MY + SC)), stream=cv2.imencode('.jpg', w[..., ::-1], [1, 72])[1].tobytes()); print('白くした', no, p); continue
+        g.show_pdf_page(pymupdf.Rect(595 * MX, h * MY, 595 * (MX + SC), h * (MY + SC)), d, p - 1)
     fx = lambda x: round(MX + SC * x / 760, 4)
     fy = lambda p, y: round(MY + SC * y * asp[p - 1] / 760, 4)
     marks, nav, btn, pages = [], [], [], []

@@ -8,7 +8,15 @@ ROOT = os.path.join(HERE, "../../public"); P = os.path.join(ROOT, "materials.jso
 WHOLE = [("中2 GKT 学力アップ問題集", "数学（学力アップ問題集）", "数学 問題をまとめて（大問17・18・30〜32）", "gkt2-2026-sugaku-mondai.pdf"),
          ("中2 GKT 学力アップ問題集", "国語（学力アップ問題集）", "国語 問題をまとめて（大問1〜19）", "gkt2-2026-kokugo-mondai.pdf"),
          ("中2 川本中", "理科（冬休み課題）", "冬休み課題 問題をまとめて（p.108〜127）", "rika-fuyu-kawa2-2026.pdf")]
-d = [x for x in json.load(open(P, encoding="utf-8")) if not str(x.get("フォルダ", "")).endswith(SUB) and x.get("URL", "")[10:] not in {w[3] for w in WHOLE}]
+# 国語2年 教科書本文（教育出版。先生が出版社・著者の許諾を確認ずみ 2026-12-23）。学校ごとに3学期期末の範囲だけ。PDFは src/kk_text.py
+_T = {"botchan": "p.148〜158 坊っちゃん", "tanka": "p.166〜171 短歌の味わい・短歌十首", "natsu": "p.176〜184 夏の葬列", "gaia": "p.198〜205 ガイアの知性", "manabu": "p.228〜233 学ぶ力", "buta": "p.246〜247 豚", "merosu": "p.250〜266 走れメロス",
+      "bunpo2": "p.294〜299 文法2 活用のある自立語", "fuzokugo": "p.301〜305 文法3 付属語のいろいろ（p.303をのぞく）", "hagaki": "p.317〜319 字のない葉書"}
+_no = lambda *x: [k for k in _T if k not in ("bunpo2",) + x]
+TEXT = {"中2 上柴中": _no(), "中2 幡羅中": _no(), "中2 川本中": _no(), "中2 藤沢中": _no("natsu"), "中2 三尻中": _no("natsu"), "中2 明戸中": [k for k in _T if k not in ("natsu", "gaia", "manabu")],
+        "中2 南中": _no("fuzokugo"), "中2 江南中": _no("tanka", "natsu", "gaia")}
+TX = [{"教科": "定期試験対策", "フォルダ": sc, "単元": "国語（教科書本文）", "細かい単元": _T[k], "URL": f"materials/kokugo-kyokasho2-{k}.pdf"} for sc, L in TEXT.items() for k in L]
+assert all(os.path.exists(os.path.join(ROOT, x["URL"])) for x in TX)
+d = [x for x in json.load(open(P, encoding="utf-8")) if not str(x.get("フォルダ", "")).endswith(SUB) and x.get("URL", "")[10:] not in {w[3] for w in WHOLE} and "/kokugo-kyokasho2-" not in x.get("URL", "")]
 d += [{"教科": "定期試験対策", "フォルダ": a, "単元": b, "細かい単元": c, "URL": "materials/" + f} for a, b, c, f in WHOLE]
 # フォルダ名：KIND（社会の「地理」「歴史」）か SUBJ（教科）＋ BOOK（学校ワーク／冬休み課題／学力アップ問題集）
 name = lambda W: getattr(W, "KIND", getattr(W, "SUBJ", "数学")) + getattr(W, "BOOK", "学校ワーク")
@@ -20,12 +28,13 @@ for f in sorted(glob.glob(HERE + "/wk_*.py")):
         for u in W.UNITS:
             if only and u[0] not in only: continue
             b = {"教科": "定期試験対策", "フォルダ": sc + f"/{name(W)}", "単元": f"{u[0]} {u[1]}"}
-            for t, k in ((f"問題（{u[4]}）", "mondai"), ("くわしい解説", "kaisetsu"), ("やさしい解説", "yasashii")):
+            for t, k in ((f"問題（{u[4]}）", "mondai"), ("くわしい解説", "kaisetsu"), ("やさしい解説", "yasashii"), ("教科書（答えの根拠に黄色マーカー）", "kyokasho")):
                 if k == "yasashii" and not getattr(W, "EASY", True): continue
+                if k == "kyokasho" and not os.path.exists(os.path.join(ROOT, f"materials/work-{n}-{u[0]}-{k}.pdf")): continue      # 国語だけ
                 if getattr(W, "SUBJ", "") == "理科" and k != "mondai": k += "-r2"      # 理科の解説は漢字すべてにふりがな（2026-12-23）
                 r = {**b, "細かい単元": t, "URL": f"materials/work-{n}-{u[0]}-{k}.pdf"}
                 assert os.path.exists(os.path.join(ROOT, r["URL"])), r["URL"]
                 rows.setdefault((sc, name(W)), []).append((tuple(map(int, u[0].split("-"))), r))
 for sc in rows: rows[sc] = [r for _, r in sorted(rows[sc], key=lambda x: x[0])]; print(sc, len({r["単元"] for r in rows[sc]}), "単元")
-d += [r for v in rows.values() for r in v]
+d += TX + [r for v in rows.values() for r in v]
 with open(P, "w", encoding="utf-8") as o: o.write("[\n" + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in d) + "\n]\n")

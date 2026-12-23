@@ -636,6 +636,7 @@
       if (wk) wk.smart = work; else by[sj].push(wk = { kind: kd, smart: work });
       if (!/学校ワーク$/.test(kd)) { by[sj].splice(by[sj].indexOf(wk), 1); by[sj].unshift(wk); }   // 冬休み課題・学力アップ問題集は先頭（最初に開く）
     });
+    if (by["国語"]) by["国語"].sort(function (a, b) { return (b.smart ? 1 : 0) - (a.smart ? 1 : 0); });   // 国語は学校ワーク（番号ごとの解説・教科書つき）を先に
     var subs = Object.keys(by).sort(function (a, b) {
       var x = TEIKI_SUBJECTS.indexOf(a), y = TEIKI_SUBJECTS.indexOf(b);
       return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
@@ -692,16 +693,26 @@
   var WORK_RE = /^(英語|数学|理科|社会|国語|地理|歴史)(学校ワーク|冬休み課題|学力アップ問題集)$/;
   function isWorkFolder(f) { return !!(f && f.parent && WORK_RE.test(norm(f.name))); }
   function isShakaiWork(f) { return isWorkFolder(f) && /^(地理|歴史)/.test(norm(f.name)); }
-  function isRikaWork(f) { return isWorkFolder(f) && /^(理科|地理|歴史)/.test(norm(f.name)); }   // 単元の番号＝はじめのページ番号のもの
+  function isRikaWork(f) { return isWorkFolder(f) && (/^(理科|地理|歴史)/.test(norm(f.name)) || /^国語学校ワーク/.test(norm(f.name))); }   // 単元の番号＝はじめのページ番号のもの
   function workKind(f) { var m = norm(f.name).match(WORK_RE); return (isShakaiWork(f) ? m[1] + "・" : "") + m[2]; }
   function isGKT(f) { return isWorkFolder(f) && /学力アップ問題集$/.test(norm(f.name)); }
   function smartSubject(f) { return isShakaiWork(f) ? "社会" : isWorkFolder(f) ? norm(f.name).match(WORK_RE)[1] : "数学"; }
+  var KOKU_K2Y = [[81, "坊っちゃん"], [83, "短歌"], [94, "夏の葬列・漢字"], [106, "説明文（ガイアの知性・学ぶ力）"], [118, "文法（付属語）"], [125, "豚・走れメロス"], [139, "言葉・漢字"]];
   // 理科の見出し（学校ごとに、はじめのページ番号 → 見出し）
   var RIKA_WORK_GROUPS = {
     "中1 上柴中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]], "中1 幡羅中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]],
     "中2 上柴中": [[86, "天気"], [106, "電気"]], "中2 江南中": [[86, "天気"], [106, "電気"]],
     "中2 川本中": [[71, "天気"], [92, "電気"]], "中2 三尻中": [[71, "天気"], [92, "電気"]],
     "中2 藤沢中": [[76, "天気"], [98, "電気"]], "中2 明戸中": [[52, "天気"], [60, "電気"]],
+    // 国語：「学校 国語」（3学期期末の範囲。作品・文法はワークのページ順）
+    "中2 上柴中 国語": KOKU_K2Y,
+    "中2 幡羅中 国語": KOKU_K2Y,
+    "中2 川本中 国語": KOKU_K2Y,
+    "中2 藤沢中 国語": KOKU_K2Y,
+    "中2 三尻中 国語": KOKU_K2Y,
+    "中2 明戸中 国語": KOKU_K2Y,
+    "中2 南中 国語": KOKU_K2Y,
+    "中2 江南中 国語": [[83, "坊っちゃん"], [114, "学ぶ力"], [118, "話し合い・文法"], [123, "漢字"], [124, "豚・走れメロス"]],
     // 社会：「学校 地理／歴史」
     "中2 上柴中 歴史": [[26, "5章 開国と近代日本の歩み"], [52, "6章 二度の世界大戦と日本"]],
     "中2 三尻中 歴史": [[2, "4章 近世の日本"], [26, "5章 開国と近代日本の歩み"]],
@@ -719,7 +730,11 @@
   function isSmartFolder(f) { return !!(f && f.parent && norm(f.name) === norm(SMART_NAME)) || isWorkFolder(f); }
   function isSmart(r) { return !!(r && r.topic && r.unit && isSmartFolder(r.unit.folder)); }
   function smartSec(u) { var m = norm(u.name).match(/^([0-9]+)(-[0-9]+)?\s*(.*)$/); return { no: m ? Number(m[1]) : 0, code: m ? m[1] + (m[2] || "") : "", title: m ? u.name.replace(/^\s*[0-9０-９]+(-[0-9]+)?\s*/, "") : u.name }; }
+  // 国語の学校ワークだけ：「教科書（答えの根拠に黄色マーカー）」（kind b）も同じ単元に入れて［問題｜解説｜教科書］にする（先生の指示：2026-12-23）
+  function isBook(t) { return !!(t && t.url && /^教科書/.test(String(t.title).trim())); }
+  function smartKind(t) { return isBook(t) ? "b" : qaKind(t.title).kind; }
   function smartTopic(u, kind) {
+    if (kind === "b") return u.topics.filter(isBook)[0] || null;
     return u.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === kind; })[0] || null;
   }
   function smartUnits(f) { return f.units.slice().sort(function (a, b) { return a.order - b.order; }); }
@@ -729,7 +744,8 @@
   }
   function smartListHTML(f) {
     var us = smartUnits(f);
-    var html = '<p class="screen-sub">問題を解いて、わからない番号の「解説」を押すと、その番号の解説が開きます。' + (us.some(function (u) { return smartTopic(u, "e"); }) ? "解説でもわからないときは「やさしい」を押そう。" : "") + '</p>';
+    var html = '<p class="screen-sub">問題を解いて、わからない番号の「解説」を押すと、その番号の解説が開きます。' + (us.some(function (u) { return smartTopic(u, "e"); }) ? "解説でもわからないときは「やさしい」を押そう。" : "") +
+      (us.some(function (u) { return smartTopic(u, "b"); }) ? "「教科書」では、答えの根拠の所に黄色いマーカーと問題番号がついています。" : "") + '</p>';
     var label = "", prev = 0, open = false, back = false;
     us.forEach(function (u, i) {
       var s = smartSec(u), g = "";
@@ -737,7 +753,7 @@
       prev = s.no;
       if (isGKT(f)) g = smartSubject(f) === "数学" ? (s.no < 30 ? "データの活用" : "図形の証明") : "大問1〜19";
       else if (isWorkFolder(f) && workKind(f) === "冬休み課題") g = "冬休み課題（実戦問題）";
-      else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name) + (isShakaiWork(f) ? " " + norm(f.name).slice(0, 2) : "")] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
+      else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name) + (isShakaiWork(f) || smartSubject(f) === "国語" ? " " + norm(f.name).slice(0, 2) : "")] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       else if (isWorkFolder(f)) g = s.no + "章";
       else smartGroups(f).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       if (back) g = "復習：前の範囲も出る（" + g + "）";
@@ -745,7 +761,8 @@
       html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + (isRikaWork(f) ? "p." : isGKT(f) ? "大問" : "") + s.code + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +
         '<span class="sw-btns"><button type="button" class="sw-open" data-i="' + i + '" data-k="q">問題</button>' +
         '<button type="button" class="sw-open is-a" data-i="' + i + '" data-k="a">解説</button>' +
-        (smartTopic(u, "e") ? '<button type="button" class="sw-open is-e" data-i="' + i + '" data-k="e">やさしい</button>' : "") + "</span></li>";
+        (smartTopic(u, "e") ? '<button type="button" class="sw-open is-e" data-i="' + i + '" data-k="e">やさしい</button>' : "") +
+        (smartTopic(u, "b") ? '<button type="button" class="sw-open is-b" data-i="' + i + '" data-k="b">教科書</button>' : "") + "</span></li>";
     });
     return html + (open ? "</ul></section>" : "");
   }
@@ -808,7 +825,7 @@
   }
   function setupSmart(task, r) {
     if (!isSmart(r)) return Promise.resolve();
-    var kind = qaKind(r.topic.title).kind, folder = r.unit.folder, us = smartUnits(folder), sec = smartSec(r.unit);
+    var kind = smartKind(r.topic), folder = r.unit.folder, us = smartUnits(folder), sec = smartSec(r.unit);
     var hl = (new URLSearchParams(location.search).get("hl") || "").split("-").map(Number);
     if (hl.length === 2) {
       var q = new URLSearchParams(location.search); q.delete("hl");
@@ -868,7 +885,7 @@
       openBtn.addEventListener("click", function () { setOpen(panel.hidden); });
       panel.addEventListener("click", function (e) {
         var box = e.target.closest(".sw-sec"); if (!box) return;
-        var u = us[Number(box.getAttribute("data-i"))], t = smartTopic(u, kind) || u.topics[0];
+        var u = us[Number(box.getAttribute("data-i"))], t = smartTopic(u, kind) || smartTopic(u, "a") || u.topics[0];
         var n = e.target.closest("[data-d]");
         if (n) { setOpen(false); smartOpenAt(r, u, t, { d: Number(n.getAttribute("data-d")), s: Number(n.getAttribute("data-s")) }); return; }
         var sb = e.target.closest(".sw-sec-btn"); if (!sb) return;
@@ -879,7 +896,7 @@
       document.querySelectorAll(".sw-step").forEach(function (b) {
         b.addEventListener("click", function () {
           var u = us[us.indexOf(r.unit) + Number(b.getAttribute("data-step"))];
-          if (u) smartGo(r, u, smartTopic(u, kind) || u.topics[0], null, null);
+          if (u) smartGo(r, u, smartTopic(u, kind) || smartTopic(u, "a") || u.topics[0], null, null);
         });
       });
       function outside(e) { if (!panel.hidden && !panel.contains(e.target) && !openBtn.contains(e.target)) setOpen(false); }
@@ -1532,6 +1549,16 @@
     return same.length ? same[0] : es.length === 1 ? es[0] : null;
   }
   function qaPair(r) {
+    if (isBook(r.topic) && isSmart(r)) {   // 教科書の画面：同じ単元の問題・解説とつなぐ
+      var bq = smartTopic(r.unit, "q"), bp = bq && qaPair({ subject: r.subject, unit: r.unit, topic: bq });
+      if (bp) bp.now = "b";
+      return bp;
+    }
+    var pp = qaPair0(r), bk = pp && isSmart(r) && smartTopic(r.unit, "b");
+    if (bk) { pp.b = bk; pp.bUnit = r.unit; }
+    return pp;
+  }
+  function qaPair0(r) {
     var mk = r.topic && qaOK(r) && qaKind(r.topic.title);
     if (mk && mk.kind === "e") {
       // やさしい解説の画面：同じ単元の問題を探し、問題⇔解説のペアに「やさしい解説」を足す
@@ -1650,7 +1677,7 @@
   function qaSwitchHTML(r) {
     var p = qaPair(r);
     if (!p) return "";
-    var list = [["q", "問題"], ["a", "解説"], ["e", "やさしい解説"], ["l", "リスニング"], ["t", "1問ずつ"]].filter(function (x) { return p[x[0]]; });
+    var list = [["q", "問題"], ["a", "解説"], ["e", "やさしい解説"], ["b", "教科書"], ["l", "リスニング"], ["t", "1問ずつ"]].filter(function (x) { return p[x[0]]; });
     if (list.length < 2) return "";
     return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニング・1問ずつ学習の切りかえ">' +
       list.map(function (x) {
@@ -1662,7 +1689,7 @@
     if (!tabs) return;
     var p = qaPair(r);
     var me = p.now === "l" || p.now === "t" ? null : p[p.now];
-    if (me) { ["q", "a", "e"].forEach(function (k) { if (p[k]) loadDaimon(p[k].url); }); }
+    if (me) { ["q", "a", "e", "b"].forEach(function (k) { if (p[k]) loadDaimon(p[k].url); }); }
     var busy = false;
     tabs.addEventListener("click", function (e) {
       var b = e.target.closest("[data-qa]");

@@ -33,7 +33,7 @@ ALLT=W_.ALLT if WORK else '平面図形〜データの活用' if SET=='1' else '
 out=sys.argv[1];rest=sys.argv[2:];allp=None
 if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]
 T_=table();HERE=os.path.dirname(os.path.abspath(__file__))
-HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' or WORK else '')+(__import__('rk').CSS+fk.CSS if RIKA else '')+'</style><body'+(' data-rika="1"' if WORK and hasattr(W_,'RIKA') else '')+'>'
+HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' or WORK else '')+(__import__('rk').CSS+fk.CSS if RIKA else '')+'</style><body'+(' data-rika="1"' if WORK and (hasattr(W_,'RIKA') or hasattr(W_,'KOKU') and 'gkt' not in SET) else '')+(' data-koku="1"' if WORK and hasattr(W_,'KOKU') else '')+'>'
 def src(s):
     n,t,p,b=s;n=str(n)
     b=re.sub(r'<svg ([^>]*?)width="([\d.]+)" height="([\d.]+)"(?![^>]*viewBox)',r'<svg \1viewBox="0 0 \2 \3" width="\2" height="\3"',b)
@@ -94,7 +94,7 @@ JS=r'''([per,BZ,BW,FT])=>{
   pages.forEach((p,k)=>{gp++;const now=on[k];
    let h=`<div class="t">${document.body.dataset.rika?`<span>p.${sec}　${S.dataset.t}</span>`:sec+'　'+S.dataset.t}</div>`;
    G.forEach(([d,n,L,co])=>{const it=flat.map((f,i)=>[f,i]).filter(x=>x[0][0]==d);const act=it.some(x=>now.has(x[1]));
-     h+=`<div class="g d${co}${act?' on':''}"><b>${rb(n)}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
+     h+=`<div class="g d${co}${act?' on':''}"><b>${rb(n)}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${document.body.dataset.koku?((L.find(x=>Math.floor(x[0]/10)==f[1])||[])[1]||String(f[1])).replace(/\(.*$/,''):f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
    h+=`<div class="p">${k+1} / ${pages.length}</div>`;const loc=p.querySelector('.loc');loc.innerHTML=h;
    const t=loc.querySelector('.t');let fs=16;while(loc.scrollWidth>loc.clientWidth&&fs>9){fs-=.5;t.style.fontSize=fs+'px';}
    if(loc.scrollWidth>loc.clientWidth){loc.classList.add('tight');fs=13;t.style.fontSize='13px'}
