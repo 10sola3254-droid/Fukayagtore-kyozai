@@ -1,5 +1,5 @@
 /* ホーム画面アプリ用のしくみ（オフラインでも一度開いた教材は見られる） */
-var VERSION = "gtore-v77";
+var VERSION = "gtore-v78";
 var SHELL = [
   "./",
   "index.html",
