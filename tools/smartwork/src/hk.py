@@ -33,3 +33,8 @@ def SQ(t):
     """図の中に番号がちらばる所：'① 162,227 答え＝＝説明' を1行に1つ"""
     for l in t.strip().split('\n'):
         a, xy, s = l.strip().split(' ', 2); x, y = map(int, xy.split(',')); s, _, w = s.partition('＝＝'); Q(a, x, y, s.strip(), w.strip() or None)
+def G(p, nx, ny, nxr, nb, ts, mx, my, ms, gt=None):
+    """左ページ：年表・地図・教科書のまとめ。gt＝まとめ [(番号,x,y,題,xr,b,問)]"""
+    HD('年表', p, nx, ny, '年表でまとめよう', nxr, nb, col=1); SQ(ts)
+    HD('地図', p, nx, nb + 15, '地図を完成させよう', nxr, 1165, col=2); SQ(f'④ {mx},{my} {ms}')
+    for n, x, y, t, xr, b, s in gt: HD('まとめ' + n, p, x, y, t, xr, b, col=1); SQ(s)
