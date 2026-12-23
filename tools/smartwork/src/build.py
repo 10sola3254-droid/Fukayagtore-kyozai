@@ -25,7 +25,7 @@ elif SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさし
     for i in range(1,6): importlib.import_module(f'k{i}')
 else:
     for i in range(1,7): importlib.import_module(f'c{i}')
-KS='kaisetsu' if SET=='1' or WORK else 'kaisetsu-r2';YS='yasashii' if WORK else 'yasashii-r2';BOOK='学校ワーク 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
+KS='kaisetsu' if SET=='1' or WORK else 'kaisetsu-r2';YS='yasashii' if WORK else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'KIND','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
 ALLT=W_.ALLT if WORK else '平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
 out=sys.argv[1];rest=sys.argv[2:];allp=None
 if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]
@@ -98,7 +98,7 @@ JS=r'''([per,BZ,BW,FT])=>{
    if(loc.scrollWidth>loc.clientWidth){t.style.whiteSpace='normal';t.style.fontSize='11px';t.style.lineHeight='1.2';t.style.flex='1 1 60px'}
    if(loc.scrollWidth>loc.clientWidth)warn.push(sec+' 見出し帯はみ出し '+(loc.scrollWidth-loc.clientWidth));
    now.forEach(i=>mx=Math.max(mx,i));
-   const SN=per&&document.title.startsWith('学校ワーク')?'単元':' Section ';let nx=FT?`この${SN}はここまで！`:`この${SN}はここまで。おつかれさま！`;
+   const SN=per&&!document.title.startsWith('スマートワーク')?(document.title.includes('学力アップ')?'問題':'単元'):' Section ';let nx=FT?`この${SN}はここまで！`:`この${SN}はここまで。おつかれさま！`;
    const nq=pages[k+1];if(nq){const c=nq.querySelector('.q,[data-pc]');const D=Object.fromEntries(G.map(g=>[g[0],g[1]]));
      if(c){const nm=c.dataset.n||'';nx=(c.classList.contains('cont')?'つづき ▶ ':'つぎは ▶ ')+D[c.dataset.d]+(nm&&nm!=D[c.dataset.d]?' '+nm:'')}else nx='つづく ▶'}
    p.append(el('ft',`<span>© 2026 学習空間 深谷上柴教室　無断転載・複製・配布を禁じます${FT?'　'+FT:''}</span><span class="nx">${nx}</span><span class="pn">- ${per?k+1:gp} -</span>`));

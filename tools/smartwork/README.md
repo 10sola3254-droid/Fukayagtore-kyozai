@@ -71,3 +71,9 @@
 - 同じワークを別の学校が使うとき：位置だけ `src/remap.py` で移す（`wk_r2f.py`・`wk_r2g.py`）。一部だけ同じときは `src/bt.py` の `bank`／`use`。
 - 手順：`SMART_SET=<名> python3 src/build.py 出力`（`--easy` も）→「注意なし」→ `make_work.py 出力 [確認画像の場所]` で番号の位置を目で確認 → PDFと .daimon.json を `public/materials` へ → `register_work.py` → 390px でジャンプを確認 → `sw.js` の版を1つ上げて push。
 - 1単元は小問25こくらいまで（多いと上の帯からはみ出す）。
+
+## GKT学力アップ問題集・冬休み課題（2026-12-23）
+
+- `SMART_SET=gkt2s`（GKT 中2 数学）・`gkt2k`（GKT 中2 国語）・`r2l`（川本中2年 理科 冬休み課題）。`wk_*.py` の `KIND` がフォルダ名・種類のタブになる。`EASY = False` なら、やさしい解説を登録しない。
+- 元のスキャン → `python3 gkt_prep.py math|koku|rika 元.pdf ../../public/materials`（窓と座標は `src/gktw.py`）→ `make_work.py` → `build.py`（`--easy`）→ `register_work.py`。
+- 国語の部品は `w_gkt2k.py`：`U`（大問）`Q`（1問）`S`（ステップ）`opt`（選択肢の○×）`cond`（条件チェック）`kata`（書き方の型）`alt`（ほかの答えの例）`ev`（本文の根拠）。`==…==` は薄い黄色のマーカー、`__…__` は型の下線。

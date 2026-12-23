@@ -584,7 +584,7 @@
     teikiTab.grade = teikiGrade((smart ? r.folder.parent : r.folder).name);
     if (r.unit) {
       teikiTab.subject = smart ? smartSubject(r.folder) : teikiSubject(r.unit.name);
-      teikiTab.kinds[teikiTab.subject] = smart ? (isWorkFolder(r.folder) ? WORK_KIND : SMART_NAME) : teikiKind(r.unit.name);
+      teikiTab.kinds[teikiTab.subject] = smart ? (isWorkFolder(r.folder) ? workKind(r.folder) : SMART_NAME) : teikiKind(r.unit.name);
     }
     saveTeikiTab();
   }
@@ -632,8 +632,9 @@
       ma.unshift({ kind: SMART_NAME, smart: smart });   // 数学はスマートワークを最初に開く（先生の指示：2026-12-21）
     }
     works.forEach(function (work) {   // 学校ワーク（数学・理科）：単元ごと（問題・解説・やさしい）を上に、章をまとめて開くPDFを下に
-      var sj = smartSubject(work), wk = (by[sj] = by[sj] || []).filter(function (k) { return k.kind === WORK_KIND; })[0];
-      if (wk) wk.smart = work; else by[sj].push({ kind: WORK_KIND, smart: work });
+      var sj = smartSubject(work), kd = workKind(work), wk = (by[sj] = by[sj] || []).filter(function (k) { return k.kind === kd; })[0];
+      if (wk) wk.smart = work; else by[sj].push(wk = { kind: kd, smart: work });
+      if (kd !== WORK_KIND) { by[sj].splice(by[sj].indexOf(wk), 1); by[sj].unshift(wk); }   // 冬休み課題・学力アップ問題集は先頭（最初に開く）
     });
     var subs = Object.keys(by).sort(function (a, b) {
       var x = TEIKI_SUBJECTS.indexOf(a), y = TEIKI_SUBJECTS.indexOf(b);
@@ -650,7 +651,7 @@
     var topics = [];
     if (sel.smart) html += smartListHTML(sel.smart);
     if (sel.item) {
-      if (sel.smart) html += '<h2 class="grade-label" style="margin-top:22px">章をまとめて開く（問題だけ）</h2>';
+      if (sel.smart) html += '<h2 class="grade-label" style="margin-top:22px">' + (sel.kind === WORK_KIND ? "章を" : "") + 'まとめて開く（問題だけ）</h2>';
       topics = sel.item.topics.slice().sort(function (a, b) { return a.order - b.order; });
       var chap = function (t) { var m = norm(splitTopic(t.title).code || "").match(/^(\d+)章/); return m ? m[1] + "章" : ""; };
       var byChap = topics.every(chap) && topics.some(function (t) { return chap(t) !== chap(topics[0]); });
@@ -686,9 +687,13 @@
   // 学校ワークも同じしくみ（先生の指示：2026-12-22）。フォルダ「中2 上柴中/数学学校ワーク」、単元「6-1 確率の求め方」（章-番号）。tools/smartwork/register_work.py
   // 理科は「中1 幡羅中/理科学校ワーク」、単元「84 22 火山の噴火…」（はじめのページ番号＋題名）
   var WORK_KIND = "学校ワーク";
-  function isWorkFolder(f) { return !!(f && f.parent && /^(数学|理科)学校ワーク$/.test(norm(f.name))); }
+  // 冬休み課題（川本中2年 理科）・GKT学力アップ問題集（中2 数学・国語）も同じしくみ（先生の指示：2026-12-23）。種類の名前は、フォルダ名から教科をとった残り
+  var WORK_RE = /^(英語|数学|理科|社会|国語)(学校ワーク|冬休み課題|学力アップ問題集)$/;
+  function isWorkFolder(f) { return !!(f && f.parent && WORK_RE.test(norm(f.name))); }
+  function workKind(f) { return norm(f.name).match(WORK_RE)[2]; }
+  function isGKT(f) { return isWorkFolder(f) && workKind(f) === "学力アップ問題集"; }
   function isRikaWork(f) { return isWorkFolder(f) && /^理科/.test(norm(f.name)); }
-  function smartSubject(f) { return isRikaWork(f) ? "理科" : "数学"; }
+  function smartSubject(f) { return isWorkFolder(f) ? norm(f.name).match(WORK_RE)[1] : "数学"; }
   // 理科の見出し（学校ごとに、はじめのページ番号 → 見出し）
   var RIKA_WORK_GROUPS = {
     "中1 上柴中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]], "中1 幡羅中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]],
@@ -715,18 +720,20 @@
   }
   function smartListHTML(f) {
     var us = smartUnits(f);
-    var html = '<p class="screen-sub">問題を解いて、わからない番号の「解説」を押すと、その番号の解説が開きます。解説でもわからないときは「やさしい」を押そう。</p>';
+    var html = '<p class="screen-sub">問題を解いて、わからない番号の「解説」を押すと、その番号の解説が開きます。' + (us.some(function (u) { return smartTopic(u, "e"); }) ? "解説でもわからないときは「やさしい」を押そう。" : "") + '</p>';
     var label = "", prev = 0, open = false, back = false;
     us.forEach(function (u, i) {
       var s = smartSec(u), g = "";
       if (s.no < prev) back = true;   // 番号がもどったら、そこから先は「前の範囲（復習）」
       prev = s.no;
-      if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name)] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
+      if (isGKT(f)) g = smartSubject(f) === "数学" ? (s.no < 30 ? "データの活用" : "図形の証明") : "大問1〜19";
+      else if (isWorkFolder(f) && workKind(f) === "冬休み課題") g = "冬休み課題（実戦問題）";
+      else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name)] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       else if (isWorkFolder(f)) g = s.no + "章";
       else smartGroups(f).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       if (back) g = "復習：前の範囲も出る（" + g + "）";
       if (g !== label) { html += (open ? "</ul></section>" : "") + '<section class="grade-group"><h2 class="grade-label">' + esc(g) + '</h2><ul class="list sw-list">'; label = g; open = true; }
-      html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + (isRikaWork(f) ? "p." : "") + s.code + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +
+      html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + (isRikaWork(f) ? "p." : isGKT(f) ? "大問" : "") + s.code + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +
         '<span class="sw-btns"><button type="button" class="sw-open" data-i="' + i + '" data-k="q">問題</button>' +
         '<button type="button" class="sw-open is-a" data-i="' + i + '" data-k="a">解説</button>' +
         (smartTopic(u, "e") ? '<button type="button" class="sw-open is-e" data-i="' + i + '" data-k="e">やさしい</button>' : "") + "</span></li>";
@@ -803,7 +810,7 @@
       var openBtn = document.getElementById("swOpen"), panel = document.getElementById("swPanel"), now = document.getElementById("swNow");
       if (!openBtn) return;
       task.smartWhere = function () { return smartWhere(task, mp); };
-      function show() { now.textContent = (isRikaWork(folder) ? "p." : "") + sec.code + " " + smartLabel(mp, task.smartWhere()); }
+      function show() { now.textContent = (isGKT(folder) ? "" : (isRikaWork(folder) ? "p." : "") + sec.code + " ") + smartLabel(mp, task.smartWhere()); }
       task.smartLand = function () {   // ジャンプのあと：その番号を覚えて、黄色く光らせる
         if (!hl[0]) { show(); return; }
         var w = { d: hl[0], s: hl[1] || 0 };
@@ -910,7 +917,9 @@
   var swapBtn = document.getElementById("swapBtn");
   var swapMenu = document.getElementById("swapMenu");
   function teikiSchoolFolders() {
-    return (FOLDERS[TEIKI] || []).filter(function (f) { return f.units.length || f.folders.length; });
+    // GKT学力アップ問題集（全校共通）は、学年のいちばん上（先生の指示：2026-12-23）
+    var fs = (FOLDERS[TEIKI] || []).filter(function (f) { return f.units.length || f.folders.length; }), g = function (f) { return /GKT/.test(f.name) ? 0 : 1; };
+    return fs.map(function (f, i) { return [f, i]; }).sort(function (a, b) { return g(a[0]) - g(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
   }
   function closeSwap() {
     swapMenu.hidden = true;
