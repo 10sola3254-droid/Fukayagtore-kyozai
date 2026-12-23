@@ -39,7 +39,7 @@ def plainrt(s):
     while i < len(s):
         for n in range(min(MX, len(s) - i), 0, -1):
             w = s[i:i + n]
-            if w in RB:
+            if w in RB and not (n == 1 and (i and KJ.match(s[i - 1]) or i + 1 < len(s) and KJ.match(s[i + 1]))):      # 1字だけの言葉は、となりが漢字でないときだけ
                 if RB[w] == '-': buf += '\0' + w + '\0'
                 else: o += _fl(buf) + rb(w, RB[w]); buf = ''
                 i += n; break
