@@ -682,7 +682,7 @@
      materials.json：教科「定期試験対策」、フォルダ「中2 上柴中/数学スマートワーク」、単元「61 二等辺三角形の性質」、
      細かい単元「問題（p.134〜135）」「くわしい解説」。学校ごとのテスト範囲の Section だけ書く（tools/smartwork/register.py）。
      PDFと同じ名前の .daimon.json：marks・nav（大問＝1 STEP1・2 STEP2・3 Brush Up、小問＝(1)→10、(1)①→11）と
-     btn（[ページ, よこ, たて, 大問, 小問, 字]＝問題番号の横の「解説」「問題」ボタンの所）。 */
+     btn（[ページ, よこ, たて, 大問, 小問, 字]＝問題番号の所。ボタンは出さない。黄色く光らせる幅に使う）。 */
   var SMART_NAME = "数学スマートワーク";
   // 学校ワークも同じしくみ（先生の指示：2026-12-22）。フォルダ「中2 上柴中/数学学校ワーク」、単元「6-1 確率の求め方」（章-番号）。tools/smartwork/register_work.py
   // 理科は「中1 幡羅中/理科学校ワーク」、単元「84 22 火山の噴火…」（はじめのページ番号＋題名）
@@ -839,41 +839,7 @@
         e.className = "sw-flash"; e.style.top = at.y * 100 + "%"; e.style.height = Math.min(end - at.y, 0.3) * 100 + "%";
         p.box.appendChild(e); setTimeout(function () { e.remove(); }, 1600);
       }
-      // 問題番号の横の「解説」「問題」ボタン
-      // 問題 → ［解説］／解説 → ［問題］［やさしい］／やさしい解説 → ［問題］［解説］。どれも同じ番号へ（2026-12-20）
-      var PN = { q: "問題", a: "解説", e: "やさしい" }, PA = { q: " の問題を見る", a: " の解説を見る", e: " のやさしい解説を見る" };
-      var tos = (kind === "q" ? ["a"] : kind === "a" ? ["q", "e"] : ["q", "a"]).map(function (k) { return [k, smartTopic(r.unit, k)]; }).filter(function (x) { return x[1]; });
-      if (kind === "q" && !tos.length && smartTopic(r.unit, "e")) tos = [["e", smartTopic(r.unit, "e")]];
-      if (tos.length && mp && mp.btn) mp.btn.forEach(function (b) {
-        var p = task.pages.filter(function (x) { return x.num === b[0]; })[0]; if (!p) return;
-        var box = document.createElement("div");
-        box.className = "sw-pills" + (kind === "q" ? "" : " to-q");
-        box.style.left = b[1] * 100 + "%"; box.style.top = b[2] * 100 + "%";
-        tos.forEach(function (x) {
-          var el = document.createElement("button");
-          el.type = "button"; el.className = "sw-pill is-" + x[0];
-          el.textContent = PN[x[0]];
-          el.setAttribute("aria-label", smartLabel(mp, { d: b[3], s: b[4] }) + PA[x[0]]);
-          el.addEventListener("click", function () { smartOpenAt(r, r.unit, x[1], { d: b[3], s: b[4] }); });
-          box.appendChild(el);
-        });
-        p.box.appendChild(box);
-        // 番号の行がつまっているとき（理科の一問一答など）は、1つおきに左へずらして、となりのボタンと重ならないようにする（左右2列のときは、同じ列の中でくらべる）
-        var pv = kind === "q" && (p.swLast || []).filter(function (q) { return Math.abs(b[1] - q.b[1]) < 0.1; }).pop(), near = pv && b[2] > pv.b[2] && b[2] - pv.b[2] < 0.036 && Math.abs(b[1] - pv.b[1]) < 0.1;
-        if (near) {
-          box.classList.add("is-dense"); pv.box.classList.add("is-dense");
-          if (!pv.z) { var W = p.box.offsetWidth || 1; box.style.left = Math.max(box.offsetWidth / W, pv.b[1] - (box.offsetWidth + 3) / W) * 100 + "%"; }
-        }
-        // それでも、はなれた列の番号のボタンと重なるとき（社会の「教科書のまとめ」など）は、重ならない所まで左へ（2026-12-23）
-        if (kind === "q") {
-          var PW = p.box.offsetWidth || 1, PH = p.box.offsetHeight || 1, bw = box.offsetWidth, bh = box.offsetHeight, rx = parseFloat(box.style.left) / 100 * PW, x0 = rx, hit, n = 0;
-          var over = function () { return (p.swLast || []).filter(function (q) { return Math.abs(q.b[2] - b[2]) * PH < bh && rx - bw < q.rx && rx > q.rx - bw; })[0]; };
-          while ((hit = over()) && n++ < 6) rx = hit.rx - bw - 2;
-          if (n && rx >= bw) { box.style.left = rx / PW * 100 + "%"; hit = null; } else rx = x0;
-          (p.swLast || []).forEach(function (q) { if (Math.abs(q.b[2] - b[2]) * PH < bh + 8 && Math.abs(q.rx - rx) < bw + 8) { q.box.classList.add("is-dense"); box.classList.add("is-dense"); } });
-        }
-        (p.swLast = p.swLast || []).push({ b: b, box: box, rx: rx, z: !!(near && !pv.z) });
-      });
+      // 問題番号の横の1問ごとのボタンは、見にくいのでなくした（先生の指示：2026-12-23）。上の［問題｜解説｜やさしい解説］で、いま見ている番号へ切りかわる
       // ほかの問題へ：いまの単元の番号 ＋ ほかの単元（押すと番号がひらく）
       function numsHTML(m) {
         var gs = navModel(m) || [];
