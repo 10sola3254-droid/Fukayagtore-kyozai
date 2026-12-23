@@ -96,6 +96,7 @@ JS=r'''([per,BZ,BW,FT])=>{
    const t=loc.querySelector('.t');let fs=16;while(loc.scrollWidth>loc.clientWidth&&fs>9){fs-=.5;t.style.fontSize=fs+'px';}
    if(loc.scrollWidth>loc.clientWidth){loc.classList.add('tight');fs=13;t.style.fontSize='13px'}
    if(loc.scrollWidth>loc.clientWidth){t.style.whiteSpace='normal';t.style.fontSize='11px';t.style.lineHeight='1.2';t.style.flex='1 1 60px'}
+   if(loc.scrollWidth>loc.clientWidth)loc.querySelectorAll('.g:not(.on) span').forEach(e=>e.remove());  // 番号が多すぎる単元は、いまの大問の番号だけ出す
    if(loc.scrollWidth>loc.clientWidth)warn.push(sec+' 見出し帯はみ出し '+(loc.scrollWidth-loc.clientWidth));
    now.forEach(i=>mx=Math.max(mx,i));
    const SN=per&&!document.title.startsWith('スマートワーク')?(document.title.includes('学力アップ')?'問題':'単元'):' Section ';let nx=FT?`この${SN}はここまで！`:`この${SN}はここまで。おつかれさま！`;

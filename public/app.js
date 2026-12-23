@@ -705,6 +705,7 @@
     // 社会：「学校 地理／歴史」
     "中2 上柴中 歴史": [[26, "5章 開国と近代日本の歩み"], [52, "6章 二度の世界大戦と日本"]],
     "中2 三尻中 歴史": [[2, "4章 近世の日本"], [26, "5章 開国と近代日本の歩み"]],
+    "中2 江南中 歴史": [[30, "開国と近代日本"], [60, "二度の世界大戦と日本"]],
     "中2 上柴中 地理": [[28, "中国・四国地方"], [36, "近畿地方"], [42, "中部地方"], [48, "まとめ①・資料の読み取り"], [52, "関東地方"], [58, "東北地方"], [64, "北海道地方"], [70, "まとめ②・資料の読み取り"], [78, "重要用語マスター"]]
   };
   var SMART_GROUPS = [[56, "三角形の合同条件"], [59, "三角形の合同を使った証明"], [61, "二等辺三角形"], [66, "直角三角形"], [69, "平行四辺形"],
@@ -861,7 +862,15 @@
           box.classList.add("is-dense"); pv.box.classList.add("is-dense");
           if (!pv.z) { var W = p.box.offsetWidth || 1; box.style.left = Math.max(box.offsetWidth / W, pv.b[1] - (box.offsetWidth + 3) / W) * 100 + "%"; }
         }
-        (p.swLast = p.swLast || []).push({ b: b, box: box, z: !!(near && !pv.z) });
+        // それでも、はなれた列の番号のボタンと重なるとき（社会の「教科書のまとめ」など）は、重ならない所まで左へ（2026-12-23）
+        if (kind === "q") {
+          var PW = p.box.offsetWidth || 1, PH = p.box.offsetHeight || 1, bw = box.offsetWidth, bh = box.offsetHeight, rx = parseFloat(box.style.left) / 100 * PW, x0 = rx, hit, n = 0;
+          var over = function () { return (p.swLast || []).filter(function (q) { return Math.abs(q.b[2] - b[2]) * PH < bh && rx - bw < q.rx && rx > q.rx - bw; })[0]; };
+          while ((hit = over()) && n++ < 6) rx = hit.rx - bw - 2;
+          if (n && rx >= bw) { box.style.left = rx / PW * 100 + "%"; hit = null; } else rx = x0;
+          (p.swLast || []).forEach(function (q) { if (Math.abs(q.b[2] - b[2]) * PH < bh + 8 && Math.abs(q.rx - rx) < bw + 8) { q.box.classList.add("is-dense"); box.classList.add("is-dense"); } });
+        }
+        (p.swLast = p.swLast || []).push({ b: b, box: box, rx: rx, z: !!(near && !pv.z) });
       });
       // ほかの問題へ：いまの単元の番号 ＋ ほかの単元（押すと番号がひらく）
       function numsHTML(m) {
