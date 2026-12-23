@@ -25,7 +25,7 @@ elif SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさし
     for i in range(1,6): importlib.import_module(f'k{i}')
 else:
     for i in range(1,7): importlib.import_module(f'c{i}')
-KS='kaisetsu' if SET=='1' or WORK else 'kaisetsu-r2';YS='yasashii' if WORK else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'KIND','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
+KS='kaisetsu' if SET=='1' or WORK else 'kaisetsu-r2';YS='yasashii' if WORK else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'BOOK','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
 ALLT=W_.ALLT if WORK else '平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
 out=sys.argv[1];rest=sys.argv[2:];allp=None
 if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]

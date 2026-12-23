@@ -74,6 +74,6 @@
 
 ## GKT学力アップ問題集・冬休み課題（2026-12-23）
 
-- `SMART_SET=gkt2s`（GKT 中2 数学）・`gkt2k`（GKT 中2 国語）・`r2l`（川本中2年 理科 冬休み課題）。`wk_*.py` の `KIND` がフォルダ名・種類のタブになる。`EASY = False` なら、やさしい解説を登録しない。
+- `SMART_SET=gkt2s`（GKT 中2 数学）・`gkt2k`（GKT 中2 国語）・`r2l`（川本中2年 理科 冬休み課題）。`wk_*.py` の `BOOK` がフォルダ名・種類のタブになる。`EASY = False` なら、やさしい解説を登録しない。
 - 元のスキャン → `python3 gkt_prep.py math|koku|rika 元.pdf ../../public/materials`（窓と座標は `src/gktw.py`）→ `make_work.py` → `build.py`（`--easy`）→ `register_work.py`。
 - 国語の部品は `w_gkt2k.py`：`U`（大問）`Q`（1問）`S`（ステップ）`opt`（選択肢の○×）`cond`（条件チェック）`kata`（書き方の型）`alt`（ほかの答えの例）`ev`（本文の根拠）。`==…==` は薄い黄色のマーカー、`__…__` は型の下線。

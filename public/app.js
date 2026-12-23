@@ -634,7 +634,7 @@
     works.forEach(function (work) {   // 学校ワーク（数学・理科）：単元ごと（問題・解説・やさしい）を上に、章をまとめて開くPDFを下に
       var sj = smartSubject(work), kd = workKind(work), wk = (by[sj] = by[sj] || []).filter(function (k) { return k.kind === kd; })[0];
       if (wk) wk.smart = work; else by[sj].push(wk = { kind: kd, smart: work });
-      if (kd !== WORK_KIND) { by[sj].splice(by[sj].indexOf(wk), 1); by[sj].unshift(wk); }   // 冬休み課題・学力アップ問題集は先頭（最初に開く）
+      if (!/学校ワーク$/.test(kd)) { by[sj].splice(by[sj].indexOf(wk), 1); by[sj].unshift(wk); }   // 冬休み課題・学力アップ問題集は先頭（最初に開く）
     });
     var subs = Object.keys(by).sort(function (a, b) {
       var x = TEIKI_SUBJECTS.indexOf(a), y = TEIKI_SUBJECTS.indexOf(b);
@@ -687,19 +687,25 @@
   // 学校ワークも同じしくみ（先生の指示：2026-12-22）。フォルダ「中2 上柴中/数学学校ワーク」、単元「6-1 確率の求め方」（章-番号）。tools/smartwork/register_work.py
   // 理科は「中1 幡羅中/理科学校ワーク」、単元「84 22 火山の噴火…」（はじめのページ番号＋題名）
   var WORK_KIND = "学校ワーク";
+  // 社会は「中2 上柴中/地理学校ワーク」「…/歴史学校ワーク」（先生の指示：2026-12-23）。タブは［地理・学校ワーク］［歴史・学校ワーク］
   // 冬休み課題（川本中2年 理科）・GKT学力アップ問題集（中2 数学・国語）も同じしくみ（先生の指示：2026-12-23）。種類の名前は、フォルダ名から教科をとった残り
-  var WORK_RE = /^(英語|数学|理科|社会|国語)(学校ワーク|冬休み課題|学力アップ問題集)$/;
+  var WORK_RE = /^(英語|数学|理科|社会|国語|地理|歴史)(学校ワーク|冬休み課題|学力アップ問題集)$/;
   function isWorkFolder(f) { return !!(f && f.parent && WORK_RE.test(norm(f.name))); }
-  function workKind(f) { return norm(f.name).match(WORK_RE)[2]; }
-  function isGKT(f) { return isWorkFolder(f) && workKind(f) === "学力アップ問題集"; }
-  function isRikaWork(f) { return isWorkFolder(f) && /^理科/.test(norm(f.name)); }
-  function smartSubject(f) { return isWorkFolder(f) ? norm(f.name).match(WORK_RE)[1] : "数学"; }
+  function isShakaiWork(f) { return isWorkFolder(f) && /^(地理|歴史)/.test(norm(f.name)); }
+  function isRikaWork(f) { return isWorkFolder(f) && /^(理科|地理|歴史)/.test(norm(f.name)); }   // 単元の番号＝はじめのページ番号のもの
+  function workKind(f) { var m = norm(f.name).match(WORK_RE); return (isShakaiWork(f) ? m[1] + "・" : "") + m[2]; }
+  function isGKT(f) { return isWorkFolder(f) && /学力アップ問題集$/.test(norm(f.name)); }
+  function smartSubject(f) { return isShakaiWork(f) ? "社会" : isWorkFolder(f) ? norm(f.name).match(WORK_RE)[1] : "数学"; }
   // 理科の見出し（学校ごとに、はじめのページ番号 → 見出し）
   var RIKA_WORK_GROUPS = {
     "中1 上柴中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]], "中1 幡羅中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]],
     "中2 上柴中": [[86, "天気"], [106, "電気"]], "中2 江南中": [[86, "天気"], [106, "電気"]],
     "中2 川本中": [[71, "天気"], [92, "電気"]], "中2 三尻中": [[71, "天気"], [92, "電気"]],
-    "中2 藤沢中": [[76, "天気"], [98, "電気"]], "中2 明戸中": [[52, "天気"], [60, "電気"]]
+    "中2 藤沢中": [[76, "天気"], [98, "電気"]], "中2 明戸中": [[52, "天気"], [60, "電気"]],
+    // 社会：「学校 地理／歴史」
+    "中2 上柴中 歴史": [[26, "5章 開国と近代日本の歩み"], [52, "6章 二度の世界大戦と日本"]],
+    "中2 三尻中 歴史": [[2, "4章 近世の日本"], [26, "5章 開国と近代日本の歩み"]],
+    "中2 上柴中 地理": [[28, "中国・四国地方"], [36, "近畿地方"], [42, "中部地方"], [48, "まとめ①・資料の読み取り"], [52, "関東地方"], [58, "東北地方"], [64, "北海道地方"], [70, "まとめ②・資料の読み取り"], [78, "重要用語マスター"]]
   };
   var SMART_GROUPS = [[56, "三角形の合同条件"], [59, "三角形の合同を使った証明"], [61, "二等辺三角形"], [66, "直角三角形"], [69, "平行四辺形"],
     [73, "いろいろな四角形"], [77, "平行線と面積"], [80, "場合の数(1)"], [83, "場合の数(2)"], [86, "確率(1)"], [89, "確率(2)"], [92, "データの読み取り"]];
@@ -728,7 +734,7 @@
       prev = s.no;
       if (isGKT(f)) g = smartSubject(f) === "数学" ? (s.no < 30 ? "データの活用" : "図形の証明") : "大問1〜19";
       else if (isWorkFolder(f) && workKind(f) === "冬休み課題") g = "冬休み課題（実戦問題）";
-      else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name)] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
+      else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name) + (isShakaiWork(f) ? " " + norm(f.name).slice(0, 2) : "")] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       else if (isWorkFolder(f)) g = s.no + "章";
       else smartGroups(f).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       if (back) g = "復習：前の範囲も出る（" + g + "）";

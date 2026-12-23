@@ -2,7 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 import gktw
-GRADE, SUBJ, KIND = "中2", "数学", "学力アップ問題集"
+GRADE, SUBJ, BOOK = "中2", "数学", "学力アップ問題集"
 SCHOOLS = {"中2 GKT 学力アップ問題集": None}
 A = gktw.FILE["math"]
 def u(no, title, pr, pp, d, *items):

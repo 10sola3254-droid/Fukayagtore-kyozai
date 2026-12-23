@@ -3,13 +3,15 @@
    章をまとめたPDF（単元「数学（学校ワーク）」）は、そのまま残す。"""
 import json, os, glob, importlib, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ROOT = os.path.join(HERE, "../../public"); P = os.path.join(ROOT, "materials.json"); SUB = tuple(f"/{s}{k}" for s in ("数学", "理科", "国語") for k in ("学校ワーク", "冬休み課題", "学力アップ問題集"))
+ROOT = os.path.join(HERE, "../../public"); P = os.path.join(ROOT, "materials.json"); SUB = tuple(f"/{s}{k}" for s in ("数学", "理科", "国語", "地理", "歴史") for k in ("学校ワーク", "冬休み課題", "学力アップ問題集"))
 # 問題だけをまとめて開くPDF：(学校, 単元, 細かい単元, ファイル)
 WHOLE = [("中2 GKT 学力アップ問題集", "数学（学力アップ問題集）", "数学 問題をまとめて（大問17・18・30〜32）", "gkt2-2026-sugaku-mondai.pdf"),
          ("中2 GKT 学力アップ問題集", "国語（学力アップ問題集）", "国語 問題をまとめて（大問1〜19）", "gkt2-2026-kokugo-mondai.pdf"),
          ("中2 川本中", "理科（冬休み課題）", "冬休み課題 問題をまとめて（p.108〜127）", "rika-fuyu-kawa2-2026.pdf")]
 d = [x for x in json.load(open(P, encoding="utf-8")) if not str(x.get("フォルダ", "")).endswith(SUB) and x.get("URL", "")[10:] not in {w[3] for w in WHOLE}]
 d += [{"教科": "定期試験対策", "フォルダ": a, "単元": b, "細かい単元": c, "URL": "materials/" + f} for a, b, c, f in WHOLE]
+# フォルダ名：KIND（社会の「地理」「歴史」）か SUBJ（教科）＋ BOOK（学校ワーク／冬休み課題／学力アップ問題集）
+name = lambda W: getattr(W, "KIND", getattr(W, "SUBJ", "数学")) + getattr(W, "BOOK", "学校ワーク")
 rows = {}
 for f in sorted(glob.glob(HERE + "/wk_*.py")):
     n = os.path.basename(f)[3:-3]; W = importlib.import_module("wk_" + n)
@@ -17,12 +19,12 @@ for f in sorted(glob.glob(HERE + "/wk_*.py")):
         assert any(x.get("フォルダ") == sc for x in d), sc
         for u in W.UNITS:
             if only and u[0] not in only: continue
-            b = {"教科": "定期試験対策", "フォルダ": sc + f"/{getattr(W, 'SUBJ', '数学')}{getattr(W, 'KIND', '学校ワーク')}", "単元": f"{u[0]} {u[1]}"}
+            b = {"教科": "定期試験対策", "フォルダ": sc + f"/{name(W)}", "単元": f"{u[0]} {u[1]}"}
             for t, k in ((f"問題（{u[4]}）", "mondai"), ("くわしい解説", "kaisetsu"), ("やさしい解説", "yasashii")):
                 if k == "yasashii" and not getattr(W, "EASY", True): continue
                 r = {**b, "細かい単元": t, "URL": f"materials/work-{n}-{u[0]}-{k}.pdf"}
                 assert os.path.exists(os.path.join(ROOT, r["URL"])), r["URL"]
-                rows.setdefault((sc, getattr(W, "SUBJ", "数学") + getattr(W, "KIND", "学校ワーク")), []).append((tuple(map(int, u[0].split("-"))), r))
+                rows.setdefault((sc, name(W)), []).append((tuple(map(int, u[0].split("-"))), r))
 for sc in rows: rows[sc] = [r for _, r in sorted(rows[sc], key=lambda x: x[0])]; print(sc, len({r["単元"] for r in rows[sc]}), "単元")
 d += [r for v in rows.values() for r in v]
 with open(P, "w", encoding="utf-8") as o: o.write("[\n" + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in d) + "\n]\n")

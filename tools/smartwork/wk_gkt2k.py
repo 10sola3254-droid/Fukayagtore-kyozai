@@ -3,7 +3,7 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 import gktw
-GRADE, SUBJ, KIND, EASY = "中2", "国語", "学力アップ問題集", False
+GRADE, SUBJ, BOOK, EASY = "中2", "国語", "学力アップ問題集", False
 SCHOOLS = {"中2 GKT 学力アップ問題集": None}
 K = gktw.FILE["koku"]; KJ = "一二三四"
 RAW = """1 話し合い（地域清掃活動）|2-5|2,700,163|4,680,170 4,393,170 5,755,178

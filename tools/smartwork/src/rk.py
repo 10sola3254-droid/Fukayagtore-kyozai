@@ -11,10 +11,10 @@ U = []                      # 単元
 K = {}                      # 言葉の辞書：K[言葉] = (なぜ, やさしい言葉, 図)
 _doc = {}
 def unit(no, title, src, pr, yz='', fm=None): U.append(dict(no=str(no), t=title, src=src, pr=pr, D=[], yz=yz, fm=fm))
-def D(name, p, x, y, title, xr=590, b=None, f=(), xl=None, col=None, tip=None, lead=True):
-    U[-1]['D'].append(dict(n=name, p=p, x=x, y=y, t=title, xr=xr, b=b, f=f, xl=xl, I=[], col=col, tip=tip, lead=lead))
+def D(name, p, x, y, title, xr=590, b=None, f=(), xl=None, col=None, tip=None, lead=True, ezl=True):
+    U[-1]['D'].append(dict(ezl=ezl, n=name, p=p, x=x, y=y, t=title, xr=xr, b=b, f=f, xl=xl, I=[], col=col, tip=tip, lead=lead))
 MARU = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟'
-def i(lab, x, y, ans, why=None, fig=None, easy=None, st=None, p=None, b=None, xr=None, tip=None, xl=None):
+def i(lab, x, y, ans, why=None, fig=None, easy=None, st=None, p=None, b=None, xr=None, tip=None, xl=None, q=None):
     d = U[-1]['D'][-1]; I = d['I']; key = ans if why is None else None
     if key is not None:
         k = K[key if key in K else re.sub('（.*?）', '', key)]; why = k[0]; easy = easy or k[1]; fig = fig or k[2]
@@ -23,7 +23,7 @@ def i(lab, x, y, ans, why=None, fig=None, easy=None, st=None, p=None, b=None, xr
     elif m: code = int(m[1]) * 10 + (MARU.index(m[2]) + 1 if m[2] else 0)
     elif lab[0] in MARU: code = (MARU.index(lab[0]) + 1) * 10
     else: code = (len(I) + 1) * 10
-    I.append(dict(l=lab, c=code, x=x, y=y, a=ans, w=why, f=fig, e=easy, st=st, p=p or (I[-1]['p'] if I else d['p']), b=b, xr=xr, tip=tip, xl=xl))
+    I.append(dict(l=lab, c=code, x=x, y=y, a=ans, w=why, f=fig, e=easy, st=st, p=p or (I[-1]['p'] if I else d['p']), b=b, xr=xr, tip=tip, xl=xl, q=q))
 def rows():
     """marks.py 用：{単元: [(名前, p, x, y, [(code, label, p, x, y)…])…]}"""
     return {u['no']: [(d['n'], d['p'], d['x'], d['y'], [(t['c'], t['l'], t['p'], t['x'], t['y']) for t in d['I'] if t['c']]) for d in u['D']] for u in U}
@@ -51,6 +51,7 @@ def ybot(u, d, k=None):
     for n in d['I'][k + 1:]:
         if n['p'] == t['p'] and n['y'] > t['y'] + 6 and abs(n['x'] - t['x']) < 120: return n['y'] - 9
     return ybot(u, d) if t['p'] == d['p'] else 1060
+RTF = [lambda s: s]     # 社会：ふりがなを付ける（sr.RT）
 g_ = lambda f: f() if callable(f) else (f or '')
 KN = lambda n: f'<i class="kn">{n}</i>'
 def badge(d, n, t, body=''):
@@ -66,27 +67,27 @@ def item(u, d, n, k):
     t = d['I'][k]; col = d['col'] or {'A': 1, 'B': 2, 'C': 3}.get(d['n'][0], (n - 1) % 3 + 1); src = u['src'][t['p'] - 1]
     hd = f'<div class="q {"ez " if MODE["ez"] else "ri "}d{col}" data-d="{n}" data-c="{t["c"]}" data-n="{t["l"] or d["n"]}">'
     if not MODE['ez']:
-        h = hd + badge(d, n, t, f'<b class="ra">{T(t["a"])}</b>'); f = '' if t['st'] else g_(t['f'])
+        h = hd + badge(d, n, t, f'<b class="ra">{RTF[0](T(t["a"]))}</b>'); f = '' if t['st'] else g_(t['f'])
         if not d['lead']: h += f'<div class="rq">{crop(src, (t["xl"] or t["x"] - 8), t["y"] - 11, t["xr"] or d["xr"], ybot(u, d, k), 540)}</div>'
         if t['st']: h += ''.join(lib.step(j + 1, a, b_, g_(c)) for j, (a, b_, c) in enumerate(t['st']))
-        else: h += f'<div class="rb"><div class="rw">{T(t["w"])}</div>{f"<div class=rf>{f}</div>" if f else ""}</div>'
+        else: h += f'<div class="rb"><div class="rw">{RTF[0](T(t["w"]))}</div>{f"<div class=rf>{f}</div>" if f else ""}</div>'
         return h + '</div>'
-    im = crop(src, (t['xl'] or t['x'] - 8), t['y'] - 11, t['xr'] or d['xr'], ybot(u, d, k), 590)
+    im = crop(src, *t['q'], 590) if t['q'] else crop(src, (t['xl'] or t['x'] - 8), t['y'] - 11, t['xr'] or d['xr'], ybot(u, d, k), 590)
     h = hd + badge(d, n, t) + f'<div class="rq">{im}</div>'
     if t['st']: h += ''.join(km(j + 1, a, g_(c), lns(b_)) for j, (a, b_, c) in enumerate(t['st']))
-    else: h += km(0, '図で見てみよう', g_(t['f']), lns(t['e'] or t['w']))
-    h += f'<div class="an"><i>{t["l"]}{"の" if t["l"] else ""}答え</i><span>{T(t["a"])}</span></div>'
-    if t['tip'] or d['tip']: h += f'<div class="hm"><b>ひとことまとめ</b>{T(t["tip"] or d["tip"])}</div>'
+    else: h += km(0, '図で見てみよう', g_(t['f']), RTF[0](lns(t['e'] or t['w'])))
+    h += f'<div class="an"><i>{t["l"].replace("答え", "")}{"の" if t["l"].replace("答え", "") else ""}答え</i><span>{RTF[0](T(t["a"]))}</span></div>'
+    if t['tip'] or d['tip']: h += f'<div class="hm"><b>ひとことまとめ</b>{RTF[0](T(t["tip"] or d["tip"]))}</div>'
     return h + '</div>'
 def render():
     for u in U:
         b = ''
-        if u['yz']: b += f'<div class="yz"><b>やさしく言うと</b><div>{T(u["yz"])}</div></div>' if MODE['ez'] else f'<div class="us"><b>この単元のポイント</b><br>{T(u["yz"])}</div>'
+        if u['yz']: b += f'<div class="yz"><b>やさしく言うと</b><div>{RTF[0](T(u["yz"]))}</div></div>' if MODE['ez'] else f'<div class="us"><b>この単元のポイント</b><br>{RTF[0](T(u["yz"]))}</div>'
         if u['fm']: b += lib.formula(*u['fm'])
         for n, d in enumerate(u['D'], 1):
             col = d['col'] or {'A': 1, 'B': 2, 'C': 3}.get(d['n'][0], (n - 1) % 3 + 1)
             b += f'<div class="bw d{col}" data-d="{n}">{d["n"]}　{T(d["t"])}</div>'
-            if d['lead']:
+            if d['lead'] and (d['ezl'] or not MODE['ez']):
                 HM[0] = (690 if n == 1 else 770) * (.93 if MODE['ez'] else 1) - 60 * len(d['f'])
                 im = crop(u['src'][d['p'] - 1], (d['xl'] or min([d['x']] + [t['x'] for t in d['I'] if t['p'] == d['p']]) - 13), d['y'] - 14, d['xr'], ybot(u, d), 575 if MODE['ez'] else 560)
                 b += f'<div class="rl"><b>問題</b>{im}{"".join(crop(u["src"][p - 1], *xy, 560) for p, *xy in d["f"])}</div>'
