@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 import gktw
 GRADE, SUBJ, BOOK = "中2", "数学", "学力アップ問題集"
-SCHOOLS = {"中2 GKT 学力アップ問題集": None}
+SCHOOLS = {s: None for s in gktw.CHU2}          # 中2の全部の学校（冬休みの宿題。2026-12-23 先生の指示）
 A = gktw.FILE["math"]
 def u(no, title, pr, pp, d, *items):
     f = lambda p, x, y: "%d,%d,%d" % (pp.index(p) + 1, *gktw.xy("math", p, x, y))

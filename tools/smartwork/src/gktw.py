@@ -15,3 +15,4 @@ def pages(b): return [p for p in sorted(WIN[b]) if p not in SKIP.get(b, ())]
 def no(b, p): return pages(b).index(p) + 1          # 整えたPDFの中のページ番号
 def xy(b, p, x, y): w = WIN[b][p]; s = 760 / (w[2] - w[0]); return round((x - w[0]) * s), round((y - w[1]) * s)
 FILE = {'rika': 'rika-fuyu-kawa2-2026.pdf', 'math': 'gkt2-2026-sugaku-mondai.pdf', 'koku': 'gkt2-2026-kokugo-mondai.pdf'}
+CHU2 = [f"中2 {s}" for s in ("上柴中", "幡羅中", "藤沢中", "明戸中", "南中", "川本中", "三尻中", "江南中")]          # GKT は全部の学校に入れる

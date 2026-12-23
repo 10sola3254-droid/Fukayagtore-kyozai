@@ -650,9 +650,11 @@
     html += kinds.length > 1 ? teikiTabsHTML("teiki-kinds", "教材の種類", kinds.map(function (k) { return k.kind; }), sel.kind)
       : '<h2 class="grade-label">' + esc(sel.kind) + "</h2>";
     var topics = [];
-    if (sel.smart) html += smartListHTML(sel.smart);
+    var gkt = sel.smart && isGKT(sel.smart);   // GKT（冬休みの宿題）は、まるごと1冊を上に、大問ごとを下に（先生の指示：2026-12-23）
+    if (sel.smart && !gkt) html += smartListHTML(sel.smart);
     if (sel.item) {
-      if (sel.smart) html += '<h2 class="grade-label" style="margin-top:22px">' + (sel.kind === WORK_KIND ? "章を" : "") + 'まとめて開く（問題だけ）</h2>';
+      if (gkt) html += '<h2 class="grade-label">まるごと開く</h2>';
+      else if (sel.smart) html += '<h2 class="grade-label" style="margin-top:22px">' + (sel.kind === WORK_KIND ? "章を" : "") + 'まとめて開く（問題だけ）</h2>';
       topics = sel.item.topics.slice().sort(function (a, b) { return a.order - b.order; });
       var chap = function (t) { var m = norm(splitTopic(t.title).code || "").match(/^(\d+)章/); return m ? m[1] + "章" : ""; };
       var byChap = topics.every(chap) && topics.some(function (t) { return chap(t) !== chap(topics[0]); });
@@ -668,6 +670,7 @@
       });
       html += "</ul>";
     }
+    if (gkt) html += '<h2 class="grade-label" style="margin-top:22px">大問ごとに開く（解説つき）</h2>' + smartListHTML(sel.smart);
     view.innerHTML = html + "</div>";
     bindTeikiTabs("teiki-tabs", function (n) { teikiTab.subject = n; renderTeiki(r, ""); });
     bindTeikiTabs("teiki-kinds", function (n) { teikiTab.subject = sub; teikiTab.kinds[sub] = n; renderTeiki(r, ""); });
@@ -694,7 +697,7 @@
   function isWorkFolder(f) { return !!(f && f.parent && WORK_RE.test(norm(f.name))); }
   function isShakaiWork(f) { return isWorkFolder(f) && /^(地理|歴史)/.test(norm(f.name)); }
   function isRikaWork(f) { return isWorkFolder(f) && (/^(理科|地理|歴史)/.test(norm(f.name)) || /^国語学校ワーク/.test(norm(f.name))); }   // 単元の番号＝はじめのページ番号のもの
-  function workKind(f) { var m = norm(f.name).match(WORK_RE); return (isShakaiWork(f) ? m[1] + "・" : "") + m[2]; }
+  function workKind(f) { var m = norm(f.name).match(WORK_RE); return m[2] === "学力アップ問題集" ? "GKT 冬休みの宿題" : (isShakaiWork(f) ? m[1] + "・" : "") + m[2]; }
   function isGKT(f) { return isWorkFolder(f) && /学力アップ問題集$/.test(norm(f.name)); }
   function smartSubject(f) { return isShakaiWork(f) ? "社会" : isWorkFolder(f) ? norm(f.name).match(WORK_RE)[1] : "数学"; }
   var KOKU_K2Y = [[81, "坊っちゃん"], [83, "短歌"], [94, "夏の葬列・漢字"], [106, "説明文（ガイアの知性・学ぶ力）"], [118, "文法（付属語）"], [125, "豚・走れメロス"], [139, "言葉・漢字"]];
@@ -917,9 +920,7 @@
   var swapBtn = document.getElementById("swapBtn");
   var swapMenu = document.getElementById("swapMenu");
   function teikiSchoolFolders() {
-    // GKT学力アップ問題集（全校共通）は、学年のいちばん上（先生の指示：2026-12-23）
-    var fs = (FOLDERS[TEIKI] || []).filter(function (f) { return f.units.length || f.folders.length; }), g = function (f) { return /GKT/.test(f.name) ? 0 : 1; };
-    return fs.map(function (f, i) { return [f, i]; }).sort(function (a, b) { return g(a[0]) - g(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+    return (FOLDERS[TEIKI] || []).filter(function (f) { return f.units.length || f.folders.length; });
   }
   function closeSwap() {
     swapMenu.hidden = true;
