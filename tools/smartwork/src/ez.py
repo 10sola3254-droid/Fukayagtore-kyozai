@@ -69,7 +69,7 @@ WORDS = [
  ('対角線', '向かい合う頂点を結ぶ線', lambda: mini(_P, polys=['ABCD'], segs=['AC'], hl={'AC': 'r'}, nolab='ABCD')),
  ('対角(?!線)', '向かい合う角', lambda: mini(_P, polys=['ABCD'], ang={'BAD': '1o', 'BCD': '1o'}, nolab='ABCD')),
  ('中点', 'まん中の点。左右が同じ長さ', lambda: mini('A 0,0;M 1,0;B 2,0', segs=['AB'], tick={'AM': 1, 'MB': 1}, dots='M', h=30, nolab='AB')),
- ('二等分線', '角を、同じ大きさ2つに分ける線', lambda: mini('A 1.8,1;O 0,0;B 2,0;P 2,.52', segs=['OA', 'OB', 'OP'], ang={'AOP': '1o', 'POB': '1o'}, nolab='AOBP')),
+ ('(?<!垂直)二等分線', '角を、同じ大きさ2つに分ける線', lambda: mini('A 1.8,1;O 0,0;B 2,0;P 2,.52', segs=['OA', 'OB', 'OP'], ang={'AOP': '1o', 'POB': '1o'}, nolab='AOBP')),
  ('垂線|垂直|⊥', '90°（直角）に交わること', lambda: mini('A 0,0;B 2,0;H 1,0;P 1,1', segs=['AB', 'PH'], rt=['PHB'], nolab='ABHP')),
  ('外角', '辺をのばしてできる、外側の角', lambda: mini('A .6,1;B 0,0;C 1.3,0;D 2.1,0', polys=['ABC'], segs=['CD'], ang={'ACD': '1r'}, nolab='ABCD')),
  ('∥|平行', 'どこまでのばしても交わらない', lambda: mini('A 0,.7;B 2,.7;C 0,0;D 2,0', segs=['AB', 'CD'], par=['AB', 'CD'], nolab='ABCD', h=36)),

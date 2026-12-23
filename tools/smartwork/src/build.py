@@ -8,7 +8,7 @@ def FIXH(h):
     h = h.replace('▱', '<span style="font-size:1.7em;line-height:.5;vertical-align:-.12em">▱</span>')
     if not MODE['ez']: return h
     # 置きかえるのは「答え」の枠の中だけ（問題文の「下の図の」はそのまま）
-    return re.sub(r'<div class="an">.*?</div>', lambda m: m[0].replace('下の証明', '上の証明').replace('下の図', '上の図').replace('下の表', '上の表'), h, flags=re.S)
+    return re.sub(r'<div class="an">.*?</div>', lambda m: m[0].replace('下の証明', '上の証明').replace('下の図', '上の図').replace('下の説明', '上の説明').replace('下の表', '上の表'), h, flags=re.S)
 import lib
 EZM='--easy' in sys.argv
 if EZM: sys.argv.remove('--easy')

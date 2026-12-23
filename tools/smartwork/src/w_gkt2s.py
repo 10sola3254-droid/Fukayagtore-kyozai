@@ -1,6 +1,7 @@
 """GKT2026 学力アップ問題集 中2 数学。答えは配布の模範解答と照合ずみ。
 （32(1) は模範解答が「36」＝選択肢にない誤植なので、自分で解いた「ウ」にしてある）"""
 from gb import *
+import w_gkt2sa as A1; from w_gkt2sa import tbl, Q, NOL
 ALLT = '学力アップ問題集'
 setup({
  '17': ('上から順に、人数を足していくだけ。', '「ア」に入る人数', '累積度数 ＝ その階級まで、ぜんぶ足した数。'),
@@ -9,18 +10,11 @@ setup({
  '31': ('「平行だ」と言うには、錯角（または同位角）が等しいことを言えばよい。', '錯角になる2つの角をさがす', '錯角が等しい → 平行。'),
  '32': ('平行四辺形になる条件は5つ。\nここで使うのは「1組の向かい合う辺が平行で等しい」「2組の向かい合う辺が平行」。', '図に印をつけながら答える', 'わかっていることを、図に全部かきこむ。'),
 })
-def tbl(rows, hl=(), z=1.0):
-    """表。1行目は見出し。hl＝{(行,列)}を黄色＋赤"""
-    return f'<table class="tb" style="font-size:{13.5 * z:.1f}px;line-height:1.45">' + ''.join('<tr>' + ''.join(f'<{"th" if i == 0 else "td"}{" style=background:#FFF6B3;color:#C00000;font-weight:bold" if (i, j) in hl else ""}>{T(str(c))}</{"th" if i == 0 else "td"}>' for j, c in enumerate(r)) + '</tr>' for i, r in enumerate(rows)) + '</table>'
-def Q(ask, kg, tip, no, text, ans, *bl, f='', wide=False, short=None):
-    """やさしい解説では、1問ごとに「きかれていること・考え方・ひとことまとめ」を変える。short＝やさしい解説の問題文"""
-    CUR['kg'] = kg; CUR['tip'] = tip
-    return ez.q(no, short or text, ans, bl, f, wide, ask=ask) if MODE['ez'] else q(no, text, ans, *bl, f=f, wide=wide)
 def pfx(*L): return '<div class="pf" style="text-align:left"><b class="r">【証明】</b><br>' + '<br>'.join(T(l) for l in L) + '</div>'
 def cross(a, b, c, d):
     x1, y1 = a; x2, y2 = b; x3, y3 = c; x4, y4 = d; D = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4); p, q_ = x1 * y2 - y1 * x2, x3 * y4 - y3 * x4
     return ((p * (x3 - x4) - (x1 - x2) * q_) / D, (p * (y3 - y4) - (y1 - y2) * q_) / D)
-NOL = lambda: CUR.update(lead=None) or '' if MODE['ez'] else ''      # やさしい解説では、共通の問題文をくり返さない
+A1.p1()          # 大問1〜14・16
 # ================ 17
 FQ = [3, 2, 4, 11, 8, 6, 3, 3]; assert sum(FQ) == 40 and sum(FQ[:3]) == 9
 KL = [f'{27 + k}.00 〜 {28 + k}.00' for k in range(8)]
@@ -45,6 +39,7 @@ sec('18', '相対度数', 'p.19', formula('相対度数', '相対度数 ＝ {{�
    step(2, '公式にあてはめて、約分する', '{{10|40}}＝{{y:10|40|1|4}}＝{{1|4}}\n<<上と下を10でわる>>', V.stackbar([('10人', 10, '#FFE9A0'), ('10人', 10, '#fff'), ('10人', 10, '#fff'), ('10人', 10, '#fff')], W=230, total='全体 40人 ＝ 1')),
    step(3, '小数になおす', '{{1|4}} は、1を4つに分けた1つ分\n1.00 を4つに分ける → [[0.25]]', V.stackbar([('0.25', 1, '#FFE9A0'), ('0.25', 1, '#fff'), ('0.25', 1, '#fff'), ('0.25', 1, '#fff')], W=230, total='1.00')),
    miss('分母と分子を逆にする → × {{40|10}}＝4\n相対度数は、[[1より大きくならない]]。4 が出たら、逆にわっている。'), f=H18((), .8)))
+A1.p2()          # 大問19〜24
 # ================ 30
 A, B, C_ = (.8, 2), (0, 0), (3.4, 0); D_ = ((A[0] + C_[0]) / 2, 1)
 def g30(ex, a=A, F_=True, **k):
@@ -112,4 +107,4 @@ sec('32', '平行四辺形になることの証明', 'p.60〜63', HK,
    step(4, '証明を書く', pfx('平行四辺形ABCDの向かい合う辺は平行であるから、', '　　AB∥DC　　よって、[[AG∥HC]] ……①', '平行四辺形FCEAの向かい合う辺は平行であるから、', '　　FC∥AE　　よって、[[GC∥AH]] ……②', '①、②より、[[2組の向かい合う辺がそれぞれ平行]]であるから、', '四角形AGCHは平行四辺形である。'), E(h4(fill={'AGCH': 'y'}, hl={'AG': 'r', 'HC': 'r', 'GC': 'b', 'AH': 'b'}, w=170))),
    miss('「見た目が平行」では理由にならない。[[どの平行四辺形の辺]]だから平行なのかを書く。'), f=h4(w=200), short='▱ABCDの辺BC、DAをのばした直線上に、BE＝DFとなる点E、Fをとると、四角形FCEAも平行四辺形になる。ABとFCの交点をG、DCとAEの交点をHとする。2組の向かい合う辺がそれぞれ平行であることを示して、四角形AGCHが平行四辺形になることを証明しなさい。'))
 import d1
-d1.CSS1 += '.q>.pb .mk .no{margin-right:212px}'      # スマホでは番号の横のボタン（問題・やさしい）が大きいので、答えの字に重ならないように広くあける
+d1.CSS1 += '.pb .mk .no{margin-right:12px!important}'      # 番号の横のボタンはなくした（2026-12-23）ので、すき間をつめる

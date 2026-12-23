@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src
 import gktw
 b, src, out = sys.argv[1:4]; D = 180; S = D / 75
 # ページ：(先に回す回数, 切り取り, 消す所, あとで回す回数)
-P = {'math': {1: (0, (30, 60, 595, 750), [], 0), 16: (3, (80, 40, 525, 720), [], 0), 17: (3, (84, 82, 475, 650), [], 0), 18: (3, (82, 45, 500, 660), [], 0),
+P = {'math': {1: (0, (30, 60, 595, 750), [], 0), 16: (3, (80, 40, 525, 720), [(145, 344, 506, 394)], 0), 17: (3, (84, 82, 475, 650), [], 0), 18: (3, (82, 45, 500, 660), [], 0),
               19: (3, (66, 50, 490, 800), [(0, 0, 118, 78)], 0), 20: (3, (62, 45, 480, 612), [], 0)},
      'koku': {1: (0, (30, 60, 595, 750), [(0, 0, 200, 80), (126, 662, 199, 714), (229, 662, 302, 714), (333, 662, 543, 714)], 0),
               86: (0, (50, 8, 575, 846), [(548, 0, 580, 30), (545, 775, 580, 846)], 1), 87: (0, (52, 18, 552, 834), [], 1), 88: (0, (34, 20, 585, 842), [(556, 0, 590, 32), (555, 780, 590, 846), (0, 820, 60, 846)], 1),
@@ -25,6 +25,9 @@ def add(p):
         o.append((v ** (2.6 if p > 1 and b == 'math' else 1) * 255).astype(np.uint8))
     a = np.dstack(o)
     for q in er: q = [round(t * S) for t in q]; a[q[1]:q[3], q[0]:q[2]] = 255
+    if b == 'math' and p == 16:      # 模範解答の 21(3) には 22(2) と同じ文がまちがって入っている → 正しい答えに直す（先生の2つ目のスキャンの直しと同じ）
+        from PIL import ImageDraw, ImageFont
+        im = Image.fromarray(a); d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, round(9 * S)); [d.text((148 * S, y * S), t, (190, 20, 90), f, anchor='lm') for y, t in ((353, '説明（例）【訂正】'), (372, '　A−Bの値は、選んだ2数の差の91倍になる。'))]; a = np.array(im)
     x0, y0, x1, y1 = [round(t * S) for t in w]; a = np.ascontiguousarray(np.rot90(a[y0:y1, x0:x1], r2)); H, W = a.shape[:2]
     if p == 1: a = np.dstack([cv2.cvtColor(a, cv2.COLOR_RGB2GRAY)] * 3)
     Image.fromarray(a).save('/tmp/gz.jpg', quality=62, optimize=True); q = new.new_page(width=595, height=595 * H / W); q.insert_image(q.rect, filename='/tmp/gz.jpg')
