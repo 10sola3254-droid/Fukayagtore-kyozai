@@ -22,6 +22,7 @@ for f in sorted(glob.glob(HERE + "/wk_*.py")):
             b = {"教科": "定期試験対策", "フォルダ": sc + f"/{name(W)}", "単元": f"{u[0]} {u[1]}"}
             for t, k in ((f"問題（{u[4]}）", "mondai"), ("くわしい解説", "kaisetsu"), ("やさしい解説", "yasashii")):
                 if k == "yasashii" and not getattr(W, "EASY", True): continue
+                if getattr(W, "SUBJ", "") == "理科" and k != "mondai": k += "-r2"      # 理科の解説は漢字すべてにふりがな（2026-12-23）
                 r = {**b, "細かい単元": t, "URL": f"materials/work-{n}-{u[0]}-{k}.pdf"}
                 assert os.path.exists(os.path.join(ROOT, r["URL"])), r["URL"]
                 rows.setdefault((sc, name(W)), []).append((tuple(map(int, u[0].split("-"))), r))
