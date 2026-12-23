@@ -13,7 +13,7 @@ _doc = {}
 def unit(no, title, src, pr, yz='', fm=None): U.append(dict(no=str(no), t=title, src=src, pr=pr, D=[], yz=yz, fm=fm))
 def D(name, p, x, y, title, xr=590, b=None, f=(), xl=None, col=None, tip=None, lead=True, ezl=True):
     U[-1]['D'].append(dict(ezl=ezl, n=name, p=p, x=x, y=y, t=title, xr=xr, b=b, f=f, xl=xl, I=[], col=col, tip=tip, lead=lead))
-MARU = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟'
+MARU = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵'
 def i(lab, x, y, ans, why=None, fig=None, easy=None, st=None, p=None, b=None, xr=None, tip=None, xl=None, q=None):
     d = U[-1]['D'][-1]; I = d['I']; key = ans if why is None else None
     if key is not None:

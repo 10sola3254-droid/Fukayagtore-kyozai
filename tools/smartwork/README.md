@@ -77,3 +77,14 @@
 - `SMART_SET=gkt2s`（GKT 中2 数学）・`gkt2k`（GKT 中2 国語）・`r2l`（川本中2年 理科 冬休み課題）。`wk_*.py` の `BOOK` がフォルダ名・種類のタブになる。`EASY = False` なら、やさしい解説を登録しない。
 - 元のスキャン → `python3 gkt_prep.py math|koku|rika 元.pdf ../../public/materials`（窓と座標は `src/gktw.py`）→ `make_work.py` → `build.py`（`--easy`）→ `register_work.py`。
 - 国語の部品は `w_gkt2k.py`：`U`（大問）`Q`（1問）`S`（ステップ）`opt`（選択肢の○×）`cond`（条件チェック）`kata`（書き方の型）`alt`（ほかの答えの例）`ev`（本文の根拠）。`==…==` は薄い黄色のマーカー、`__…__` は型の下線。
+
+## 社会の学校ワーク（SMART_SET=g2k・h2k など。2026-12-23）
+
+- **地理** `g2k`（中2 上柴中 p.28〜80。くわしい解説＋やさしい解説）：中身 `src/w_g2k.py`、辞書 `src/kg.py`、図 `src/sg.py`（日本地図 mp は `src/jp.json`＝jpn-atlas（BSD-3）の県の形から作成。流れ ef・比較 cp・年表 tl・帯 obi・雨温図 uon など）。答えはワークの解答と照合ずみ。
+- **歴史**（くわしい解説だけ。`wk_*.py` の `EASY = False`）：`h2k` 中2上柴中・`h2m` 三尻中・`h2e` 江南中・`h2w` 川本中・`h1h` 中1幡羅中。部品は `src/hk.py`、近世・近代の言葉の説明は `src/kh.py`（全校で共通）、古代・中世は `src/w_h1h.py` の中。答えが辞書の言葉なら、説明は自動で入る。
+  - 座標は**幅860pxのページ画像**で書く（HD＝大問、COL＝等間隔の番号、QQ＝(1)(2)…、SQ＝ちらばる番号）。
+  - 辞書の説明が問題の時代に合わないとき（「長崎」「ドイツ」など、何度も出る言葉）は、`答え＝＝説明` で上書きする。
+  - 答えの照合：h2k はワークの解答と照合ずみ。**h2m・h2e・h2w・h1h はワークに解答がないため自分で解いたもの**。解答が手に入ったら照合する。
+  - 上柴中2年の7章・まとめ（p.76〜104）は、問題だけのページがアプリにないので未作成。
+- **ふりがな** `src/sr.py`：小学校で習わない・むずかしい漢字に自動でつける。読みは `src/sr_dic.txt`（言葉 読み）が優先、ない言葉は fugashi。人名・地名・歴史の言葉は必ず辞書に入れる。
+- 作る：`SMART_SET=h2e python3 make_work.py 出力` → `src/build.py 出力`（地理は `--easy` も）→「注意なし」→ `public/materials/` へ → `register_work.py`。必要：fugashi・unidic-lite。
