@@ -4,6 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 import gktw
 GRADE, SUBJ, BOOK, EASY = "中2", "国語", "学力アップ問題集", False
+WHOLE0, WHOLE0P = "まるごと", "表紙〜大問19・模範解答"          # 単元0：1冊まるごと（gkt_zen.py）
 SCHOOLS = {s: None for s in gktw.CHU2}          # 中2の全部の学校（冬休みの宿題。2026-12-23 先生の指示）
 K = gktw.FILE["koku"]; KJ = "一二三四"
 RAW = """1 話し合い（地域清掃活動）|2-5|2,700,163|4,680,170 4,393,170 5,755,178

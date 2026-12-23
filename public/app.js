@@ -650,11 +650,9 @@
     html += kinds.length > 1 ? teikiTabsHTML("teiki-kinds", "教材の種類", kinds.map(function (k) { return k.kind; }), sel.kind)
       : '<h2 class="grade-label">' + esc(sel.kind) + "</h2>";
     var topics = [];
-    var gkt = sel.smart && isGKT(sel.smart);   // GKT（冬休みの宿題）は、まるごと1冊を上に、大問ごとを下に（先生の指示：2026-12-23）
-    if (sel.smart && !gkt) html += smartListHTML(sel.smart);
+    if (sel.smart) html += smartListHTML(sel.smart);
     if (sel.item) {
-      if (gkt) html += '<h2 class="grade-label">まるごと開く</h2>';
-      else if (sel.smart) html += '<h2 class="grade-label" style="margin-top:22px">' + (sel.kind === WORK_KIND ? "章を" : "") + 'まとめて開く（問題だけ）</h2>';
+      if (sel.smart) html += '<h2 class="grade-label" style="margin-top:22px">' + (sel.kind === WORK_KIND ? "章を" : "") + 'まとめて開く（問題だけ）</h2>';
       topics = sel.item.topics.slice().sort(function (a, b) { return a.order - b.order; });
       var chap = function (t) { var m = norm(splitTopic(t.title).code || "").match(/^(\d+)章/); return m ? m[1] + "章" : ""; };
       var byChap = topics.every(chap) && topics.some(function (t) { return chap(t) !== chap(topics[0]); });
@@ -670,7 +668,6 @@
       });
       html += "</ul>";
     }
-    if (gkt) html += '<h2 class="grade-label" style="margin-top:22px">大問ごとに開く（解説つき）</h2>' + smartListHTML(sel.smart);
     view.innerHTML = html + "</div>";
     bindTeikiTabs("teiki-tabs", function (n) { teikiTab.subject = n; renderTeiki(r, ""); });
     bindTeikiTabs("teiki-kinds", function (n) { teikiTab.subject = sub; teikiTab.kinds[sub] = n; renderTeiki(r, ""); });
@@ -758,7 +755,8 @@
       var s = smartSec(u), g = "";
       if (s.no < prev) back = true;   // 番号がもどったら、そこから先は「前の範囲（復習）」
       prev = s.no;
-      if (isGKT(f)) g = smartSubject(f) === "数学" ? (s.no < 30 ? "データの活用" : "図形の証明") : "大問1〜19";
+      if (isGKT(f) && !s.no) g = "まるごと開く";   // 単元0＝1冊まるごと。問題⇔解説も切りかわる（先生の指示：2026-12-23）
+      else if (isGKT(f)) g = smartSubject(f) === "数学" ? (s.no < 30 ? "データの活用" : "図形の証明") : "大問1〜19";
       else if (isWorkFolder(f) && workKind(f) === "冬休み課題") g = "冬休み課題（実戦問題）";
       else if (isEigoSmart(f)) (EIGO_SMART_GROUPS[/^中\s*1/.test(norm(f.parent.name)) ? 1 : 2]).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name) + (isShakaiWork(f) || smartSubject(f) === "国語" ? " " + norm(f.name).slice(0, 2) : "")] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
@@ -766,7 +764,7 @@
       else smartGroups(f).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       if (back) g = "復習：前の範囲も出る（" + g + "）";
       if (g !== label) { html += (open ? "</ul></section>" : "") + '<section class="grade-group"><h2 class="grade-label">' + esc(g) + '</h2><ul class="list sw-list">'; label = g; open = true; }
-      html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + (isRikaWork(f) ? "p." : isGKT(f) ? "大問" : "") + s.code + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +
+      html += '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + (isGKT(f) && !s.no ? "全部" : (isRikaWork(f) ? "p." : isGKT(f) ? "大問" : "") + s.code) + '</span><span class="item-title">' + esc(s.title) + "</span></span>" +
         '<span class="sw-btns"><button type="button" class="sw-open" data-i="' + i + '" data-k="q">問題</button>' +
         '<button type="button" class="sw-open is-a" data-i="' + i + '" data-k="a">解説</button>' +
         (smartTopic(u, "e") ? '<button type="button" class="sw-open is-e" data-i="' + i + '" data-k="e">やさしい</button>' : "") +
@@ -876,7 +874,7 @@
       function build() {
         panel.innerHTML = us.map(function (u, i) {
           var s = smartSec(u), me = u === r.unit;
-          return '<div class="sw-sec' + (me ? " is-me" : "") + '" data-i="' + i + '"><button type="button" class="sw-sec-btn" aria-expanded="' + me + '"><span class="topic-code">' + s.code +
+          return '<div class="sw-sec' + (me ? " is-me" : "") + '" data-i="' + i + '"><button type="button" class="sw-sec-btn" aria-expanded="' + me + '"><span class="topic-code">' + (isGKT(folder) && !s.no ? "全部" : s.code) +
             "</span><span>" + esc(s.title) + (me ? "（いま）" : "") + '</span><span class="nav-caret" aria-hidden="true">▾</span></button><div class="sw-nums">' + (me ? numsHTML(mp) : "") + "</div></div>";
         }).join("");
       }

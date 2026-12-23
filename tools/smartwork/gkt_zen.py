@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""GKT学力アップ問題集の「全ページ」PDF：表紙（名前などの書きこみは消す）＋問題（gkt_prep.py の整えたPDF）＋模範解答（赤い字はそのまま）。
+"""GKT学力アップ問題集の「まるごと」：単元0（work-gkt2s-0-*.pdf・work-gkt2k-0-*.pdf）。問題＝表紙（名前などの書きこみは消す）＋大問ごとの問題＋模範解答（赤い字はそのまま）。
+解説・やさしい解説＝大問ごとのPDFを全部つないだもの。位置データもつなぐので、［問題｜解説］で同じ番号へ切りかわる。大問ごとのPDFを作り直したら、これも作り直す。
 python3 gkt_zen.py math|koku 元.pdf ../../public/materials      （2026-12-23 先生の指示：1ページ目から最後のページまで）
 四角はすべて75dpiの座標（回転は切り取ったあと）"""
 import sys, os, numpy as np, cv2, pymupdf
@@ -27,9 +28,32 @@ def add(p):
     x0, y0, x1, y1 = [round(t * S) for t in w]; a = np.ascontiguousarray(np.rot90(a[y0:y1, x0:x1], r2)); H, W = a.shape[:2]
     if p == 1: a = np.dstack([cv2.cvtColor(a, cv2.COLOR_RGB2GRAY)] * 3)
     Image.fromarray(a).save('/tmp/gz.jpg', quality=62, optimize=True); q = new.new_page(width=595, height=595 * H / W); q.insert_image(q.rect, filename='/tmp/gz.jpg')
-m = pymupdf.open(os.path.join(out, gktw.FILE[b])); add(1); o = list(range(len(m)))
-if b == 'math': o = o[12:] + o[:12]          # スキャンの順ではなく、冊子のページ順（p.18・19 → p.52〜63）
-for i in o: new.insert_pdf(m, from_page=i, to_page=i)
-for p in sorted(P)[1:]: add(p)
-n = {'math': '数学', 'koku': '国語'}[b]; new.set_metadata({'title': f'GKT2026 学力アップ問題集 中2 {n} 全ページ'})
-f = os.path.join(out, {'math': 'gkt2-2026-sugaku-zen.pdf', 'koku': 'gkt2-2026-kokugo-zen.pdf'}[b]); new.save(f, garbage=4, deflate=True); print(f, len(new), os.path.getsize(f) // 1024, 'KB')
+import json, importlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); PRE = {'math': 'gkt2s', 'koku': 'gkt2k'}[b]; W = importlib.import_module('wk_' + PRE); n = {'math': '数学', 'koku': '国語'}[b]
+R = lambda no, k, e: os.path.join(out, f'work-{PRE}-{no}-{k}{e}')
+FONT = '/home/claude/fonts/BIZUDPGothic-Regular.ttf'
+def save(doc, k, J, t):
+    doc.set_metadata({'title': f'GKT2026 学力アップ問題集 中2 {n} まるごと {t}'}); doc.save(R(0, k, '.pdf'), garbage=4, deflate=True)
+    json.dump(J, open(R(0, k, '.daimon.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(R(0, k, '.pdf'), len(doc), os.path.getsize(R(0, k, '.pdf')) // 1024, 'KB', len(J['marks']))
+def join(new, k):
+    """大問ごとのPDFと位置データを1つにつなぐ。大問の番号（位置データの大問）は冊子の大問番号にする"""
+    J = {'keep': True, 'pages': [int(W.UNITS[0][0])] * len(new), 'marks': [], 'nav': [], 'btn': []}
+    for u in W.UNITS:
+        o = len(new); d = pymupdf.open(R(u[0], k, '.pdf')); new.insert_pdf(d); j = json.load(open(R(u[0], k, '.daimon.json'), encoding='utf-8')); no = int(u[0]); J['pages'] += [no] * len(d)
+        for x in j['marks']: assert x[2] == 1; J['marks'].append([x[0] + o, x[1], no, *x[3:]])
+        for x in j['nav']: J['nav'].append([x[0] + o, x[1], no, *x[3:]])
+        for x in j['btn']: J['btn'].append([x[0] + o, x[1], x[2], no, *x[4:]])
+    return J
+add(1); J = join(new, 'mondai')
+for p in sorted(P)[1:]: add(p); J['pages'].append(int(W.UNITS[-1][0]))
+save(new, 'mondai', J, '問題'); M0 = [x[2:] for x in J['marks']]
+for k, t in (('kaisetsu', 'くわしい解説'), ('yasashii', 'やさしい解説')):
+    if k == 'yasashii' and not getattr(W, 'EASY', True): continue
+    new = pymupdf.open(); J = join(new, k); i = 0
+    assert [x[2:] for x in J['marks']] == M0, k
+    for u in W.UNITS:                      # ページ番号を通し番号に
+        for q in range(len(pymupdf.open(R(u[0], k, '.pdf')))):
+            pg = new[i]; i += 1; r = [pymupdf.Rect(z['bbox']) for y in pg.get_text('dict')['blocks'] for l in y.get('lines', []) for z in l['spans'] if z['text'].strip() == f'- {q + 1} -' and z['bbox'][1] > pg.rect.height * .93]; assert len(r) == 1, (k, i, r); r = r[0]
+            pg.add_redact_annot(r, fill=(1, 1, 1)); pg.apply_redactions(images=0, graphics=0)
+            s = f'- {i} -'; z = 9.75; w = pymupdf.Font(fontfile=FONT).text_length(s, z); pg.insert_text((r.x1 - w, r.y1 - r.height * .22), s, fontsize=z, fontname='bz', fontfile=FONT, color=(.333, .333, .333))
+    new.subset_fonts(); save(new, k, J, t)
