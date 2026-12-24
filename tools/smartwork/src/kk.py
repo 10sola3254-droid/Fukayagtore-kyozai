@@ -1,8 +1,8 @@
-"""国語の学校ワーク：くわしい解説の部品（2026-12-23 先生の指示）。中身は dk2y1〜3.py（よくわかる国語の学習2）・dk2h.py（江南中）。
+"""国語の学校ワーク：くわしい解説の部品（2026-12-23 先生の指示）。中身は dk2y1〜3.py（よくわかる国語の学習2）・dk2h.py（江南中）・dk1a〜1d.py（中1 よくわかる国語の学習1）。
 1単元＝(はじめのページ, 題名, 'p.○', [(PDF, ページ)…], まず ここをつかむ, [(大問の名前, 見出し, 位置, [(小問の番号×10, 字, 位置, 問題文, 答え, [ブロック…])…])…])
 位置＝'ワークの何枚目,x,y'（幅1000pxのページ画像で、番号の所）
 ブロック（1文字目が種類）： S 見出し|文（ステップ）　V 教科書のページ|本文 ==黄色マーカー==　F 言葉>言葉*赤くする番号（⇔ は対比）　O 正解・正解|アの理由|イの理由…
-  K 書き方の型（__ここをかえる__）　C 条件|どう書いたか|…　A ほかの答えの例　M 間違えやすい　T 文|答え|なぜ（1行に1つ）
+  K 書き方の型（__ここをかえる__）　C 条件|どう書いたか|…　A ほかの答えの例　M 間違えやすい　T 文|答え|なぜ（1行に1つ）　L 問い|答え|問い|答え…（漢字など。3列の表）
 V の ==…== が、そのまま「教科書（根拠に黄色マーカー）」のマーカーになる（kk_book.py）。"""
 import re
 def rows(U):
@@ -30,6 +30,8 @@ def render(U):
 .op.t td:first-child{text-align:left;font-weight:normal;white-space:normal;width:52%}.op.t td:nth-child(2){color:#C00000}
 .kt_{border:1.6px dashed #2E7D32;border-radius:6px;padding:4px 10px;margin-bottom:5px;font-size:14px;line-height:1.7;break-inside:avoid}.kt_>b:first-child{color:#2E7D32}.bl{border-bottom:1.6px solid #2E7D32;color:#2E7D32;padding:0 6px;font-weight:bold}
 .bt{border:1.4px solid #7B2D8E;border-radius:6px;padding:4px 10px;margin-bottom:5px;font-size:13.8px;line-height:1.55;break-inside:avoid}.bt>b:first-child{color:#7B2D8E}
+
+.kl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;margin-bottom:6px;font-size:13.4px;line-height:1.35}.kl>div{display:flex;align-items:baseline;border-bottom:1px solid #cfd8e6;padding:2.5px 0;break-inside:avoid}.kl i{color:#1F4E79;font-style:normal;font-size:10.5px;width:19px;flex:none;font-weight:bold}.kl span{flex:1}.kl b{color:#C00000;font-size:14.6px;margin-left:6px;white-space:nowrap}
 .q .an{align-items:flex-start}.q .an span{flex:1}.sb .tx{flex-basis:200px!important}
 '''
     mm = lambda s: re.sub(r'__(.+?)__', r'<span class="bl">\1</span>', re.sub(r'==(.+?)==', r'<span class="mkr">\1</span>', s))
@@ -60,6 +62,9 @@ def render(U):
             elif k == 'T':
                 R = [r.split('|') for r in B[i][1].split('\n')]; assert all(len(r) == 3 for r in R), R
                 o.append('<table class="op t"><tr><th>文</th><th>答え</th><th>なぜ？</th></tr>' + ''.join(f'<tr><td>{X(a)}</td><td>{T(b)}</td><td>{X(c)}</td></tr>' for a, b, c in R) + '</table>')
+            elif k == 'L':
+                c = B[i][1].split('|'); assert len(c) % 2 == 0, c
+                o.append('<div class="kl">' + ''.join(f'<div><i>{q + 1}</i><span>{T(a)}</span><b>{T(b)}</b></div>' for q, (a, b) in enumerate(zip(c[::2], c[1::2]))) + '</div>')
             elif k == 'K': o.append(f'<div class="kt_"><b>書き方の型</b>（下線の所を、自分の言葉にかえる）<br>{X(B[i][1])}</div>')
             elif k == 'A': o.append(f'<div class="bt"><b>ほかの答えの例</b><br>{X(B[i][1])}</div>')
             elif k == 'M': o.append(miss(mm(B[i][1])))

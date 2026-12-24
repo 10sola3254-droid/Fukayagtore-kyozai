@@ -149,3 +149,10 @@
 - 作り直し：`src/` で `SMART_SET=x2h python3 mk_x2h.py`（x1s は `SMART_SET=h1h python3 mk_x1s.py`、x1m・x1t は `SMART_SET=x1m python3 mk_x1m.py`）→ `build.py`（くわしい・`--easy`）→ `make_work.py` → `register_work.py`。
 - x2h は全部の漢字にふりがな（`FURI`）、問題と解説のページの切れ目をそろえる（`NP`）。雨温図は `uon1.py` でかき直し。
 - 中1の数学・社会は配布の解答がない（自分で解いた答え）。学校の解答が出たら照合する。
+
+## 国語 中1（k1y。2026-12-24）
+
+- 中身 `src/dk1a〜1d.py`（位置の `画像番号,x,y` は幅1000px）→ `wk_k1y.py`。中2と同じ順番で `SMART_SET=k1y` にする。漢字は `L 問い|答え|…`（3列の表）。
+- ワークの整え：`koku1_prep.py`（赤ペン・答えのわくの中・はし）＋ `koku1_fix.py`（ページごとの直し：ER 消す・BOX 答えの欄・KEEP 残す赤・ADD 書きもどす字）。直したら、消えた所を赤で重ねた画像で「印刷の字」が消えていないか必ず見る。
+- 教科書の整え：`koku1_kyokasho_prep.py c` → `_danraku.py`（手書きの段落番号）→ `_modosu.py`（消えた本文をもどす）→ `_ato.py`（よごれ）。順番を変えない。
+- `kk_book.py k1y`・`kk_text.py 画像 出力 1`・`ya_book.py kumo|kappa|otsuberu|kenri|isan|shiki|shonen`（中身に `GRADE = 1`）。詩の本文は解説ページに書き写さず、`ya1.py` の `v()` で学校ワークの場所を使う。

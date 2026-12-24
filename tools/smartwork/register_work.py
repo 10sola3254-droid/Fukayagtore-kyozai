@@ -18,7 +18,16 @@ YX = [{"教科": "定期試験対策", "フォルダ": sc, "単元": "国語（�
 assert all(os.path.exists(os.path.join(ROOT, x["URL"])) for x in YX)
 TX = [{"教科": "定期試験対策", "フォルダ": sc, "単元": "国語（教科書本文）", "細かい単元": _T[k], "URL": f"materials/kokugo-kyokasho2-{k}.pdf"} for sc, L in TEXT.items() for k in L]
 assert all(os.path.exists(os.path.join(ROOT, x["URL"])) for x in TX)
-d = [x for x in json.load(open(P, encoding="utf-8")) if not str(x.get("フォルダ", "")).endswith(SUB) and "/gkt2-2026-" not in x.get("URL", "") and "GKT 学力アップ" not in str(x.get("フォルダ", "")) and x.get("URL", "")[10:] not in {w[3] for w in WHOLE} and "/kokugo-kyokasho2-" not in x.get("URL", "") and "/kokugo-yasashii2-" not in x.get("URL", "")]
+# 中1（2026-12-24 先生の指示。範囲表の2学期期末までに出た作品は入れない）
+_T1 = {"kumo": "p.134〜139 蜘蛛の糸", "kappa": "p.148〜150 河童と蛙", "otsuberu": "p.154〜168 オツベルと象", "kenri": "p.178〜182 子どもの権利", "isan": "p.208〜215 言葉がつなぐ世界遺産", "monozukuri": "p.218〜223 地域から世界へ", "shiki": "p.242〜243 四季の詩", "shonen": "p.248〜260 少年の日の思い出",
+       "moji": "p.270〜272 言葉2 日本語の文字", "hogen": "p.274〜277 言葉3 方言と共通語", "tango": "p.286〜287 文法3 単語のいろいろ"}
+_Y1 = {"kumo": "蜘蛛の糸（p.134〜139）", "kappa": "河童と蛙（p.148〜150）", "otsuberu": "オツベルと象（p.154〜168）", "kenri": "子どもの権利（p.178〜182）", "isan": "言葉がつなぐ世界遺産（p.208〜215）", "shiki": "四季の詩（p.242〜243）", "shonen": "少年の日の思い出（p.248〜260）"}
+_n1 = lambda *x: [k for k in _T1 if k not in x]
+TEXT1 = {"中1 上柴中": _n1("kappa", "otsuberu"), "中1 幡羅中": _n1(), "中1 岡部中": _n1("kumo", "kappa", "otsuberu", "moji"), "中1 藤沢中": _n1("otsuberu", "moji", "kenri"), "中1 三尻中": _n1("kumo")}
+YX += [{"教科": "定期試験対策", "フォルダ": sc, "単元": "国語（やさしい教科書）", "細かい単元": _Y1[k], "URL": f"materials/kokugo-yasashii1-{k}.pdf"} for sc, L in TEXT1.items() for k in L if k in _Y1]
+TX += [{"教科": "定期試験対策", "フォルダ": sc, "単元": "国語（教科書本文）", "細かい単元": _T1[k], "URL": f"materials/kokugo-kyokasho1-{k}.pdf"} for sc, L in TEXT1.items() for k in L]
+assert all(os.path.exists(os.path.join(ROOT, x["URL"])) for x in YX + TX)
+d = [x for x in json.load(open(P, encoding="utf-8")) if not str(x.get("フォルダ", "")).endswith(SUB) and "/gkt2-2026-" not in x.get("URL", "") and "GKT 学力アップ" not in str(x.get("フォルダ", "")) and x.get("URL", "")[10:] not in {w[3] for w in WHOLE} and not any(q in x.get("URL", "") for q in ("/kokugo-kyokasho1-", "/kokugo-kyokasho2-", "/kokugo-yasashii1-", "/kokugo-yasashii2-"))]
 d += [{"教科": "定期試験対策", "フォルダ": a, "単元": b, "細かい単元": c, "URL": "materials/" + f} for a, b, c, f in WHOLE]
 # フォルダ名：KIND（社会の「地理」「歴史」）か SUBJ（教科）＋ BOOK（学校ワーク／冬休み課題／学力アップ問題集）
 name = lambda W: getattr(W, "KIND", getattr(W, "SUBJ", "数学")) + getattr(W, "BOOK", "学校ワーク")

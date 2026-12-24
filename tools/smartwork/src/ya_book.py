@@ -115,14 +115,16 @@ def compose(D, p, anns, flags, cur, M, pno):
                 for yy in range(int(y0), int(y1) - 6, 14): d.line((x - 23, yy, x - 23, yy + 8), col, 5)
             else: d.line((x - 23, y0 + 2, x - 23, y1 - 2), col, 5)
     # 番号の丸：始まりの右どなり
-    main = [an for an in anns if an['k'] != 'C']; main.sort(key=lambda z: (-z['seg'][0][0], z['seg'][0][1])); used = []
+    main = [an for an in anns if an['k'] != 'C']; two = kb.GR == '1' and kb.IDX[p] in kb.TWO; bl = lambda y: int(two and y > .48 * Hh)
+    main.sort(key=lambda z: (bl(z['seg'][0][1]), -z['seg'][0][0], z['seg'][0][1])); used = []
     for n, an in enumerate(main, 1):
         x, y0, _ = an['seg'][0]; cx, cy = x + 34, y0 + 16
         while any(abs(cx - ux) < 28 and abs(cy - uy) < 32 for ux, uy in used): cy += 33
         used.append((cx, cy)); chip(d, min(W - 17, cx), cy, n, KIND[an['k']][1]); an['no'] = n
         an['x'] = x; an['ym'] = (an['seg'][0][1] + an['seg'][0][2]) / 2; an['im'] = card(an, n)
     for x, y0, n in flags:          # 場面の切れ目：行の右に点線
-        for yy in range(int(max(top - 6, y0 - 10 if y0 > top + 80 else 0)), int(bot), 22): d.line((x + 37, yy, x + 37, yy + 12), ORG, 4)
+        bt = .47 * Hh if two and not bl(y0) else bot
+        for yy in range(int(max(top - 6, y0 - 10 if y0 > top + 80 else 0)), int(bt), 22): d.line((x + 37, yy, x + 37, yy + 12), ORG, 4)
         if y0 > top + 80: d.line((x - 20, y0 - 8, x + 37, y0 - 8), ORG, 4)
     # 下を切る：脚注の終わりまで（ページ番号は付けなおす）
     ink = (D.grid[p].ink[:, 30:-30] > 70).sum(1); y = int(.752 * Hh); end = y; blank = 0; seen = False
@@ -145,9 +147,11 @@ def compose(D, p, anns, flags, cur, M, pno):
     d.rectangle((0, y - 4, W, y + hT + fl), '#F4F8FC')
     for z in T: Cv.paste(z['im'], (int(z['pos'][0]), int(y + 4 + z['pos'][1])))
     y += hT
+    fx = []
     for x, y0, n in flags:
         t = f'▼ 場面{"①②③④⑤⑥⑦⑧⑨⑩"[n - 1]} {M.SCENES[n - 1][0]}'; tw = BZ(22).getlength(t) + 20; x0 = min(W - tw - 6, max(6, x + 37 - tw + 30))
-        d.rounded_rectangle((x0, y + 6, x0 + tw, y + 40), 8, ORG); d.text((x0 + 10, y + 11), t, '#ffffff', BZ(22))
+        while any(x0 < b and a < x0 + tw + 8 for a, b in fx) and x0 > 0: x0 -= 10
+        fx.append((x0, x0 + tw + 8)); d.rounded_rectangle((x0, y + 6, x0 + tw, y + 40), 8, ORG); d.text((x0 + 10, y + 11), t, '#ffffff', BZ(22))
     y += fl; Cv.paste(I, (0, y)); y += I.height
     d.rectangle((0, y, W, y + hB + 8), '#F4F8FC')
     for z in B: Cv.paste(z['im'], (int(z['bx']), int(y + 6 + z['by'])))
@@ -168,7 +172,7 @@ def mk_head(M):
     """INFO から「読む前」のページを作る"""
     import ya_merosu as mm
     I = M.INFO; kn = KIND['K'][0]; fl = I['flow']; n = len(fl)
-    h = mm.CSS + f'<div class="pg"><div class="hd"><b>中2 国語</b><span>やさしい教科書　{M.TITLE}（{I["author"]}）</span><small>教科書 {I["pages"]}</small></div>'
+    h = mm.CSS + f'<div class="pg"><div class="hd"><b>中{kb.GR} 国語</b><span>やさしい教科書　{M.TITLE}（{I["author"]}）</span><small>教科書 {I["pages"]}</small></div>'
     h += '<h2>この教材の読み方（3回読む）</h2><div class="row"><div class="cd"><i>1</i><b>流れをつかむ</b><br>上の「場面マップ」と、下の「このページは」だけを見て読む。</div><div class="cd"><i>2</i><b>色の所を読む</b><br>黄色マーカーと色の線の所で止まり、同じ番号のメモを読む。</div><div class="cd"><i>3</i><b>答えをかくす</b><br>メモの「答」を手でかくして、自分で言えるかためす。</div></div>'
     h += f'<h2>色と記号のきまり（全ページ同じ）</h2><table><tr><td><span class="mk">黄色マーカー</span>＋<span class="r">赤い番号</span>＝<b>問い</b>の答えになる所</td><td><span class="ln" style="background:#1565C0"></span><span class="b">青い線</span>＝<b>{kn}</b></td><td><span class="ln" style="background:#2E7D32"></span><span class="g">緑の線</span>＝<b>ポイント</b>（理由・できごと）</td></tr><tr><td><span class="ln" style="background:#7B3FA0"></span><span class="pu">むらさきの線</span>＝<b>表現</b>（たとえ・情景）</td><td><span class="ln" style="background:#666"></span>灰色の点線＝<b>語句</b>の意味</td><td><span class="o">★★★</span>＝テストによく出る　<span class="o">┆</span>＝場面の切れ目</td></tr></table>'
     if I.get('people'):
@@ -185,18 +189,20 @@ def _tb(title, head, rows_): return f'<h2>{title}</h2><table>' + ('<tr>' + ''.jo
 def _r(s): return re.sub(r'\*\*(.+?)\*\*', r'<span class="r">\1</span>', s)
 def mk_tail(M):
     import ya_merosu as mm
-    I = M.INFO; t = mm.CSS + f'<div class="pg"><div class="hd"><b>中2 国語</b><span>{M.TITLE}　テスト前に「これだけ」</span><small>まとめ</small></div><div class="box"><b class="r">{I.get("themehead", "主題（作者が伝えたいこと）")}</b><br>{_r(I["theme"])}</div>'
+    I = M.INFO; t = mm.CSS + f'<div class="pg"><div class="hd"><b>中{kb.GR} 国語</b><span>{M.TITLE}　テスト前に「これだけ」</span><small>まとめ</small></div><div class="box"><b class="r">{I.get("themehead", "主題（作者が伝えたいこと）")}</b><br>{_r(I["theme"])}</div>'
     for title, head, rows_ in I.get('tables', []): t += _tb(title, head, [[_r(x) for x in r] for r in rows_])
     t += '<h2>記述の答え方の型</h2><div class="gb">理由をきかれたら →「<span class="g">〜から。</span>」　気持ちをきかれたら →「<span class="g">〜気持ち。</span>」　どんなことかをきかれたら →「<span class="g">〜こと。</span>」<br>例）' + I['kata'].replace('{', '<span class="g">').replace('}', '</span>') + '</div>'
     w = I.get('words', [])
     if w: t += '<h2>語句</h2><table>' + ''.join('<tr>' + ''.join(f'<td><b>{a}</b>＝{b}</td>' for a, b in w[i:i + 3]) + '</tr>' for i in range(0, len(w), 3)) + '</table>'
     if I.get('kanji'): t += '<h2>読みで出る漢字（赤が読み）</h2><div class="kj">' + ''.join(f'<span>{a.split()[0]} <small>{a.split()[1]}</small></span>' for a in I['kanji'].split('|')) + '</div>'
     t += f'<h2>{I.get("authorhead", "作者")}</h2>{I["authornote"]}<div class="no">- {{P}} -</div></div>'
-    t += f'<div class="pg"><div class="hd"><b>中2 国語</b><span>{M.TITLE}　読み終わりの確認テスト</span><small>{len(I["test"])}問</small></div><p style="margin:4px 0">下の「答え」を紙でかくして、言えるかためそう。まちがえたら、（　）のページの同じ色の所を読み直す。</p><ol style="font-size:12pt;line-height:1.75">' + ''.join(f'<li>{q}</li>' for q, a, p in I['test']) + '</ol><div class="ans"><b class="r">答え</b><ol style="line-height:1.6">' + ''.join(f'<li><span class="r">{a}</span>（{p}）</li>' for q, a, p in I['test']) + '</ol></div><div class="no">- {P2} -</div></div>'
+    t += f'<div class="pg"><div class="hd"><b>中{kb.GR} 国語</b><span>{M.TITLE}　読み終わりの確認テスト</span><small>{len(I["test"])}問</small></div><p style="margin:4px 0">下の「答え」を紙でかくして、言えるかためそう。まちがえたら、（　）のページの同じ色の所を読み直す。</p><ol style="font-size:12pt;line-height:1.75">' + ''.join(f'<li>{q}</li>' for q, a, p in I['test']) + '</ol><div class="ans"><b class="r">答え</b><ol style="line-height:1.6">' + ''.join(f'<li><span class="r">{a}</span>（{p}）</li>' for q, a, p in I['test']) + '</ol></div><div class="no">- {P2} -</div></div>'
     return t
 def main():
     name, base, out = sys.argv[1:4]; chk = sys.argv[4] if len(sys.argv) > 4 else None
-    M = importlib.import_module('ya_' + name); D = load(base, getattr(M, 'PAGES', None) or kb.BOOK[M.BOOKKEY]); BARNOTE[0] = getattr(M, 'BARNOTE', 'こい色＝いま読んでいる場面　／　下の字＝メロスの気持ち')
+    M = importlib.import_module('ya_' + name)
+    if getattr(M, 'GRADE', 2) == 1: kb.use1()
+    D = load(base, getattr(M, 'PAGES', None) or kb.BOOK[M.BOOKKEY]); BARNOTE[0] = getattr(M, 'BARNOTE', 'こい色＝いま読んでいる場面　／　下の字＝メロスの気持ち')
     for k_, v_ in getattr(M, 'KNAME', {}).items(): KIND[k_] = (v_, KIND[k_][1])
     if not hasattr(M, 'HEAD'): M.HEAD = mk_head(M); M.TAIL = mk_tail(M)
     per = {p: [] for p in D.pages}; flags = {p: [] for p in D.pages}; start = {}; bad = []; last = None
@@ -224,7 +230,7 @@ def main():
         b = io.BytesIO(); Cv.save(b, 'JPEG', quality=66, optimize=True); g = doc.new_page(width=595, height=595 * Cv.height / Cv.width); g.insert_image(g.rect, stream=b.getvalue())
         print(p, '場面', sorted(cur), '書きこみ', len([a for a in per[p] if a['k'] != 'C']), [a['k'] + (a.get('q') or a.get('n') or '')[:8] for a in per[p] if a['k'] != 'C'])
     if getattr(M, 'TAIL', None): html_pdf(M.TAIL.replace('{P}', str(len(doc) + 1)).replace('{P2}', str(len(doc) + 2)), f'{out}/_t.pdf'); doc.insert_pdf(pymupdf.open(f'{out}/_t.pdf'))
-    doc.set_metadata({'title': f'やさしい教科書 {M.TITLE}'}); f = f'{out}/kokugo-yasashii2-{name}.pdf'; doc.save(f, garbage=4, deflate=True)
+    doc.set_metadata({'title': f'やさしい教科書 {M.TITLE}'}); f = f'{out}/kokugo-yasashii{kb.GR}-{name}.pdf'; doc.save(f, garbage=4, deflate=True)
     if chk:          # マーカー・線の最初と最後の字を切り出して、文字とならべる
         n, cw, P = 40, 48, 30; rh = P * 9 + 40; CH = kb.CHK; Sx = Image.new('RGB', (cw * n, rh * (len(CH) // n + 1)), 'white'); dd = ImageDraw.Draw(Sx)
         for i, (G_, seg, t) in enumerate(CH):
