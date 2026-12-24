@@ -67,6 +67,47 @@ nm('''
 ハンガリー=Hungary
 チェコ=Czechia
 ルーマニア=Romania
+ブルガリア=Bulgaria
+ルクセンブルク=Luxembourg
+スロバキア=Slovakia
+クロアチア=Croatia
+エストニア=Estonia
+ラトビア=Latvia
+リトアニア=Lithuania
+ベラルーシ=Belarus
+チュニジア=Tunisia
+ニジェール=Niger
+マリ=Mali
+チャド=Chad
+セネガル=Senegal
+カメルーン=Cameroon
+ウガンダ=Uganda
+ルワンダ=Rwanda
+ソマリア=Somalia
+アンゴラ=Angola
+モザンビーク=Mozambique
+ジンバブエ=Zimbabwe
+ナミビア=Namibia
+ギニア=Guinea
+リベリア=Liberia
+ガボン=Gabon
+コンゴ共和国=Congo
+モーリタニア=Mauritania
+ブルキナファソ=Burkina Faso
+ジャマイカ=Jamaica
+ハイチ=Haiti
+パナマ=Panama
+グアテマラ=Guatemala
+コスタリカ=Costa Rica
+パラグアイ=Paraguay
+ウルグアイ=Uruguay
+アフガニスタン=Afghanistan
+シリア=Syria
+クウェート=Kuwait
+カタール=Qatar
+オマーン=Oman
+イエメン=Yemen
+ウズベキスタン=Uzbekistan
 セルビア=Serbia
 エジプト=Egypt
 南アフリカ共和国＝南アフリカ=South Africa
@@ -174,12 +215,14 @@ def _pt(t):
 def _box(P):
     if not P: return '世界'
     best = None
-    for k in ('西ヨーロッパ', '日本周辺', '東アジア', 'ヨーロッパ', '南アメリカ', '東南アジア', '西アジア', '南アジア', 'アメリカ東部', 'オセアニア', 'アフリカ', '北アメリカ', 'アジア', 'ユーラシア'):
+    for k in [x for x in ('西ヨーロッパ', '日本周辺', '東アジア', 'ヨーロッパ', 'ヨーロッパ広', '南アメリカ', '東南アジア', '西アジア', '南アジア', 'アメリカ東部', 'オセアニア', 'アフリカ', '北アメリカ', 'アジア', 'ユーラシア') if x in BOX]:
         b = BOX[k]; mx, my = (b[2] - b[0]) * .08, (b[3] - b[1]) * .08
         if all(b[0] + mx <= x <= b[2] - mx and b[1] + my <= y <= b[3] - my for x, y in P): return k
     return '世界'
-def wm(hl='', box=None, pins='', arr='', sub='', W=250, note='', label=True, z=1.0, H=None):
+DEF = [250, None]      # 幅・高さの上限（hz.auto が、カードの大きさに合わせて変える）
+def wm(hl='', box=None, pins='', arr='', sub='', W=None, note='', label=True, z=1.0, H=None):
     """世界地図。hl＝赤くぬる国、sub＝うすくぬる国、pins＝都市・場所、arr＝'A>B:文字 …'（矢印）"""
+    if W is None: W, H = DEF[0], H or DEF[1]
     hl, sub, pins = hl.split(), sub.split(), pins.split(); A = [re.match(r'(.+?)>(.+?)(?::(.*))?$', t).groups() for t in arr.split()]
     box = box or _box([_pt(t) for t in hl + sub + pins]); b = BOX[box]; world = b[2] - b[0] > 300
     k = math.cos(math.radians((b[1] + b[3]) / 2)) if not world else .82; s = W / ((b[2] - b[0]) * k); Hh = (b[3] - b[1]) * s

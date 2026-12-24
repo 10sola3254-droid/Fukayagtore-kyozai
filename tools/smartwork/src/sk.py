@@ -12,14 +12,25 @@ HT = {}      # 歴史：図を HTML 版（ふりがなが付く）にする。hk
 def F(f):
     """図の短い書き方：'mp:場所|県|地方'／'ef:…/…/…'／'cp:a/b'／'tl:…'"""
     if not isinstance(f, str) or f.startswith('<') or ':' not in f: return f
+    f = f.replace('\\n', '\n')      # 文の中に書いた \\n（2文字）も改行にする
     k, v = f.split(':', 1); hl = None
     if k == 'mp': a = (v.split('|') + ['', '', ''])[:4]; return lambda: mp(a[0], a[1], a[2] or None, note=a[3])
     m = re.search(r'#(\d*)$', v); w = v[:m.start()] if m else v; hl = int(m[1]) if m and m[1] else None
     if k == 'ef': return lambda: (HT.get('ef') or ef)(*w.split('/'), hl=hl)
     if k == 'cp': return lambda: HT['cp'](*(tuple(x.split('|')) for x in w.split('/')), hl=hl or 0) if 'cp' in HT else cp(*w.split('/'), hl=hl or 0)
     if k == 'tl': t, _, h = v.partition('#'); return lambda: (HT.get('tl') or tl)(t, h)
-    if k == 'wm': a = (v.split('|') + ['', '', '', ''])[:4]; return lambda: __import__('wm').wm(a[0], pins=a[1], arr=a[2], box=a[3] or None)
+    if k == 'wm':      # 'wm:国 国|都市|A>B:文字|範囲'（｜のあとは順番どおりでなくてよい：> があれば矢印、範囲の名前なら範囲、ほかは都市）
+        import wm as _wm
+        P = v.split('|'); kw = dict(pins='', arr='', box=None)
+        for x in P[1:]:
+            if not x: continue
+            if '>' in x: kw['arr'] = x
+            elif x in _wm.BOX: kw['box'] = x
+            else: kw['pins'] = x
+        return lambda: _wm.wm(P[0], **kw)
     if k == 'uon': return lambda: uon(v)
+    if k == 'bo': t, _, h = v.partition('#'); return lambda: bo(t, h)
+    if k == 'obi': t, _, h = v.partition('#'); return lambda: obi([tuple(r.split('=', 1)) for r in t.split('/')], h)
     raise ValueError(f)
 _i, _D = rk.i, rk.D
 def _p(p):

@@ -95,6 +95,10 @@
   - 問題番号の所に問題文がある問（(1)(2)…）は切り抜き＋図、解答らん・年表・地図の中の番号は2列のカード（`.hq.hg`）。ページの倍率は `wk_*.py` の `EZZ`。
   - 世界地図のデータ：`npm i world-atlas` → `python3 mk_world.py src/wj.json`。
   - `build.py`：社会は `FURI = False`（fk.py の「漢字すべてにふりがな」は理科だけ。社会は sr.py。ファイル名に -r2 を付けない）。
+- **地理（新しい形。g1k から）**：歴史と同じ `hk` の書き方（HD・COL・QQ・SQ・Q・dic）＋ `hz.OPT.update(ruler=False, geo=True)`。
+  - 図：`wm:赤くする国…|都市・地形…|A>B:文字|範囲`（｜の後は順不同。範囲は wm.BOX の名前）、`bo:名前数 名前数#赤くする名前`、`ef:`、`cp:`。地形の印は `wm.wp('''名前 経度,緯度 向き''')`、国名は `wm.NM`（ないと注意が出る）。
+  - まとめのページ（文の中に空らんがならぶ）は w_g1k.py の `_T(...)`（'① x,y 答え＝＝説明〔図〕'。`＝＝辞書の言葉` なら辞書の説明と図）。切り抜きなしの2列カードになる（`D['card']`）。
+  - 作る：`SMART_SET=g1k python3 make_work.py 出力 確認画像` → `src/build.py 出力`・`--easy` →「注意なし」→ `register_work.py` → app.js `RIKA_WORK_GROUPS` に「中1 上柴中 地理」などの見出し。
 - **ふりがな** `src/sr.py`：小学校で習わない・むずかしい漢字に自動でつける。読みは `src/sr_dic.txt`（言葉 読み）が優先、ない言葉は fugashi。人名・地名・歴史の言葉は必ず辞書に入れる。
 - 作る：`SMART_SET=h2e python3 make_work.py 出力` → `src/build.py 出力`（地理は `--easy` も）→「注意なし」→ `public/materials/` へ → `register_work.py`。必要：fugashi・unidic-lite。
 

@@ -59,9 +59,17 @@ ICON = [(r'奴隷|解放', '⛓️'), (r'戦争|戦い|の乱$|の変$|事変|�
         (r'税|年貢|地租|石高|検地|米|租$|農|百姓|小作|地主|新田|二毛作|肥料|田畑|凶作|ききん', '🌾'), (r'城|城下町|天守', '🏯'), (r'幕府|政府|内閣|議会|国会|院$|省$|朝廷|政党|藩|県|府|奉行|探題|執権|老中|大老|摂政|関白|管領|守護|地頭|政治|政$|政権|自治|会議|連盟|連合|国際', '🏛️'),
         (r'文化|絵|浮世絵|文学|物語|俳|和歌|連歌|能|狂言|歌舞伎|茶の湯|建築|造$|水墨画|小説|雑誌|新聞|ラジオ|映画|芸術|作品|像$|堂$|閣$', '🎨'), (r'学問|蘭学|国学|儒学|朱子学|思想|啓蒙|学$|主義', '📚'), (r'鉄砲|火薬|大砲|黒船|原子爆弾|原爆', '💥'),
         (r'身分|武士|侍|大名|御家人|旗本|士族|華族|平民|公家|貴族|町人|商人|職人|株仲間|座$|市$|問屋|町衆|惣', '👥'), (r'平和|降伏|終戦|独立|自由|人権|平等', '🕊️'), (r'領土|植民地|併合|割譲|半島|島$|占領|支配|満州|国境', '🗺️'), (r'国$|帝国$|王国$|アメリカ|イギリス|フランス|ドイツ|ロシア|ソ連|中国|インド|朝鮮|韓国', '🌏'), (r'時代$|世紀', '🕰️'), (r'土器|石器|青銅器|鉄器|はにわ|土偶|銅鐸|銅鏡|須恵器|古墳|貝塚|遺跡|住居|倉庫|文字', '🏺'), (r'稲|茶$|綿|糸|織物|香辛料|作物', '🌱'), (r'街道|航路|海道|道$|路$|飛脚|郵便|電信|電話', '🛤️'), (r'景気|好況|不況|上昇|物価', '📈')]
+OPT = dict(ruler=True, geo=False)      # 地理：ruler=False（時代のものさしを出さない）、geo=True（国・地形を全部さがす）
+ICON_G = [(r'山脈|山地|高原|高地|山$|火山|造山帯', '⛰️'), (r'川$|河$|湖$|滝', '🏞️'), (r'海流', '🌊'), (r'風$|ハリケーン|台風|サイクロン', '🌬️'), (r'海$|湾$|洋$|海峡|運河', '🌊'), (r'半島|島$|諸島|さんご礁', '🏝️'), (r'砂漠|乾燥|サヘル|オアシス', '🏜️'),
+          (r'気候|気温|降水|雨季|乾季|白夜|温暖|冷帯|寒帯|熱帯$|温帯', '🌡️'), (r'雨林|森林|タイガ|針葉樹|マングローブ|アマゾン', '🌳'), (r'言語|語$|公用語', '🗣️'), (r'教$|宗教|教徒', '🛐'), (r'民族|人口|移民|難民|先住民|ヒスパニック|アボリジニ|マオリ|イヌイット|メスチソ|奴隷', '👥'),
+          (r'EU|ＥＵ|EC|ヨーロッパ連合|ユーロ|共通通貨|関税|APEC|ASEAN|USMCA|AU$|アフリカ連合|連合$|国際', '🤝'), (r'都市|首都|スラム|郊外|ニュータウン|シリコンバレー|サンベルト', '🏙️'), (r'石油|原油|天然ガス|石炭|鉄鉱石|鉱産|鉱山|レアメタル|ダイヤモンド|金$|銅$|ボーキサイト|資源|パイプライン|露天', '⛏️'),
+          (r'酪農|放牧|牧畜|遊牧|牧場|羊|牛|豚|肉|フィードロット', '🐄'), (r'小麦|米$|とうもろこし|大豆|オリーブ|ぶどう|カカオ|コーヒー|茶$|綿花|さとうきび|バナナ|天然ゴム|油やし|農業|栽培|作物|プランテーション|適地適作|混合|焼畑|モノカルチャー|穀物|農場|かんがい|センターピボット', '🌾'),
+          (r'観光|リゾート|バカンス|世界遺産|エコツーリズム', '🏖️'), (r'航空機|飛行機|空港|ユーロスター|鉄道|高速|自動車|交通|パスポート|国境', '🚄'), (r'再生可能|風力|太陽光|バイオ|環境|酸性雨|温暖化|持続可能|リサイクル|砂漠化|開発', '♻️'),
+          (r'工業|工場|ICT|ＩＣＴ|先端技術|ハイテク|企業|産業|多国籍|経済|格差|GDP|所得|賃金|フェアトレード|援助|NGO|植民地', '🏭'), (r'文化|ヒップホップ|ジャズ|スポーツ|料理|祭|カーニバル|多文化', '🎭')]
 def icon(term, why=''):
     if term in JPA or term in JPP or term in W_.WP or re.search(r'[都道府県]$', term): return '📍'
-    for r, e in ICON:
+    R_ = (ICON_G + ICON) if OPT['geo'] else ICON
+    for r, e in R_:
         if re.search(r, term): return e
     b = ' '.join(re.findall(r'\*\*(.+?)\*\*', why))
     for r, e in ICON:
@@ -117,10 +125,10 @@ def efh(*w, hl=None, z=1.0):
         e, t = s.split('|', 1) if '|' in s else ('', s)
         o += '<div class="hfu">' + ('<span class="ha">➜</span>' if i else '') + f'<div class="hfb{" on" if i in hl else ""}">{EM(e, 24) if e else ""}<div>{RT(T(t)).replace(chr(10), "<br>")}</div></div></div>'
     return f'<div class="hf" data-wide>{o}</div>'
-def cph(a, b, hl=0, mid_='⇔'):
-    """2つをくらべる（HTML）。a・b＝(題, 行, 行…)。hl＝1 左／2 右 を赤く"""
+def cph(*cols, hl=0, mid_='⇔'):
+    """2つ（3つ）をくらべる（HTML）。cols＝(題, 行, 行…)…。hl＝1,2,3 番目を赤く"""
     bx = lambda t, on: f'<div class="hcb{" on" if on else ""}"><b>{RT(T(t[0]))}</b>' + ''.join(f'<div>{RT(T(x))}</div>' for x in t[1:]) + '</div>'
-    return f'<div class="hc" data-wide>{bx(a, hl == 1)}<span class="hm_">{mid_}</span>{bx(b, hl == 2)}</div>'
+    return '<div class="hc" data-wide>' + f'<span class="hm_">{mid_ if len(cols) == 2 else ""}</span>'.join(bx(c, hl == k + 1) for k, c in enumerate(cols)) + '</div>'
 def tlh(s, hl=''):
     """年表（HTML・たて）。'1868 明治維新|1871 廃藩置県'。hl＝赤くする言葉"""
     o = ''
@@ -259,6 +267,9 @@ def _find(s, key):
         elif k == 'インド':
             if re.search(r'インド(?!ネシア|シナ)', s): ct.append(k)
         elif k in s and not (k == 'トルコ' and 'オスマン帝国' in ct) and not (k == 'ドイツ' and False): ct.append(k)
+    if OPT['geo']:
+        ct = [k for k in sorted(W_.NM, key=len, reverse=True) if k in s and k not in ('日本', '元', '明', '宋', '唐', '隋', '漢', '秦', '清', '朝鮮', '高麗', '新羅', 'ソ連', 'シャム') and not (k == 'インド' and 'インドネシア' in s and 'インド' not in s.replace('インドネシア', '')) and not (k == 'タイ' and not re.search(r'(?<![ァ-ヶー])タイ(?![ァ-ヶー])', s))]
+        ct = [k for k in ct if not any(k != o and k in o for o in ct)]; jp = []; pf = []
     for k in W_.WP:
         if k in s and k not in ('広島', '長崎', '台湾') and not (k == 'ハワイ' and '真珠湾' in s): ci.append(k)
     return jp, pf, ct, ci
@@ -290,9 +301,14 @@ def sent(s, n=3):
 def auto(t, half=False, yr=None, lite=False):
     """t＝1問（rk の dict）。ものさし → カード／図 → 地図 → ごろ合わせ"""
     a = t['a']; w = t['w'] or ''; e = t['e'] or ''; text = w + ' ' + e; plain_a = re.sub('（.*?）|［.*?］', '', a).strip()
-    y = year(a) or year(w) or yr; top = ''
+    y = (year(a) or year(w) or yr) if OPT['ruler'] else None; top = ''
     if y: top = ruler(y[0], y[1], y[2], n=5 if half else 7, w=58 if half else 62, soft=len(y) > 3)
-    f = rk.g_(t['f']); long_ = a.startswith('（例）') or len(plain_a) > 24; sym = bool(SYM.match(plain_a)) and not re.search('[ァ-ヶ]{3}', plain_a)
+    W_.DEF[:] = [150, 100] if half else [200, 118]
+    try: f = rk.g_(t['f'])
+    finally: W_.DEF[:] = [250, None]
+    m0 = ''
+    if f.startswith('<svg') and 'DDEEFA' in f and f.count('<svg') == 1: m0, f = f, ''      # 図が地図だけ → 言葉カードも付ける
+    long_ = a.startswith('（例）') or len(plain_a) > 24; sym = bool(SYM.match(plain_a)) and not re.search('[ァ-ヶ]{3}', plain_a)
     if not f:
         B = bolds(w, 3 if half else 4, skip=(plain_a,))
         if a.startswith('（例）'):
@@ -301,7 +317,7 @@ def auto(t, half=False, yr=None, lite=False):
             f = tree('ポイント', B, '💡') if B else ''
         else:
             rl = role(plain_a, w); f = tree(plain_a, B, icon(plain_a, w), rl)
-    key = plain_a + ' ' + ' '.join(re.findall(r'\*\*(.+?)\*\*', w)); m = '' if ('<svg' in f and ('DDEEFA' in f)) else amap(key, re.sub(r'\*\*', '', w if not (sym or long_) else w.split('。')[0]), half)
+    key = plain_a + ' ' + ' '.join(re.findall(r'\*\*(.+?)\*\*', w)); m = m0 if m0 else '' if ('<svg' in f and ('DDEEFA' in f)) else amap(key, re.sub(r'\*\*', '', w if not (sym or long_) else w.split('。')[0]), half)
     g = gofind(y[0], a + w) if y and len(y) == 3 and not lite else ''
     if lite and not f and not m and not (y and len(y) == 3): return ''      # くわしい解説：カードも地図も年もなければ、図なし
     body = f'<div class="hvm">{f}{m}</div>' if f or m else ''
@@ -325,7 +341,7 @@ def item(u, d, n, k):
         finally: t['f'] = f0
     col = d['col'] or {'A': 1, 'B': 2, 'C': 3}.get(d['n'][0], (n - 1) % 3 + 1); src = u['src'][t['p'] - 1]
     if '_x' not in d: X_ = sorted(i_['x'] for i_ in d['I']); d['_x'] = X_[len(X_) // 2]
-    inside = t['q'] or ((d['xl'] or d['x']) - 30 <= t['x'] <= d['xr'] + 4 and abs(t['x'] - d['_x']) < 34 and not re.match('地図|年表|まとめ|まず', d['n']))
+    inside = t['q'] or ((d['xl'] or d['x']) - 30 <= t['x'] <= d['xr'] + 4 and abs(t['x'] - d['_x']) < 34 and not re.match('地図|年表|まとめ|まず', d['n']) and not d.get('card'))
     hd = f'<div class="q ez {"" if inside else "hcd "}d{col}" data-d="{n}" data-c="{t["c"]}" data-n="{t["l"] or d["n"]}">'; h = hd + rk.badge(d, n, t)
     if inside: h += f'<div class="rq">{rk.crop(src, *t["q"], 590) if t["q"] else rk.crop(src, (t["xl"] or t["x"] - 8), t["y"] - 11, t["xr"] or d["xr"], rk.ybot(u, d, k), 590)}</div>'
     fig = auto(t, half=not inside, yr=d['_y']); tx_ = RT(rk.lns(sent(t['e'] or t['w'], 2 if not inside else 3)))
@@ -338,7 +354,7 @@ def render_pair(html_):
     P = re.split(r'(?=<div class="q ez hcd )', html_); o = ''; buf = []
     def flush():
         nonlocal o, buf
-        for i in range(0, len(buf), 2): o += '<div class="hq hg">' + ''.join(buf[i:i + 2]) + '</div>' if len(buf[i:i + 2]) == 2 else buf[i]
+        for i in range(0, len(buf), 2): o += '<div class="hq hg">' + ''.join(buf[i:i + 2]) + '</div>'
         buf = []
     for p in P:
         if p.startswith('<div class="q ez hcd '):
