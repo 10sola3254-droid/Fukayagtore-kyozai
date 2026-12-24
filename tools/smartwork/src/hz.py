@@ -287,7 +287,7 @@ def sent(s, n=3):
     """文を短い行に（。で分ける）"""
     L = [x.strip() for x in re.split(r'(?<=。)|\n', s or '') if x.strip() and not re.fullmatch(r'\**\d{3,4}(〜\d+)?年\**。?', x.strip())]
     return '\n'.join(L[:n])
-def auto(t, half=False, yr=None):
+def auto(t, half=False, yr=None, lite=False):
     """t＝1問（rk の dict）。ものさし → カード／図 → 地図 → ごろ合わせ"""
     a = t['a']; w = t['w'] or ''; e = t['e'] or ''; text = w + ' ' + e; plain_a = re.sub('（.*?）|［.*?］', '', a).strip()
     y = year(a) or year(w) or yr; top = ''
@@ -302,7 +302,8 @@ def auto(t, half=False, yr=None):
         else:
             rl = role(plain_a, w); f = tree(plain_a, B, icon(plain_a, w), rl)
     key = plain_a + ' ' + ' '.join(re.findall(r'\*\*(.+?)\*\*', w)); m = '' if ('<svg' in f and ('DDEEFA' in f)) else amap(key, re.sub(r'\*\*', '', w if not (sym or long_) else w.split('。')[0]), half)
-    g = gofind(y[0], a + w) if y and len(y) == 3 else ''
+    g = gofind(y[0], a + w) if y and len(y) == 3 and not lite else ''
+    if lite and not f and not m and not (y and len(y) == 3): return ''      # くわしい解説：カードも地図も年もなければ、図なし
     body = f'<div class="hvm">{f}{m}</div>' if f or m else ''
     if not body:      # 太字も場所もない問：文を「→」「＝」で分けて流れ図に。分けられなければ「ポイント」の札だけ
         P = [x.strip('。 ') for x in re.split('→|＝|。', re.sub(r'\*\*', '', w)) if x.strip('。 ')]
@@ -315,13 +316,16 @@ def dyear(d):
     Y.sort(); m = Y[len(Y) // 2]; return (min(Y), max(Y) if max(Y) > min(Y) else None, 'このころ', 1)
 _item = rk.item
 def item(u, d, n, k):
-    if not MODE['ez']: return _item(u, d, n, k)
     t = d['I'][k]
     if t['st']: return _item(u, d, n, k)
+    if '_y' not in d: d['_y'] = dyear(d)
+    if not MODE['ez']:      # くわしい解説：図のない問にも、小さい図（ものさし・カード・地図）を右に付ける
+        f0 = t['f']; tt = dict(t); t['f'] = lambda: auto(tt, half=True, yr=d['_y'] if not f0 else None, lite=True)
+        try: return _item(u, d, n, k)
+        finally: t['f'] = f0
     col = d['col'] or {'A': 1, 'B': 2, 'C': 3}.get(d['n'][0], (n - 1) % 3 + 1); src = u['src'][t['p'] - 1]
     if '_x' not in d: X_ = sorted(i_['x'] for i_ in d['I']); d['_x'] = X_[len(X_) // 2]
     inside = t['q'] or ((d['xl'] or d['x']) - 30 <= t['x'] <= d['xr'] + 4 and abs(t['x'] - d['_x']) < 34 and not re.match('地図|年表|まとめ|まず', d['n']))
-    if '_y' not in d: d['_y'] = dyear(d)
     hd = f'<div class="q ez {"" if inside else "hcd "}d{col}" data-d="{n}" data-c="{t["c"]}" data-n="{t["l"] or d["n"]}">'; h = hd + rk.badge(d, n, t)
     if inside: h += f'<div class="rq">{rk.crop(src, *t["q"], 590) if t["q"] else rk.crop(src, (t["xl"] or t["x"] - 8), t["y"] - 11, t["xr"] or d["xr"], rk.ybot(u, d, k), 590)}</div>'
     fig = auto(t, half=not inside, yr=d['_y']); tx_ = RT(rk.lns(sent(t['e'] or t['w'], 2 if not inside else 3)))
@@ -369,3 +373,5 @@ svg.hzr{max-width:100%;height:auto;display:block}
 .q.ez.hcd{padding:4px 6px 3px}.q.ez .km:has(.hv)>.kh{display:none}.q.ez .km:has(.hv){margin-bottom:4px}.q.ez.hcd .kb{padding:4px 5px}.q.ez.hcd .kt{font-size:13.5px}.q.ez.hcd .an{font-size:16.5px!important}.q.ez.hcd>.rp{min-height:26px}.q.ez.hcd .kf svg.fig{zoom:1}
 .km.wd .kt .ln{justify-content:flex-start}
 '''
+
+CSS += '.q.ri .rf .hv{zoom:.86}.q.ri .rf{max-width:50%}.q.ri .rf .hv .hvm{flex-wrap:wrap}'
