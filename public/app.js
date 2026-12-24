@@ -586,6 +586,7 @@
       teikiTab.subject = smart ? smartSubject(r.folder) : teikiSubject(r.unit.name);
       teikiTab.kinds[teikiTab.subject] = smart ? (isWorkFolder(r.folder) ? workKind(r.folder) : SMART_NAME) : teikiKind(r.unit.name);
     }
+    if (r.unit && smart && isFuyu(r.folder)) { teikiTab.subject = FUYU; teikiTab.kinds[FUYU] = fuyuName(r.folder); }   // 「もどる」で［冬休み］タブへ
     saveTeikiTab();
   }
   function teikiTabsHTML(cls, label, names, cur) {
@@ -636,8 +637,11 @@
       if (wk) wk.smart = work; else by[sj].push(wk = { kind: kd, smart: work });
       if (!/学校ワーク$/.test(kd)) { by[sj].splice(by[sj].indexOf(wk), 1); by[sj].unshift(wk); }   // 冬休み課題・学力アップ問題集は先頭（最初に開く）
     });
+    var fuyu = works.filter(isFuyu);
+    if (fuyu.length) by[FUYU] = fuyu.map(function (w) { return { kind: fuyuName(w), smart: w }; }).sort(function (a, b) { function k(x) { return /期末/.test(x.kind) ? 1 : /^数学/.test(x.kind) ? 0 : 2; } return k(a) - k(b); });
     if (by["国語"]) by["国語"].sort(function (a, b) { return (b.smart ? 1 : 0) - (a.smart ? 1 : 0); });   // 国語は学校ワーク（番号ごとの解説・教科書つき）を先に
     var subs = Object.keys(by).sort(function (a, b) {
+      if (a === FUYU || b === FUYU) return a === FUYU ? -1 : 1;
       var x = TEIKI_SUBJECTS.indexOf(a), y = TEIKI_SUBJECTS.indexOf(b);
       return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
     });
@@ -690,12 +694,21 @@
   var WORK_KIND = "学校ワーク";
   // 社会は「中2 上柴中/地理学校ワーク」「…/歴史学校ワーク」（先生の指示：2026-12-23）。タブは［地理・学校ワーク］［歴史・学校ワーク］
   // 冬休み課題（川本中2年 理科）・GKT学力アップ問題集（中2 数学・国語）も同じしくみ（先生の指示：2026-12-23）。種類の名前は、フォルダ名から教科をとった残り
-  var WORK_RE = /^(?!数学スマート)(英語|数学|理科|社会|国語|地理|歴史)(学校ワーク|冬休み課題|学力アップ問題集|スマートワーク)$/;
+  var WORK_RE = /^(?!数学スマート)(英語|数学|理科|社会|国語|地理|歴史)(学校ワーク|冬休み課題|期末テスト|学力アップ問題集|スマートワーク)$/;
   function isWorkFolder(f) { return !!(f && f.parent && WORK_RE.test(norm(f.name))); }   // 「英語スマートワーク」もここ（数学スマートワークは別：SMART_NAME）
   function isEigoSmart(f) { return isWorkFolder(f) && /^英語スマートワーク$/.test(norm(f.name)); }
   function isShakaiWork(f) { return isWorkFolder(f) && /^(地理|歴史)/.test(norm(f.name)); }
   function isRikaWork(f) { return isWorkFolder(f) && (/^(理科|地理|歴史)/.test(norm(f.name)) || /^(国語学校|英語スマート)ワーク/.test(norm(f.name))); }   // 単元の番号＝はじめのページ番号のもの
   function workKind(f) { var m = norm(f.name).match(WORK_RE); return m[2] === "学力アップ問題集" ? "GKT 冬休みの宿題" : (isShakaiWork(f) ? m[1] + "・" : "") + m[2]; }
+  // 上柴中1年・2年の冬休み課題と期末テスト（先生の指示：2026-12-24）：学校の画面のいちばん先頭に［冬休み］タブを出す。教科のタブの中でも先頭
+  var FUYU = "冬休み";
+  function isFuyu(f) { return isWorkFolder(f) && /上柴中$/.test(norm(f.parent.name)) && /^(数学|社会)(冬休み課題|期末テスト)$/.test(norm(f.name)); }
+  function fuyuName(f) { return workKind(f) === "期末テスト" ? "数学　2学期期末テスト" : smartSubject(f) + "　冬休み課題"; }
+  function fuyuGroup(f, no) {
+    if (workKind(f) === "期末テスト") return "2学期 期末テスト（問題と解説）";
+    if (smartSubject(f) === "数学") return "冬休みの課題（4月〜12月の総復習）";
+    return /^中\s*1/.test(norm(f.parent.name)) ? (no < 2 ? "地理" : "歴史マスターへの道") : (no < 4 ? "近代世界史編" : "近世編");
+  }
   function isGKT(f) { return isWorkFolder(f) && /学力アップ問題集$/.test(norm(f.name)); }
   function smartSubject(f) { return isShakaiWork(f) ? "社会" : isWorkFolder(f) ? norm(f.name).match(WORK_RE)[1] : "数学"; }
   var KOKU_K2Y = [[81, "坊っちゃん"], [83, "短歌"], [94, "夏の葬列・漢字"], [106, "説明文（ガイアの知性・学ぶ力）"], [118, "文法（付属語）"], [125, "豚・走れメロス"], [139, "言葉・漢字"]];
@@ -761,6 +774,7 @@
       prev = s.no;
       if (isGKT(f) && !s.no) g = "まるごと開く";   // 単元0＝1冊まるごと。問題⇔解説も切りかわる（先生の指示：2026-12-23）
       else if (isGKT(f)) g = smartSubject(f) === "数学" ? (s.no < 5 ? "正の数・負の数" : s.no < 9 ? "文字の式" : s.no < 13 ? "反比例・一次関数" : s.no < 17 ? "図形" : s.no < 21 ? "データの活用・確率" : s.no < 25 ? "説明する問題（数と式）" : s.no < 29 ? "説明する問題（関数・グラフ）" : s.no < 33 ? "図形の証明" : "説明する問題（データの活用）") : "大問1〜19";
+      else if (isFuyu(f)) g = fuyuGroup(f, s.no);
       else if (isWorkFolder(f) && workKind(f) === "冬休み課題") g = "冬休み課題（実戦問題）";
       else if (isEigoSmart(f)) (EIGO_SMART_GROUPS[/^中\s*1/.test(norm(f.parent.name)) ? 1 : 2]).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name) + (isShakaiWork(f) || smartSubject(f) === "国語" ? " " + norm(f.name).slice(0, 2) : "")] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });

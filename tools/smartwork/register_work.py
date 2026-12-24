@@ -3,7 +3,7 @@
    章をまとめたPDF（単元「数学（学校ワーク）」）は、そのまま残す。"""
 import json, os, glob, importlib, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ROOT = os.path.join(HERE, "../../public"); P = os.path.join(ROOT, "materials.json"); SUB = tuple(f"/{s}{k}" for s in ("数学", "理科", "国語", "地理", "歴史") for k in ("学校ワーク", "冬休み課題", "学力アップ問題集")) + ("/英語スマートワーク",)
+ROOT = os.path.join(HERE, "../../public"); P = os.path.join(ROOT, "materials.json"); SUB = tuple(f"/{s}{k}" for s in ("数学", "理科", "国語", "地理", "歴史", "社会") for k in ("学校ワーク", "冬休み課題", "学力アップ問題集", "期末テスト")) + ("/英語スマートワーク",)
 # 問題だけをまとめて開くPDF：(学校, 単元, 細かい単元, ファイル)
 WHOLE = [("中2 川本中", "理科（冬休み課題）", "冬休み課題 問題をまとめて（p.108〜127）", "rika-fuyu-kawa2-2026.pdf")]
 # 国語2年 教科書本文（教育出版。先生が出版社・著者の許諾を確認ずみ 2026-12-23）。学校ごとに3学期期末の範囲だけ。PDFは src/kk_text.py
@@ -34,7 +34,7 @@ for f in sorted(glob.glob(HERE + "/wk_*.py")):
             for t, k in ((f"問題（{u[4]}）", "mondai"), ("くわしい解説", "kaisetsu"), ("やさしい解説", "yasashii"), ("教科書（答えの根拠に黄色マーカー）", "kyokasho")):
                 if k == "yasashii" and not getattr(W, "EASY", True): continue
                 if k == "kyokasho" and not os.path.exists(os.path.join(ROOT, f"materials/work-{n}-{u[0]}-{k}.pdf")): continue      # 国語だけ
-                if getattr(W, "SUBJ", "") == "理科" and k != "mondai": k += "-r2"      # 理科の解説は漢字すべてにふりがな（2026-12-23）
+                if (getattr(W, "SUBJ", "") == "理科" or getattr(W, "FURI", False)) and k != "mondai": k += "-r2"      # 理科の解説は漢字すべてにふりがな（2026-12-23）
                 r = {**b, "細かい単元": t, "URL": f"materials/work-{n}-{u[0]}-{k}.pdf"}
                 assert os.path.exists(os.path.join(ROOT, r["URL"])), r["URL"]
                 rows.setdefault((sc, name(W)), []).append((tuple(map(int, u[0].split("-"))), r))

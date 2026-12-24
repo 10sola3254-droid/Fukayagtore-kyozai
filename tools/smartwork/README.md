@@ -142,3 +142,10 @@
 - 中身：`src/st1.py`（中1）・`src/st2.py`（中2）の `ST[Section] = (lambda: Study, lambda: Check)`。`C(解説, 'ア …', 'イ …')` で、最後に「穴うめの答え」の枠が付く。`build.py` が STEP1 の前に自動で入れる（STEP1 は必ず新しいページから）。
 - 大問の番号は 4＝Study・5＝Check。問題PDF（1ページ目）での高さは `marks.py` の `study_y`。
 - `materials.json` は、ファイル名の番号（-rN）を変えるだけなら URL を置きかえるだけでよい（`register.py` はフォルダをうしろに書き直す）。
+
+## 上柴中の冬休み課題・期末テスト（x2h・x1s・x1m・x1t。2026-12-24）
+- 中2 社会＝`x2h`／中1 社会＝`x1s`／中1 数学の冬休み課題＝`x1m`・2学期期末テスト＝`x1t`。app.js の `FUYU`・`isFuyu` で、教科タブの先頭に［冬休み］として出る（最初に開く）。
+- 問題は写真を使わず打ち直し（部品は `src/pmk.py`、できた PDF と番号の位置は `src/pm/`）。名前・書きこみを入れない。期末テストは先生から「許可ずみ」の指示。
+- 作り直し：`src/` で `SMART_SET=x2h python3 mk_x2h.py`（x1s は `SMART_SET=h1h python3 mk_x1s.py`、x1m・x1t は `SMART_SET=x1m python3 mk_x1m.py`）→ `build.py`（くわしい・`--easy`）→ `make_work.py` → `register_work.py`。
+- x2h は全部の漢字にふりがな（`FURI`）、問題と解説のページの切れ目をそろえる（`NP`）。雨温図は `uon1.py` でかき直し。
+- 中1の数学・社会は配布の解答がない（自分で解いた答え）。学校の解答が出たら照合する。

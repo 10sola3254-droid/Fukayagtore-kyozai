@@ -173,7 +173,7 @@ def codes(no):
     out=[]
     m=re.match(r'\((\d)\)〜\((\d)\)$',no)
     if m: return [k*10 for k in range(int(m[1]),int(m[2])+1)]
-    for a,b in re.findall(r'\((\d)\)([①-⑥]*)',no): out+=[int(a)*10+'①②③④⑤⑥'.index(c)+1 for c in b] or [int(a)*10]
+    for a,b in re.findall(r"\((\d+)\)([①-⑥]*)",no): out+=[int(a)*10+'①②③④⑤⑥'.index(c)+1 for c in b] or [int(a)*10]
     return out or [0]
 def mk(no): return f'<a class="mk" href="https://m.k/{CUR["d"]}/{"-".join(map(str,codes(no)))}">'
 MODE={'ez':False}

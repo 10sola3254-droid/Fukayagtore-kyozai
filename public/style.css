@@ -1031,6 +1031,7 @@ body.has-listen .pdf-pages { padding-bottom: calc(80px + env(safe-area-inset-bot
 }
 .teiki-grades { margin-bottom: 16px; }
 .teiki-tabs button { border-bottom: 0; border-radius: 14px 14px 0 0; }
+.teiki-tabs button[data-tab="冬休み"] { flex: 1.35 1 0; font-size: 15px; padding-left: 2px; padding-right: 2px; white-space: nowrap; }
 .teiki-tabs button[data-tab="英語"], .teiki-body[data-sub="英語"] { --t: var(--eng); --ts: #fdeaea; }
 .teiki-tabs button[data-tab="数学"], .teiki-body[data-sub="数学"] { --t: var(--math); --ts: #e6eeff; }
 .teiki-tabs button[data-tab="理科"], .teiki-body[data-sub="理科"] { --t: var(--sci); --ts: #fdeee3; }
