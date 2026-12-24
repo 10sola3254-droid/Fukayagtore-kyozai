@@ -13,7 +13,7 @@ SUB = "/数学スマートワーク"
 d = [x for x in d if not (str(x.get("フォルダ", "")).endswith(SUB) and str(x.get("フォルダ", "")).startswith("中" + SET))]
 schools = []
 for x in d:
-    if x["教科"] == "定期試験対策" and re.match("中" + SET, x["フォルダ"]) and x["フォルダ"] not in schools: schools.append(x["フォルダ"])
+    if x["教科"] == "定期試験対策" and re.match("中" + SET, x.get("フォルダ", "")) and "/" not in x["フォルダ"] and x["フォルダ"] not in schools: schools.append(x["フォルダ"])
 rows = []
 for f in schools:
     math = [x for x in d if x.get("フォルダ") == f and x["教科"] == "定期試験対策"]
