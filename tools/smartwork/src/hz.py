@@ -342,10 +342,10 @@ def item(u, d, n, k):
         finally: t['f'] = f0
     col = d['col'] or {'A': 1, 'B': 2, 'C': 3}.get(d['n'][0], (n - 1) % 3 + 1); src = u['src'][t['p'] - 1]
     if '_x' not in d: X_ = sorted(i_['x'] for i_ in d['I']); d['_x'] = X_[len(X_) // 2]
-    inside = t['q'] or ((d['xl'] or d['x']) - 30 <= t['x'] <= d['xr'] + 4 and abs(t['x'] - d['_x']) < 34 and not re.match('地図|年表|まとめ|まず', d['n']) and not d.get('card'))
-    hd = f'<div class="q ez {"" if inside else "hcd "}d{col}" data-d="{n}" data-c="{t["c"]}" data-n="{t["l"] or d["n"]}">'; h = hd + rk.badge(d, n, t)
+    inside = False if d.get('nocrop') else t['q'] or ((d['xl'] or d['x']) - 30 <= t['x'] <= d['xr'] + 4 and abs(t['x'] - d['_x']) < 34 and not re.match('地図|年表|まとめ|まず', d['n']) and not d.get('card'))
+    hd = f'<div class="q ez {"" if inside or d.get("nocrop") else "hcd "}d{col}" data-d="{n}" data-c="{t["c"]}" data-n="{t["l"] or d["n"]}">'; h = hd + rk.badge(d, n, t)
     if inside: h += f'<div class="rq">{rk.crop(src, *t["q"], 590) if t["q"] else rk.crop(src, (t["xl"] or t["x"] - 8), t["y"] - 11, t["xr"] or d["xr"], rk.ybot(u, d, k), 590)}</div>'
-    fig = auto(t, half=not inside, yr=d['_y']); tx_ = RT(rk.lns(sent(t['e'] or t['w'], 2 if not inside else 3)))
+    wide = inside or d.get('nocrop'); fig = auto(t, half=not wide, yr=d['_y']); tx_ = RT(rk.lns(sent(t['e'] or t['w'], 3 if wide else 2)))
     h += rk.km(0, '図で見てみよう', fig, tx_) if fig else f'<div class="km wd"><div class="kb"><div class="kt">{tx_}</div></div></div>'
     lb = t['l'].replace('答え', ''); h += f'<div class="an"><i>{lb}{"の" if lb else ""}答え</i><span>{RT(T(t["a"]))}</span></div>'
     if t['tip'] or d['tip']: h += f'<div class="hm"><b>ひとことまとめ</b>{RT(T(t["tip"] or d["tip"]))}</div>'
