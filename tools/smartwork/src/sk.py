@@ -8,15 +8,17 @@ from rk import *
 from sg import *
 rk.RTF[0] = sr.RT; rk.CSS += sr.CSS
 MARU = rk.MARU
+HT = {}      # 歴史：図を HTML 版（ふりがなが付く）にする。hk.py が入れる
 def F(f):
     """図の短い書き方：'mp:場所|県|地方'／'ef:…/…/…'／'cp:a/b'／'tl:…'"""
     if not isinstance(f, str) or f.startswith('<') or ':' not in f: return f
     k, v = f.split(':', 1); hl = None
     if k == 'mp': a = (v.split('|') + ['', '', ''])[:4]; return lambda: mp(a[0], a[1], a[2] or None, note=a[3])
     m = re.search(r'#(\d*)$', v); w = v[:m.start()] if m else v; hl = int(m[1]) if m and m[1] else None
-    if k == 'ef': return lambda: ef(*w.split('/'), hl=hl)
-    if k == 'cp': return lambda: cp(*w.split('/'), hl=hl or 0)
-    if k == 'tl': t, _, h = v.partition('#'); return lambda: tl(t, h)
+    if k == 'ef': return lambda: (HT.get('ef') or ef)(*w.split('/'), hl=hl)
+    if k == 'cp': return lambda: HT['cp'](*(tuple(x.split('|')) for x in w.split('/')), hl=hl or 0) if 'cp' in HT else cp(*w.split('/'), hl=hl or 0)
+    if k == 'tl': t, _, h = v.partition('#'); return lambda: (HT.get('tl') or tl)(t, h)
+    if k == 'wm': a = (v.split('|') + ['', '', '', ''])[:4]; return lambda: __import__('wm').wm(a[0], pins=a[1], arr=a[2], box=a[3] or None)
     if k == 'uon': return lambda: uon(v)
     raise ValueError(f)
 _i, _D = rk.i, rk.D

@@ -1,9 +1,17 @@
-"""歴史の学校ワークを組む部品（くわしい解説だけ。やさしい解説は作らない＝先生の指示 2026-12-23「丁寧な解説はいらない」）。
+"""歴史の学校ワークを組む部品。やさしい解説は hz.py が自動で図を組む（2026-12-24 先生の指示：歴史もやさしい解説を。文字は少なく図で）。
  座標は**幅860px**のページ画像（view の確認画像）で書く。中で760に直す。
  COL(はじめの番号, x, y, 間, '答え|答え|…')＝番号が等間隔でならぶ所。答えが辞書（kh.py）にあれば説明が入る。なければ '答え＝説明'。
  Q(番号, x, y, 答え[, 説明, 図])＝1問。"""
 import sk, rk, sr
 from sk import *
+import hz
+sk.HT.update(ef=hz.efh, cp=hz.cph, tl=hz.tlh); rk.item = hz.item; rk.CSS += hz.CSS
+_render = rk.render
+def _r2():
+    n0 = len(rk.SECS); _render()
+    if rk.MODE['ez']:
+        for j in range(n0, len(rk.SECS)): rk.SECS[j] = (*rk.SECS[j][:3], hz.render_pair(rk.SECS[j][3]))
+rk.render = _r2
 u8 = lambda v: None if v is None else round(v * 760 / 860)
 def HD(name, p, x, y, title, xr, b, col=None, f=(), xl=None): sk.D(name, p, u8(x), u8(y), title, xr=u8(xr), b=u8(b), col=col, xl=u8(xl if xl is not None else x), f=[(t[0], *map(u8, t[1:])) for t in f])
 def Q(lab, x, y, a, why=None, fig=None, p=None): sk.i(lab, u8(x), u8(y), a, why, fig, p=p)

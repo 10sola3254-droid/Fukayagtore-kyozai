@@ -28,20 +28,21 @@ elif SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさし
 else:
     for i in range(1,7): importlib.import_module(f'c{i}')
 RIKA=bool(WORK) and hasattr(W_,'RIKA')      # 理科：漢字すべてにふりがな（fk.py。2026-12-23）
-if RIKA: import fk
+FURI=RIKA and getattr(__import__('marks').W,'SUBJ','')!='社会'      # 社会は sr.py（むずかしい漢字だけ）なので fk は使わない。ファイル名も -r2 にしない
+if FURI: import fk
 EIGO=bool(WORK) and hasattr(W_,'EIGO')
-KS='kaisetsu-r2' if RIKA else 'kaisetsu' if SET=='1' or WORK else 'kaisetsu-r2';YS='yasashii-r2' if RIKA else 'yasashii' if WORK else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'BOOK','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
+KS='kaisetsu-r2' if FURI else 'kaisetsu' if SET=='1' or WORK else 'kaisetsu-r2';YS='yasashii-r2' if FURI else 'yasashii' if WORK else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'BOOK','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
 if EIGO: BOOK='英語'+BOOK
 ALLT=W_.ALLT if WORK else '平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
 out=sys.argv[1];rest=sys.argv[2:];allp=None
 if '--all' in rest: k=rest.index('--all');allp=rest[k+1];del rest[k:k+2]
 T_=table();HERE=os.path.dirname(os.path.abspath(__file__))
-HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' or WORK else '')+(__import__('rk').CSS+fk.CSS if RIKA else '')+(__import__('rk').CSS+__import__('ek').CSS if EIGO else '')+'</style><body'+(' data-rika="1"' if WORK and (hasattr(W_,'RIKA') or hasattr(W_,'EIGO') or hasattr(W_,'KOKU') and 'gkt' not in SET) else '')+(' data-koku="1"' if WORK and hasattr(W_,'KOKU') else '')+'>'
+HD='<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>%s</title><style>'+CSS+(__import__('ez').CSS if EZM else '')+(__import__('d1').CSS1+__import__('vz').CSS if SET=='1' or WORK else '')+(__import__('rk').CSS+(fk.CSS if FURI else '') if RIKA else '')+(__import__('rk').CSS+__import__('ek').CSS if EIGO else '')+'</style><body'+(' data-rika="1"' if WORK and (hasattr(W_,'RIKA') or hasattr(W_,'EIGO') or hasattr(W_,'KOKU') and 'gkt' not in SET) else '')+(' data-koku="1"' if WORK and hasattr(W_,'KOKU') else '')+'>'
 def src(s):
     n,t,p,b=s;n=str(n)
     b=re.sub(r'<svg ([^>]*?)width="([\d.]+)" height="([\d.]+)"(?![^>]*viewBox)',r'<svg \1viewBox="0 0 \2 \3" width="\2" height="\3"',b)
     nm=names(n);g=[[d,nm[d][0],[[c,l] for c,l,_,_ in L],nm[d][1]] for d,_,L in T_[n]]
-    return f'<div class="src" data-sec="{n}" data-t="{escape(fk.HT(T(t))) if RIKA else T(t)}" data-rb="{escape(json.dumps({v[0]:fk.HT(v[0]) for v in nm.values()},ensure_ascii=False)) if RIKA else ''}" data-hb="{escape(json.dumps({v[0]:re.sub('練習(?=[❶❷])','',v[0]).replace('やって','や').replace('練習','練').replace('仕上','仕').replace('語句','語') for v in nm.values()},ensure_ascii=False)) if EIGO else ''}" data-ht="{re.sub(r'Real Life English (.).*',r'R.L.E.\1',re.sub(r'^(Unit \S+).*',r'\1',t)) if EIGO else ''}" data-p="{p}" data-g=\'{json.dumps(g,ensure_ascii=False)}\'>{b}</div>'
+    return f'<div class="src" data-sec="{n}" data-t="{escape(fk.HT(T(t))) if FURI else T(t)}" data-rb="{escape(json.dumps({v[0]:fk.HT(v[0]) for v in nm.values()},ensure_ascii=False)) if FURI else ''}" data-hb="{escape(json.dumps({v[0]:re.sub('練習(?=[❶❷])','',v[0]).replace('やって','や').replace('練習','練').replace('仕上','仕').replace('語句','語') for v in nm.values()},ensure_ascii=False)) if EIGO else ''}" data-ht="{re.sub(r'Real Life English (.).*',r'R.L.E.\1',re.sub(r'^(Unit \S+).*',r'\1',t)) if EIGO else ''}" data-p="{p}" data-g=\'{json.dumps(g,ensure_ascii=False)}\'>{b}</div>'
 JS=r'''([per,BZ,BW,FT])=>{
  const warn=[],el=(c,h='')=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;return e};
  const LIM=26+52+1005; let gp=0; const pos={};
@@ -157,9 +158,9 @@ if __name__=='__main__':
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--disable-background-networking','--disable-component-update','--disable-sync'])
         g=b.new_page(viewport={'width':794,'height':1122});g.emulate_media(media='print')
         def pdf(ss,title,path,per):
-            tmp=f'/tmp/smart_out_{os.getpid()}.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+(fk.HT if RIKA else str)(FIXH(''.join(map(src,ss)))));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
-            if RIKA: NB=g.evaluate(fk.SVGJS);print('図のふりがな',NB[0],'重なり',len(NB[1]),*NB[1],sep=' | ')
-            r=g.evaluate(JS,[per]+([1 if EIGO else 1.2,734 if EIGO else 612,f'{BOOK}{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
+            tmp=f'/tmp/smart_out_{os.getpid()}.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+(fk.HT if FURI else str)(FIXH(''.join(map(src,ss)))));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
+            if FURI: NB=g.evaluate(fk.SVGJS);print('図のふりがな',NB[0],'重なり',len(NB[1]),*NB[1],sep=' | ')
+            r=g.evaluate(JS,[per]+([*getattr(__import__('marks').W,'EZZ',(1,734) if EIGO else (1.2,612)),f'{BOOK}{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
         for s in secs:
             n=str(s[0]);f=f'{out}/{PRE}-{n}-'+(YS if EZM else KS)
             pos,w=pdf([s],f'{BOOK}{GRADE} '+('' if WORK else 'Section ')+f'{n} '+('もっとやさしい解説' if EZM else 'くわしい解説'),f+'.pdf',True);L=pos[n];fill=L.pop()
