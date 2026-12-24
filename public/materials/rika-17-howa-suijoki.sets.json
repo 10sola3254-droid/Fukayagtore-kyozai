@@ -1,0 +1,46 @@
+{
+ "sets": [
+  {
+   "key": "M",
+   "name": "まとめ",
+   "desc": "解説まとめページ",
+   "file": "rika-17-howa-suijoki-M.pdf",
+   "pages": 4,
+   "print": true
+  },
+  {
+   "key": "K",
+   "name": "確認問題",
+   "desc": "確認問題（ヒントつき）",
+   "file": "rika-17-howa-suijoki-K.pdf",
+   "pages": 1,
+   "print": true
+  },
+  {
+   "key": "KK",
+   "name": "確認問題の解説",
+   "desc": "確認問題の解答・解説",
+   "file": "rika-17-howa-suijoki-KK.pdf",
+   "pages": 2,
+   "print": true,
+   "of": "K"
+  },
+  {
+   "key": "T",
+   "name": "チェックテスト",
+   "desc": "チェックテスト（ヒントなし）",
+   "file": "rika-17-howa-suijoki-T.pdf",
+   "pages": 1,
+   "print": true
+  },
+  {
+   "key": "TK",
+   "name": "チェックテストの解説",
+   "desc": "チェックテストの解答・解説",
+   "file": "rika-17-howa-suijoki-TK.pdf",
+   "pages": 2,
+   "print": true,
+   "of": "T"
+  }
+ ]
+}

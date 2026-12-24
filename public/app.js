@@ -1407,6 +1407,7 @@
       '<div class="set-tabs" id="setTabs" role="tablist" aria-label="教材の種類" hidden></div>' +
       '<a class="dl-btn" id="dlBtn" href="' + esc(m.src) + '" download="' + esc(dlName(r.topic.title, "")) + '">' +
       DL_ICON_SVG + "<span>ダウンロード</span></a></div>" +
+      '<div class="set-row sq-row" id="sqRow" hidden></div>' +
       unitJumpHTML(r) +
       "</div>" +
       '<div class="pdf-pages" id="pdfPages"></div>';
@@ -1422,7 +1423,7 @@
       var want = new URLSearchParams(location.search).get("set");
       if (sets) {
         var tabs = document.getElementById("setTabs");
-        tabs.innerHTML = sets.map(function (x) {
+        tabs.innerHTML = sets.filter(function (x) { return !x.of; }).map(function (x) {
           return '<button type="button" role="tab" data-set="' + esc(x.key) + '" title="' + esc(x.desc) + '">' + esc(x.name) + "</button>";
         }).join("");
         tabs.hidden = false;
@@ -1437,13 +1438,14 @@
       var start = sets ? (sets.some(function (x) { return x.key === want; }) ? want : sets[0].key) : "";
       choose(start, false);
 
-      function choose(key, fromTap) {
+      // w：問題⇔解説で切りかえたとき、開いたあとに移る番号
+      function choose(key, fromTap, w) {
         var set = sets && sets.filter(function (x) { return x.key === key; })[0];
         var mm = set ? { type: "pdf", src: m.src.replace(/[^/]+$/, encodeURI(set.file)), open: m.open.replace(/[^/]+$/, encodeURI(set.file)),
                          noPrint: set.print === false } : m;
         if (sets) {
           document.querySelectorAll("#setTabs [data-set]").forEach(function (b) {
-            b.setAttribute("aria-selected", String(b.getAttribute("data-set") === key));
+            b.setAttribute("aria-selected", String(b.getAttribute("data-set") === (set && set.of || key)));
           });
           var q = new URLSearchParams(location.search);
           if (key) q.set("set", key); else q.delete("set");
@@ -1473,6 +1475,7 @@
           '<div class="viewer-msg" id="pdfMsg"><div class="spinner"></div>読みこみ中…</div><div class="pdf-stack" id="pdfStack"></div>';
         if (fromTap) window.scrollTo(0, 0);
         openPdf(mm, label, r);
+        setupSetQa(currentPdfTask, sets, set, w, choose);
         if (currentPdfTask) currentPdfTask.saveName = dlName(topic.title, (set ? set.name + "・" : "") + "書きこみ");
       }
     });
@@ -2139,6 +2142,70 @@
       .catch(function () { return null; });
   }
 
+  /* ---------- 1冊の中の 問題 ⇔ 解説（先生の指示：2026-12-24 問題のページは解説とリンクして見くらべる） ----------
+     .sets.json で、解説のセットに "of": "問題のセットの key" があると、［問題｜解説］と番号（問1〜）のボタンが出る。
+     切りかえると、見ていた番号と同じ番号の所が開く。位置は、分けたPDFと同じ名前の .daimon.json（marks・nav）。 */
+  function setupSetQa(task, sets, set, w, choose) {
+    var row = document.getElementById("sqRow");
+    if (!row || !task) return;
+    var q = set && sets.filter(function (x) { return x.key === (set.of || set.key); })[0];
+    var a = q && sets.filter(function (x) { return x.of === q.key; })[0];
+    row.hidden = !a;
+    row.innerHTML = "";
+    if (!a) return;
+    row.innerHTML = '<div class="set-tabs sq-tabs" role="tablist" aria-label="問題と解説の切りかえ">' +
+      [[q, "問題"], [a, "解説"]].map(function (x) {
+        return '<button type="button" role="tab" data-sq="' + esc(x[0].key) + '" aria-selected="' + (x[0] === set) + '">' + x[1] + "</button>";
+      }).join("") + '</div><div class="sq-nums" role="group" aria-label="番号をえらぶ"></div>';
+    var nums = row.querySelector(".sq-nums"), map = null;
+    row.querySelector(".sq-tabs").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sq]");
+      if (!b || b.getAttribute("data-sq") === set.key) return;
+      choose(b.getAttribute("data-sq"), true, map ? smartWhere(task, map) : w);
+    });
+    function show() {
+      if (task.smartHold && Math.abs(window.scrollY - task.smartHold.y) >= 40) task.smartHold = null;   // 自分で動かしたら、見ている所で決める
+      var now = smartWhere(task, map);
+      nums.querySelectorAll("button").forEach(function (b) {
+        var on = !!now && Number(b.getAttribute("data-s")) === now.s && Number(b.getAttribute("data-d")) === now.d;
+        b.classList.toggle("is-now", on);
+        if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+      });
+    }
+    function land(to) {
+      var at = placeOf(map, to), p = at && task.pages.filter(function (x) { return x.num === at.page; })[0];
+      if (!p) return;
+      var tools = document.querySelector(".viewer-tools"), rc = p.box.getBoundingClientRect();
+      window.scrollTo(0, Math.max(0, Math.round(rc.top + rc.height * at.y + window.scrollY - (tools ? tools.getBoundingClientRect().bottom : 0) - 8)));
+      task.smartHold = { w: to, y: window.scrollY };   // ページの終わりで動けないときも、選んだ番号を覚える
+      var end = 0.955;
+      map.marks.forEach(function (m) { if (m[0] === at.page && m[1] > at.y + 0.005 && m[1] < end) end = m[1]; });
+      p.box.querySelectorAll(".sw-flash").forEach(function (x) { x.remove(); });
+      var f = document.createElement("div");
+      f.className = "sw-flash"; f.style.top = at.y * 100 + "%"; f.style.height = (end - at.y) * 100 + "%";
+      p.box.appendChild(f); setTimeout(function () { f.remove(); }, 1600);
+      show();
+    }
+    task.setQaReady = function () {
+      loadDaimon("materials/" + set.file).then(function (mp) {
+        if (task.cancelled || !mp || !mp.marks) return;
+        map = mp;
+        nums.innerHTML = (mp.nav || []).filter(function (m) { return m[3]; }).map(function (m) {
+          return '<button type="button" data-d="' + m[2] + '" data-s="' + m[3] + '" aria-label="' + esc(m[4]) + 'へ">' + esc(m[4]) + "</button>";
+        }).join("");
+        nums.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-s]");
+          if (b) land({ d: Number(b.getAttribute("data-d")), s: Number(b.getAttribute("data-s")) });
+        });
+        var raf = 0;
+        function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; if (!task.cancelled) show(); }); }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        task.observers.push({ disconnect: function () { window.removeEventListener("scroll", onScroll); } });
+        requestAnimationFrame(function () { if (task.cancelled) return; if (w) land(w); else show(); });
+      });
+    };
+  }
+
   function dlName(title, setName) {
     var t = String(title || "教材").replace(/[\\/:*?"<>|]/g, "・").trim();
     return "Gトレ_" + t + (setName ? "（" + setName + "）" : "") + ".pdf";
@@ -2214,6 +2281,7 @@
       }).then(function () {
         if (task.cancelled) return;
         jumpToPageParam(task);
+        if (task.setQaReady) task.setQaReady();
         if (task.smartLand) requestAnimationFrame(function () { requestAnimationFrame(task.smartLand); });
         if (r) setupListenBar(task, r);
         return initQuiz(task, m);
