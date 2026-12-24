@@ -760,7 +760,7 @@
       if (s.no < prev) back = true;   // 番号がもどったら、そこから先は「前の範囲（復習）」
       prev = s.no;
       if (isGKT(f) && !s.no) g = "まるごと開く";   // 単元0＝1冊まるごと。問題⇔解説も切りかわる（先生の指示：2026-12-23）
-      else if (isGKT(f)) g = smartSubject(f) === "数学" ? (s.no < 5 ? "正の数・負の数" : s.no < 9 ? "文字の式" : s.no < 13 ? "反比例・一次関数" : s.no < 17 ? "図形" : s.no < 21 ? "データの活用・確率" : s.no < 25 ? "説明する問題（数と式）" : "図形の証明") : "大問1〜19";
+      else if (isGKT(f)) g = smartSubject(f) === "数学" ? (s.no < 5 ? "正の数・負の数" : s.no < 9 ? "文字の式" : s.no < 13 ? "反比例・一次関数" : s.no < 17 ? "図形" : s.no < 21 ? "データの活用・確率" : s.no < 25 ? "説明する問題（数と式）" : s.no < 29 ? "説明する問題（関数・グラフ）" : s.no < 33 ? "図形の証明" : "説明する問題（データの活用）") : "大問1〜19";
       else if (isWorkFolder(f) && workKind(f) === "冬休み課題") g = "冬休み課題（実戦問題）";
       else if (isEigoSmart(f)) (EIGO_SMART_GROUPS[/^中\s*1/.test(norm(f.parent.name)) ? 1 : 2]).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name) + (isShakaiWork(f) || smartSubject(f) === "国語" ? " " + norm(f.name).slice(0, 2) : "")] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });

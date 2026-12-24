@@ -55,7 +55,7 @@ JS=r'''([per,BZ,BW,FT])=>{
   np();
   let keep=[];                       // bw・共通文は次の問題と離さない
   const qend=q=>{if(!q.querySelector(':scope>.end'))q.append(el('end','― '+q.dataset.n+' ここまで ―'))};
-  const again=p=>{const a=p.cloneNode(true);a.classList.add('again');a.querySelectorAll('.mk').forEach(m=>{const s=document.createElement('span');s.innerHTML=m.innerHTML;m.replaceWith(s)});return a};
+  const again=p=>{const a=p.cloneNode(true);if(p.dataset.rep!==undefined){if(!p.dataset.rep)a.style.display='none';a.className='pb ld';a.innerHTML='<div class="tx">'+p.dataset.rep+'</div>'}a.classList.add('again');a.querySelectorAll('.mk').forEach(m=>{const s=document.createElement('span');s.innerHTML=m.innerHTML;m.replaceWith(s)});return a};
   const okl=b=>{const m=lead&&(lead.textContent.trim().match(/^\((\d)\)/)||[])[1];const n=((b.classList.contains('q')?b:b.querySelector('.q'))||{dataset:{}}).dataset.n||'';return lead&&(!m||n.startsWith('('+m+')'))},place=b=>{
    In.append(b);if(fits())return;
    // 公式だけ／注意だけのページを作らない：少しだけ小さくして同じページに入れる
@@ -64,7 +64,8 @@ JS=r'''([per,BZ,BW,FT])=>{
      const z0=In.style.zoom,w0=In.style.width;
      for(const z of [.97,.94,.91,.885]){In.style.zoom=BZ*z;In.style.width=BW/z+'px';if(fits())return}
      In.style.zoom=z0;In.style.width=w0}
-   const inpl=FT&&b.classList.contains('q')&&used()<.55&&b.getBoundingClientRect().height>LIM-175;
+   const RP=lead&&lead.dataset.rep!==undefined;      // 共通の問題文を短くくり返す単元（GKT 25〜29・34）：ページをあけずに、手順の切れ目で分ける
+   const inpl=b.classList.contains('q')&&(FT?used()<.55&&b.getBoundingClientRect().height>LIM-175:RP&&used()<.62);
    if(!inpl&&In.children.length>keep.length+1){
      b.remove();keep.forEach(k=>k.remove());np();
      if(okl(b)&&!keep.includes(lead)&&(b.classList.contains('q')||b.classList.contains('hq')))In.append(again(lead));
@@ -75,7 +76,8 @@ JS=r'''([per,BZ,BW,FT])=>{
      const ch=[...b.children],mkq=()=>{const c=b.cloneNode(false);In.append(c);return c};b.remove();
      let cur=mkq(),n=0;
      for(const c of ch){cur.append(c);
-       if(FT&&!fits()&&n>0&&c.matches('.an,.hm,.ms')){const z0=In.style.zoom,w0=In.style.width;for(const z of [.97,.94,.91,.88]){In.style.zoom=BZ*z;In.style.width=BW/z+'px';if(fits())break}if(!fits()){In.style.zoom=z0;In.style.width=w0}}
+       if((FT||RP)&&!fits()&&n>0&&c.matches('.an,.hm,.ms,.end')){const z0=In.style.zoom,w0=In.style.width;for(const z of [.97,.94,.91,.88]){In.style.zoom=BZ*z;In.style.width=BW/z+'px';if(fits())break}if(!fits()){In.style.zoom=z0;In.style.width=w0}}
+       if(!fits()&&n>0&&RP&&c.matches('.end')){c.remove();continue}
        if(!fits()&&n>0){
         c.remove();const sb=cur.lastElementChild&&cur.lastElementChild.matches('.sbh')?cur.lastElementChild:null;if(sb)sb.remove();np();if(okl(b))In.append(again(lead));cur=mkq();cur.classList.add('cont');cur.append(again(ch[0]));if(sb)cur.append(sb);cur.append(c);
         if(!fits())warn.push(sec+' '+b.dataset.d+b.dataset.n+' まだ大きい')}
