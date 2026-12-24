@@ -14,6 +14,7 @@ def unit(no, title, src, pr, yz='', fm=None): U.append(dict(no=str(no), t=title,
 def D(name, p, x, y, title, xr=590, b=None, f=(), xl=None, col=None, tip=None, lead=True, ezl=True):
     U[-1]['D'].append(dict(ezl=ezl, n=name, p=p, x=x, y=y, t=title, xr=xr, b=b, f=f, xl=xl, I=[], col=col, tip=tip, lead=lead))
 MARU = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵'
+M99 = list(MARU) + list('㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿') + [str(n) for n in range(51, 100)]      # 番号が40をこえるワーク用
 def i(lab, x, y, ans, why=None, fig=None, easy=None, st=None, p=None, b=None, xr=None, tip=None, xl=None, q=None):
     d = U[-1]['D'][-1]; I = d['I']; key = ans if why is None else None
     if key is not None:
@@ -21,6 +22,7 @@ def i(lab, x, y, ans, why=None, fig=None, easy=None, st=None, p=None, b=None, xr
     m = re.match(r'\((\d+)\)([①-⑳]?)', lab)
     if not lab: code = 0
     elif m: code = int(m[1]) * 10 + (MARU.index(m[2]) + 1 if m[2] else 0)
+    elif lab in M99: code = (M99.index(lab) + 1) * 10
     elif lab[0] in MARU: code = (MARU.index(lab[0]) + 1) * 10
     else: code = (len(I) + 1) * 10
     I.append(dict(l=lab, c=code, x=x, y=y, a=ans, w=why, f=fig, e=easy, st=st, p=p or (I[-1]['p'] if I else d['p']), b=b, xr=xr, tip=tip, xl=xl, q=q))
