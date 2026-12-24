@@ -104,6 +104,7 @@ JS=r'''([per,BZ,BW,FT])=>{
    if(loc.scrollWidth>loc.clientWidth){loc.classList.add('tight');fs=13;t.style.fontSize='13px'}
    if(loc.scrollWidth>loc.clientWidth){t.style.whiteSpace='normal';t.style.fontSize='11px';t.style.lineHeight='1.2';t.style.flex='1 1 60px'}
    if(loc.scrollWidth>loc.clientWidth)loc.querySelectorAll('.g:not(.on) span').forEach(e=>e.remove());  // 番号が多すぎる単元は、いまの大問の番号だけ出す
+   if(loc.scrollWidth>loc.clientWidth){loc.querySelectorAll('.g').forEach(e=>{e.style.gap='1px';e.style.padding='0 2px'});loc.querySelectorAll('.g span').forEach(e=>{e.style.minWidth='9px';e.style.fontSize='8.5px';e.style.padding='0 1px'});loc.querySelectorAll('.g b').forEach(e=>{e.style.fontSize='9px'})}  // まだ入らないとき（2つの大問の番号が同じページに出る用語集など）は番号を小さく
    if(loc.scrollWidth>loc.clientWidth)warn.push(sec+' 見出し帯はみ出し '+(loc.scrollWidth-loc.clientWidth));
    if(S.dataset.ht){const o=t.innerHTML,f=t.style.cssText;t.innerHTML=`<span>p.${sec}　${S.dataset.t}</span>`;t.style.cssText='white-space:normal;font-size:12px;line-height:1.25;flex:1 1 60px;min-width:0';if(loc.scrollWidth>loc.clientWidth||t.scrollHeight>42){t.innerHTML=o;t.style.cssText=f}}
    now.forEach(i=>mx=Math.max(mx,i));
