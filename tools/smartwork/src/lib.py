@@ -383,7 +383,7 @@ def bplot(rows,lo,hi,stp,w=420,vals=False,unit='',rh=34,good=None,iqr=None):
                 o.append(f'<text x="{X(v)+dx}" y="{y-16}" class="t" font-weight="bold" fill="{cc}" style="font-size:12px">{fmt(v)}</text>')
     return f'<svg class="bp" width="{w}" height="{H+18}">{"".join(o)}</svg>'
 CSS='''
-@page{size:A4;margin:0}
+@page{size:A4;margin:0}@page land{size:A4 landscape;margin:0}.page.land{width:1122px;height:794px;page:land}.page.land .in{zoom:1!important;width:1062px!important}
 *{box-sizing:border-box}body{font-family:"BIZ UDPGothic";font-size:14.6px;line-height:1.46;color:#222;margin:0;-webkit-print-color-adjust:exact}
 i{font-style:normal}.r{color:#C00000}.g{color:#2E7D32}
 h1{font-size:20px;margin:0 0 7px;display:flex;align-items:center;gap:10px;color:#1F4E79;border-bottom:2.5px solid #1F4E79;padding-bottom:4px}

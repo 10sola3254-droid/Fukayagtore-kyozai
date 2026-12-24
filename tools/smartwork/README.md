@@ -156,3 +156,10 @@
 - ワークの整え：`koku1_prep.py`（赤ペン・答えのわくの中・はし）＋ `koku1_fix.py`（ページごとの直し：ER 消す・BOX 答えの欄・KEEP 残す赤・ADD 書きもどす字）。直したら、消えた所を赤で重ねた画像で「印刷の字」が消えていないか必ず見る。
 - 教科書の整え：`koku1_kyokasho_prep.py c` → `_danraku.py`（手書きの段落番号）→ `_modosu.py`（消えた本文をもどす）→ `_ato.py`（よごれ）。順番を変えない。
 - `kk_book.py k1y`・`kk_text.py 画像 出力 1`・`ya_book.py kumo|kappa|otsuberu|kenri|isan|shiki|shonen`（中身に `GRADE = 1`）。詩の本文は解説ページに書き写さず、`ya1.py` の `v()` で学校ワークの場所を使う。
+
+## 国語：解説と教科書の合体（2026-12-24。k1y・k2y・k2h）
+
+- `KK_EV=/どこか python3 src/kk_book.py k2y 教科書画像フォルダ 出力` が、単元ごとに `KK_EV/k2y/単元/` へ `pack.json`・`o<ページ>.jpg`（本文の一覧用：マーカーと大きい札）・`t<ページ>.jpg`（小さいページ図）・`c<n>.jpg`（根拠ごとの切り抜き）を出す。
+- `KK_EV=/どこか SMART_SET=k2y python3 src/build.py 出力` → `work-k2y-*-kaisetsu-r2.pdf`。`kk.py` が pack を読み、`.ov`（本文の一覧＝build.py の JS が横向きページ `.page.land` に1見開きずつ置く）と `.ev2`（教科書のここを読む）を組む。
+- 切り抜きの決め方（`kk_book.crops`）：マーカーの行の右2行・左1行、上下5字。2段組みの1段は切らずに全部。つづけて並ぶ V は1つの枠にまとめる。切り抜きが多い問は文の下にならべ、高さ330・横1行に入るよう縮める（`kk.py`）。
+- 画像は file:// で読むので、KK_EV のフォルダは build.py が終わるまで消さない。登録は `register_work.py`（国語は `-kaisetsu-r2`）。

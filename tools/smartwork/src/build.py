@@ -32,7 +32,7 @@ RIKA=bool(WORK) and hasattr(W_,'RIKA')      # 理科：漢字すべてにふり�
 FURI=RIKA and (getattr(__import__('marks').W,'SUBJ','')!='社会' or getattr(__import__('marks').W,'FURI',False))      # 社会は sr.py（むずかしい漢字だけ）なので fk は使わない。ファイル名も -r2 にしない
 if FURI: import fk
 EIGO=bool(WORK) and hasattr(W_,'EIGO')
-KS='kaisetsu-r2' if FURI else 'kaisetsu' if WORK else 'kaisetsu-r2';YS='yasashii-r2' if FURI else 'yasashii' if WORK else 'yasashii-r3' if SET=='1' else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'BOOK','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
+KS='kaisetsu-r2' if FURI or WORK and hasattr(W_,'KOKU') and 'gkt' not in SET else 'kaisetsu' if WORK else 'kaisetsu-r2';YS='yasashii-r2' if FURI else 'yasashii' if WORK else 'yasashii-r3' if SET=='1' else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'BOOK','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
 if EIGO: BOOK='英語'+BOOK
 ALLT=W_.ALLT if WORK else '平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
 out=sys.argv[1];rest=sys.argv[2:];allp=None
@@ -89,6 +89,7 @@ JS=r'''([per,BZ,BW,FT])=>{
    b.querySelectorAll('.q').forEach(qend);if(b.classList.contains('q'))qend(b);
    if(b.classList.contains('bw')&&b.dataset.d=='1'&&G[0][1]=='Study'&&In.children.length)np();      // STEP1 は新しいページから（Study・Check の続きに入れない）
    if(S.dataset.np&&b.classList.contains('bw')&&In.children.length&&P.querySelector('.q'))np();      // 冬休み課題（社会2年）：問題と同じページで切る（wk の NP）
+   if(b.classList.contains('ov')){if(In.children.length)np();P.classList.add('land');In.append(b);np();keep=[];lead=null;continue}      // 国語：本文の一覧は横向きのページに1見開きずつ
    if(b.classList.contains('bw')){lead=null;keep=[b];In.append(b);continue}
    if(b.classList.contains('ld')){keep=keep.filter(k=>k.classList.contains('bw'));lead=b;In.append(b);keep.push(b);if(!fits()){keep.forEach(k=>k.remove());np();keep.forEach(k=>In.append(k))}continue}
    place(b);keep=[]}

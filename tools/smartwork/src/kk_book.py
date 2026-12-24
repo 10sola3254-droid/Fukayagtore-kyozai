@@ -19,6 +19,7 @@ def use1():
     BOOK = {'蜘蛛の糸': range(134, 140), '河童と蛙': range(148, 151), 'オツベルと象': range(154, 169), '日本語の文字': range(270, 273), '子どもの権利': range(178, 183), '言葉がつなぐ世界遺産': (208, 209, 210, 212, 213, 214, 215),
         '単語のいろいろ': (286, 287), '四季の詩': (242, 243), '少年の日の思い出': range(248, 261), '方言と共通語': range(274, 278)}
     TWO = {*range(0, 6), *range(57, 73)}; FULL = (42, 43); FIX = FIX1
+def parts_of(i): return [(0, .468), (.497, .95)] if i in TWO else [(0, .742)] if i not in FULL else [(0, 1)]
 def page_chars(i, H):
     t = open(f'{BASE}/ocr/{i:03d}.hocr').read(); cols = []
     for ln in re.split(r"<span class='ocr_(?:line|textfloat|caption|header)'", t)[1:]:
@@ -27,7 +28,7 @@ def page_chars(i, H):
             x0, y0, x1, y1 = map(int, re.search(r'bbox (\d+) (\d+) (\d+) (\d+)', w).groups()); s = [html.unescape(q) for q in re.findall(r"ocrx_cinfo'[^>]*>([^<]+)<", w)]
             c += [(x0, y0 + (y1 - y0) * k / len(s), x1, y0 + (y1 - y0) * (k + 1) / len(s), q) for k, q in enumerate(s)]
         if c: cols.append(c)
-    parts = [(0, .468), (.497, .95)] if i in TWO else [(0, .742)] if i not in FULL else [(0, 1)]
+    parts = parts_of(i)
     out = []
     for a, b in parts:
         for c in cols:
@@ -169,6 +170,39 @@ def spans(p, text, H, C, G):
         out.append(seg); CHK.append((G, seg, T))
     return worst, out
 CHK, LOW = [], []
+DCOL = ['#1769AA', '#2E7D32', '#B35C00']          # 大問の色（解説の見出しと同じ順）
+def crops(p, segs, C, G, I):
+    """1つの根拠（V）のマーカー → その行のまわりの切り抜き [(箱, 表示の大きさ, 上下を切ったか, 段の名前, 画像)…]。右に2行・左に1行、上下5字ぶんの文脈を付ける"""
+    P = G.P; cols = {}
+    for c in C: cols.setdefault(c[5][0], []).append((c[0] + c[2]) / 2)
+    xs = sorted(float(np.median(v)) for v in cols.values() if len(v) > 3); dif = [b - a for a, b in zip(xs, xs[1:]) if 50 < b - a < 115]; W = float(np.median(dif)) if dif else 78.
+    PT = sorted({c[6] for c in C}); by = {}
+    for x, y0, y1 in segs:
+        m = (y0 + y1) / 2; pt = next((ab for ab in PT if ab[0] <= m < ab[1]), None) or min(PT, key=lambda ab: abs((ab[0] + ab[1]) / 2 - m)); by.setdefault(pt, []).append((x, y0, y1))
+    out = []
+    for pt in sorted(by):
+        S = sorted(by[pt], key=lambda s: -s[0]); CL = [[S[0]]]
+        for s in S[1:]: CL[-1].append(s) if CL[-1][-1][0] - s[0] <= 3.3 * W else CL.append([s])
+        cc = [c for c in C if c[6] == pt]; tx0, tx1 = min(c[0] for c in cc) - 16, max(c[2] for c in cc) + 34; ty0, ty1 = max(0, min(c[1] for c in cc) - 12), min(I.height, max(c[3] for c in cc) + 14)
+        tops = [min(c[1] for c in cc if c[5][0] == b) for b in {c[5][0] for c in cc if c[5][1] >= 8}]
+        if len(tops) >= 6: ty0 = max(ty0, float(np.percentile(tops, 15)) - 14)          # 柱（ページの上の題名）は入れない
+        for k in CL:
+            x0 = max(0, tx0, min(s[0] for s in k) - 1.5 * W); x1 = min(I.width, max(tx1, max(s[0] for s in k) + 30), max(s[0] for s in k) + 2.5 * W); x0 = min(x0, min(s[0] for s in k) - 26)
+            ya, yb = min(s[1] for s in k), max(s[2] for s in k); ty0_, ty1_ = min(ty0, ya - 6), max(ty1, yb + 6); wa, wb = ya - 5 * P, yb + 5 * P
+            if wb - wa < 16 * P: m = (16 * P - (wb - wa)) / 2; wa -= m; wb += m
+            if ty1_ - ty0_ <= 27 * P: wa, wb = ty0_, ty1_          # 2段組みの1段は短いので、切らずに全部
+            if wa - ty0_ < 3 * P: wa = ty0_
+            if ty1_ - wb < 3 * P: wb = ty1_
+            wa, wb = max(wa, ty0_), min(wb, ty1_); box = tuple(int(v) for v in (x0, wa, x1, wb)); a = np.asarray(I.crop(box)).copy(); m = np.zeros(a.shape[:2], bool)
+            for x, y0, y1 in k: m[max(0, int(y0 - box[1])):max(0, int(y1 - box[1])), max(0, int(x - 19 - box[0])):max(0, int(x + 19 - box[0]))] = 1
+            a[m] = (a[m].astype(np.uint16) * np.array([255, 240, 140], np.uint16) // 255).astype(np.uint8)
+            s = 13 / P; h = box[3] - box[1]; cap = 470 if h > 30 * P else 380; s = min(s, cap / h)
+            out.append((box, (round((box[2] - box[0]) * s), round(h * s)), (bool(wa > ty0_ + P), bool(wb < ty1_ - P)), ('上の段', '下の段')[PT.index(pt)] if len(PT) > 1 else '', Image.fromarray(a)))
+    return out
+def trim(I):
+    """ページ画像の白いふちを切る（本文の一覧用）"""
+    g = np.asarray(I.convert('L')) < 190; ys = np.where(g.sum(1) > 3)[0]; xs = np.where(g.sum(0) > 3)[0]
+    return I.crop((max(0, xs[0] - 22), max(0, ys[0] - 22), min(I.width, xs[-1] + 22), min(I.height, ys[-1] + 22))) if len(ys) and len(xs) else I
 # 自動で合わない所（1500px幅の画像での x, 上, 下）
 FIX = {(262, '黒い風のように'): [(1827 - 1500, 955, 1220)], (166, '五・七・五'): [(822, 1950, 2085), (780, 1820, 1905)], (166, '空の青にも海'): [(398, 458, 1295)],
        (158, '坊っちゃんいつう'): [(850, 862, 1130), (785, 199, 590)],
@@ -179,6 +213,26 @@ FIX1 = {(158, 'オツベルときたら'): [(234, 200, 620)], (162, 'オツベ�
         (182, '平和な社会'): [(373, 1690, 1732), (295, 165, 398)], (182, '命の尊さ'): [(460, 1690, 1732), (378, 165, 398)], (182, '違いを認め'): [(1110, 262, 535)], (182, '知っているで'): [(878, 1335, 1732), (795, 165, 205)],
         (210, '見取り図'): [(972, 1625, 1665), (888, 165, 288)], (210, '細かな技法'): [(653, 1625, 1665), (570, 165, 890)], (210, '実物の彫刻と'): [(888, 1080, 1665), (810, 165, 205)], (214, '連綿と'): [(251, 1698, 1738), (174, 786, 1519)], (214, '師弟の間'): [(419, 1692, 1738), (333, 786, 1556)],
         (242, 'てふてふ'): [(776, 239, 398)], (242, '耳は貝'): [(406, 313, 552)], (242, '海'): [(331, 239, 279)], (242, '樺太'): [(642, 1943, 2234), (594, 1915, 2114)], (243, '涙をさそ'): [(897, 315, 655)]}
+EV = os.environ.get('KK_EV')          # ここに、解説と合体する用の画像（本文の一覧・根拠ごとの切り抜き）と pack.json を出す
+def pack(name, u, pages, im, ch, grid, evs, marked):
+    D = f'{EV}/{name}/{u[0]}'; os.makedirs(D, exist_ok=True)
+    for f in os.listdir(D): os.remove(f'{D}/{f}')
+    P = {'pages': pages, 'ov': [], 'th': {}, 'ev': {}, 'names': [s[0] for s in u[5]]}
+    for p in pages:
+        I = trim(marked(p, 29, True)); I = I.resize((1050, round(I.height * 1050 / I.width)), Image.LANCZOS); I.save(f'{D}/o{p}.jpg', quality=64, optimize=True); P['ov'].append([p, f'o{p}.jpg', I.width, I.height])
+        t = im[p].resize((150, round(im[p].height * 150 / im[p].width)), Image.LANCZOS); t.save(f'{D}/t{p}.jpg', quality=55); P['th'][p] = [f't{p}.jpg', round(t.height / t.width, 4)]
+    n = 0
+    for key, V in evs.items():
+        for bi, L in V.items():
+            byp = {}
+            for p, g in L: byp.setdefault(p, []).extend(g)
+            o = []
+            for p in sorted(byp):
+                for box, (w, h), cut, dan, I in crops(p, byp[p], ch[p], grid[p], im[p]):
+                    n += 1; f = f'c{n}.jpg'; z = max(.62, min(1, 2.3 * w / I.width)); I.resize((round(I.width * z), round(I.height * z)), Image.LANCZOS).save(f'{D}/{f}', quality=70, optimize=True)
+                    o.append({'p': p, 'img': f, 'w': w, 'h': h, 'cut': cut, 'dan': dan, 'box': [round(box[0] / im[p].width, 4), round(box[1] / im[p].height, 4), round(box[2] / im[p].width, 4), round(box[3] / im[p].height, 4)]})
+            P['ev'].setdefault(key, {})[bi] = o
+    json.dump(P, open(f'{D}/pack.json', 'w'), ensure_ascii=False)
 def main():
     global BASE
     name, BASE, out = sys.argv[1:4]; only = sys.argv[4:]
@@ -190,32 +244,35 @@ def main():
         pages = list(BOOK[u[1]]); im = {p: Image.open(f'{BASE}/c/{IDX[p]:03d}.png').convert('RGB') for p in pages}; ch = {p: page_chars(IDX[p], im[p].height) for p in pages}
         grid = {}
         for p in pages: grid[p] = Grid(im[p]); grid[p].pitch(ch[p])
-        rect = {p: [] for p in pages}; chips = {p: [] for p in pages}; pos = {}
+        rect = {p: [] for p in pages}; chips = {p: [] for p in pages}; pos = {}; evs = {}
         for d, (nm, t, _, Q) in enumerate(u[5], 1):
             for c, lb, _, _, _, B in Q:
-                for b in B:
-                    if b[0] != 'V': continue
+                run = None          # つづけて並ぶ V は、解説では1つの枠（切り抜きも1つにまとめる）
+                for bi, b in enumerate(B):
+                    if b[0] != 'V': run = None; continue
+                    run = bi if run is None else run
                     p, text = b[2:].split('|', 1); p = int(p); r, G = spans(p, text, im[p].height, ch[p], grid[p])
                     if r > .34 or not G: bad.append(f'△ {u[0]} {nm} {lb} p.{p} {r:.2f} {text[:40]}')
                     lab = ((nm + ' ' if len(u[5]) > 1 and nm != lb else '') + lb).replace('✱', '＊')
                     for g in G:
                         if not g: bad.append(f'× {u[0]} {nm} {lb} p.{p} 箱なし {text[:30]}'); continue
-                        rect[p] += [(x - 19, y0, x + 19, y1) for x, y0, y1 in g]; chips[p].append([g[0][0], g[0][1], lab]); pos.setdefault((d, c), []).append((p, g[0][1]))
-        ims = []
-        for p in pages:
-            I = im[p]; a = np.asarray(I).copy(); m = np.zeros(a.shape[:2], bool)
+                        rect[p] += [(x - 19, y0, x + 19, y1) for x, y0, y1 in g]; chips[p].append([g[0][0], g[0][1], lab, d]); pos.setdefault((d, c), []).append((p, g[0][1])); evs.setdefault(f'{d}-{c}', {}).setdefault(run, []).append((p, g))
+        def marked(p, fz, col):
+            I = im[p]; a = np.asarray(I).copy(); m = np.zeros(a.shape[:2], bool); Fz = F if fz == 21 else ImageFont.truetype(os.path.expanduser('~/.fonts/BIZUDPGothic-Bold.ttf'), fz)
             for x0, y0, x1, y1 in rect[p]: m[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)] = 1
             a[m] = (a[m].astype(np.uint16) * np.array([255, 240, 140], np.uint16) // 255).astype(np.uint8); I = Image.fromarray(a); dr = ImageDraw.Draw(I)
             # 番号の札：マーカーの始まりの右どなり（行と行の間）に、たて書きで置く。同じ所は1つにまとめる
             M = []
-            for x, y, lab in sorted(chips[p], key=lambda z: (-z[0], z[1])):
+            for x, y, lab, d in sorted(chips[p], key=lambda z: (-z[0], z[1])):
                 e = next((k for k in M if abs(k[0] - x) < 26 and abs(k[1] - y) < 60), None)
                 if e: e[2] += [lab] if lab not in e[2] else []
-                else: M.append([x, y, [lab]])
-            for x, y, L in M:
-                s = '・'.join(L); w = dr.textlength(s, F) + 12; t = Image.new('RGB', (int(w), 25), '#1F4E79'); ImageDraw.Draw(t).text((6, 1), s, '#fff', F); t = t.rotate(-90, expand=True)
-                X = int(min(I.width - 27, x + 16)); Y = int(max(4, min(I.height - t.height - 4, y - 2))); I.paste(t, (X, Y))
-            ims.append(I)
+                else: M.append([x, y, [lab], d])
+            for x, y, L, d in M:
+                s = '・'.join(L); w = dr.textlength(s, Fz) + 12; t = Image.new('RGB', (int(w), fz + 4), DCOL[(d - 1) % 3] if col else '#1F4E79'); ImageDraw.Draw(t).text((6, 1), s, '#fff', Fz); t = t.rotate(-90, expand=True)
+                X = int(min(I.width - fz - 6, x + 16)); Y = int(max(4, min(I.height - t.height - 4, y - 2))); I.paste(t, (X, Y))
+            return I
+        ims = [marked(p, 21, False) for p in pages]
+        if EV: pack(name, u, pages, im, ch, grid, evs, marked)
         ims = [i.resize((1240, round(i.height * 1240 / i.width)), Image.LANCZOS) for i in ims]; f = f'{out}/{W_PRE(name)}-{u[0]}-kyokasho'
         import pymupdf, io
         doc = pymupdf.open()

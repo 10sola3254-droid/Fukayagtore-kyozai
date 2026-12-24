@@ -43,6 +43,7 @@ for f in sorted(glob.glob(HERE + "/wk_*.py")):
             for t, k in ((f"問題（{u[4]}）", "mondai"), ("くわしい解説", "kaisetsu"), ("やさしい解説", "yasashii"), ("教科書（答えの根拠に黄色マーカー）", "kyokasho")):
                 if k == "yasashii" and not getattr(W, "EASY", True): continue
                 if k == "kyokasho" and not os.path.exists(os.path.join(ROOT, f"materials/work-{n}-{u[0]}-{k}.pdf")): continue      # 国語だけ
+                if getattr(W, "SUBJ", "") == "国語" and "gkt" not in n and k == "kaisetsu": k += "-r2"; t = "くわしい解説（教科書つき）" if os.path.exists(os.path.join(ROOT, f"materials/work-{n}-{u[0]}-kyokasho.pdf")) else t      # 国語：教科書と合体した版（2026-12-24）
                 if (getattr(W, "SUBJ", "") == "理科" or getattr(W, "FURI", False)) and k != "mondai": k += "-r2"      # 理科の解説は漢字すべてにふりがな（2026-12-23）
                 r = {**b, "細かい単元": t, "URL": f"materials/work-{n}-{u[0]}-{k}.pdf"}
                 assert os.path.exists(os.path.join(ROOT, r["URL"])), r["URL"]
