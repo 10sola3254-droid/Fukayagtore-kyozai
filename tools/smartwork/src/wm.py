@@ -260,11 +260,11 @@ def wm(hl='', box=None, pins='', arr='', sub='', W=None, note='', label=True, z=
             y = u[1] + (size + 9 if y >= u[1] else -size - 9)
         used.append((l, y, l + w)); cx = l + w / 2
         return (tx(cx, y - size * .5 - 4, yo, 7, '#444') if yo else '') + f'<text x="{cx:.1f}" y="{y:.1f}" font-size="{size}" fill="{c}" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">{t}</text>'
-    if label:
-        for t in hl: lb += put(*X(*_pt(t)), t, RED, 12.5 if not world else 11)
-        for t in sub: lb += put(*X(*_pt(t)), t, '#7a5a00', 11)
     for t in pins:
         lo, la, d = WP[t]; m = X(lo, la); o += dt(m, RED, 4) + f'<circle cx="{m[0]:.1f}" cy="{m[1]:.1f}" r="7" fill="none" stroke="{RED}" stroke-width="1.4"/>'; dx, dy, a = dict(n=(0, -13, 'middle'), s=(0, 14, 'middle'), e=(9, 0, 'start'), w=(-9, 0, 'end'))[d]; lb += put(m[0] + dx, m[1] + dy, t, RED, 12, a)
+    if label:      # 国の名前は、場所の名前のあとに置く（重なったら国の名前のほうをずらす。場所があるときは少し小さく）
+        for t in hl: lb += put(*X(*_pt(t)), t, RED, (12.5 if not world else 11) if not pins else 10.5)
+        for t in sub: lb += put(*X(*_pt(t)), t, '#7a5a00', 11 if not pins else 10)
     for f, t, s_ in A:
         p, q = X(*_pt(f)), X(*_pt(t)); mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2; L = math.hypot(q[0] - p[0], q[1] - p[1]) or 1; nx, ny = -(q[1] - p[1]) / L, (q[0] - p[0]) / L; c = (mx + nx * L * .18, my + ny * L * .18)
         e = (q[0] - (q[0] - c[0]) / (math.hypot(q[0] - c[0], q[1] - c[1]) or 1) * 10, q[1] - (q[1] - c[1]) / (math.hypot(q[0] - c[0], q[1] - c[1]) or 1) * 10)
