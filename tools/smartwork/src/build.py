@@ -27,11 +27,12 @@ elif SET=='1':      # 中1（Section 64〜102）：内容は k1〜k5、やさし
     for i in range(1,6): importlib.import_module(f'k{i}')
 else:
     for i in range(1,7): importlib.import_module(f'c{i}')
+if not WORK: importlib.import_module('st'+SET).install()      # はじめの Study・Check（2026-12-24）
 RIKA=bool(WORK) and hasattr(W_,'RIKA')      # 理科：漢字すべてにふりがな（fk.py。2026-12-23）
 FURI=RIKA and getattr(__import__('marks').W,'SUBJ','')!='社会'      # 社会は sr.py（むずかしい漢字だけ）なので fk は使わない。ファイル名も -r2 にしない
 if FURI: import fk
 EIGO=bool(WORK) and hasattr(W_,'EIGO')
-KS='kaisetsu-r2' if FURI else 'kaisetsu' if SET=='1' or WORK else 'kaisetsu-r2';YS='yasashii-r2' if FURI else 'yasashii' if WORK else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'BOOK','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
+KS='kaisetsu-r2' if FURI else 'kaisetsu' if WORK else 'kaisetsu-r2';YS='yasashii-r2' if FURI else 'yasashii' if WORK else 'yasashii-r3' if SET=='1' else 'yasashii-r2';BOOK=getattr(__import__('marks').W,'BOOK','学校ワーク')+' 'if WORK else 'スマートワーク';      # やさしい解説は 2026-12-22 に全ステップ図入りに作り直した（中1・中2とも -r2）
 if EIGO: BOOK='英語'+BOOK
 ALLT=W_.ALLT if WORK else '平面図形〜データの活用' if SET=='1' else '証明〜箱ひげ図'
 out=sys.argv[1];rest=sys.argv[2:];allp=None
@@ -84,6 +85,7 @@ JS=r'''([per,BZ,BW,FT])=>{
    warn.push(sec+' '+b.className+' 大きい '+(b.textContent||'').slice(0,20))};
   for(const b of [...S.children]){
    b.querySelectorAll('.q').forEach(qend);if(b.classList.contains('q'))qend(b);
+   if(b.classList.contains('bw')&&b.dataset.d=='1'&&G[0][1]=='Study'&&In.children.length)np();      // STEP1 は新しいページから（Study・Check の続きに入れない）
    if(b.classList.contains('bw')){lead=null;keep=[b];In.append(b);continue}
    if(b.classList.contains('ld')){keep=keep.filter(k=>k.classList.contains('bw'));lead=b;In.append(b);keep.push(b);if(!fits()){keep.forEach(k=>k.remove());np();keep.forEach(k=>In.append(k))}continue}
    place(b);keep=[]}
@@ -93,14 +95,14 @@ JS=r'''([per,BZ,BW,FT])=>{
   const flat=[];G.forEach(([d,n,L])=>{if(!L.length)flat.push([d,0]);else{const seen=new Set();L.forEach(([c])=>{const t=Math.floor(c/10);if(!seen.has(t)){seen.add(t);flat.push([d,t])}})}});
   const idx=(d,t)=>flat.findIndex(f=>f[0]==d&&f[1]==t);
   const on=pages.map(p=>{const s=new Set();
-    p.querySelectorAll('.q,[data-pc]').forEach(q=>{const d=+(q.dataset.d),cs=(q.dataset.c||q.dataset.pc).split(',').map(Number);cs.forEach(c=>{let i=idx(d,Math.floor(c/10));if(i<0&&c==0)flat.forEach((f,j)=>{if(f[0]==d)s.add(j)});if(i>=0)s.add(i)})});return s});
+    p.querySelectorAll('.q,[data-pc]').forEach(q=>{const d=+(q.dataset.d),cs=(q.dataset.c||q.dataset.pc).split(',').map(Number);cs.forEach(c=>{let i=idx(d,Math.floor(c/10));if(i<0)i=idx(d,0);if(i<0&&c==0)flat.forEach((f,j)=>{if(f[0]==d)s.add(j)});if(i>=0)s.add(i)})});return s});
   pos[sec]=[];let mx=-1;
   pages.forEach((p,k)=>{gp++;const now=on[k];
    let h=`<div class="t">${document.body.dataset.rika?`<span>p.${sec}　${S.dataset.t}</span>`:sec+'　'+S.dataset.t}</div>`;
    G.forEach(([d,n,L,co])=>{const it=flat.map((f,i)=>[f,i]).filter(x=>x[0][0]==d);const act=it.some(x=>now.has(x[1]));
      h+=`<div class="g d${co}${act?' on':''}"><b>${HB[n]||rb(n)}</b>`+(L.length?it.map(([f,i])=>`<span class="${now.has(i)?'now':i<=mx?'done':''}">${document.body.dataset.koku?((L.find(x=>Math.floor(x[0]/10)==f[1])||[])[1]||String(f[1])).replace(/\(.*$/,''):f[1]}</span>`).join(''):(act?'<span class="now">●</span>':''))+'</div>'});
    h+=`<div class="p">${k+1} / ${pages.length}</div>`;const loc=p.querySelector('.loc');loc.innerHTML=h;
-   const t=loc.querySelector('.t');let fs=16;if(S.dataset.ht&&loc.scrollWidth>loc.clientWidth)t.innerHTML=`<span>p.${sec}　${S.dataset.ht}</span>`;while(loc.scrollWidth>loc.clientWidth&&fs>9){fs-=.5;t.style.fontSize=fs+'px';}
+   const t=loc.querySelector('.t');let fs=16;const mn=G[0][1]=='Study'?12.5:9;if(S.dataset.ht&&loc.scrollWidth>loc.clientWidth)t.innerHTML=`<span>p.${sec}　${S.dataset.ht}</span>`;while(loc.scrollWidth>loc.clientWidth&&fs>mn){fs-=.5;t.style.fontSize=fs+'px';}
    if(loc.scrollWidth>loc.clientWidth){loc.classList.add('tight');fs=13;t.style.fontSize='13px'}
    if(loc.scrollWidth>loc.clientWidth){t.style.whiteSpace='normal';t.style.fontSize='11px';t.style.lineHeight='1.2';t.style.flex='1 1 60px'}
    if(loc.scrollWidth>loc.clientWidth)loc.querySelectorAll('.g:not(.on) span').forEach(e=>e.remove());  // 番号が多すぎる単元は、いまの大問の番号だけ出す

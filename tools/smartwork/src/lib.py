@@ -168,7 +168,7 @@ def pair(sh,n1,n2,tick={},ang={},rt='',len_={},call={},w=118,h=94,c=('y','b'),sy
 def corr(n1,n2): return '<div class="corr">対応：'+'　'.join(f'{a}↔{b}' for a,b in zip(n1,n2))+'</div>'
 # ---- blocks
 CUR={'d':1}
-DN={1:'STEP1',2:'STEP2',3:'Brush Up'}
+DN={1:'STEP1',2:'STEP2',3:'Brush Up',4:'Study',5:'Check'}
 def codes(no):
     out=[]
     m=re.match(r'\((\d)\)〜\((\d)\)$',no)
@@ -209,7 +209,7 @@ def big(d,name,title,tip=None,kg=None,col=None):
     CUR['d']=d;CUR['col']=col or {'A':1,'B':2,'C':3}.get(name[0],(d-1)%3+1);CUR['lead']=None;DN[d]=name;CUR['tip']=tip;CUR['kg']=kg
     return f'<div class="bw d{CUR["col"]}" data-d="{d}">{name}　{T(title)}</div>'
 def brow(n):
-    CUR['d']={'STEP1':1,'STEP2':2,'Brush Up':3}[n];CUR['lead']=None;return f'<div class="bw d{CUR["d"]}" data-d="{CUR["d"]}">{n}</div>'
+    CUR['d']={'STEP1':1,'STEP2':2,'Brush Up':3,'Study':4,'Check':5}[n];CUR['lead']=None;return f'<div class="bw d{CUR["d"]}" data-d="{CUR["d"]}">{n}</div>'
 N='①②③④⑤⑥'
 def lcol(w): return 'r' if w.startswith(('仮定','(1)より')) else 'g'
 def blank(a,b): return f'<b class="r bk"><small>{a}</small> {b}</b>'
@@ -407,7 +407,7 @@ h1 b{background:#1F4E79;color:#fff;padding:2px 10px;font-size:15.5px}h1 small{ma
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:1px 3px}.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 3px}.fr>span{padding:0 3px;white-space:nowrap}
 .yk s{text-decoration:none;background:linear-gradient(to top right,transparent 47.5%,#C00000 47.5%,#C00000 52.5%,transparent 52.5%)}.yk sup,.yk sub{font-size:.72em;color:#C00000;font-weight:bold;margin-left:2px}
 .cd{display:inline-block;border:1.2px solid currentColor;border-radius:2px;line-height:1.15;padding:0 4px;margin:0 1px}
-svg{flex:none;font-family:"BIZ UDPGothic"}svg .t{font-size:14px;text-anchor:middle;dominant-baseline:central}
+svg{flex:none;overflow:visible;font-family:"BIZ UDPGothic"}svg .t{font-size:14px;text-anchor:middle;dominant-baseline:central}
 .trs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
 .dc{display:inline-flex;flex-direction:column;align-items:center;font-size:13.5px;text-align:center;gap:2px}
 table.tb{border-collapse:collapse;margin:2px auto}table.tb td,table.tb th{border:1px solid #444;padding:1px 9px;text-align:center}table.tb th{background:#E3EAF5}
@@ -420,13 +420,13 @@ table.tb{border-collapse:collapse;margin:2px auto}table.tb td,table.tb th{border
 .loc .g b{font-size:13.5px;margin-right:2px}.loc .g span{border:1.2px solid #d5dae3;border-radius:5px;padding:0 3px;min-width:21px;text-align:center}
 .loc.tight .g{padding:0 3px;gap:1px;font-size:11px}.loc.tight .g b{font-size:12px;margin-right:1px}.loc.tight .g span{min-width:14px;padding:0}.loc.tight .t{padding:0 7px}.loc.tight .p{padding:0 5px;font-size:12px}
 .loc .g span.done{background:#eef1f5;color:#8b94a3}
-.loc .g.on{color:#222;background:#fff}.loc .g.on.d1 b{color:#1769AA}.loc .g.on.d2 b{color:#2E7D32}.loc .g.on.d3 b{color:#B35C00}
+.loc .g.on{color:#222;background:#fff}.loc .g.on.d1 b{color:#1769AA}.loc .g.on.d2 b{color:#2E7D32}.loc .g.on.d3 b{color:#B35C00}.loc .g.on.d4 b{color:#7B2D8E}.loc .g.on.d5 b{color:#00798C}.loc .d4 span.now{background:#7B2D8E;border-color:#7B2D8E;color:#fff}.loc .d5 span.now{background:#00798C;border-color:#00798C;color:#fff}
 .loc .d1 span.now{background:#1769AA;border-color:#1769AA;color:#fff;font-weight:bold}.loc .d2 span.now{background:#2E7D32;border-color:#2E7D32;color:#fff;font-weight:bold}.loc .d3 span.now{background:#B35C00;border-color:#B35C00;color:#fff;font-weight:bold}
 .loc .p{margin-left:auto;display:flex;align-items:center;padding:0 9px;color:#1F4E79;font-weight:bold;font-size:13px;white-space:nowrap}
 .ft{position:absolute;left:30px;right:30px;bottom:13px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#555}
 .ft .nx{font-size:14px;font-weight:bold;color:#1F4E79}.ft .pn{font-size:13px}
 .q{border:2px solid var(--k);border-left-width:9px;border-radius:8px;padding:7px 8px 4px;margin:0 0 9px;break-inside:auto}
-.d1{--k:#1769AA;--kb:#EAF3FB}.d2{--k:#2E7D32;--kb:#EBF5EB}.d3{--k:#B35C00;--kb:#FDF2E4}
+.d1{--k:#1769AA;--kb:#EAF3FB}.d2{--k:#2E7D32;--kb:#EBF5EB}.d3{--k:#B35C00;--kb:#FDF2E4}.d4{--k:#7B2D8E;--kb:#F7EEFA}.d5{--k:#00798C;--kb:#E6F4F6}
 .bw{background:var(--k);color:#fff;border:0;border-radius:6px;padding:2px 12px;font-size:16px;margin:2px 0 6px}
 .pb .no{background:var(--k);color:#fff;font-size:21px;line-height:1.25;border-radius:6px;padding:1px 9px;margin-right:8px;display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .q>.pb .mk .no{margin-right:134px}.pair{max-width:100%;min-width:0}.pair svg[viewBox]{flex:0 1 auto;min-width:0}.no small{font-size:11.5px;font-weight:bold}.mk{text-decoration:none;color:inherit}
@@ -440,6 +440,9 @@ table.tb{border-collapse:collapse;margin:2px auto}table.tb td,table.tb th{border
 .bk{border:1.4px solid #C00000;border-radius:3px;padding:0 6px}
 .hl3 td:nth-child(3),.hl3 th:nth-child(3){background:#FFF6B3}
 .two>div>.ms:only-child{height:calc(100% - 5px)}
+.q.d4>.pb .mk .no,.q.d5>.pb .mk .no{margin-right:9px!important}
+.ana{border:2px solid #C00000;border-radius:8px;background:#fff;padding:4px 9px 5px;margin:2px 0 7px;font-size:14px;line-height:1.5;break-inside:avoid}.ana>b{background:#C00000;color:#fff;border-radius:4px;padding:1px 9px;font-size:13px;margin-right:6px;white-space:nowrap}
+.ana>span{display:inline-block;border:1.2px solid #bbb;border-radius:5px;padding:0 7px;margin:2px 5px 2px 0;color:#C00000;font-weight:bold;background:#FFFDF5}.ana>span i{color:#222;margin-right:5px}
 '''
 SECS=[]
 def sec(no,title,page,*b):

@@ -79,7 +79,7 @@ TITLES = dict(x.split(" ", 1) for x in """56 合同な図形
 91 いろいろな確率
 92 四分位範囲
 93 箱ひげ図""".split("\n"))
-DNAME = {1: "STEP1", 2: "STEP2", 3: "Brush Up"}
+DNAME = {4: "Study", 5: "Check", 1: "STEP1", 2: "STEP2", 3: "Brush Up"}      # Study・Check は左ページ（2026-12-24）
 MARU = "①②③④⑤⑥"
 
 
@@ -112,9 +112,18 @@ if WORK:
 if SET == "1": from marks1 import RAW, TITLES, page_no
 
 
+# 左ページの Study・Check（2026-12-24 先生の指示：はじめの Study・Check にも解説を）。中身は src/st2.py・st1.py
+STUDY = not WORK
+_ST = {"2": ("228", """56 665;57 690;58 660;59 675;60 597;61 611;62 630;63 630;64 646;65 645;66 643;67 652;68 618;69 671;70 623;71 611;72 635;73 725;74 602;75 543;76 628;77 664;78 687;79 665;80 615;81 708;82 612;83 656;84 647;85 645;86 643;87 631;88 624;89 692;90 576;91 540;92 691;93 694"""),
+       "1": ("226", """64 665;65 650;66 688;67 688;68 702;69 703;70 722;71 710;72 697;73 632;74 664;75 621;76 660;77 579;78 635;79 672;80 664;81 660;82 611;83 670;84 603;85 611;86 664;87 648;88 605;89 632;90 698;91 750;92 694;93 635;94 619;95 654;96 615;97 660;98 666;99 652;100 638;101 659;102 632""")}
+def study_y(sec):
+    """左ページの Study・Check の枠の上（118dpi・ページ全体の px。1380 でわると割合）"""
+    a, b = _ST[SET]; return int(a), int(dict(x.split() for x in b.split(";"))[str(sec)])
+
+
 def names(sec):
     """{大問の順番: (見出しの名前, 色 1〜3)}"""
-    if not WORK: return {d: (n, d) for d, n in DNAME.items()}
+    if not WORK: return {d: (n, d) for d, n in DNAME.items() if d < 4 or STUDY}
     return {d: (b[0], {"A": 1, "B": 2, "C": 3}.get(b[0][0], (d - 1) % 3 + 1)) for d, b in enumerate(work_unit(sec), 1)}
 
 
@@ -148,8 +157,8 @@ def table():
                 n, x, yy = it.split(",")
                 L.append((code(n), label(n), int(x), int(yy)))
             ds.append((d, int(y), L))
-        out[sec] = ds
+        out[sec] = ([(4, study_y(sec)[0], []), (5, study_y(sec)[1], [])] if STUDY else []) + ds
     return out
 # 中2：合同条件を「3組の辺」「2組の辺とその間の角」「1組の辺とその両端の角」に直して -r3 に差しかえた Section（2026-12-24）
 R3 = {"57", "58", "59", "60", "62", "65", "70", "71", "74", "75"}
-def rev2(sec): return "-r3" if str(sec) in R3 else "-r2"
+def rev2(sec): return "-r4" if STUDY else "-r3" if str(sec) in R3 else "-r2"

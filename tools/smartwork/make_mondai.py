@@ -4,7 +4,7 @@
 import sys, os, io, json
 import pymupdf
 from PIL import Image, ImageDraw, ImageOps
-from marks import table, DNAME, SET, PRE, GRADE
+from marks import table, study_y, DNAME, SET, PRE, GRADE
 W, H = 910, 1286          # 110dpi の A4（marks.py の座標のもと）
 OX, OY = (.03 * W, .03 * H) if SET == "2" else (0, 0)   # 中1 の座標はページ全体の画像のまま
 SC, MX, MY = .94, .06, .012   # 左に「解」ボタンの余白をとる
@@ -36,7 +36,11 @@ def main():
         marks, nav, btn = [], [], []
         fx = lambda x: round(MX + SC * (x + OX) / W, 4)
         fy = lambda y: round(MY + SC * (y + OY) / H, 4)
+        for d, y in zip((4, 5), study_y(sec)):      # 左ページの Study・Check（study_y は、できた問題PDFの 118dpi の px）
+            y0 = round(y / 1380 - .012, 4)
+            marks.append([1, y0, d, 0]); nav.append([1, y0, d, 0, DNAME[d]]); btn.append([1, fx(0), round(y / 1380, 4), d, 0, DNAME[d]])
         for d, y, L in ds:
+            if d > 3: continue
             y0 = max(0, fy(y) - .012)
             marks.append([2, y0, d, 0]); nav.append([2, y0, d, 0, DNAME[d]])
             if not L: btn.append([2, fx(0), fy(y), d, 0, DNAME[d]])
@@ -46,7 +50,7 @@ def main():
         name = f"{PRE}-{sec}-mondai"
         new.set_metadata({"title": f"スマートワーク{GRADE} Section {sec} 問題"})
         new.save(f"{out}/{name}.pdf", garbage=4, deflate=True)
-        json.dump({"keep": True, "pages": [ds[0][0], ds[0][0]], "marks": marks, "nav": nav, "btn": btn},
+        json.dump({"keep": True, "pages": [4, 1], "marks": marks, "nav": nav, "btn": btn},
                   open(f"{out}/{name}.daimon.json", "w"), ensure_ascii=False, separators=(",", ":"))
         if chk:
             pm = new[1].get_pixmap(dpi=75)

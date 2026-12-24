@@ -8,7 +8,7 @@
 | `make_mondai.py 元.pdf ../../public/materials [--check 画像フォルダ]` | スキャン（1見開き2ページ×38）→ `smart2-NN-mondai.pdf` ＋ `.daimon.json` |
 | `src/c1.py`〜`c6.py` | 解説の中身（56–60／61–65／66–70／71–79／80–85／86–93） |
 | `src/lib.py` | 解説の部品（図・証明・樹形図・さいころ・四分位数・CSS） |
-| `src/build.py ../../../public/materials [--all 全部版.pdf] [NN …]` | 解説PDF（Section別。`smart2-NN-kaisetsu-r2.pdf`）＋ `.daimon.json`。`src/` の中で実行。Chrome・BIZ UDPゴシック・playwright が必要 |
+| `src/build.py ../../../public/materials [--all 全部版.pdf] [NN …]` | 解説PDF（Section別。`smart2-NN-kaisetsu-r4.pdf`）＋ `.daimon.json`。`src/` の中で実行。Chrome・BIZ UDPゴシック・playwright が必要 |
 | `register.py` | materials.json に学校ごとのテスト範囲で登録（古い登録は入れかえ） |
 
 - 実行後に「注意」が出たら、その Section を画像で見る。`右はみ出し 1` ていどは問題なし。
@@ -16,7 +16,7 @@
 
 ## もっとやさしい解説（2026-12-20：くわしい解説でもわからない生徒用）
 
-- `cd src && python3 build.py 出力フォルダ --easy [--all 全部版.pdf] [NN …]` → `smart2-NN-yasashii.pdf` ＋ `.daimon.json`。中身は同じ c1〜c6.py から `ez.py` が組みかえる（答えは必ずくわしい解説と同じになる）。
+- `cd src && python3 build.py 出力フォルダ --easy [--all 全部版.pdf] [NN …]` → `smart2-NN-yasashii-r4.pdf` ＋ `.daimon.json`。中身は同じ c1〜c6.py から `ez.py` が組みかえる（答えは必ずくわしい解説と同じになる）。
 - 形：きかれていること → 考え方（たとえ）→ ことばカード（絵つき）→ コマ送り（1コマ＝1つのこと＋図）→ 答え → ひとことまとめ。
   - 証明：ゴール → 2つの三角形に色 → 等しいところを1コマに1つ（わけをやさしい言葉で）→ 合同条件カード → 証明を書く → ゴール。
   - 角度：わかった角を1コマに1つずつ図に書きこむ。＋−×が2つ以上の式は「計算の順番」を番号つきで出す。
@@ -34,7 +34,7 @@
 | `src/k1.py`〜`k5.py` | 解説の中身（64–72 作図／73–80 対称・おうぎ形・移動／81–89 立体・表面積と体積／90–96 位置関係・多面体・投影図・切り口／97–102 データ） |
 | `src/d1.py` | 中1の図の部品：平面の図（`fit` `ln` `pg` `arc` `dim`）、方眼 `Gd`、立体の見取図 `Sol`・`solid`（見えない辺は自動で点線）、`cyl` `cone` `ball`、表 `tbl`、ヒストグラム `hist`、コマ `komas`、作図のコマ送り `cq`（`tools/math_teiki/koma.py` を使う）、問題 `Q`（`ask=` きかれていること・`kg=` 考え方・`tip=` ひとことまとめ） |
 | `src/ez1.py` | やさしい解説の言葉：Section ごとの `SEC1`、ことばカード `WORDS1` |
-| `cd src && SMART_SET=1 python3 build.py 出力フォルダ [--easy] [--all 全部.pdf] [NN …]` | `smart1-NN-kaisetsu.pdf`／`--easy` で `smart1-NN-yasashii.pdf` ＋ `.daimon.json` |
+| `cd src && SMART_SET=1 python3 build.py 出力フォルダ [--easy] [--all 全部.pdf] [NN …]` | `smart1-NN-kaisetsu-r2.pdf`／`--easy` で `smart1-NN-yasashii.pdf` ＋ `.daimon.json` |
 | `src/vz.py` | 中1 やさしい解説：計算の「わけ」を目で見せる図。円の分け図 `pie`、テープ図 `tape`、円周 `circL`・円の面積 `circS`、てんびん `bal` `balstep`、絵の式 `oprow`、マス目 `gridrect`、長方形の半分 `halfrect`、板を積む `layers` `cyl_layers`、柱の中の錐 `pyr_in` `cone_in`、人数の点 `dots`、帯 `stackbar` `cumbar`、100マス `grid100`、数直線 `numline`、ならす `levelbars`、割合の帯 `propbars`、近づくようす `trend` |
 | `src/kv.py` | 中1 やさしい解説：表面積・体積（86〜89）のコマ（1コマ＝1つの計算＋そのわけの図） |
 | `SMART_SET=1 python3 register.py` | 中1の各学校に登録。数学の最初の教材が 5章-1〜5 → 64〜102、5章-6〜8（移動）→ 66〜、5章-9〜（作図）→ 66〜77・81〜 |
@@ -42,7 +42,7 @@
 - 解説は1つの内容（k1〜k5）から2種類できる：`step()`／`komas()` が、くわしい解説では横ならびのステップ、やさしい解説では1コマずつの大きな図になる。作図は手順の数だけコマが出る。
 - 計算の答えは、内容ファイルの中で `assert` して、解答と合わないとビルドが止まる（76・77・86〜89・97〜102）。
 - 割り算は `F(a, b)`（＝`{{a|b}}`）で縦の分数にする。`<<…>>`（緑のメモ）の最後を分数で終わらせない。
-- **中2のやさしい解説も同じ**（2026-12-22。`smart2-NN-yasashii-r2.pdf`）：図の部品は `src/ez.py` の `fracfig`（マスに色・約分は青わく）・`numtree`（樹形図の右はしに番号）・`gyfig`（逆：前と後ろを入れかえる）・`bal` `balstep`（てんびん）・`jump`（数直線を動く）・`bfig`（①②③の番号札つきの図）。`proof`・`pj`・`cg`・`gy`・`frac_koma` は自動で図が入る。c1〜c6.py の `step()` には `E(図)`（やさしい解説だけ）を4つ目に渡す。
+- **中2のやさしい解説も同じ**（2026-12-22。`smart2-NN-yasashii-r4.pdf`）：図の部品は `src/ez.py` の `fracfig`（マスに色・約分は青わく）・`numtree`（樹形図の右はしに番号）・`gyfig`（逆：前と後ろを入れかえる）・`bal` `balstep`（てんびん）・`jump`（数直線を動く）・`bfig`（①②③の番号札つきの図）。`proof`・`pj`・`cg`・`gy`・`frac_koma` は自動で図が入る。c1〜c6.py の `step()` には `E(図)`（やさしい解説だけ）を4つ目に渡す。
 - **中1のやさしい解説は、すべてのコマ（ステップ）に図を入れる**（2026-12-22 先生の指示：ステップごとに図、計算の理由が目で見てわかるように）。ファイル名は `smart1-NN-yasashii-r2.pdf`。
   - 1コマ＝1つの計算。計算のコマには、その「わけ」の図を付ける：おうぎ形＝円を分けた何こ分（`pie`）と、円周・円の面積を分けたテープ図（`tape`）／三角形＝長方形の半分／長方形＝1cm² のマス／表面積＝面の絵をたす（`oprow`）／体積＝底面の板を積む（`layers`）／錐＝同じ底面・高さの柱の3分の1／球＝同じ半径の円4つ分・1辺が半径の立方体／方程式＝てんびん／相対度数＝人数の点／累積＝帯／階級値＝数直線のまん中／平均＝柱をならす。
   - くわしい解説と同じ k1〜k5.py の中で、`EZ()`・`E(やさしい解説だけ, くわしい解説だけ)`・`zz(キー, ふつうのコマ)`（k5.py）で分ける。**くわしい解説の中身は変えない**（作り直したら、前の PDF と `pdftotext` でくらべる）。
@@ -136,3 +136,9 @@
 - 確かめ：出力の「△」（本文と合わない所）と「⚠ はみ出し」を直す。確かめ画像フォルダの `ya-名前-chk.png` で、印の最初と最後の字を見る。
 - 必要：`/home/claude/fonts/KleeOne-SemiBold.ttf`（google/fonts の ofl/kleeone）と BIZ UDPゴシック。
 - 登録は `python3 register_work.py`（`_Y` に作品を足す）。
+
+## Study・Check（左ページ）の解説（2026-12-24）
+
+- 中身：`src/st1.py`（中1）・`src/st2.py`（中2）の `ST[Section] = (lambda: Study, lambda: Check)`。`C(解説, 'ア …', 'イ …')` で、最後に「穴うめの答え」の枠が付く。`build.py` が STEP1 の前に自動で入れる（STEP1 は必ず新しいページから）。
+- 大問の番号は 4＝Study・5＝Check。問題PDF（1ページ目）での高さは `marks.py` の `study_y`。
+- `materials.json` は、ファイル名の番号（-rN）を変えるだけなら URL を置きかえるだけでよい（`register.py` はフォルダをうしろに書き直す）。
