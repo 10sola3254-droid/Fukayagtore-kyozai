@@ -204,14 +204,13 @@ _R = 'A 0,1.05;B 0,0;C 1.7,0'
 def cond_cards(end):
     e = plain(T(end)); hit = next((i for n, i in CONDS if n in e), None)
     if hit is None: return '', ''
-    cards = [('3辺', lambda: mini(_T, polys=['ABC'], tick={'AB': 1, 'BC': 2, 'CA': 3}, nolab='ABC'), '辺・辺・辺'),
-             ('2辺とその間の角', lambda: mini(_T, polys=['ABC'], tick={'AB': 1, 'BC': 2}, ang={'ABC': '1o'}, nolab='ABC'), '辺・角・辺'),
-             ('1辺とその両端の角', lambda: mini(_T, polys=['ABC'], tick={'BC': 1}, ang={'ABC': '1o', 'ACB': '2b'}, nolab='ABC'), '角・辺・角'),
+    cards = [('3組の辺', lambda: mini(_T, polys=['ABC'], tick={'AB': 1, 'BC': 2, 'CA': 3}, nolab='ABC'), '辺・辺・辺'),
+             ('2組の辺とその間の角', lambda: mini(_T, polys=['ABC'], tick={'AB': 1, 'BC': 2}, ang={'ABC': '1o'}, nolab='ABC'), '辺・角・辺'),
+             ('1組の辺とその両端の角', lambda: mini(_T, polys=['ABC'], tick={'BC': 1}, ang={'ABC': '1o', 'ACB': '2b'}, nolab='ABC'), '角・辺・角'),
              None,
              ('斜辺と他の1辺', lambda: mini(_R, polys=['ABC'], rt=['ABC'], hl={'AC': 'r'}, tick={'BC': 1}, nolab='ABC'), '直角＋斜辺＋辺'),
              ('斜辺と1つの鋭角', lambda: mini(_R, polys=['ABC'], rt=['ABC'], hl={'AC': 'r'}, ang={'ACB': '1o'}, nolab='ABC'), '直角＋斜辺＋角')]
     use = [4, 5] if hit >= 4 else [0, 1, 2]
-    if '組の' in e: cards = [(re.sub(r'^([123])辺', r'\1組の辺', c[0]), *c[1:]) if c else c for c in cards]      # 学校の書き方に合わせる
     global mini; _m = mini; mini = lambda P, **k: _m(P, w=112, h=76, **k)
     h = '<div class="cc">' + ''.join(f'<div class="{"on" if i == hit else ""}">{cards[i][1]()}<br>{cards[i][0]}<small>（{cards[i][2]}）</small></div>' for i in use) + '</div>'
     mini = _m

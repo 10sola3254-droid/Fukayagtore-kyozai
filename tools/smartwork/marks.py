@@ -150,3 +150,6 @@ def table():
             ds.append((d, int(y), L))
         out[sec] = ds
     return out
+# 中2：合同条件を「3組の辺」「2組の辺とその間の角」「1組の辺とその両端の角」に直して -r3 に差しかえた Section（2026-12-24）
+R3 = {"57", "58", "59", "60", "62", "65", "70", "71", "74", "75"}
+def rev2(sec): return "-r3" if str(sec) in R3 else "-r2"

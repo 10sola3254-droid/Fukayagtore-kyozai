@@ -5,7 +5,7 @@
    中1（Section 64〜102）：5章-1（直線と角）から → 64〜、5章-6（図形の移動）から → 66〜（64・65 をのぞく）、
    5章-9（基本の作図）から → 66〜77 と 81〜（64・65 と、移動の 78〜80 をのぞく）。"""
 import json, os, re
-from marks import TITLES, page_no, SET, PRE
+from marks import TITLES, page_no, SET, PRE, rev2
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../public")
 P = os.path.join(ROOT, "materials.json")
 d = json.load(open(P, encoding="utf-8"))
@@ -30,8 +30,8 @@ for f in schools:
     for s in secs:
         n = page_no(s); b = {"教科": "定期試験対策", "フォルダ": f + SUB, "単元": f"{s} {TITLES[s]}"}
         rows.append({**b, "細かい単元": f"問題（p.{n}〜{n+1}）", "URL": f"materials/{PRE}-{s}-mondai.pdf"})
-        rows.append({**b, "細かい単元": "くわしい解説", "URL": f"materials/{PRE}-{s}-kaisetsu{'-r2' if SET == '2' else ''}.pdf"})
-        rows.append({**b, "細かい単元": "やさしい解説", "URL": f"materials/{PRE}-{s}-yasashii-r2.pdf"})
+        rows.append({**b, "細かい単元": "くわしい解説", "URL": f"materials/{PRE}-{s}-kaisetsu{rev2(s) if SET == '2' else ''}.pdf"})
+        rows.append({**b, "細かい単元": "やさしい解説", "URL": f"materials/{PRE}-{s}-yasashii{rev2(s) if SET == '2' else '-r2'}.pdf"})
 for r in rows: assert os.path.exists(os.path.join(ROOT, r["URL"])), r["URL"]
 d += rows
 with open(P, "w", encoding="utf-8") as o:

@@ -161,9 +161,10 @@ if __name__=='__main__':
         def pdf(ss,title,path,per):
             tmp=f'/tmp/smart_out_{os.getpid()}.html';open(tmp,'w').write(HD.replace('%s',title,1)+('' if per else '<style>.q>.pb .mk .no{margin-right:8px!important}</style>')+(fk.HT if FURI else str)(FIXH(''.join(map(src,ss)))));g.goto('file://'+tmp);g.evaluate('document.fonts.ready')
             if FURI: NB=g.evaluate(fk.SVGJS);print('図のふりがな',NB[0],'重なり',len(NB[1]),*NB[1],sep=' | ')
-            r=g.evaluate(JS,[per]+([*getattr(__import__('marks').W,'EZZ',(1,734) if EIGO else (1.2,612)),f'{BOOK}{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
+            r=g.evaluate(JS,[per]+([*getattr(getattr(__import__('marks'),'W',None),'EZZ',(1,734) if EIGO else (1.2,612)),f'{BOOK}{GRADE} もっとやさしい解説'] if EZM else [1.13,649,'']));g.pdf(path=path,prefer_css_page_size=True,print_background=True,tagged=False);return r
         for s in secs:
             n=str(s[0]);f=f'{out}/{PRE}-{n}-'+(YS if EZM else KS)
+            if SET=='2': f=f[:-3]+__import__('marks').rev2(n)
             pos,w=pdf([s],f'{BOOK}{GRADE} '+('' if WORK else 'Section ')+f'{n} '+('もっとやさしい解説' if EZM else 'くわしい解説'),f+'.pdf',True);L=pos[n];fill=L.pop()
             j,miss=jmarks(n,L);json.dump(j,open(f+'.daimon.json','w'),ensure_ascii=False,separators=(',',':'))
             tot+=len(fill)-1;print(n,fill[1:]);bad+=w+miss
