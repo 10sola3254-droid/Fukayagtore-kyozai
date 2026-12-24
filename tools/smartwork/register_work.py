@@ -12,9 +12,13 @@ _T = {"botchan": "p.148〜158 坊っちゃん", "tanka": "p.166〜171 短歌の�
 _no = lambda *x: [k for k in _T if k not in ("bunpo2",) + x]
 TEXT = {"中2 上柴中": _no(), "中2 幡羅中": _no(), "中2 川本中": _no(), "中2 藤沢中": _no("natsu"), "中2 三尻中": _no("natsu"), "中2 明戸中": [k for k in _T if k not in ("natsu", "gaia", "manabu")],
         "中2 南中": _no("fuzokugo"), "中2 江南中": _no("tanka", "natsu", "gaia")}
+# やさしい教科書（教科書に問いと答え・心情・場面マップを書きこんだもの。src/ya_book.py。2026-12-24）
+_Y = {"botchan": "坊っちゃん（p.148〜158）", "tanka": "短歌の味わい・短歌十首（p.166〜171）", "natsu": "夏の葬列（p.176〜184）", "gaia": "ガイアの知性（p.198〜205）", "manabu": "学ぶ力（p.228〜233）", "buta": "豚（p.246〜247）", "merosu": "走れメロス（p.250〜266）"}
+YX = [{"教科": "定期試験対策", "フォルダ": sc, "単元": "国語（やさしい教科書）", "細かい単元": _Y[k], "URL": f"materials/kokugo-yasashii2-{k}.pdf"} for sc, L in TEXT.items() for k in L if k in _Y]
+assert all(os.path.exists(os.path.join(ROOT, x["URL"])) for x in YX)
 TX = [{"教科": "定期試験対策", "フォルダ": sc, "単元": "国語（教科書本文）", "細かい単元": _T[k], "URL": f"materials/kokugo-kyokasho2-{k}.pdf"} for sc, L in TEXT.items() for k in L]
 assert all(os.path.exists(os.path.join(ROOT, x["URL"])) for x in TX)
-d = [x for x in json.load(open(P, encoding="utf-8")) if not str(x.get("フォルダ", "")).endswith(SUB) and "/gkt2-2026-" not in x.get("URL", "") and "GKT 学力アップ" not in str(x.get("フォルダ", "")) and x.get("URL", "")[10:] not in {w[3] for w in WHOLE} and "/kokugo-kyokasho2-" not in x.get("URL", "")]
+d = [x for x in json.load(open(P, encoding="utf-8")) if not str(x.get("フォルダ", "")).endswith(SUB) and "/gkt2-2026-" not in x.get("URL", "") and "GKT 学力アップ" not in str(x.get("フォルダ", "")) and x.get("URL", "")[10:] not in {w[3] for w in WHOLE} and "/kokugo-kyokasho2-" not in x.get("URL", "") and "/kokugo-yasashii2-" not in x.get("URL", "")]
 d += [{"教科": "定期試験対策", "フォルダ": a, "単元": b, "細かい単元": c, "URL": "materials/" + f} for a, b, c, f in WHOLE]
 # フォルダ名：KIND（社会の「地理」「歴史」）か SUBJ（教科）＋ BOOK（学校ワーク／冬休み課題／学力アップ問題集）
 name = lambda W: getattr(W, "KIND", getattr(W, "SUBJ", "数学")) + getattr(W, "BOOK", "学校ワーク")
@@ -35,5 +39,5 @@ for f in sorted(glob.glob(HERE + "/wk_*.py")):
                 assert os.path.exists(os.path.join(ROOT, r["URL"])), r["URL"]
                 rows.setdefault((sc, name(W)), []).append((tuple(map(int, u[0].split("-"))), r))
 for sc in rows: rows[sc] = [r for _, r in sorted(rows[sc], key=lambda x: x[0])]; print(sc, len({r["単元"] for r in rows[sc]}), "単元")
-d += TX + [r for v in rows.values() for r in v]
+d += YX + TX + [r for v in rows.values() for r in v]
 with open(P, "w", encoding="utf-8") as o: o.write("[\n" + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in d) + "\n]\n")

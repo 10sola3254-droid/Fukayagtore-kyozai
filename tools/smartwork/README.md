@@ -108,3 +108,11 @@
 4. `python3 src/ekana.py` で全単語の読みを見て、直すものは `src/ekana.txt` に足す。
 5. `SMART_SET=e1 python3 src/build.py 出力 [--easy] [単元…]`（「注意なし」「要確認」を見る）→ `SMART_SET=e1 python3 make_work.py 出力 [確認画像]` → `public/materials/` に置く → `python3 register_work.py`。
 - 型を足すときは `src/ek.py` に `@g('名前')` の関数を作る（it → わけ, コマの題, 図のHTML）。主語・動詞の形は英文から自動で読む。
+
+## やさしい教科書（中2 国語。2026-12-24）
+
+- `python3 src/ya_book.py 名前 教科書画像フォルダ 出力 [確かめ画像フォルダ]` → `kokugo-yasashii2-名前.pdf`。名前＝merosu・botchan・natsu・gaia・manabu・tanka・buta。
+- 中身は `src/ya_名前.py`：`A`＝書きこみ（`Q` 問いと答え・`K` 心情（説明文は筆者の考え）・`R` ポイント・`H` 表現・`G` 語句・`C` 前の続き・`S` 場面の始まり）。本文は `'前後の文==印を付ける所=='` と書く（ページは自動でさがす。`p=` で指定もできる）。`SCENES`＝場面マップ、`SUM`＝ページの一言、`INFO`＝前後のページ（人物・流れ・心情曲線・まとめ・確認テスト）。短歌と豚は、学校ワークのデータ（V）の場所をそのまま使う。
+- 確かめ：出力の「△」（本文と合わない所）と「⚠ はみ出し」を直す。確かめ画像フォルダの `ya-名前-chk.png` で、印の最初と最後の字を見る。
+- 必要：`/home/claude/fonts/KleeOne-SemiBold.ttf`（google/fonts の ofl/kleeone）と BIZ UDPゴシック。
+- 登録は `python3 register_work.py`（`_Y` に作品を足す）。
