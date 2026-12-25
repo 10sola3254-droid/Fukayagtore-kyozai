@@ -29,7 +29,7 @@ def snap(p, x, y):
             s = None
     c = [q for q in r if abs(q - y) < 12]
     return round(min(c, key=lambda q: abs(q - y)), 1) if c else y
-NUM = ('1k', '2a', '1h'); TH = .62 if k == '1h' else .7      # □のないワーク
+NUM = ('1k', '2a', '1h', '2w'); TH = .62 if k in ('1h', '2w') else .7      # □のないワーク
 N_ = {}; pos = {}; bad = 0
 for j, d in enumerate(L):
     p, y = d['p'], d['y']; key = f'{p}:{y}'; assert key not in pos, key
@@ -48,7 +48,7 @@ for j, d in enumerate(L):
         if p not in B: B[p] = [(x, v) for _, x, v in __import__('ew_num').nums(doc[p - 1], TH)] if k in NUM else boxes(doc[p - 1])
         b = [q for q in B[p] if y + 6 < q[1] < nx - 6 and q[0] < (170 if k in NUM else 130) and not (k in NUM and q[1] > 1035)]
         if rg: u, w = map(float, rg.split('-')); b = [q for q in B[p] if y + 6 < q[1] < nx - 6 and u < q[0] < w]
-        if b: m = np.median([q[0] for q in b]); b = [q for q in b if abs(q[0] - m) < (8 if k == '1h' else 25)]
+        if b: m = np.median([q[0] for q in b]); b = [q for q in b if abs(q[0] - m) < (8 if k in ('1h', '2w') else 25)]
     if 'up' in d['fl']: b = [(x, v - 15) for x, v in b]      # □が番号の下にある問題
     if len(b) != d['c']: bad += 1; print('△', key, d['n'], '問', d['c'], '位置', [(round(x), round(v)) for x, v in b])
     pos[key] = [[round(x, 1), round(v, 1)] for x, v in b]

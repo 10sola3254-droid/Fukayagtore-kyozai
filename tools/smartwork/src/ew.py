@@ -7,10 +7,11 @@ from ek import g, form, cards, stack, phr, line, rest, X, G
 H = os.path.dirname(os.path.abspath(__file__))
 TTL = {'語句': '必ず覚えたい語句', 'A': 'Ａ 基本を確認する！ ', 'B': 'Ｂ 伝える練習をする！ ', '問題': '問題練習 ', 'テスト': 'まとめテスト ', 'まとめ': '文法のまとめ ', '単語': '単語チェック', '表現': '重要表現', '会話': '会話練習', '作文': '作文練習', 'ドリル': '場面別ドリル', '言いかえ': '日本語パラフレーズ', '読解': '読解のコツ'}
 ek.TTL.clear(); ek.TTL.update(TTL)
+_R = 'close select sell'.split(); ek.IRR['sell'] = ['sold', 'sold']; ek.VB |= set(_R); ek.PAST.update({ek.ed(v): v for v in _R}); ek.PP.update({ek.pp(v): v for v in _R})
 # ---------------- 型
 ADJ = [('sure', 'きっと～だと思う（確信している）'), ('glad', '～してうれしい'), ('happy', '～してうれしい'), ('sorry', '～してすまなく思う'), ('surprised', '～に驚いている'), ('excited', '～にわくわくしている'), ('sad', '～で悲しい')]
 AJ = dict(ADJ); AC = [(j.split('（')[0], e) for e, j in ADJ if e != 'happy']
-BTR = re.compile(r"^(?:- )?(.*?(?:'m|’m| am| is| are| was| were)) (sure|glad|happy|sorry|surprised|excited|sad)(?: that)? (.*)$")
+BTR = re.compile(r"^(?:- )?(.*?(?:'m|’m|'re|’re| am| is| are| was| were)) (sure|glad|happy|sorry|surprised|excited|sad)(?: that)? (.*)$")
 def _bt(it):
     s = next(x for x in it['S'] if BTR.match(x['pl'])); m = BTR.match(s['pl']); a = m[2]
     return a, stack(form((m[1], '主語 ＋ be動詞'), (a, AJ[a].split('（')[0], 1), ('that', 'つなぐ言葉', 1), (rest(m[3])[:38], '主語＋動詞の文')), cards(AC, [e for _, e in AC].index('glad' if a == 'happy' else a)))

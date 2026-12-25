@@ -1,0 +1,506 @@
+# 英語の学校ワーク 中2 川本中（NEW HORIZON 2 準拠）。書き方は e1.txt と同じ。ページは e2w.src.json の通し番号。答えはワークに解答がないため自分で解いたもの
+== 72|Unit 5 be sure that ～「きっと～だ」|p.72〜73|1-2|[[be動詞 ＋ 様子・気持ち ＋ that ＋ 主語 ＋ 動詞]]。I am [[sure]] that ～＝きっと～だと確信している、I'm [[glad]] that ～＝～してうれしい。\nthat は省略できる（なくても同じ意味）。
+@1:470 基本1 #bt | 95,672 95,714 95,756
+I am [sure] [that] / English is important. = 私は確信しています / 英語は大切だと
+I am [sure] [that] / [we] will win. = 私は確信しています / 私たちが勝つと !that のうしろに「だれが」＝we を続ける
+[I am sure that] / [you will like this.] = 私は確信しています / あなたがこれを気に入ると !絵の下の you will like this を that のうしろに続ける
+@1:823 基本2 #bt x=94 | 852 916 979
+I'm [sure] [it] / will be sunny / tomorrow. = 私は確信しています / 晴れだと / 明日 !空らんが2つなので that は省略。天気を言う主語 it を入れる（I'm sure that it will ～ の that がない形）
+I am / [glad] [that] / you joined us. = 私は～です / うれしい / あなたが私たちの仲間に加わってくれて !happy でもよい
+I'm / [glad] [many] / people listen to my song. = 私は～です / うれしい / 多くの人々が私の歌を聞いてくれて !空らんのうしろが people なので many（多くの）が必要。that は省略されている
+@2:55 語句 #voc b=195 | 81,85 81,111 81,139 81,168 352,86 352,114 352,141 352,169
+[useful] = 役に立つ、有用な !useful＝役に立つ、有用な
+[young] = 若い、幼い !young＝若い、幼い
+[baby] = 赤ん坊 !baby＝赤ん坊。複数形は babies
+[pull] = …をひく、ひっぱる !pull＝ひく、ひっぱる。反対は push（押す）
+sign = [標識、看板、掲示] #ej
+remove = […を取り除く] #ej
+situation = [状況] #ej
+spread = […を広げる、広める] #ej
+@2:243 発展1 #bt x=64 | 274 336 398
+[I'm sure that] / [this singer will be popular soon.] = 私は確信しています / この歌手がまもなく人気になると !もとの文を that のうしろにそのまま続ける
+[We're glad that] / [we can visit Hawaii this summer.] = 私たちはうれしいです / この夏ハワイを訪れることができて !「私たちは」なので We're（We are）。happy でもよい
+[I'm surprised that] / [you won first place.] = 私は驚いています / あなたが1位を取って !「～して驚いた」＝be surprised that ～。過去のこととして I was surprised that ～ と書いてもよい
+@2:470 発展2 #bt x=62 | 501 590
+Tom / [is sure Kate will come to] / his party. = トムは / ケイトが来ると確信しています / 彼のパーティーに !that が省略された文。sure のすぐあとに Kate will come を続ける
+I'm / [glad you got interested in Japanese culture]. = 私はうれしいです / あなたが日本文化に興味を持ってくれて !get interested in ～＝「～に興味を持つ」。ここも that が省略されている
+@2:710 場面 #bt x=64 | 901 966
+[I'm sure that] / [he will like them.] = 私は確信しています / 彼がそれらを気に入ると !マンガの「絶対そう！」から、「ガクはきっと（ぎょうざを）気に入るよ」という文にする（答えは例）
+[I'm glad that] / [I got the present.] = ぼくはうれしいです / そのプレゼントをもらって !ヒントの「私はプレゼントをもらってうれしい」を英語にする。happy でもよい
+== 74|Unit 5 まとめ|p.74〜75|3-4|語句の復習と、Unit 5 の文法のまとめ。\n[[what to ～]]（何を～すべきか）・[[how to ～]]（～のし方）・[[where to ～]]（どこへ～すべきか）、[[be sure／glad that ～]]。
+@3:143 A1 #voc x=89 | 174 219 265 311 356 402 448 494 540 585
+Your grandmother / looks very [young]. = あなたのおばあさんは / とても若く見えます !young＝若い、幼い
+You can / [touch] some animals / in the zoo. = あなたはできます / いくつかの動物にふれる / その動物園で !touch＝～にさわる、ふれる。can のうしろはもとの形
+There were two [babies] / on the bed. = 2人の赤ん坊がいました / ベッドの上に !baby（赤ん坊）。two があるので複数形の babies にする
+I asked a [staff] member / about the menu. = 私は従業員のメンバーにたずねました / メニューについて !staff＝職員、従業員
+A woman / was [pulling] / heavy baggage. = 女の人が / ひっぱっていました / 重い手荷物を !pull（ひっぱる）。was があるので ing 形にする
+This sign is [useful] / for foreign people. = この掲示は役に立ちます / 外国の人々の !useful＝役に立つ
+These [facilities] / help many children. = これらの施設は / 多くの子供たちの役に立ちます !facility（施設）。These があるので複数形。y を i にかえて facilities
+[Removing] barriers / is necessary. = 障壁を取り除くことは / 必要です !remove（取り除く）。「～すること」が主語なので ing 形。To remove でもよい（1語なら Removing）
+These are [bottles] / with special shapes. = これらはボトルです / 特別な形をした !bottle（びん、ボトル）。These are なので複数形
+He [spread] his idea / around Japan / in 2010. = 彼は自分のアイディアを広めました / 日本中に / 2010年に !spread（広げる、広める）は、過去形も同じ spread
+@3:648 A2 #nt x=91 | 682 736 791 846
+Come and take a rest / [over] [here]. = ひと休みしに来なさい / こちらで !over here＝「こちらに、こちらで」。over there は「向こうに」
+Anyone can join the team, / [regardless] [of] / age or ability. = だれでもそのチームに加わることができます / ～にかかわらず / 年齢や能力 !regardless of ～＝「～にかかわらず」
+I like / [both] playing sports / [and] watching them. = 私は好きです / スポーツをすることも / それを見ることも !both A and B＝「A も B も両方とも」
+[Thanks] [to] your help, / I'll finish my homework / soon. = あなたの助けのおかげで / 私は宿題を終えます / まもなく !thanks to ～＝「～のおかげで」
+@3:915 A3 #nt x=80 | 950
+[Thanks to my family,] / [I enjoyed my trip.] = 家族のおかげで / 私は旅行を楽しみました !Thanks to ＋ 人・もの, のあとに文を続ける（答えは例）
+@4:133 B1 #qto x=52 | 163 216 271 324
+I'm [sure] [that] / these books are useful. = 私は確信しています / これらの本は役に立つと !「きっと」＝be sure that ～ #bt
+Yuka doesn't understand / [what] [to] [do]. = 由香は理解していません / 何をすべきか
+I was [glad] [that] / I won the game. = 私はうれしかったです / 試合に勝って !happy でもよい #bt
+I can show / [you] [how] [to] / play the guitar. = 私は見せることができます / あなたに～のし方を / ギターをひく #qh
+@4:412 B2 #qto x=50 | 446 528 611
+[Could you show me] / [how to use the computer?] = 私に見せて（教えて）いただけませんか / そのコンピュータの使い方を !Could you ～?＝「～していただけませんか」 #qh
+[I'm sad that] / [Ryo can't come here.] = 私は悲しいです / 亮がここへ来られなくて #bt
+[I don't know] / [where to go.] = 私はわかりません / どこへ行くべきか
+@4:733 B3 #qh x=50 | 980
+[Could you tell me] / [how to improve my English skills?] = 私に教えていただけませんか / 私の英語の技術を上達させる方法を !リストから1つえらんで how to ＋ 動詞のもとの形 を作る（答えは例）。I want to know how to stay healthy. のような文でもよい
+== 77|数えられない名詞って何？|p.77|5-5|1つ、2つと[[数えられるもの]] → 複数形にできる（games・cats）。\n[[数えられないもの]]（水・牛乳・お金・宿題・情報など）→ 複数形にしない。a・an もつけない。
+@5:470 練習 #kz x=45 | 510 581 654 726 798
+Would you like some / [milk] / in your tea? = いくらか入れますか / 牛乳を / 紅茶に !milk（牛乳）は決まった形のない液体なので、数えられない → そのまま
+We have a lot of [games] / in August. = 私たちはたくさん試合があります / 8月に !game（試合）は1試合、2試合と数えられる → 複数形 games
+I have a lot of [homework] / today. = 私はたくさん宿題があります / 今日は !homework（宿題）は数えられない → そのまま
+My grandmother has / some [cats]. = おばあちゃんは飼っています / 何匹かのネコを !cat（ネコ）は1匹、2匹と数えられる → 複数形 cats
+I need some [money] / to buy lunch. = 私はいくらかお金が必要です / 昼食を買うために !money（お金）は「お金」という考えそのものなので、数えられない → そのまま
+== 78|Unit 6 ① 比較級・最上級（-er・-est）|p.78〜79|6-7|2つを比べて「～よりも…」＝[[-er ＋ than ～]]。\n3つ以上で「～の中でいちばん…」＝[[the ＋ -est ＋ of（in）～]]。
+@6:468 基本1 #c1 | 102,688 102,728 102,769
+Aki's pencil is / [longer] [than] Miho's. = 亜紀のえんぴつは～です / 美穂のものよりも長い
+Japan [is] / [larger] [than] New Zealand. = 日本は～です / ニュージーランドよりも大きい !large は e で終わるので r だけつける。be動詞の is も忘れない
+[A soccer ball is] / [bigger than a tennis ball.] = サッカーボールは～です / テニスボールよりも大きい !絵の下の big を使う。g を重ねて bigger
+@6:823 基本2 #c2 | 102,857 102,920 102,984
+This photo is / the [nicest] / of the five. = この写真は～です / いちばんすてき / 5枚の中で
+My bag is / [the] [heaviest] / of these bags. = 私のかばんは～です / いちばん重い / これらのかばんの中で !heavy は y を i にかえて est
+February is / [the] [shortest] [of] / all months. = 2月は～です / いちばん短い / 全ての月の中で !「全ての」（all）の前なので of
+@7:55 語句 #voc b=190 | 73,80 73,109 73,137 73,166 350,80 350,109 350,137 350,166
+[quiz] = クイズ !quiz＝クイズ、小テスト
+[court] = （テニスなどの）コート !court＝（テニスなどの）コート
+[large] = 大きい、広い !large＝大きい、広い
+[light] = 軽い !light＝軽い。「光・明かり」という意味もある
+than = [～よりも] #ej
+trivia = [雑学的な知識] #ej
+small = [小さい] #ej
+heavy = [重い] #ej
+@7:240 発展1 #c1 x=55 | 271 332 395
+[My father] / [is younger than my mother.] = 父は / 母よりも若いです
+[Mt. Fuji] / [is the highest in Japan.] = 富士山は / 日本でいちばん高いです !in Japan（日本の中で）があるので最上級。the を忘れない #c2
+[Which is warmer,] / [spring or fall?] = どちらのほうが暖かいですか / 春と秋では !「どちらのほうが～ですか」＝Which is ＋ 比較級, A or B? #nt
+@7:466 発展2 #c1 x=53 | 499 588
+[Your shoes] / [are cuter than mine.] = あなたのくつは / 私のものよりもかわいいです !cute は e で終わるので r だけつけて cuter
+[Which is the newest] / [of these four?] = どれがいちばん新しいですか / これら4つの中で #c2
+@7:702 場面 #c2 x=52 | 900 966
+Sho / [is the tallest of] / the five. = ショウは / いちばん背が高いです / 5人の中で !the five は数なので of
+[I think] / [Gaku is cooler than Sho.] = 私は思います / ガクはショウよりもかっこいいと #c1
+== 80|Unit 6 ② more・most を使う比較|p.80〜81|8-9|つづりの長い語（popular・important・useful など）は、形をかえずに前に [[more]]／[[the most]] を置く。\n[[more ～ than …]]＝…よりも～、[[the most ～]]＝いちばん～。
+@8:465 基本1 #c3 | 94,685 94,726 94,769
+This restaurant is / [more] [popular] / than that one. = このレストランは～です / もっと人気がある / あのレストランよりも
+This poster is / [more] [wonderful] / [than] that one. = このポスターは～です / もっとすばらしい / あのポスターよりも
+[This book is] / [more interesting] / [than that one.] = この本は～です / もっとおもしろい / あの本よりも !絵の下の interesting を使う
+@8:823 基本2 #c3 | 92,856 92,920 92,984
+Studying is / the [most] [important] / of all. = 勉強することは～です / いちばん大切 / 全ての中で
+This dictionary is / the [most] [useful] / [of] these. = この辞書は～です / いちばん役に立つ / これらの中で !these（これら）は複数のものなので of
+That's / [the] [most] [famous] zoo / in our town. = あれは～です / いちばん有名な動物園 / 私たちの町で !a を the にかえて、famous の前に most を置く
+@9:52 語句 #voc b=192 | 77,74 77,102 77,131 77,159 356,78 356,106 356,135 356,162
+[skill] = 腕前、技術 !skill＝腕前、技術
+[favorite] = いちばん好きな !favorite＝いちばん好きな、お気に入りの
+[answer] = 答え、返事 !answer＝答え、返事
+[ask] [about] = …についてたずねる !ask about ～＝～についてたずねる
+survey = [調査] #ej
+curling = [カーリング] #ej
+strategy = [戦略、作戦] #ej
+I'd like to … = [私は…したいです] #ej
+@9:237 発展1 #c3 x=56 | 268 330 392
+[I think] / [science is more interesting than math.] = 私は思います / 理科は数学よりもおもしろいと
+[Soccer is] / [the most exciting sport] / [for me.] = サッカーは～です / いちばんわくわくするスポーツ / 私にとって !an を the にかえて、exciting の前に most を置く
+[Japanese is] / [more difficult than English.] = 国語（日本語）は～です / 英語よりも難しい !「英語は日本語より簡単」＝「日本語は英語より難しい」。easy の反対の difficult を使う
+@9:466 発展2 #c3 x=54 | 496 585
+[American movies are] / [more popular] / [than other movies.] = アメリカ映画は～です / もっと人気がある / ほかの映画よりも
+[What's] / [the most important thing] / [for you?] = 何ですか / いちばん大切なことは / あなたにとって !What's（What is）で始める。the most important thing＝「いちばん大切なこと」
+@9:704 場面 #c3 x=54 | 900 966
+“The Earth” / [is more popular than] / “Blue Season.” = 「ジ・アース」は / もっと人気があります / 「ブルーシーズン」よりも !絵のランキングで The Earth が1位、Blue Season が2位（答えは例）
+[“Battle” is] / [the most exciting movie.] = 「バトル」は～です / いちばんわくわくする映画 !「わくわくする」＝exciting
+== 82|Unit 6 ③ better・best「～のほうが好き」|p.82〜83|10-11|「B よりも A が好き」＝[[like A better than B]]。\n「A がいちばん好き」＝[[like A the best]]。better・best は good・well・very much の比べる形。
+@10:466 基本1 #c4 | 101,673 101,719 101,764
+I like soccer / [better] [than] baseball. = 私はサッカーが好きです / 野球よりも
+I like English / [better] [than] [math]. = 私は英語が好きです / 数学よりも
+[I like cats] / [better than dogs.] = 私はネコが好きです / イヌよりも !絵の下の cats / dogs を使う。好きなほう（cats）を先に
+@10:822 基本2 #c4 | 101,856 101,920 101,983
+I like blue / the [best] / of all colors. = 私は青が好きです / いちばん / 全ての色の中で
+Many people like / this place / [the] [best] / in my town. = 多くの人々が好きです / この場所を / いちばん / 私の町で
+My sister [likes] pandas / the [best] / of all animals. = 私の妹はパンダが好きです / いちばん / 全ての動物の中で
+@11:52 語句 #voc b=192 | 82,82 82,111 82,140 82,170 362,82 362,111 362,140 362,170
+[graph] = グラフ、図表 !graph＝グラフ、図表
+[percent] = パーセント !percent＝パーセント
+[half] = 半分、2分の1 !half＝半分、2分の1。「ハーフ」と読み、l は読まない
+[more] [than] = …より多くの !more than ～＝～より多くの
+according to = [～によれば] #ej
+as for = [～について言えば、～に関しては] #ej
+in conclusion = [結論として] #ej
+such as = [（たとえば）～のような] #ej
+@11:243 発展1 #c4 x=62 | 276 339 401
+[Anna likes fruit] / [better than vegetables.] = アナはくだものが好きです / 野菜よりも
+[I like the song] / [the best] / [of all his songs.] = 私はその歌が好きです / いちばん / 彼の全ての歌の中で
+[Do you like this cap] / [better than that one?] = あなたはこの帽子が好きですか / あの帽子よりも
+@11:471 発展2 #c4 x=62 | 503 594
+I / [like watching sports] / [better than playing them]. = 私は / スポーツを見ることが好きです / それをするよりも !比べているのは「見ること」と「すること」。them は sports のこと
+John / [likes London the best] / [of all cities] / in the U.K. = ジョンは / ロンドンがいちばん好きです / 全ての都市の中で / 英国の
+@11:710 場面 #c4 x=62 | 903 967
+[I like winter] / [the best] / [of all seasons.] = 私は冬が好きです / いちばん / 全ての季節の中で !絵で、雪だるま（冬）が No.1 になっている（答えは例）
+[I like spring] / [better than winter.] = 私は春が好きです / 冬よりも
+== 84|Unit 6 ④ as ～ as「同じくらい～」|p.84〜85|12-13|「…と同じくらい～」＝[[as ＋ もとの形 ＋ as …]]。er や more はつけない。\n「…ほど～ではない」＝[[not as ＋ もとの形 ＋ as …]]。
+@12:466 基本1 #c5 | 94,686 94,726 94,765
+This shirt is / [as] [nice] / as that one. = このシャツは～です / 同じくらいすてき / あのシャツと
+This car is / [as] [new] [as] that one. = この車は～です / あの車と同じくらい新しい
+[This computer is] / [as good as that one.] = このコンピュータは～です / あのコンピュータと同じくらいよい !絵の下の good を使う
+@12:827 基本2 #c5 | 94,859 94,922 94,986
+China is / [as] [large] / as America. = 中国は～です / 同じくらい広い / アメリカと
+It's as / [cold] [as] yesterday. = 同じくらい～です / 昨日と同じくらい寒い
+David ran / [as] [fast] [as] Kevin. = デイビッドは走りました / ケビンと同じくらい速く
+@13:60 語句 #voc b=202 | 85,88 85,116 85,144 85,172 363,88 363,116 363,144 363,172
+[letter] = 文字 !letter＝文字、手紙
+[topic] = 話題、トピック !topic＝話題、トピック
+[speaker] = 話す人、演説者 !speaker＝話す人、演説者。speak ＋ er
+[comment] = 批評、コメント !comment＝批評、コメント
+feedback = [反応、意見] #ej
+contact = [連絡、接触] #ej
+data = [データ、資料、情報] #ej
+content = [中身、内容] #ej
+@13:248 発展1 #c5 x=68 | 280 341
+[In Japan,] / [soccer is as popular as baseball.] = 日本では / サッカーは野球と同じくらい人気があります
+[My brother can cook] / [as well as my mother.] = 私の兄は料理ができます / 私の母と同じくらいじょうずに
+@13:411 発展2 #c5 x=66 | 443 531 619
+[Your presentation was] / [as great as Anna's.] = あなたのプレゼンテーションは～でした / アナのと同じくらいすばらしい !Anna's＝Anna's presentation（アナの発表）。発表どうしを比べる
+[Riko studies English] / [as hard as you.] = 理子は英語を勉強します / あなたと同じくらい熱心に
+[I'm not] / [as busy as my mother.] = 私は～ではありません / 母ほど忙しい
+@13:708 場面 #c5 x=65 | 902 966
+It's / [as cool as the blue one]! = それは～だ / 青いのと同じくらいかっこいい !吹き出しで、青と赤のジャケットが「＝」（同じ）になっている。one は jacket のこと
+[It's not as expensive] / [as the blue one.] = それは高くないです / 青いものほど
+== 86|Unit 6 まとめ|p.86〜87|14-15|語句の復習と、比較の文法のまとめ。\n[[-er than]]・[[the -est]]・[[more ～ than]]・[[the most ～]]・[[like A better than B]]・[[like A the best]]・[[as ～ as]]。
+@14:137 A1 #voc x=89 | 166 210 256 302 348 393 439 485 530 577
+I can't see / some of the small [letters] / well. = 私は見えません / その小さい文字のいくつかが / よく !letter＝文字。some of the ～ なので複数形
+I like watching / [quiz] shows. = 私は見るのが好きです / クイズ番組を !quiz show＝クイズ番組
+What is the [topic] / of your presentation? = トピックは何ですか / あなたたちの発表の !topic＝話題、トピック
+[Half] of my classmates / walk to school. = 私の同級生の半分は / 歩いて学校に来ます !half of ～＝～の半分。文のはじめなので大文字
+There are two tennis [courts] / in the park. = テニスコートが2面あります / その公園には !court＝コート。two があるので複数形
+The [content] of your speech / was too difficult. = あなたのスピーチの内容は / 難しすぎました !content＝中身、内容。was なので s をつけない
+We used three [graphs] / to show our data. = 私たちは3つのグラフを使いました / データを示すために !graph＝グラフ。three があるので複数形
+Curling needs / great strategy and [skill]. = カーリングは必要とします / すぐれた戦略と技術を !skill＝腕前、技術。skills でもよい
+You're a very good / English [speaker]. = あなたはとてもじょうずな～です / 英語を話す人 !speaker＝話す人
+The foreign man / [spoke] in Japanese / then. = その外国の男性は / 日本語で話しました / そのとき !speak の過去形は spoke
+@14:643 A2 #nt x=89 | 676 730 786 841
+[According] [to] his blog, / that restaurant is recommended. = 彼のブログによれば / あのレストランがおすすめです !according to ～＝「～によれば」
+[More] [than] / 80 percent of us / have a smartphone. = ～より多く / 私たちの80パーセントが / スマートフォンを持っています !more than ～＝「～より多くの」
+[In] [conclusion], / we should read more books. = 結論として / 私たちはもっと多くの本を読むべきです !in conclusion＝「結論として」。発表の最後で使う
+I enjoy winter sports, / [such] [as] skiing and skating. = 私はウィンタースポーツを楽しみます / スキーやスケートのような !such as ～＝「（たとえば）～のような」
+@14:910 A3 #nt x=80 | 942
+[I like fruits] / [such as apples and oranges.] = 私はくだものが好きです / リンゴやオレンジのような !such as のうしろに、例を2つならべる（答えは例）
+@15:137 B1 #c3 x=60 | 167 220 270 323
+This is / the [most] [famous] movie / in Japan. = これは～です / いちばん有名な映画 / 日本で
+Keiko is / [the] [shortest] [of] the three. = 恵子は～です / 3人の中でいちばん背が低い !「背が低い」＝short。the three は数なので of #c2
+Do you like blue / [better] [than] red? = あなたは青が好きですか / 赤よりも #c4
+This flower is / [more] [beautiful] [than] that one. = この花は～です / あの花よりも美しい
+@15:396 B2 #c5 x=58 | 430 483 565
+[Rika can swim] / [as fast as Ken.] = 理香は泳ぐことができます / 健と同じくらい速く
+[I think] / [English is easier than math.] = 私は思います / 英語は数学よりも簡単だと !「数学は英語より難しい」＝「英語は数学より簡単」。easy は y を i にかえて easier #c1
+[My sister likes baseball] / [the best] / [of all sports.] = 私の姉は野球が好きです / いちばん / 全てのスポーツの中で !very much のかわりに the best を使う #c4
+@15:665 B3 #exc x=58 | 965
+[My brother runs] / [faster than me.] = 私の兄は走ります / 私よりも速く !身の回りの人を、比べる文で紹介する。My mother is as busy as my father.（母は父と同じくらい忙しい）なども書ける
+== 89|Real Life English 6 電車の乗りかえ|p.89|16-16|道をたずねる：[[Could you tell me how to get to ～?]]＝～への行き方を教えてくださいませんか。\n案内する：[[Take the ～ Line.]]＝～線に乗ってください、[[change trains]]＝電車を乗りかえる。
+@16:327 語句 #voc b=402 | 60,358 60,384 408,358 408,384
+[line] = 線、電線、路線 !line＝線、路線
+[Goodbye] = さようなら !Goodbye.＝さようなら。Bye. は短い言い方
+direction = [方向、方角] #ej
+Shall I …? = [（私が）…しましょうか] #ej
+@16:440 M1 #tr x=58 | 471 526 580
+Could you [tell] [me] / how to get to Shibuya Station? = 私に教えてくださいませんか / 渋谷駅への行き方を
+[Take] the Chuo Line. = 中央線に乗ってください
+It'll [take] / about ten minutes. = かかります / 約10分 !take は「（時間が）かかる」という意味もある。will のうしろなので、もとの形
+@16:665 M2 #tr L=①,②,③,④,⑤ x=58 b=1022 | 813 868 924 951 979
+Could you tell me / [how] to get to Asahi Station? = 私に教えてくださいませんか / 朝日駅への行き方を
+Take the Blue Line / to Wakaba, / and change [trains] there. = ブルーラインに乗ってください / わかばまで / そしてそこで電車を乗りかえてください !電車を乗りかえるときは2本の電車が必要なので、複数形の trains
+[Which] line / should I take / from Wakaba? = どの路線に / 私は乗ればよいですか / わかばから !「どの～」＝Which ～
+Asahi Station is / [two] stops / from Wakaba. = 朝日駅は～です / 2駅目 / わかばから !路線図のグリーンラインで、わかば → あおば → あさひ なので2駅
+[Shall] I go with you? = 私がいっしょに行きましょうか !Shall I ～?＝「（私が）～しましょうか」
+== 90|比較の使い分け（Q1〜Q3）|p.90|17-17|2つを比べる → [[-er／more ～ than]]。3つ以上でいちばん → [[the -est／the most ～]]。同じくらい → [[as ～ as]]。
+@17:62 Q1 #c2 | 48,90 48,118
+Ryo runs / [the fastest] / in our class. = 遼は走ります / いちばん速く / クラスで !in our class（クラスの中で）があるので最上級
+America is / [larger than] Japan. = アメリカは～です / 日本より大きい !うしろに比べる相手 Japan があるので「～よりも」の形 #c1
+@17:160 Q2 #c1 | 45,194 42,296 40,398 38,500
+My sister is / [taller than] my mother. = 妹は～です / 母より背が高い
+Math is / [the most difficult] / of all subjects. = 数学は～です / いちばん難しい / 全ての教科の中で !difficult は長い語なので most #c3
+I can swim / [as well as] you. = ぼくは泳げます / きみと同じくらいじょうずに !「じょうずに」＝well。as と as ではさむ #c5
+Your bag is / [heavier than] mine. = あなたのかばんは～です / 私のより重い !heavy は y を i にかえて heavier
+@17:607 Q3 #c2 b=835 | 37,650 35,753
+[My mother gets up] / [the earliest] / [in my family.] = 私の母は起きます / いちばん早く / 私の家族の中で !○○に入る人は自分の家族に合わせてかえる（答えは例）
+[I am younger than you.] = 私はあなたより若いです !女の子は「私17歳なんだ」と言っている。相手より年下なら younger、年上なら older（答えは例） #c1
+== 92|Unit 5〜6 シャッフルテスト|p.92〜93|18-19|Unit 5・6 のまとめ。[[疑問詞 ＋ to]]（how to など）、[[be sure／glad that]]、[[比較級・最上級・as ～ as]]。\n文を見て、どの文法を使うかを自分で見分ける。
+@18:390 ス1 #qto x=117 | 417 466 516
+I can't remember / [how to] make cakes. = 私は思い出せません / ケーキの作り方を
+I'm [sure that] / you will be a good doctor. = 私は確信しています / あなたがよい医者になると !うしろに you will be ～ という文が続くので that #bt
+Mr. Tanaka / [told us how] to walk / to the station. = 田中先生は / 私たちにどのように歩いて行くか教えてくれました / 駅まで !tell ＋ 人（us）＋ how to ～ の順 #qh
+@18:785 ス2 #c5 x=117 | 803 828 852 877 926 975
+Ken runs / [as] fast as Sho. = 健は走ります / 翔と同じくらい速く
+Hokkaido is / [colder than] Okinawa. = 北海道は～です / 沖縄より寒い #c1
+I feel [better] today / than yesterday. = 今日は気分がよいです / 昨日よりも !うしろに than があるので比較級。good → better #nt
+This song is / the [most] popular / in the U.K. = この歌は～です / いちばん人気がある / 英国で !前に the があるので most #c3
+I like summer / [the best] / of all seasons. = 私は夏が好きです / いちばん / 全ての季節の中で #c4
+This computer is / [more] useful / than that one. = このコンピュータは～です / もっと役に立つ / あのコンピュータより !うしろに than があるので more #c3
+@19:128 ス3 #qto x=47 | 143 191 243
+I don't know / [what to] do. = 私はわかりません / 何をしたらよいか
+I'm [glad that] / I can see you again. = 私はうれしいです / あなたに再び会えて !うしろに I can see ～ という文が続くので glad that。glad to なら動詞のもとの形が続く #bt
+That building is / as large [as] Haneda Airport. = あの建物は～です / 羽田空港と同じくらい広い #c5
+@19:360 ス4 #c2 x=45 | 382 432 482
+I think math is / [the] [easiest] / of all subjects. = 私は思います、数学は～だと / いちばん簡単 / 全ての教科の中で
+This picture is / [more] [beautiful] [than] that one. = この写真は～です / あの写真よりも美しい #c3
+Yuka is / [the] [best] tennis player / of the three. = 由香は～です / いちばんじょうずなテニスの選手 / 3人の中で !good の最上級は best。a を the にかえる #c4
+@19:590 ス5 #qh x=45 | 615 690
+[I can show you] / [how to make curry.] = 私はあなたに見せることができます / カレーの作り方を
+[This book is] / [newer than that one.] = この本は～です / あの本よりも新しい #c1
+@19:828 ス6 #c3 L=(1)①,(1)②,(2) x=45 | 903 957 983
+Rugby is / [more exciting than] soccer. = ラグビーは～です / サッカーよりもわくわくする !メモで、ラグビーは2位、サッカーは3位
+Volleyball is / [the most exciting] sport of all. = バレーボールは～です / 全ての中でいちばんわくわくするスポーツ !メモで、バレーボールは1位
+[Baseball is] / [the most exciting sport] / [of all] / [for me.] = 野球は～です / いちばんわくわくするスポーツ / 全ての中で / 私にとって !自分がいちばんわくわくするスポーツを入れる（答えは例）
+== 94|Stage Activity 2 学校紹介|p.94〜95|20-21|学校を紹介する言い方：[[There are about ～ students.]]＝約～人の生徒がいます、[[It's the biggest school.]]＝いちばん大きい学校です。\n[[Almost all ～]]＝ほとんど全ての～、[[I'm happy to ～.]]＝～して幸せです。
+@20:160 語句 #voc b=238 | 65,190 65,217 388,190 388,217
+[field] = 競技場、フィールド !field＝競技場、フィールド、畑
+[unique] = 特有の、独特な、唯一の !unique＝特有の、独特な。「ユニーク」と読む
+artificial = [人工の、人工的な] #ej
+belong to = [～に所属する、～のものである] #ej
+@20:282 会話 #nt x=130 b=605 L=①,②,③,④,⑤,⑥ | 323 371 420 469 518 567
+[Thank] you [for] / your video letter. = ありがとう / ビデオレターを !Thank you for ～.＝「～をありがとう」
+[There] [are] / about 300 students / in my school. = います / 約300人の生徒が / 私の学校には !300人なので There are
+It's / [the] [biggest] school / in my town. = それは～です / いちばん大きい学校 / 私の町で !largest でもよい
+My school also / [has] many clubs. = 私の学校にはまた / 多くのクラブがあります !「学校には～がある」＝My school has ～。主語が1つなので has
+[Almost] all the students / are in a club. = ほとんど全ての生徒が / クラブに入っています !almost all ～＝「ほとんど全ての～」
+I'm so / [happy] [to] be a student / at this school. = 私はとても～です / 生徒でいられて幸せ / この学校の !be happy to ～＝「～して幸せだ・うれしい」。glad でもよい
+@20:645 作文 #nt x=67 | 875 902 931 959 988 1015
+[Thanks] for your [email]. = Eメールをありがとう !メモ「Eメールをありがとう」。Thanks for ～.＝「～をありがとう」。空らんが1つなので Thank you ではなく Thanks
+My school is / three [years] [old]. = 私の学校は～です / 創立3年 !メモ「創立3年」。～ years old は、建物や学校の年数にも使う
+It's / [the] [newest] school / in my town. = それは～です / いちばん新しい学校 / 私の町で !メモ「町で最も新しい」。new の最上級
+My school / [has] a nice [library]. = 私の学校には / すてきな図書室があります !メモ「すてきな図書室がある」。library＝図書室
+[Almost] [all] / my classmates use it. = ほとんど全員の / クラスメートがそれを利用します !メモ「クラスメートのほとんど全員が利用」
+I'm / [happy] [to] be a student / at this school. = 私は～です / 生徒で幸せ / この学校の !メモ「この学校の生徒で幸せ」。glad でもよい
+@21:148 語句 #voc b=248 | 45,172 45,200 45,227 378,179 378,205 378,231
+[special] = 特別な !special＝特別な
+[month] = （暦の上での）月 !month＝（暦の）月。空の月は moon
+[together] = いっしょに、ともに !together＝いっしょに
+especially = [特に、とりわけ] #ej
+autumn = [秋] #ej
+someday = [いつか] #ej
+@21:270 M1 #nt x=46 | 300 354 407
+This park is / [famous] [for] / its beautiful flowers. = この公園は～です / 有名 / 美しい花で !be famous for ～＝「～で有名だ」
+I'm a / [member] [of] / the baseball team. = 私は～です / 一員 / 野球部の !a member of ～＝「～の一員」
+I'm / [glad] [that] / I can enjoy many sports. = 私は～です / うれしい / 多くのスポーツが楽しめて !happy でもよい #bt
+== 96|Let's Read 2 A Glass of Milk|p.96〜97|22-23|貧しい少年にコップ1杯の牛乳をあげた女性が、年をとって病気になり、医師になった少年に助けられる話。\n[[a glass of ～]]＝コップ1杯の～、[[be about to ～]]＝今にも～しようとしている、[[be afraid to ～]]＝～するのがこわい。
+@22:155 語句 #voc b=285 | 86,184 86,210 86,237 86,264 410,181 410,208 410,234 410,261
+[once] = かつて、以前、昔 !once＝かつて、昔。「1度」という意味もある
+[herself] = 彼女自身 !herself＝彼女自身。himself は「彼自身」
+[pay] = （代金などを）払う !pay＝払う。過去形・過去分詞は paid
+[hope] = …を望む !hope＝望む、願う
+reply = [返事をする、答える] #ej
+earn = [（お金を）かせぐ] #ej
+kindness = [親切] #ej
+wonder = [～だろうかと思う、思いをめぐらす] #ej
+@22:305 M1 #nt x=90 | 338 392 445 499 553
+Could you give me / a [glass] [of] water? = 私にくださいませんか / コップ1杯の水を !a glass of ～＝「コップ1杯の～」
+I had only / [a] [few] coins. = 私は～しか持っていませんでした / 少しのコイン !a few ＋ 複数形＝「少しの～」（数えられるもの）
+My brother was / [about] [to] leave home. = 私の兄は / 今にも家を出ようとしていました !be about to ～＝「今にも～しようとしている」
+Kate said, / “Thank you,” / [with] a [smile]. = ケイトは言いました / 「ありがとう」と / にっこり笑って !with a smile＝「にっこり笑って、ほほえんで」
+Sam is / [doing] [well]. = サムは / 順調にやっています !do well＝「順調にやっている、うまくいく」。is があるので ing 形
+@22:600 M2 #nt x=95 b=780 | 640
+>① キャンディー　② 牛乳　③ お金持ち（裕福）　④ 元気でやっている | ①② 少年はキャンディーを売りながら学校に通い、女性からコップ1杯の牛乳をもらった。③ 女性も貧しくてキャンディーを買えなかった。④ 女性は、少年が順調にやっていることを願った。言葉は教科書 p.84〜85 の本文で確かめよう。
+@22:812 M3 #nt x=90 | 846 956
+>ウ | ウ「牛乳をありがとう」は、牛乳をもらった少年の言葉。ア「強くいなさい、お若い方」と イ「払わなくていい。親切にお金はいらない」、エ「キャンディーを買うお金がない」は、女性の言葉。
+>（教科書 p.85 の本文から2語を書く） | 「牛乳を飲み終えたとき、少年はどう感じましたか」。教科書 p.85 で felt（feel の過去形）のある文をさがし、felt のすぐうしろの言葉を書き写す。
+@23:148 語句 #voc b=282 | 35,173 35,201 35,229 35,256 377,178 377,205 377,232 377,258
+[realize] = …だと気づく !realize＝～だと気づく
+[inside] = 内側に、内部に !inside＝内側に、中に
+[envelope] = 封筒 !envelope＝封筒
+[sent] = send の過去形 !send → sent（送った）
+ill = [病気の、ぐあいが悪い] #ej
+alive = [生きて（いる）] #ej
+operation = [手術] #ej
+bill = [請求書] #ej
+@23:298 M4 #nt x=38 | 332 360 387 440
+The years / [went] [by]. = 長年が / 過ぎました !go by＝「（時が）過ぎる」。過去形は went by。passed by でもよい
+I / [woke] [up] at six. = 私は / 6時に目が覚めました !wake up＝「目が覚める」。過去形は woke up
+There's a fruit shop / [in] [front] of my house. = 果物店があります / 私の家の前に !in front of ～＝「～の前に」
+Lily was / [afraid] [to] go to the park / at night. = リリーは～でした / 公園へ行くのがこわい / 夜に !be afraid to ～＝「～するのがこわい」
+@23:510 M5 #nt x=40 b=688 | 556
+>② 病院　③ 手術　④ 封筒（①は教科書 p.86 の本文から書く） | ②③④ 女性は市の大きな病院に送られ、手術を受けて助かったが、その費用を払うお金がなかった。次の日、医師が封筒（請求書が入っている）を渡した。① は「どこで倒れたか」。教科書 p.86 の fell down の近くを読んで確かめよう。
+@23:710 M6 #nt x=40 b=785 | 745
+>コップ1杯の牛乳 | 医師のメモには「コップ1杯の牛乳で、全部支払い済みです」と書いてあった。昔、少年にあげた牛乳のことなので、医師があの少年だとわかった。
+@23:812 M7 #nt x=38 b=1022 | 862
+>エ → イ → オ → ア → ウ | エ 少年がキャンディーを売りに女性の家へ行く → イ 女性が牛乳をあげる → オ 女性は、少年が元気でいるよう願う → ア（年をとって）女性が倒れ、大きな病院に送られる → ウ 医師が病室で封筒を渡す、の順。
+== 98|Unit 7 ① 受け身「～される」|p.98〜99|24-25|「～される・されている」＝[[be動詞（am・are・is）＋ 過去分詞]]。「～された」＝[[was・were ＋ 過去分詞]]。\n過去分詞は、ふつうは過去形と同じ（-ed）。形がかわる動詞もある（find → found・sell → sold）。
+@24:466 基本1 #pas | 74,687 74,729 74,770
+This computer / [is] [used] / every day. = このコンピュータは / 使われます / 毎日
+This music / [is] [played] / every day. = この音楽は / 演奏されます / 毎日
+[This room] / [is cleaned] / [every day.] = この部屋は / そうじされます / 毎日 !絵の下の clean を過去分詞にする
+@24:823 基本2 #pas | 74,857 74,920 74,983
+Her songs / [are] [loved] / in many countries. = 彼女の歌は / 愛されています / 多くの国で
+My bed / [was] [carried] / to the next room. = 私のベッドは / 運ばれました / となりの部屋に !carry は y を i にかえて ed。「運ばれました」＝過去なので was
+Many dishes / [were] [cooked] / for the party. = 多くの料理が / 料理されました / パーティーのために
+@25:58 語句 #voc b=198 | 65,89 65,116 65,144 65,171 345,87 345,116 345,144 345,171
+[decide] = …を決める !decide＝決める
+[natural] = 自然の !natural＝自然の。nature（自然）
+[selection] = 選択 !selection＝選択、選ばれたもの
+[standard] = 基準 !standard＝基準、標準
+select = [選ぶ] #ej
+cultural = [文化の、文化的な] #ej
+general = [一般的な、全体的な] #ej
+conference = [会議] #ej
+@25:245 発展1 #pas x=44 | 277 338
+[Those windows] / [are opened] / [every morning.] = あれらの窓は / 開けられます / 毎朝 !Those（複数）になると window → windows、is → are にかわる
+[The park] / [was cleaned] / [last Sunday.] = その公園は / そうじされました / この前の日曜日に !every（毎週）→ last（この前の）で過去のことになるので is → was
+@25:406 発展2 #pas x=42 | 439 498 585
+[I] / [was selected] / [as a main character.] = 私は / 選ばれました / 主人公として !as ～＝「～として」
+[These paintings] / [were found in] / South Africa. = これらの絵は / 見つけられました / 南アフリカ共和国で !find の過去分詞は found
+[This video] / [is used] / [to learn] universal design. = この動画は / 使われます / ユニバーサルデザインについて学ぶために !to learn＝「学ぶために」
+@25:697 場面 #pas x=45 b=1030 | 895 960
+[It] / [was made in] France. = それは / フランスで作られました !絵でフランスの国旗を見せている。「～で作られた」＝was made in ～
+[Many jackets] / [were sold] / [at the shop.] = たくさんのジャケットが / 売られていました / その店で !sell の過去分詞は sold。主語が複数なので were。A lot of jackets でもよい #nt
+== 100|Unit 7 ② 受け身の疑問文|p.100〜101|26-27|疑問文は [[be動詞 ＋ 主語 ＋ 過去分詞 ～?]]。be動詞を主語の前に出すだけ。Do・Did は使わない。\n答えるときも be動詞を使う。[[be called ～]]＝「～と呼ばれている」。
+@26:470 基本1 #pasq | 76,702 76,745 76,808
+[Is] this sport / [played] in Japan? = このスポーツは～か / 日本で行われています // - Yes, it [is]. = はい、行われています
+[Is] this song / [loved] in Japan? = この歌は～か / 日本で愛されています // - No, it [is] [not]. = いいえ、愛されていません
+[Is this car] / [used in Japan?] = この車は～か / 日本で使われています // - [Yes, it is.] = はい、使われています
+@26:887 基本2 #pasq | 76,921 76,984
+[Are] you / [called] Eddy? = あなたは～か / エディと呼ばれています // - Yes, I [am]. = はい、呼ばれています
+[Was] this rule / [decided] yesterday? = この規則は～か / 昨日決められたのです // - No, it [wasn't]. = いいえ、そうではありません
+@27:55 語句 #voc b=195 | 67,81 67,108 67,135 67,164 345,84 345,111 345,140 345,168
+[hometown] = 故郷 !hometown＝故郷
+[plant] = 植物 !plant＝植物。「植える」という動詞の意味もある
+[species] = （生物学上の）種 !species＝種（しゅ）。単数も複数も同じ形
+[known] = know の過去分詞 !know - knew - known
+fantastic = [すばらしい、とてもすてきな] #ej
+floral = [花の] #ej
+region = [地域、地方] #ej
+diversity = [多様性] #ej
+@27:243 発展1 #pasq x=40 | 274 337
+[Is that field used] / [for soccer games?] = あの競技場は使われていますか / サッカーの試合に // - [Yes, it is.] = はい、使われています
+[Were these products made] / [in China?] = これらの製品は作られましたか / 中国で // - [No, they were not.] = いいえ、作られていません !these products は they にかえて答える。weren't でもよい
+@27:405 発展2 #pas x=38 | 437 498 583
+[She's known] / [for her beautiful voice.] = 彼女は知られています / 美しい声で !be known for ～＝「～で知られている」 #nt
+[Was your eraser found] / [under the desk?] = あなたの消しゴムは見つかったのですか / 机の下で #pasq
+[What is that bird called] / [in English?] = あの鳥は何と呼ばれていますか / 英語で #call
+@27:695 場面 #pasq x=42 | 896 962
+[Why are you called] / Hiyoko? = なぜあなたは呼ばれているのですか / ヒヨコと !Because ～.（～だから）と答えているので Why でたずねる。Why ＋ are you called の順 #nt
+[Is the game played] / [all over the world?] = そのゲームは遊ばれているのですか / 世界中で
+== 102|Unit 7 ③ by ～「～によって」|p.102〜103|28-29|「（人）によって～される」＝[[be動詞 ＋ 過去分詞 ＋ by ＋ 人]]。\nふつうの文の[[目的語（～を）]]が主語になり、もとの主語は by のうしろへ行く。
+@28:465 基本1 #by | 73,684 73,718 73,763
+Kyoto is / [visited] [by] / many people. = 京都は / 訪れられています / 多くの人々に
+Peter Rabbit / [is] [loved] [by] many people. = ピーターラビットは / 多くの人々に愛されています
+[English is studied] / [by many people.] = 英語は勉強されています / 多くの人々によって !study は y を i にかえて studied
+@28:818 基本2 #by | 73,851 73,915 73,980
+Basketball is / [played] [by] five players. = バスケットボールは / 5人の選手によって行われます
+These dishes / [were] cooked / [by] my father. = これらの料理は / 料理されました / 私の父によって !主語は複数で、過去のことなので were
+Ginkaku-ji Temple / [was] [built] / by Ashikaga Yoshimasa. = 銀閣寺は / 建てられました / 足利義政によって !build の過去分詞は built
+@29:48 語句 #voc b=182 | 58,75 58,102 58,131 58,158 348,78 348,106 348,134 348,162
+[wife] = 妻 !wife＝妻。複数形は wives
+[protect] = …を守る、保護する !protect＝守る、保護する
+[government] = 政府 !government＝政府
+[pollution] = 汚染、汚れ !pollution＝汚染
+material = [材料、素材] #ej
+emperor = [皇帝、天皇] #ej
+because of = [～のために、～が原因で] #ej
+in memory of = [～を記念して、～をしのんで] #ej
+@29:235 発展1 #by x=36 | 262 326
+[Sweets are liked] / [by a lot of children.] = あまいものは好かれています / たくさんの子供たちに !sweets は複数なので are
+[I was helped by him] / [last Saturday.] = 私は彼に助けられました / この前の土曜日に !me が主語になると I、he が by のうしろに行くと him にかわる
+@29:395 発展2 #by x=36 | 426 515 603
+[This area] / [was cleaned] / [by volunteers.] = この区域は / そうじされました / ボランティアによって
+[These materials] / [were carried] / [by many elephants.] = これらの材料は / 運ばれました / 多くのゾウによって
+[That mountain] / [is covered with snow.] = あの山は / 雪でおおわれています !be covered with ～＝「～でおおわれている」。by ではなく with を使う #pas
+@29:698 場面 #by x=40 | 896 962
+The cake / [was made by Mr. Kawase]. = このケーキは / カワセさんによって作られました !吹き出しに、ケーキを作っているカワセさんがかかれている
+[His cakes are loved] / [by many people.] = 彼のケーキは愛されています / 多くの人に
+== 104|Unit 7 ④ 助動詞つきの受け身 will be ～|p.104〜105|30-31|助動詞のある受け身は [[助動詞（will・can・must・should）＋ be ＋ 過去分詞]]。\n助動詞のうしろは、いつでも動詞のもとの形なので、is・are ではなく [[be]]。
+@30:466 基本1 #aux | 73,686 73,732 73,770
+The T-shirt / [will] [be] washed / tomorrow. = そのTシャツは / 洗われるでしょう / 明日
+The box / [will] [be] [opened] tomorrow. = その箱は / 明日開けられるでしょう
+[The room] / [will be used] / [tomorrow.] = その部屋は / 使われるでしょう / 明日 !絵の下の use を過去分詞にする
+@30:820 基本2 #aux | 73,853 73,917 73,981
+The new museum / [will] be visited / [by] many people. = 新しい博物館は / 訪問されるでしょう / 多くの人々に
+Those books / [can] [be] borrowed / from the library. = それらの本は / 借りられます / 図書室から !「借りられる」＝「借りることができる」なので can
+This job / [must] [be] finished / by tomorrow. = この仕事は / 終わらせなければなりません / 明日までに !by tomorrow の by は「～までに」
+@31:57 語句 #voc b=188 | 62,85 62,110 62,136 62,163 350,88 350,114 350,142 350,170
+[climb] = …に（を）のぼる !climb＝登る。b は読まない（クライム）
+[recently] = 最近、近ごろ !recently＝最近
+[cloud] = 雲 !cloud＝雲。cloudy は「くもりの」
+[campaign] = キャンペーン !campaign＝キャンペーン、運動。g は読まない
+cleanup = [大掃除、清掃] #ej
+trail = [小道、登山道] #ej
+more and more = [ますます多くの] #ej
+a … amount of ～ = […な量の～] #ej
+@31:228 発展1 #aux x=40 | 265 325
+[The city gym] / [can be used] / [by everyone.] = 市の体育館は / 使われることができます / みんなに
+[The classrooms] / [should be cleaned] / [by students.] = 教室は / そうじされるべきです / 生徒たちによって !should be ＋ 過去分詞＝「～されるべきだ」 #nt
+@31:393 発展2 #aux x=37 | 428 491 580
+[Many stars] / [can be seen] / [at] night. = 多くの星が / 見られます / 夜には !see の過去分詞は seen
+A wonderful / [sunrise will be enjoyed] / [by many tourists]. = すばらしい / 日の出は楽しまれるでしょう / 多くの観光客に
+This / [precious nature must be protected] / [forever]. = この / 貴重な自然は保護されなければなりません / 永遠に
+@31:693 場面 #aux x=38 | 893 958
+Pandas / [can be seen] / [in Chuo Zoo]. = パンダは / 見られます / 中央動物園で !ポスターに「中央動物園でパンダが見られる！」とある
+[Chuo Zoo will be visited] / [by many people.] = 中央動物園は訪れられるでしょう / 多くの人に !ヒントのとおり、「中央動物園」を主語にして will be ＋ 過去分詞
+== 106|Unit 7 まとめ|p.106〜107|32-33|語句の復習と、受け身の文法のまとめ。\n[[be動詞 ＋ 過去分詞]]、[[by ～]]（～によって）、疑問文は be動詞を前に、否定文は be動詞のあとに not、助動詞があれば [[助動詞 ＋ be ＋ 過去分詞]]。
+@32:146 A1 #voc x=80 | 176 221 267 312 358 403 448 493 539 585
+My parents / [climbed] Mt. Fuji / last summer. = 私の両親は / 富士山にのぼりました / この前の夏に !climb＝～にのぼる。過去のことなので climbed
+Shiretoko is / a [natural] World Heritage site. = 知床は～です / 世界自然遺産 !natural＝自然の
+I can't [decide] / my future / easily. = 私は決められません / 自分の将来を / 簡単には !decide＝決める。can't のうしろはもとの形
+She's not Mr. Scott's [wife]. / She's his friend. = 彼女はスコットさんの妻ではありません / 彼の友人です !wife＝妻
+The ground / was [covered] / with snow. = 地面は / おおわれていました / 雪で !cover＝おおう、包む。was があるので過去分詞の covered
+The government / [protects] / these sites. = 政府が / 保護しています / これらの遺跡を !protect＝守る、保護する。主語が1つなので s をつける
+He was [selected] / as the main character. = 彼は選ばれました / 主人公として !select＝選ぶ。was があるので過去分詞の selected
+My [hometown] / is known for / its unique beaches. = 私の故郷は / 知られています / 独特の海辺で !hometown＝故郷
+Did you see John / at school / [recently]? = あなたはジョンに会いましたか / 学校で / 最近 !recently＝最近、近ごろ
+Pandas can be [seen] / in this zoo. = パンダが見られます / この動物園では !see の過去分詞は seen
+@32:650 A2 #nt x=80 | 682 737 792 846
+Today is a holiday / [in] [memory] / of the king's birthday. = 今日は休日です / 記念して / 国王の誕生日を !in memory of ～＝「～を記念して」
+There's / a [large] [amount] [of] garbage / here. = あります / 大量のごみが / ここに !a large amount of ～＝「大量の～」（数えられないものに使う）
+[More] [and] [more] tourists / are visiting Japan. = ますます多くの観光客が / 日本を訪れています !more and more ～＝「ますます多くの～」
+The game didn't start / at six / [because] [of] the rain. = 試合は始まりませんでした / 6時に / 雨のために !because of ＋ 名詞＝「～のために」。文を続けるときは because だけ
+@32:910 A3 #nt x=75 | 945
+[I'm tired] / [because of the hard practice.] = 私は疲れています / きびしい練習のために !because of のうしろには名詞（物事の名前）を置く（答えは例）
+@33:130 B1 #pas x=45 | 160 210 263 315
+This camera / [was] [made] [in] Japan. = このカメラは / 日本で作られました
+This dog / [is] [loved] [by] my family. = このイヌは / 私の家族に愛されています #by
+The story / [will] [be] [known] / all over the world. = その物語は / 知られるでしょう / 世界中に !know の過去分詞は known #aux
+This car / [was] [not] [washed] yesterday. = この車は / 昨日洗われませんでした #pasn
+@33:412 B2 #by x=38 | 445 500 554 610
+[This curry was cooked] / [by my father.] = このカレーは料理されました / 私の父によって
+[Is Kyoto visited] / [by many people] / [in fall?] = 京都は訪れられますか / 多くの人々に / 秋に #pasq
+[When were these rooms cleaned?] = いつこれらの部屋はそうじされましたか !last week（時）が答えになるので When。次は疑問文の順番 were ＋ 主語 ＋ 過去分詞 #pasq
+[The hospital] / [can't be seen] / [from the station.] = その病院は / 見られません / 駅からは !否定文は助動詞に not をつける。cannot でもよい #nt
+@33:700 B3 #pas x=40 | 950
+[This bag] / [was made in Italy.] = このかばんは / イタリアで作られました !（ ）には説明したいもの（例：かばん）を書く。受け身の文なら、This song is loved by young people.（この歌は若者に愛されています）なども書ける（答えは例）
+== 109|Real Life English 7 買い物|p.109|34-34|店員：[[May I help you?]]＝何かおさがしですか。客：[[I'm looking for ～.]]＝～をさがしています。\n[[How about this one?]]＝これはどうですか、[[Can I try this on?]]＝試着してもよいですか、[[How much is it?]]＝いくらですか。
+@34:328 語句 #voc b=430 | 44,357 44,384 44,411 390,360 390,387 390,413
+[size] = サイズ、寸法 !size＝サイズ、寸法
+[price] = 値段 !price＝値段、価格
+[look] [for] = …をさがす !look for ～＝～をさがす
+goods = [商品、品物] #ej
+medium = [中くらいの、Mサイズ] #ej
+customer = [（店の）客] #ej
+@34:455 M1 #shp x=45 | 485 540
+I'm / [looking] [for] a bag. = 私は / かばんをさがしています
+Can I / [try] this [on]? = ～してもよいですか / これを試着する !try ～ on＝「～を試着する」。this を try と on ではさむ
+@34:610 M2 #shp L=(1)①,(1)②,(1)③,(2)①,(2)② x=225 | 643 698 752 868 981
+[May] [I] help you? = 何かおさがしですか !May I help you? は、店員が最初に言う言葉。Can I でもよい
+[How] [about] this one? = これはどうですか !品物をすすめるときの言い方
+Oh, that looks nice, / but do you have / a [smaller] [size]? = すてきですね / でもありますか / もっと小さいサイズは !絵では、Tシャツが大きすぎて困っている。small の比較級 smaller。smaller one でもよい
+[What] [color] / are you looking for? = 何色を / おさがしですか !マイクが Blue or green.（青か緑）と答えているので、色をたずねる文
+[How] [much] is it? = いくらですか !店員が It's 2,000 yen.（2000円です）と答えているので、値段をたずねる文
+== 110|受け身の使い分け（Q1〜Q3）|p.110|35-35|主語が「[[する]]」→ ふつうの文、主語が「[[される]]」→ 受け身（be動詞 ＋ 過去分詞）。\n主語が人か物かで決めず、「する・される」で考える。
+@35:62 Q1 #nt | 56,93 56,120
+Ken / [plays] video games / every day. = 健は / テレビゲームをします / 毎日 !健はゲームを「する」ほう → ふつうの文。Ken は1人なので plays
+Math / [is studied] / by many students. = 数学は / 勉強されています / 多くの生徒に !数学は「勉強される」ほう → 受け身。うしろに by many students がある
+@35:160 Q2 #pas | 48,187 44,287 42,387 41,489
+English / [is used] / in Australia. = 英語は / 使われています / オーストラリアで !is spoken（話されている）でもよい
+This restaurant / [was closed] / last month. = このレストランは / 閉店しました / 先月 !close は e で終わるので d だけ。先月のことなので was
+The car / [is washed] / by my father / every week. = その車は / 洗われます / 父によって / 毎週 #by
+This tower / [was built] / nine years ago. = このタワーは / 建てられました / 9年前に !build の過去分詞は built
+@35:603 Q3 #pas b=835 | 40,642 38,745
+[Soccer is loved] / [in my class.] = サッカーは愛されています / 私のクラスで !○○に、クラスで人気のものを入れる（答えは例）
+[The zoo is visited] / [by many people.] = その動物園は訪れられています / 多くの人に !○○に、近くの人気の場所を入れる（答えは例） #by
