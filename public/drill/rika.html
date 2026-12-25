@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>理科 タブレット演習｜Gトレ</title>
+<meta name="theme-color" content="#0b8f7a">
+<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ks.css?v=1">
+<style>:root{--bg:#e9f8f3;--bg2:#f4fbf8;--line:#c9ecdf;--mut:#5b7068;--ink:#12302a;--pu:#0b8f7a;--pu2:#1fb99c}</style>
+</head>
+<body>
+<div class="top"><button class="ib" id="back" type="button">‹ もどる</button><div class="t" id="ttl">理科 タブレット演習<small>Gトレ 公立入試対策</small></div><button class="ib" id="snd" type="button" aria-label="音">🔊</button><div class="lv" id="lv"></div></div>
+<main class="wrap" id="app"></main>
+<div class="dock" id="dock" hidden><div id="dockIn"></div></div>
+<script>
+/* 理科：年度ごとのセット（増やすときはここと data/ にファイルを足す。作り方は tools/ks_drill/README.md） */
+window.KS_CFG = { key: "r", name: "理科", mascot: "🔬", years: ["2026", "2025", "2024", "2023", "2022", "2021"],
+  cats: [["地", "地学"], ["生", "生物"], ["化", "化学"], ["物", "物理"]],
+  lv: ["たまご", "ひよこ", "見習い", "実験好き", "チャレンジャー", "理科ファイター", "理科マスター", "理科レジェンド"] };
+</script>
+<script src="ks.js?v=1"></script>
+</body>
+</html>

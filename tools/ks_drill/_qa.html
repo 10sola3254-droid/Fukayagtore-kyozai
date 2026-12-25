@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="ks.css">
+<style>body{background:#fff;font-size:13px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px}.c{border:2px solid #888;border-radius:8px;padding:5px;overflow:hidden}
+.c h4{margin:0 0 3px;font-size:13px;background:#124;color:#fff;padding:1px 5px;border-radius:4px}.c .qtext{font-size:12.5px;line-height:1.4}.zm:after{display:none}.zm{margin:3px auto}
+.o{font-size:12px;margin:1px 0}.o.ok{color:#c00000;font-weight:800}.a{font-size:12px;color:#060;font-weight:800;border-top:1px dashed #999;margin-top:3px}.kx{font-size:12.5px}</style></head><body><div class="g" id="g"></div>
+<script>var q=new URLSearchParams(location.search),id=q.get("set"),mode=q.get("m")||"q";var s=document.createElement("script");s.src="data/"+id+".js?"+Date.now();s.onload=function(){var D=KS[id],h="";
+D.qs.forEach(function(x,i){ if(q.get("d")&&x.d!=+q.get("d"))return; h+='<div class="c"><h4>'+i+"　大問"+x.d+" "+x.no+"　"+x.type+(x.mix?"*":"")+(x.always?" +記述":"")+'</h4>';
+ if(mode==="q"){h+='<div class="qtext kx">'+x.q+"</div>";(x.ch||[]).forEach(function(c,j){var ok=Array.isArray(x.a)?x.a.indexOf(j)>=0:x.a===j;h+='<div class="o'+(ok&&x.type!=="order"?" ok":"")+'">'+(x.lab?x.lab[j]:"・")+" "+c+"</div>";});h+='<div class="a">A: '+(x.type==="order"?x.a.map(function(k){return x.lab[k]}).join("→"):x.ans)+(x.model?"<br>"+x.model:"")+"</div>";}
+ else h+='<div class="kx">'+(mode==="k"?x.kai:(x.more||""))+"</div>";
+ h+="</div>";});document.getElementById("g").innerHTML=h;document.title="done";};document.head.appendChild(s);</script></body></html>

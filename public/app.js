@@ -1348,6 +1348,9 @@
   var gridTargets = [];
   // 英語 タブレット演習（drill/eigo.html）がある年度
   var DRILL_EIGO = { "2026": "drill/eigo.html?y=2026", "2025": "drill/eigo.html?y=2025", "2024": "drill/eigo.html?y=2024" };
+  // 理科・社会 タブレット演習（drill/rika.html・shakai.html。過去問1問ずつ＋覚えるチェッカー）がある年度（先生の指示：2026-12-25。2021〜2023 もGトレに置く）
+  var DRILL_KS = { "理科": "drill/rika.html", "社会": "drill/shakai.html" };
+  var DRILL_KS_YEARS = ["2026", "2025", "2024", "2023", "2022", "2021"];
   function quickGrid(r, folders) {
     if (r.subject === "公立入試対策") { if (r.folder) return null; }
     else if (r.subject === "私立入試対策") { if (!r.folder || r.folder.parent) return null; }
@@ -1418,6 +1421,17 @@
       }
       if (Object.keys(row.cells).length) rows.push(row);
     });
+    // 理科・社会のタブレット演習（年度のフォルダがない 2021〜2023 は、行を足す）
+    if (r.subject === "公立入試対策") {
+      DRILL_KS_YEARS.forEach(function (y) {
+        var row = rows.filter(function (x) { return x.year === y; })[0];
+        if (!row) { row = { year: y, label: y + "入試", cells: {} }; rows.push(row); }
+        Object.keys(DRILL_KS).forEach(function (k) {
+          row.cells[k] = (row.cells[k] || []).concat([{ url: DRILL_KS[k] + "?y=" + y, label: "演習", isDrill: true, kyoka: k }]);
+          cols[k] = true;
+        });
+      });
+    }
     if (!rows.length) return null;
     var nQ = 0, nA = 0;
     var nR = 0;
@@ -1436,7 +1450,7 @@
         : g.nQ === 0 ? "マスを押すと、くわしい解説が開きます。"
         : "マスを押すと問題が開きます（問題がないものは解説）。解説は、開いたあと上の［問題｜解説］で切りかえ。") +
         (g.nR ? "「類題」は大問別の類題プリントの一覧が開きます。" : "") +
-        (r.subject === "公立入試対策" && Object.keys(DRILL_EIGO).length ? "英語の「演習」は、タブレットで1問ずつ解く練習と単語チェッカーです。" : "") +
+        (r.subject === "公立入試対策" && Object.keys(DRILL_EIGO).length ? "英語・理科・社会の「演習」は、タブレットで過去問を1問ずつ解く練習と、覚えるチェッカーです。" : "") +
         (g.nS ? "英語の「📱」は、タブレットで1問ずつ解く練習と暗記チェッカーです。" : "") + "</p>" +
       '<table class="quick-table"><thead><tr><th scope="col">年度</th>';
     g.cols.forEach(function (k) { html += '<th scope="col">' + esc(k) + "</th>"; });
@@ -1450,7 +1464,7 @@
         links.forEach(function (x) {
           gridTargets.push(x);
           if (x.isDrill) {
-            html += '<button type="button" class="quick-btn drill" data-g="' + (gridTargets.length - 1) + '" aria-label="' + esc(row.year + " 英語 タブレット演習・覚えるチェッカー") + '"><span aria-hidden="true">📱</span>演習</button>';
+            html += '<button type="button" class="quick-btn drill" data-g="' + (gridTargets.length - 1) + '" aria-label="' + esc(row.year + " " + (x.kyoka || "英語") + " タブレット演習・覚えるチェッカー") + '"><span aria-hidden="true">📱</span>演習</button>';
             return;
           }
           if (x.isStudy) {
