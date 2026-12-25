@@ -60,7 +60,9 @@ def clean(im, hi=232, gamma=1.7, soft=False, plain=False):
         if a < 30: continue
         touch = x <= 3 or y <= 3 or x + w >= W - 3 or y + h >= H - 3
         inband = (x + w <= bw) or (x >= W - bw) or (y + h <= bh) or (y >= H - bh)
-        if touch and inband and a > 0.45 * w * h: out[lab == i] = 255   # 大問番号の四角（中が白い）は消さない
+        if touch and inband and a > 0.3 * w * h: out[lab == i] = 255   # 大問番号の四角（中が白い）は消さない
+        # ふちの帯の中にある、文字より大きい黒いかたまり（指の影）
+        elif a > 800 and a > 0.45 * w * h and max(w, h) >= 70 and ((x + w <= W * 0.035 or x >= W * 0.965) or (y + h <= H * 0.025 or y >= H * 0.975)): out[lab == i] = 255
         # 四すみの黒い三角（紙のかど・影）
         elif (x + w <= W * 0.06 or x >= W * 0.94) and (y + h <= H * 0.04 or y >= H * 0.96) and a > 60: out[lab == i] = 255
         # ふちの近くの細くて長い線（紙の端・とじ目の影）
