@@ -25,6 +25,7 @@ def i(lab, x, y, ans, why=None, fig=None, easy=None, st=None, p=None, b=None, xr
     elif lab in M99: code = (M99.index(lab) + 1) * 10
     elif lab[0] in MARU: code = (MARU.index(lab[0]) + 1) * 10
     else: code = (len(I) + 1) * 10
+    while code and any(t['c'] == code for t in I): code += 1      # 「(1)A」「(1)B」のように同じ番号が続くとき
     I.append(dict(l=lab, c=code, x=x, y=y, a=ans, w=why, f=fig, e=easy, st=st, p=p or (I[-1]['p'] if I else d['p']), b=b, xr=xr, tip=tip, xl=xl, q=q))
 def rows():
     """marks.py 用：{単元: [(名前, p, x, y, [(code, label, p, x, y)…])…]}"""

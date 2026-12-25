@@ -128,6 +128,7 @@ def efh(*w, hl=None, z=1.0):
 def cph(*cols, hl=0, mid_='⇔'):
     """2つ（3つ）をくらべる（HTML）。cols＝(題, 行, 行…)…。hl＝1,2,3 番目を赤く"""
     bx = lambda t, on: f'<div class="hcb{" on" if on else ""}"><b>{RT(T(t[0]))}</b>' + ''.join(f'<div>{RT(T(x))}</div>' for x in t[1:]) + '</div>'
+    if len(cols) > 3: return f'<div class="hc" data-wide style="display:grid;grid-template-columns:repeat({(len(cols) + 1) // 2 if len(cols) < 7 else 3},auto);gap:4px">' + ''.join(bx(c, hl == k + 1) for k, c in enumerate(cols)) + '</div>'      # 4つ以上は2段に
     return '<div class="hc" data-wide>' + f'<span class="hm_">{mid_ if len(cols) == 2 else ""}</span>'.join(bx(c, hl == k + 1) for k, c in enumerate(cols)) + '</div>'
 def tlh(s, hl=''):
     """年表（HTML・たて）。'1868 明治維新|1871 廃藩置県'。hl＝赤くする言葉"""
