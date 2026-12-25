@@ -28,7 +28,7 @@ class _Src:
 nb.src = _Src
 nb.tiers = hk._tiers
 nb.IMG = os.path.join(HERE, 'img'); os.makedirs(nb.IMG, exist_ok=True)
-nb.CSS += '\ntable.ans3 td.a { width: auto; white-space: nowrap; padding-right: 3mm; text-align: left; }\n'
+nb.CSS += '\ntable.ans3 td.a { width: auto; white-space: nowrap; padding-right: 3mm; text-align: left; }\ntable.ans3 td.s { width: auto; white-space: nowrap; padding-right: 3mm; }\n'
 nb.main(name, out)
 if os.environ.get('HK_DEBUG'):
     for q in api.QS:
