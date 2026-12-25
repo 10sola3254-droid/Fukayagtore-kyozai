@@ -28,7 +28,9 @@ def key(k,y):
     return o
 EX={}
 for i in INS:
-    for e in key(i[0],i[1]): EX.setdefault(e,[]).append((num(i[2]),i))
+    for e in key(i[0],i[1]):
+        n_=re.search(r'学校選択は([⑴-⒇])',i[2])   # 学校選択だけ番号がちがう問題
+        EX.setdefault(e,[]).append(((num(i[2])[0],ord(n_[1])-ord('⑴')+1,0) if n_ and 'sentaku' in e else num(i[2]),i))
 if __name__=='__main__':
     R=json.load(open(P+'materials.json'));U=[r['URL'] for r in R if r.get('教科') in('公立入試対策','私立入試対策') and re.search('sugaku|rika',r.get('URL','')) and re.search('kaisetsu|teinei',r.get('URL','')) and 'ruidai' not in r['URL']]
     PL={}

@@ -20,9 +20,9 @@ def snap(pg,y):
         else: i+=1
     return (best[1]/x.height if best else y), best
 def lab(no,n):
-    s=no.replace('大問','');m=re.search(r'(問\d+[⑴⑵]?|[⑴-⒇][①②]?|\([ivx\d]+\)(\(\d\))?)$',s);return '⚡'+(m[1] if m else '')+'の裏技' if m else '⚡裏技'
+    s=re.sub('（.*?）','',no.replace('大問',''));m=re.search(r'(問\d+[⑴⑵]?|[⑴-⒇][①②]?|\([ivx\d]+\)(\(\d\))?)$',s);return '⚡'+(m[1] if m else '')+'の裏技' if m else '⚡裏技'
 def run(src,js,qs,out):
-    d=json.load(open(js));nv=d.get('nav') or d.get('marks');S=pymupdf.open(src);n=len(S);cut={}
+    d=js if isinstance(js,dict) else json.load(open(js));nv=d.get('nav') or d.get('marks');S=pymupdf.open(src);n=len(S);cut={}
     for (a,b,c),i in sorted(qs,key=lambda q:(q[0],I.ORD.index(q[1][3]) if q[1][3] in I.ORD else 0)):
         L=[j for j,m in enumerate(nv) if m[2]==a and m[3]==b] if b else [j for j,m in enumerate(nv) if m[2]==a]
         assert L,(src,a,b);j=max(L);nx=nv[j+1] if j+1<len(nv) else None
