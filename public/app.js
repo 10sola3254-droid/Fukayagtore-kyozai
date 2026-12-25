@@ -1132,19 +1132,28 @@
     var folders = r.folder ? r.folder.folders : (FOLDERS[r.subject] || []);
     var html = notice + '<h1 class="screen-title">' + esc(r.folder ? (r.folder.parent ? folderLabel(r.folder) : r.subject + "　" + r.folder.name) : r.subject) +
       (folders.length && !units.length ? "：フォルダをえらぼう" : "：単元をえらぼう") + "</h1>";
+    var folderItem = function (f, fi) {
+      var n = f.units.length, sub = f.folders.length;
+      var note = sub ? sub + "フォルダ" + (n ? "・教材 " + n + "セット" : "") : (n ? "教材 " + n + "セット" : "これから入ります");
+      return '<li><button type="button" class="item-btn folder-btn' + (n || sub ? "" : " is-soon") + '" data-f="' + fi + '">' +
+        '<span class="item-main"><span class="item-title"><span class="folder-icon" aria-hidden="true">📁</span>' + esc(f.name) + "</span>" +
+        '<span class="item-note">' + note + "</span></span>" +
+        '<span class="item-right">' + (n || sub ? '<span class="chev" aria-hidden="true">›</span>' : '<span class="chip">準備中</span>') + "</span>" +
+        "</button></li>";
+    };
+    // 「数学の裏技」は、年度と教科の表よりも上（画面のいちばん上）に出す（先生の指示：2026-12-25）
+    var isTop = function (f) { return isNyushi && /の裏技$/.test(f.name); };
+    var isNyushi = r.subject === "公立入試対策" || r.subject === "私立入試対策";
+    if (folders.some(isTop)) {
+      html += '<ul class="list folder-list" style="margin-bottom:18px">';
+      folders.forEach(function (f, fi) { if (isTop(f)) html += folderItem(f, fi); });
+      html += "</ul>";
+    }
     var grid = quickGridHTML(r, folders);
     if (grid) html += grid + '<h2 class="quick-sub">フォルダから探す</h2>';
     if (folders.length) {
       html += '<ul class="list folder-list">';
-      folders.forEach(function (f, fi) {
-        var n = f.units.length, sub = f.folders.length;
-        var note = sub ? sub + "フォルダ" + (n ? "・教材 " + n + "セット" : "") : (n ? "教材 " + n + "セット" : "これから入ります");
-        html += '<li><button type="button" class="item-btn folder-btn' + (n || sub ? "" : " is-soon") + '" data-f="' + fi + '">' +
-          '<span class="item-main"><span class="item-title"><span class="folder-icon" aria-hidden="true">📁</span>' + esc(f.name) + "</span>" +
-          '<span class="item-note">' + note + "</span></span>" +
-          '<span class="item-right">' + (n || sub ? '<span class="chev" aria-hidden="true">›</span>' : '<span class="chip">準備中</span>') + "</span>" +
-          "</button></li>";
-      });
+      folders.forEach(function (f, fi) { if (!isTop(f)) html += folderItem(f, fi); });
       html += "</ul>";
     }
     if (!units.length) {
