@@ -24,6 +24,7 @@ P = {
 }
 SOFT = {'2024-12'}    # ひどくぼけたページ
 PLAIN = {'2025-25'}   # ピントが合っていないページ（撮り直しが必要）
+SKIP = {'2025-50'}    # 同じページを2回撮ってある（2025 第2回 国語 p.13）。2枚目は使わない
 ROTCV = {90: cv2.ROTATE_90_COUNTERCLOCKWISE, 180: cv2.ROTATE_180, 270: cv2.ROTATE_90_CLOCKWISE}
 
 def page(src, work, y, p):
@@ -56,7 +57,7 @@ def main():
         for k, mk in P[y].items():
             for kind, subs in mk.items():
                 for s, (a, b) in subs.items():
-                    files = [page(src, work, y, p) for p in range(a, b + 1)]
+                    files = [page(src, work, y, p) for p in range(a, b + 1) if f'{y}-{p:02d}' not in SKIP]
                     name = f'honjo-{y}-{k}-{s}-' + ('mondai' if kind == 'm' else 'kaitou') + '.pdf'
                     with open(f'{outd}/{name}', 'wb') as f:
                         f.write(img2pdf.convert(files, layout_fun=lay))
