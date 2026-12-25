@@ -494,7 +494,7 @@ def render():
             HM[0] = (640 if n == 1 else 770) * (.93 if MODE['ez'] else 1)
             y1 = ybot(u, d); x0 = min(d['I'][0]['x'], 60) - 24
             if not MODE['ez'] or e['P'] or 'pic' in e['fl'] or 'pick' in e['fl']: b += f'<div class="rl"><b>問題</b>{crop(u["src"][d["p"] - 1], max(0, x0), d["y"] - 15, d["xr"], y1, 575 if MODE["ez"] else 600)}</div>'
-            Ps = e['P']; cn = 11 if len(Ps) > 18 else 99      # 長い本文は1ページに入らないので分ける
+            Ps = e['P']; cn = 10 if sum(len(s['pl']) for s in Ps) > 900 else 99      # 長い本文は1ページに入らないので分ける
             for c0 in range(0, len(Ps), cn): b += f'<div class="ld2"><b>本文を読もう{"（つづき）" if c0 else "（スラッシュの所で区切って、前から順に）"}</b>{"".join(line(s) for s in Ps[c0:c0 + cn])}</div>'
             b += ''.join(item(u, d, n, k) for k in range(len(d['I'])))
         SECS.append((u['no'], u['t'], u['pr'], b))
