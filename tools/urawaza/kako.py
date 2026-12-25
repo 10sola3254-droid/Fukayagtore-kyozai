@@ -104,8 +104,9 @@ with sync_playwright() as p:
             load(htm(sch,'<section class=pg style="height:auto;overflow:visible">'+''.join(f'<div class=bk style="flex:none;display:flow-root">{x}</div>' for x in bl)+'</section>'))
             return g_.evaluate("()=>[...document.querySelectorAll('.bk')].map(e=>[e.getBoundingClientRect().height,[...e.querySelectorAll('.big4>div,.rw>div,.kr>div,.fin,.pw')].filter(x=>x.scrollWidth>x.clientWidth+2).length])")
         hd=it(head(sch.replace(' 2021〜2023','')+' 過去問を裏技で解く','座標の三角形の面積'));LIM=985
-        pages=[TECH];ov=0
+        pages=[TECH];ov=0;SP=[]
         for i,k in enumerate(Q):
+            n0=len(pages)
             for W in (250,232,214):
                 q=dict(k);A,B,C=page(sch,q,W);(ha,o1),(hb,o2)=meas([A,B])
                 if ha+hb<=LIM: break
@@ -117,6 +118,9 @@ with sync_playwright() as p:
             else:
                 A,B,C=page(sch,dict(k),250);(ha,o1),(hb,o2)=meas([A,B]);pages+=[hd+A,hd+C+B]
             ov+=o1+o2;ok(k if 'S' in k else q);print(' ',k['yr2'],k['no'],round(ha),round(hb),W)
+            SP.append((k['yr2'],k['no'],[x.replace(hd,it(head('この問題の裏技　座標の三角形の面積',k['yr2']+' '+k['no'])),1) for x in pages[n0:]]))
         load(htm(sch,''.join(f'<section class=pg>{x}<div class=no>{i+1}</div>'+('<div class=src>問題：入試問題より</div>' if i else '')+'</section>' for i,x in enumerate(pages))))
         g_.pdf(path=fn+'.pdf',prefer_css_page_size=True,print_background=True);print(sch,len(Q),'問',len(pages),'ページ はみ出し',ov)
+        for y_,n_,ps in SP:   # 解説にはさむ「裏技のページ」
+            load(htm(sch,''.join(f'<section class=pg>{x}<div class=src>問題：入試問題より</div></section>' for x in ps)));g_.pdf(path=f'ins/{fn}|{y_}|{n_}|tasuki.pdf',prefer_css_page_size=True,print_background=True)
     b.close()

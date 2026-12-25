@@ -149,7 +149,7 @@
         if (norm(units[j].name) === norm(unitName)) { unit = units[j]; break; }
       }
       if (!unit) { unit = { name: unitName, topics: [], order: i, folder: folder }; units.push(unit); }
-      unit.topics.push({ title: title, url: url, order: i, from: Array.isArray(row["出題"]) ? row["出題"] : null });
+      unit.topics.push({ title: title, url: url, order: i, head: String(row["見出し"] || ""), from: Array.isArray(row["出題"]) ? row["出題"] : null });
     });
 
     Object.keys(bySubject).forEach(function (s) {
@@ -254,6 +254,7 @@
   var OLD_FOLDER_NAMES = {};
   OLD_FOLDER_NAMES[norm("マスタープリント")] = "類題プリント（大問別）";
   OLD_FOLDER_NAMES[norm("解き直しプリント")] = "類題プリント（大問別）";
+  OLD_FOLDER_NAMES[norm("数学の裏技")] = "裏技集";   // 公立入試対策：理科の裏技も入れて名前を変えた（2026-12-25）
 
   // 理科は単元が「オリジナル要点と対策」1つだけなので、ホーム→理科で 01～ の一覧をすぐ出す（先生の指示：2026-12-08）
   var FLAT_SUBJECTS = ["理科"];
@@ -1274,8 +1275,8 @@
         '<span class="item-right">' + (n || sub ? '<span class="chev" aria-hidden="true">›</span>' : '<span class="chip">準備中</span>') + "</span>" +
         "</button></li>";
     };
-    // 「数学の裏技」は、年度と教科の表よりも上（画面のいちばん上）に出す（先生の指示：2026-12-25）
-    var isTop = function (f) { return isNyushi && /の裏技$/.test(f.name); };
+    // 「裏技集」（公立：数学＋理科）・「数学の裏技」（私立）は、年度と教科の表よりも上（画面のいちばん上）に出す（先生の指示：2026-12-25）
+    var isTop = function (f) { return isNyushi && /(の裏技|^裏技集)$/.test(f.name); };
     var isNyushi = r.subject === "公立入試対策" || r.subject === "私立入試対策";
     if (folders.some(isTop)) {
       html += '<ul class="list folder-list" style="margin-bottom:18px">';
@@ -1493,8 +1494,10 @@
   }
 
   function renderTopics(r, notice, title) {
-    var html = notice + '<h1 class="screen-title">' + esc(title || r.unit.name) + '</h1><p class="screen-sub">開きたい' + (title ? "単元" : "教材") + 'をえらぼう</p><ul class="list">';
+    var html = notice + '<h1 class="screen-title">' + esc(title || r.unit.name) + '</h1><p class="screen-sub">開きたい' + (title ? "単元" : "教材") + 'をえらぼう</p><ul class="list">', head = "";
     r.unit.topics.forEach(function (t, i) {
+      // materials.json の「見出し」が変わる所で、見出しをはさむ（裏技集：数学の裏技／理科の裏技。2026-12-25）
+      if (t.head && t.head !== head) { html += "</ul>" + '<h2 class="topic-head">' + esc(t.head) + '</h2><ul class="list">'; head = t.head; }
       var sp = splitTopic(t.title);
       var ok = !!resolveMaterial(t.url);
       html += '<li><button type="button" class="item-btn topic' + (ok ? "" : " is-soon") + '" data-i="' + i + '"' + (ok ? "" : ' aria-disabled="true"') + ">" +

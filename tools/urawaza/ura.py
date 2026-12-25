@@ -69,7 +69,12 @@ def Q(yr,no,t,fig,steps,a,nor,wide=False):
     a=ANS.get((yr,no),a)
     return f'<div class="uq"><div class="uh"><span class="yr">{yr}</span><b>{no}</b></div>{pq_(yr,no)}<div class="kl">裏技で解こう</div><div class="ub"><div class="uf">{fig}</div><div class="us">{"".join(step(i+1,*s) for i,s in enumerate(steps))}</div></div><div class="fin"><span class="chip">答え</span> <b class="ans big">{a}</b><span class="sum">ふつうの求め方：{nor}</span></div></div>'
 def card(t,body,when,ca): return f'<div class="cd1"><h3>裏技　{t}</h3>{body}<div class="wc"><div><b class="gr">こんなとき使う</b><br>{when}</div><div><b style="color:{RD}">気をつけよう</b><br>{ca}</div></div></div>'
-exec(open('uradata.py',encoding='utf8').read())
+RIKA='rika' in sys.argv   # python3 ura.py rika → 理科（rdata.py）
+if RIKA:
+    it=lambda t:t
+    h0_=head
+    head=lambda a,b:h0_(a,b).replace('中3 数学','中3 理科')
+exec(open('rdata.py' if RIKA else 'uradata.py',encoding='utf8').read())
 css3=css2_=css+css_+'''.uq{border:1.5px solid #9DB4CB;border-radius:8px;padding:6px 10px 8px;margin-top:8px}.uh{display:flex;gap:10px;align-items:center;margin-bottom:3px}.yr{background:#1F4E79;color:#fff;border-radius:4px;padding:0 9px;font-weight:700;font-size:10.5pt}.fin .chip,.fin>.ans{white-space:nowrap;flex:none}.pw{border:1px solid #BBB;border-radius:6px;background:#fff;padding:6px 8px 5px;margin:3px 0 6px;position:relative}.pl{display:block;width:max-content;background:#555;color:#fff;border-radius:3px;padding:0 8px;font-size:9.5pt;font-weight:700;margin-bottom:4px}.pq{display:block;max-width:100%}.me{color:#2E7D32;font-weight:700;font-size:10pt;margin-top:4px}.kl{color:#C07000;font-weight:700;margin:2px 0 3px}.ub{display:flex;gap:12px;align-items:center}.uf{flex:none;width:272px}.uf svg{margin:0 auto;max-width:272px}.us{flex:1}.sp{border:1px solid #C9D6E3;border-radius:6px;padding:3px 9px 5px;margin-bottom:5px;line-height:1.55}.sh{display:flex;gap:7px;align-items:center}.sh .k{margin:0;padding:0 7px}
 .ch{display:inline-block;border:2px solid;border-radius:16px;min-width:30px;padding:0 7px;text-align:center;font-weight:700;background:#fff;line-height:1.5;margin:1px 2px}.ar{color:#C07000;font-weight:700;margin:0 5px}.ln{margin:2px 0}
 .cd1{border:2.5px solid #C07000;border-radius:9px;padding:6px 12px 8px;background:#FFFBF2}.cd1 h3{margin:0 0 4px;color:#C07000;font-size:14pt}.cr{display:flex;gap:14px;align-items:center;justify-content:space-around}.wc{display:flex;gap:10px;margin-top:5px;font-size:10.5pt}.wc>div{flex:1;background:#fff;border-radius:6px;padding:3px 9px;border:1px solid #E5D5B5}.fin .chip{flex:none;white-space:nowrap}.fin .ans{white-space:nowrap}.fm{font-size:12.5pt;font-weight:700;text-align:center;background:#fff;border:1.5px dashed #C07000;border-radius:7px;padding:4px 8px;margin:3px 0;line-height:1.7}'''
@@ -83,6 +88,11 @@ with sync_playwright() as p:
         open('ura.html','w').write(doc('<section class=pg style="height:auto;overflow:visible">'+''.join(f'<div class=bk style="flex:none">{x}</div>' for x in bl)+'</section>'))
         g_.goto('file:///home/claude/w/ura.html');g_.evaluate('document.fonts.ready')
         H=g_.evaluate('''()=>[...document.querySelectorAll('.bk')].map(e=>[e.getBoundingClientRect().height+8,[...e.querySelectorAll('.us,.uf,.cr,.cd1,.sp,.fin,.pw')].filter(x=>x.scrollWidth>x.clientWidth+2).length])''')
+        for j,(h,o) in enumerate(H):   # 1ページに入らない問題は、少しだけ縮小する
+            if h>985: z=max(.79,975/h);bl[j]=f'<div style="zoom:{z:.3f}">{bl[j]}</div>';H[j]=[h*z,o]
+        if RIKA and 985<H[0][0]+H[1][0]<=1260:   # カードだけのページを作らない
+            z=975/(H[0][0]+H[1][0])
+            for j in(0,1): bl[j]=f'<div style="zoom:{z:.3f}">{bl[j]}</div>';H[j]=[H[j][0]*z,H[j][1]]
         pgs=[[]];used=0
         for x,(h,o) in zip(bl,H):
             if used+h>985 and pgs[-1]: pgs.append([]);used=0
@@ -91,7 +101,20 @@ with sync_playwright() as p:
         open('ura.html','w').write(doc(s));g_.goto('file:///home/claude/w/ura.html');g_.evaluate('document.fonts.ready')
         fn=f'kakomon-urawaza-{key}-{trick}';g_.pdf(path='u_'+fn+'.pdf',prefer_css_page_size=True,print_background=True)
         rep.append((fn,len(qs),len(pgs),[round(h) for h,_ in H],sum(o for _,o in H)))
+    # 解説・やさしい解説にはさむ「裏技のページ」（1問1ページ）
+    import json
+    for (sch,key,trick,ttl),qs in BOOKS2.items():
+        c_=it(CARD[trick])
+        for x in qs:
+            yr=re.search(r'<span class="yr">(.*?)</span><b>(.*?)</b>',x);x=it(x)
+            hd=it(head('この問題の裏技　'+ttl,yr[1]+' '+yr[2]))
+            def put(b_): open('ura.html','w').write(doc(f'<section class=pg>{hd}{b_}<div class=src>問題：入試問題より</div></section>'));g_.goto('file:///home/claude/w/ura.html');g_.evaluate('document.fonts.ready')
+            open('ura.html','w').write(doc(f'<section class=pg style="height:auto;overflow:visible"><div class=bk style="flex:none">{c_}</div><div class=bk style="flex:none">{x}</div></section>'));g_.goto('file:///home/claude/w/ura.html');g_.evaluate('document.fonts.ready')
+            a_,b_=g_.evaluate("()=>[...document.querySelectorAll('.bk')].map(e=>e.getBoundingClientRect().height+8)")
+            if a_+b_<=1120: z=min(1,975/(a_+b_));put(f'<div style="zoom:{z:.3f}">{c_}{x}</div>')
+            else: put(f'<div style="zoom:{min(1,max(.79,975/b_)):.3f}">{x}</div>')
+            g_.pdf(path=f'ins/{key}|{yr[1]}|{yr[2]}|{trick}.pdf',prefer_css_page_size=True,print_background=True)
     b.close()
 for r_ in rep: print(*r_)
 
-print('使っていない切り抜き',[q for q in crops.CR if q not in USED])
+print('使っていない切り抜き',[q for q in crops.CR if q not in USED and ('理科' in q[0])==RIKA])

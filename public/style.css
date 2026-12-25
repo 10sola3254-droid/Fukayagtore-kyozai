@@ -317,6 +317,8 @@ body[data-screen="home"] .back-btn { display: none; }
 }
 .topic .item-title { font-size: 19px; }
 /* 数学の裏技：入っている過去問の年度・回・大問 */
+.topic-head { margin: 22px 0 10px; font-size: 20px; line-height: 1.4; }
+.list:empty { display: none; }
 .from-years { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.4; }
 .from-row { display: flex; align-items: flex-start; gap: 8px; }
 .from-row b { flex: none; padding: 1px 8px; border-radius: 6px; background: var(--c-soft); color: var(--c); font-weight: 800; }
