@@ -1,35 +1,9 @@
 """地理 学校ワーク 中2 藤沢中 p.22〜80（川本中 p.42〜69・74〜80 も同じワーク。p.66〜69・74〜80 は三尻中＝w_g2m.py と同じワークなので、中身は w_g2m.py を使う）。
  ワークに解答がないため、答えは自分で解いたもの。言葉の説明は kg.py・kj.py、書き方は jl.py・hk.py。座標は幅860px。"""
-import re
-from hk import *
-import hz, kg, kj
-from jl import *
-hz.OPT.update(ruler=False, geo=True, world=False)
-RIKA = 1; ALLT = '日本の諸地域'
+from gh import *
+import rk
 FA, FB = 'shakai-chiri-work-fuji2-a.pdf', 'shakai-chiri-work-fuji2-b.pdf'
 S = lambda *p: [(FA, x) for x in p]
-pl('''
-五島列島 129.0,32.85 e
-霧島山 130.86,31.93 n
-雲仙岳 130.3,32.76 s
-水俣 130.4,32.21 w
-福岡 130.4,33.59 n
-淡路島 134.85,34.4 w
-浜田 132.08,34.9 n
-大阪湾 135.2,34.5 s
-鳥取 134.24,35.5 n
-和歌山 135.17,34.22 w
-奈良 135.8,34.68 e
-広島 132.45,34.39 s
-''')
-def W(name, p, ttl, reg, col, items): CK(name, ttl, p, reg, col, items, card=False)
-dic(open(__file__.replace('w_g2f.py', 'g2f_dic.txt'), encoding='utf8').read())
-_YL = YL
-def YL(n, x, ys, ans, p=None):
-    """図（〔…）の中の「|」では切らない"""
-    ans = ans.strip().replace('\n', '\\n')
-    if '〔' in ans: ans = '\n'.join(x if '〔' in x else x.replace('|', '\n') for x in re.sub(r'\|(?=[^|〔]*＝＝)|(?<=〕)\|', '\n', ans).split('\n'))
-    return _YL(n, x, ys, ans, p)
 # ───────── 九州
 unit(22, '九州地方① 自然環境と人々の工夫', S(1, 2), 'p.22〜23', '九州は[[火山]]が多く、火山灰がつもった[[シラス台地]]が広がる。\n2つの[[暖流]]のおかげで暖かい。[[台風・火山]]の災害にそなえる工夫をおさえる。')
 W('まず1', 1, '九州地方をながめて（地図）', (100, 150, 805, 535), 1, YL(1, 612, '188-373*5', '筑紫（平野）|五島（列島）|阿蘇（山）|九州（山地）|宮崎（平野）'))
