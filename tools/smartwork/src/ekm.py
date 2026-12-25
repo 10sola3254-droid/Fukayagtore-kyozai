@@ -3,7 +3,7 @@
  ・番号の位置は @ の行に書く： @ページ:見出しのy 名前 #型 | x,y x,y …（座標は幅760px。□のまん中）
  ・行の先頭に {(1)①} と書くと、その番号になる（書かなければ (1)(2)…、語句は ①②…）
  ・ひとこと（!）を「（例）」で始めると、答えに（例）が付く（自己表現の問題）
- 型：way（道案内・How long）・pst／pstq／pstn／dans（過去形）・exc（感嘆文）・be／beq／ben（was・were）・ing／ingq／ingn（進行形）・vo（語句）・x（ひとことだけ）"""
+ 型：tim（時刻）・way（道案内・How long）・pst／pstq／pstn／dans（過去形）・exc（感嘆文）・be／beq／ben（was・were）・ing／ingq／ingn（進行形）・vo（語句）・x（ひとことだけ）"""
 import re, os, json
 from html import escape as X
 import rk, ek
@@ -22,6 +22,9 @@ def ttl(n):
     return n
 ek.ttl = ttl
 # ---------------- 読みこみ（ek.parse と同じ。位置・番号・（例）を足した）
+def spread(x):
+    """[a / b] → [a] / [b]：区切りをまたぐ答えも、全部を赤・空らんにする"""
+    e, j = x.split(' = ', 1); return re.sub(r'\[[^\]]*\]', lambda m: m[0].replace(' / ', '] / ['), e) + ' = ' + j
 def parse(k):
     U = []; d = None
     for l in open(f'{H}/e{k}.txt', encoding='utf-8'):
@@ -38,7 +41,7 @@ def parse(k):
         if ' !' in l: l, note = l.split(' !', 1); m2 = re.search(r' #(\w+)$', note); m = m or m2; note = re.sub(r' #\w+$', '', note)
         if m: ty = m[1]; l = re.sub(r' #\w+', '', l)
         rei = note.startswith('（例）'); note = re.sub(r'^（例）。?', '', note)
-        d['I'].append(dict(S=[sen(x) for x in l.split(' // ')], ty=ty, note=note, ja=None, lab=lab, rei=rei))
+        d['I'].append(dict(S=[sen(spread(x)) for x in l.split(' // ')], ty=ty, note=note, ja=None, lab=lab, rei=rei))
     for u in U:
         for d in u['D']: assert len(d['I']) == len(d['xy']), (u['no'], d['n'], len(d['I']), len(d['xy']))
     return U
@@ -74,14 +77,14 @@ YN = lambda s: s['pl'].startswith(('Yes', 'No'))
 def _(it): return (it['note'] or 'ここがポイント') + ('' if it['note'].endswith('。') else '。'), 'ここがポイント', None
 # ---------------- 語句
 BR = re.compile(r'\[([^\]]+)\]')
-EMO = dict(x.split('=') for x in '''museum=🏛️ corner=↪️ street=🛣️ left=⬅️ long=📏 straight=⬆️ along=🏞️ get=🚉 foot=🚶 volunteer=🙋 shopping=🛍️ house=🏠 buy=👜 temple=⛩️ clean=🧹 take=🎉 How=👋 tell=🗣️ traditional=👘 drink=🥛 interesting=📖 bad=😢 By=💬 Because=💡 wish=🌠 lucky=🍀 drank=🥤 secret=🤫 still=😊 soon=⏩ photo=📷 fever=🤒 Sorry=😢 present=🎁 wonderful=✨ delicious=😋 people=👥 exciting=🤩 this=📅 Thank=🙏 first=🥇 I=🙏 kitchen=🍳 stand=🧍 we're=👫 album=📔 Everything=🌈 See=👋 How's=👍 Get=🎒 That's=⭕ message=✉️ decorate=🎀 pretty=👜 far=👍 put=📌 tonight=🌙 surprise=🎉 program=📻 story=📕 inside=📦 last=📅 no=🤷 so=🙏 sunrise=🌅 custom=🎎 Eve=🎍'''.split())
+EMO = dict(x.split('=') for x in '''museum=🏛️ corner=↪️ street=🛣️ left=⬅️ long=📏 straight=⬆️ along=🏞️ get=🚉 foot=🚶 volunteer=🙋 shopping=🛍️ house=🏠 buy=👜 temple=⛩️ clean=🧹 take=🎉 How=👋 tell=🗣️ traditional=👘 drink=🥛 interesting=📖 bad=😢 By=💬 Because=💡 wish=🌠 lucky=🍀 drank=🥤 secret=🤫 still=😊 soon=⏩ photo=📷 fever=🤒 Sorry=😢 present=🎁 wonderful=✨ delicious=😋 people=👥 exciting=🤩 this=📅 Thank=🙏 first=🥇 I=🙏 kitchen=🍳 stand=🧍 we're=👫 album=📔 Everything=🌈 See=👋 How's=👍 Get=🎒 That's=⭕ message=✉️ decorate=🎀 pretty=👜 far=👍 put=📌 tonight=🌙 surprise=🎉 program=📻 story=📕 inside=📦 last=📅 no=🤷 so=🙏 bus=🚌 number=🔢 o'clock=🕒 Bye=👋 fun=⚽ trip=✈️ Excuse=🙇 welcome=😊 sunrise=🌅 custom=🎎 Eve=🎍'''.split())
 @g('vo')
 def _(it):
     s = main(it); em = next((EMO[x] for x in [w for p in s['parts'] for w in p.split()] + s['pl'].split() if x in EMO), '🔑')
     if s['jaA']:      # 英語 → 日本語
         return f'{rest(s["pl"])} は「[[{s["A"]}]]」という意味。', 'この言葉を覚えよう', f'<div class="vc"><i>{em}</i><div>{line(dict(C=[(s["pl"], "")], pl="", dash=False), ja=False, big=True)}</div><b class="vm">＝ {X(s["A"])}</b></div>'
     C = [(e, j) for e, j in s['C'] if '[' in e] or s['C']
-    w = '、'.join(f'「{j.rstrip("。")}」は {BR.sub(lambda m: "[[" + m[1] + "]]", e).rstrip(".,")}' for e, j in C) + '。'
+    w = '、'.join(f'「{j.rstrip("。")}」は {BR.sub(lambda m: "[[" + m[1] + "]]", e).rstrip(".,!")}' for e, j in C) + '。'
     return w, 'この言葉を覚えよう', f'<div class="vc"><i>{em}</i><div>{line(dict(C=C, pl="", dash=False), big=True)}</div></div>'
 # ---------------- Daily Life 4：道案内・How long
 WAY = [('How can I get to ～?', '～へはどうやって行けばいいですか'), ('How do you ～?', 'あなたはどうやって～しますか（方法・手段）'), ('How long does it take (to ～)?', '（～まで）どれぐらい時間がかかりますか'), ('It takes ～ minutes.', '～分かかります（主語は it、動詞は takes）'),
@@ -102,6 +105,23 @@ def _(it):
     if 6 in on: w += '乗り物・手段は [[by ＋ 乗り物]]（by bus）、「徒歩で」だけは [[on foot]]。'
     if any(s['pl'].startswith('How long') for s in it['S']): w += 'How（どうやって）と How long（どれぐらいの時間）を区別する。'
     return w, '道案内・時間のたずね方', phr(WAY, on)
+# ---------------- Daily Life 3：時刻
+TIMC = [('何時に～しますか', 'What time do ～?', '答え：at ＋ 時刻'), ('今、何時ですか', 'What time is it?', '答え：It is ＋ 時刻')]
+@g('tim')
+def _(it):
+    s = main(it)['pl']; m = re.match(r"What time (do|does) (the next \w+|\w+) (\w+)\b(?: |\?|$)", re.sub(r'\bget up\b', 'get', s))
+    if m:
+        d, sj, v = m.groups(); v = 'get up' if 'get up' in s else v
+        return (f'「何時に～しますか」は [[What time]] を最初に置き、次は疑問文の順番で [[{d} ＋ 主語 ＋ 動詞のもとの形]]。主語{"が you なので" if sj == "you" else f"の {sj} は1人・1つなので"} [[{d}]]。' + (f'does があるので、動詞に s はつけない（{v}）。' if d == 'does' else ''), '「何時に～しますか」の順番',
+                stack(form(('What time', '何時に', 1), (d, '', 1), (sj, 'だれが・何が'), (v, 'もとの形')), cards(TIMC, 0)))
+    m = re.search(r"\bat (seven|ten|11:30)", s)
+    if m:
+        return f'「～時に」は [[at ＋ 時刻]]。文の最後に [[at {m[1]}]] を置く。', '「～時に」は at', stack(form((rest(s.split(' at ')[0]), '～する'), ('at', '～に', 1), (m[1], '時刻', 1)), cards(TIMC, 0))
+    if s.startswith('What time is it'):
+        pl = re.search(r'in \w+', s)
+        return '「（今）何時ですか」は [[What time is it?]]。時刻を言うときの主語は [[it]]（「それは」と訳さない）。' + (f'場所（{pl[0]}）は it のうしろに置く。' if pl else ''), '「何時ですか」の形', stack(form(('What time', '何時', 1), ('is', '', 1), ('it', '時刻の主語', 1), *([(pl[0], '場所')] if pl else [])), cards(TIMC, 1))
+    m = re.match(r"(It's|It is) (.*?)(?: (a\.m\.))?(?: (in \w+))?(?: now)?\.?$", s)
+    return f'「～時です」は [[It is ＋ 時刻]]（短い形は It’s）。主語は [[it]]（「それは」と訳さない）。' + ('「午前」の a.m. は時刻のすぐうしろに置く。' if m[3] else '') + (f'場所（{m[4]}）はそのあと。' if m[4] else ''), '時刻の答え方', stack(form((m[1], '時刻の主語 it', 1), (m[2], '時刻', 1), *([(m[3], '午前')] if m[3] else []), *([(m[4], '場所')] if m[4] else [])), cards(TIMC, 1))
 # ---------------- Unit 7：過去形
 TM = r"(yesterday morning|yesterday|last \w+|this morning|this summer|this winter|today|in December)"
 def _pw(it):

@@ -7,3 +7,4 @@ childhood=チャイルドフッド got=ゴット rabbits=ラビッツ watched=�
 hi=ハイ games=ゲイムズ o'clock=オクロック math=マス fukaya=フカヤ weekend=ウィーケンド weekends=ウィーケンズ idea=アイディーア sound=サウンド onions=アニャンズ picture=ピクチャー beach=ビーチ doing=ドゥーイング sport=スポート sports=スポーツ name=ネイム tennis=テニス sings=スィングズ open=オウプン worry=ワーリィ bike=バイク animal=アニマル fumiya=フミヤ city=スィティ book=ブック practice=プラクティス studies=スタディーズ funny=ファニィ late=レイト s=ズ pen=ペン ms=ミズ station=ステイション
 # 英語 学校ワーク 三尻中1年（em1。2026-12-25）
 11=イレヴン 15=フィフティーン asahiyama=アサヒヤマ ayaka=アヤカ kaito=カイト mami=マミ miki=ミキ rie=リエ takuya=タクヤ yui=ユイ yuka=ユカ yuto=ユウト asahi=アサヒ castle=キャッスル commentary=カメンタリィ cookies=クッキーズ corner=コーナー custom=カスタム drank=ドランク excited=イクサイティッド junior=ジュニア joe=ジョウ kitchen=キッチン lisa=リサ listening=リスニング lucky=ラッキィ makoto=マコト message=メッセッジ minami=ミナミ moe=モエ nagano=ナガノ powerful=パワフル shopping=ショッピング sorry=ソーリィ sumo=スモウ that's=ザッツ yuri=ユリ happy=ハッピィ running=ランニング sunny=サニィ cindy=シンディ tonight=トゥナイト nara=ナラ
+11:30=イレヴンサーティ welcome=ウェルカム sydney=スィドニー seven=セヴン

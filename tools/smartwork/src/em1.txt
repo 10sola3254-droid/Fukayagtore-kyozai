@@ -1,4 +1,36 @@
 # 英語 学校ワーク 中1 三尻中（Here We Go! 準拠）。書き方は e1.txt と同じ ＋ ekm.py の先頭（位置は @ の行、{番号}、（例））
+== 70|Daily Life 3 時刻のたずね方・What time ～?|p.70〜71|32-33|「何時に～しますか」：[[What time do〔does〕＋ 主語 ＋ 動詞 ～?]] ― 答えは [[at ＋ 時刻]]（～時に）。\n「（今）何時ですか」：[[What time is it?]] ― 答えは [[It is ＋ 時刻.]]（～時です）。\n時刻を表す文の主語は it（「それは」と訳さない）。a.m.＝午前、p.m.＝午後。
+@32:518 A❶ #tim | 67,661 66,691 66,721
+[What] time / do you study? = 何時に / あなたは勉強しますか !Who は「だれ」なので合わない
+[What] time / is it? = 何時 / ですか !How time とは言わない
+What [time] / is it / in Canada? = 何時 / ですか / カナダは
+@32:774 A❷ #tim | 66,812 66,842
+[What] [time] / do you get up? = 何時に / あなたは起きますか
+I go to bed / [at] [ten]. = 私は寝ます / 10時に !ten は 10:00 と書いてもよい
+@32:895 A❸ #tim | 65,934 64,994
+[What time / does Miki go] / to school? = 何時に / 美紀は行きますか / 学校に
+[It's six a.m. / in] Japan / now. = 午前6時です / 日本は / 今
+@33:46 語句 #vo | 64,79 381,80 64,110 381,111 65,141 65,172 66,203 66,234
+[bus] = バス
+[number] = 番号、～番 !No. と短く書いてもよい
+three [o'clock] = 3時 !o'clock は「（ちょうど）～時」
+[Bye]! = じゃあね！
+Soccer is fun, / [so] I like it. = サッカーは楽しいです / だから、私はそれが好きです !so（だから）のあとには「主語 ＋ 動詞」が続く
+[Have] a nice [trip]! = よい旅を。
+[Excuse] [me]. = （見知らぬ人に）すみません。
+Thank you. = ありがとう。 // - You're [welcome]. = どういたしまして。
+@33:307 B❶ #tim | 60,360 60,422 61,484 62,545
+[What time / do you take / a bath?] = 何時に / あなたは入りますか / 風呂に !take a bath＝「風呂に入る」
+[I take / a bath / at seven.] = 私は入ります / 風呂に / 7時に
+[What time / does the next train come?] = 何時に / 次の列車は来ますか !the next train（次の列車）で1つのかたまり
+[It comes / at 11:30.] = それは来ます / 11時30分に !the next train を it にかえて答える
+@33:587 B❷ #tim | 221,662 220,723
+[What time is it / in Japan / now?] = 何時ですか / 日本は / 今 !つけ足す1語は What
+[It is four twenty / now.] = 4時20分です / 今 !つけ足す1語は It。「～時…分」は「時 → 分」の順番に数をならべる
+@33:790 B❸ #tim | 312,899 312,960 312,991
+{①} [It's two o'clock] / now. = 2時です / 今 !（例）。自分の今の時刻を書く。10時30分なら ten thirty
+{②} It's [three o'clock] / in Sydney. = 3時です / シドニーは !（例）。シドニーは日本より1時間進んでいるので、①の時刻に1時間たす
+{③} [It's one o'clock] / in Singapore. = 1時です / シンガポールは !（例）。シンガポールは日本より1時間おそいので、①の時刻から1時間ひく
 == 72|Daily Life 4 道のたずね方・How long ～?|p.72〜73|1-2|行き方をたずねる：[[How can I get to ～?]]（～へはどうやって行けばいいですか）。\n時間をたずねる：[[How long does it take?]]（どれぐらい時間がかかりますか）― It takes ～ minutes.（～分かかります）。\n道案内：Go straight.（まっすぐ行く）／ Turn right〔left〕 at ～.（～を右〔左〕に曲がる）。
 @1:533 A❶ #way | 59,678 59,707 58,737
 [How] / can I get / to the festival? = どうやって / 私は行けますか / お祭りに !行き方（方法）をたずねているので How
