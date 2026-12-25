@@ -43,11 +43,12 @@ function lvUI(){
   var l = lvOf(xp), a = 40 * l * l, b = 40 * (l + 1) * (l + 1);
   document.getElementById("lv").innerHTML = "Lv." + (l + 1) + " " + esc(CFG.lv[Math.min(l, CFG.lv.length - 1)]) + '<span class="bar"><i style="width:' + Math.round((xp - a) / (b - a) * 100) + '%"></i></span>';
 }
-function addXP(n){ var before = lvOf(xp); xp += n; save("xp", xp); lvUI(); if (lvOf(xp) > before){ setTimeout(function(){ burst("レベルアップ！", "Lv." + (lvOf(xp) + 1) + " " + CFG.lv[Math.min(lvOf(xp), CFG.lv.length - 1)], "#f5a300"); confetti(40); beep("fin"); }, 900); } }
+function addXP(n){ var before = lvOf(xp); xp += n; save("xp", xp); lvUI(); if (lvOf(xp) > before){ setTimeout(function(){ burst("レベルアップ！", "Lv." + (lvOf(xp) + 1) + " " + CFG.lv[Math.min(lvOf(xp), CFG.lv.length - 1)], "#f5a300"); if (app.querySelector(".res")) confetti(40); beep("fin"); }, 900); } }
 lvUI();
 function burst(t, s, bg){
   var d = document.createElement("div"); d.className = "burst"; if (bg) d.style.background = bg;
-  d.innerHTML = esc(t) + (s ? "<small>" + esc(s) + "</small>" : ""); document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 1200);
+  d.innerHTML = esc(t) + (s ? "<small>" + esc(s) + "</small>" : ""); document.querySelectorAll(".burst").forEach(function(x){ x.remove(); });
+  document.querySelector(".top").appendChild(d); setTimeout(function(){ d.remove(); }, 1200);
 }
 function confetti(n){
   var cs = ["#ff5c8a", "#ffd23f", "#2f9cf4", "#14a86b", "#7c5cf0", "#ff8a3d"];
@@ -262,7 +263,6 @@ function answer(ok, unsure){
   else { Q.combo = 0; addXP(1); }
   if (!show){
     beep("ok"); burst(pick(CHEER_OK), "+" + gain + (Q.combo >= 3 ? "　🔥" + Q.combo + "連続！" : ""));
-    if (Q.combo >= 3 && Q.combo % 3 === 0) confetti(30);
     setDock('<button type="button" class="go" id="nx">つぎへ ▶</button>' + (q.kai ? '<button type="button" class="go sec" id="kv">📘 解説も見る</button>' : ""));
     document.getElementById("nx").onclick = next;
     var kv = document.getElementById("kv"); if (kv) kv.onclick = function(){ fbShow(q, true, false, gain, true); };
@@ -404,7 +404,7 @@ function chkQ(){
     if (ok) C.timer = setTimeout(chkNext, 1300);
   }; });
 }
-function chkNext(){ clearTimeout(C.timer); if (C.i + 1 < C.items.length){ C.i++; chkQ(); return; } chkEnd(); }
+function chkNext(){ clearTimeout(C.timer); clearFx(); if (C.i + 1 < C.items.length){ C.i++; chkQ(); return; } chkEnd(); }
 function chkEnd(){
   clearFx(); top0();
   var n = C.items.length, wr = C.wrong.length;

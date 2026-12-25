@@ -258,7 +258,6 @@
       gain = maybe ? 5 : 10 + Math.min(s.combo - 1, 5) * 2;
       s.gain += gain; addXp(gain);
       if (s.combo >= 3 && !maybe) SND.combo(); else SND.ok();
-      if (s.combo === 5 || s.combo === 10) { confetti(80); toast("🔥 " + s.combo + "連続正解！"); }
       h = '<div class="judge ' + (maybe ? "mb" : "ok") + '"><div class="big">' + (maybe ? "⭕ 正解！" : "⭕ " + pick(CHEER_OK)) + '<span class="gain">+' + gain + " XP</span></div>" +
         (maybe ? '<div class="sub">「なんとなく」だったので、解説で<b>なぜ正解か</b>をたしかめよう。</div>' : '<div class="sub">' + (s.combo >= 2 ? "🔥 " + s.combo + "連続正解！" : "自信をもって正解！") + "</div>") + "</div>";
     } else {
@@ -527,8 +526,7 @@
     if (ok) {
       s.combo++; var g = 4 + Math.min(s.combo - 1, 5); s.gain += g; addXp(g);
       if (s.combo >= 3) SND.combo(); else SND.ok();
-      if (s.combo === 10) { confetti(80); toast("🔥 10連続！"); }
-      A.innerHTML = '<div class="judge ok"><div class="big">⭕ ' + pick(CHEER_OK) + '<span class="gain">+' + g + " XP</span></div></div>" +
+      A.innerHTML = '<div class="judge ok"><div class="big">⭕ ' + pick(CHEER_OK) + '<span class="gain">+' + g + " XP</span></div>" + (s.combo >= 5 ? '<div class="sub">🔥 ' + s.combo + "連続正解！</div>" : "") + "</div>" +
         '<div class="ptip">🔊 選択肢をタップすると発音が聞けるよ</div>' +
         '<button class="go blue" id="next" style="margin-top:10px">' + (last ? "結果を見る 🏁" : "次へ ▶") + "</button>";
       if (c.say) speak(c.say);

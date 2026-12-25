@@ -96,7 +96,7 @@
     ng: function () { tone([[300, .18, "sawtooth"], [220, .25, "sawtooth"]]); },
     fin: function () { tone([[523, .14], [659, .14], [784, .14], [1047, .35]]); }
   };
-  function floatIcon(s) { var d = document.createElement("div"); d.className = "float"; d.textContent = s; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1000); }
+  /* 答えたときの ⭕❌ は、答えの下の帯（.res）だけに出す。画面の上に浮かせない＝解説にかぶるため（2026-12-25 先生の指示） */
 
   // 紙ふぶき（正解のとき・終わったとき）
   function confetti(n) {
@@ -232,8 +232,8 @@
     S.res.push({ q: q, ok: ok, maybe: S.maybe });
     if (ok) {
       S.combo++; var add = 10 + Math.min(S.combo - 1, 5) * 2; if (S.maybe) add = 6; S.pts += add;
-      SND.ok(); confetti(S.combo >= 3 ? 90 : 45); floatIcon(S.combo >= 3 ? "🔥" : "⭕");
-    } else { S.combo = 0; SND.ng(); floatIcon("❌"); }
+      SND.ok();
+    } else { S.combo = 0; SND.ng(); }
     showQ();
     if (!ok) { var c = $(".card:last-child") || $(".card"); }
     var r = $(".res"); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -374,7 +374,7 @@
   function cAnswer(ix) {
     var it = C.items[C.k];
     C.sel = ix; C.done = true;
-    if (ix === it.a) { C.ok++; SND.ok(); floatIcon("⭕"); store.mastered = store.mastered || {}; if (C.round === 1 || true) store.mastered[it.v.en || it.v.q] = 1; }
+    if (ix === it.a) { C.ok++; SND.ok(); store.mastered = store.mastered || {}; if (C.round === 1 || true) store.mastered[it.v.en || it.v.q] = 1; }
     else { SND.ng(); C.miss.push(it.v); if (store.mastered) delete store.mastered[it.v.en || it.v.q]; }
     save(); showC();
   }
