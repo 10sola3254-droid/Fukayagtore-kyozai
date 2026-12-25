@@ -1,7 +1,7 @@
 """GKT2026 学力アップ問題集 中2 数学。答えは配布の模範解答と照合ずみ。
 （32(1) は模範解答が「36」＝選択肢にない誤植なので、自分で解いた「ウ」にしてある）"""
 from gb import *
-import w_gkt2sa as A1; from w_gkt2sa import tbl, Q, NOL; import w_gkt2sb as A2
+import w_gkt2sa as A1; from w_gkt2sa import tbl, Q, NOL; import w_gkt2sb as A2; import w_gkt2sc as A3
 ALLT = '学力アップ問題集'
 setup({
  '17': ('上から順に、人数を足していくだけ。', '「ア」に入る人数', '累積度数 ＝ その階級まで、ぜんぶ足した数。'),
@@ -108,5 +108,6 @@ sec('32', '平行四辺形になることの証明', 'p.60〜63', HK,
    step(4, '証明を書く', pfx('平行四辺形ABCDの向かい合う辺は平行であるから、', '　　AB∥DC　　よって、[[AG∥HC]] ……①', '平行四辺形FCEAの向かい合う辺は平行であるから、', '　　FC∥AE　　よって、[[GC∥AH]] ……②', '①、②より、[[2組の向かい合う辺がそれぞれ平行]]であるから、', '四角形AGCHは平行四辺形である。'), E(h4(fill={'AGCH': 'y'}, hl={'AG': 'r', 'HC': 'r', 'GC': 'b', 'AH': 'b'}, w=170))),
    miss('「見た目が平行」では理由にならない。[[どの平行四辺形の辺]]だから平行なのかを書く。'), f=h4(w=200), short='▱ABCDの辺BC、DAをのばした直線上に、BE＝DFとなる点E、Fをとると、四角形FCEAも平行四辺形になる。ABとFCの交点をG、DCとAEの交点をHとする。2組の向かい合う辺がそれぞれ平行であることを示して、四角形AGCHが平行四辺形になることを証明しなさい。'))
 A2.p4()          # 大問34
+A3.p5()          # 大問35・36（2026-12-25）
 import d1
 d1.CSS1 += '.pb .mk .no{margin-right:12px!important}'      # 番号の横のボタンはなくした（2026-12-23）ので、すき間をつめる

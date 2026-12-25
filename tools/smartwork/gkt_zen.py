@@ -14,8 +14,10 @@ P = {'math': {1: (0, (30, 60, 595, 750), [], 0), 16: (3, (80, 40, 525, 720), [(1
      'koku': {1: (0, (30, 60, 595, 750), [(0, 0, 200, 80), (126, 662, 199, 714), (229, 662, 302, 714), (333, 662, 543, 714)], 0),
               86: (0, (50, 8, 575, 846), [(548, 0, 580, 30), (545, 775, 580, 846)], 1), 87: (0, (52, 18, 552, 834), [], 1), 88: (0, (34, 20, 585, 842), [(556, 0, 590, 32), (555, 780, 590, 846), (0, 820, 60, 846)], 1),
               89: (0, (108, 25, 572, 826), [], 1), 90: (0, (25, 12, 588, 842), [(562, 0, 590, 32), (560, 780, 590, 846), (0, 820, 50, 846)], 1)}}[b]
-doc = pymupdf.open(src); new = pymupdf.open()
+OLD = pymupdf.open(stream=open(os.path.join(out, {'math': 'work-gkt2s-0-mondai.pdf', 'koku': 'work-gkt2k-0-mondai.pdf'}[b]), 'rb').read()) if src == '-' else None      # 元.pdf のかわりに - ：表紙と模範解答は、今のまるごと版からそのまま写す（大問を足すとき。2026-12-25）
+doc = None if OLD else pymupdf.open(src); new = pymupdf.open()
 def add(p):
+    if OLD: L = sorted(P); i = 0 if p == L[0] else len(OLD) - len(L) + L.index(p); new.insert_pdf(OLD, from_page=i, to_page=i); return
     r, w, er, r2 = P[p]; pm = doc[p - 1].get_pixmap(dpi=D); a = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width, pm.n)[:, :, :3]
     a = np.ascontiguousarray(np.rot90(a, r)); o = []
     for c in range(3):
