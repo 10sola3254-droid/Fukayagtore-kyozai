@@ -257,6 +257,20 @@ var list = SETS[YEAR] || SETS[Object.keys(SETS).sort().pop()];
 var HONBUN = qs.get("set") && !qs.get("y") && !Object.keys(SETS).some(function(y){ return SETS[y].some(function(x){ return x[0] === qs.get("set"); }); });
 if (HONBUN) list = [[qs.get("set"), ""]];
 var SET = qs.get("set") || list[0][0];
+/* 教科書本文を Part ごとに開く（?set=nh2u5&p=1 ＝ U5-1）。記録は Unit まるごとのときと同じ所に残る */
+var PART = HONBUN ? +qs.get("p") || 0 : 0;
+function onlyPart(d){
+  var c = d.daimon.filter(function(x){ return x.c === PART; })[0];
+  if (!c) return d;
+  var o = {}; Object.keys(d).forEach(function(k){ o[k] = d[k]; });
+  o.part = c; o.daimon = [c]; o.allWords = d.words;
+  o.qs = d.qs.filter(function(q){ return q.d === c.n; });
+  o.words = d.words.filter(function(w){ return w.p.indexOf(c.n) >= 0; });
+  o.title = d.title.replace(/Unit \d+.*$/, "Unit " + c.u) + " 教科書本文"; o.short = d.short.replace(/Unit \d+.*$/, "Unit " + c.u);
+  o.txtA = c.name + " の問題を1問ずつ（全" + o.qs.length + "問）。まちがえた問題だけ解説が出る";
+  o.txtB = "この Part の単語・連語・文法（" + o.words.length + "個）。まちがえたら最後に覚えて再テスト";
+  return o;
+}
 /* 大問の呼び名（入試＝「大問1」、教科書本文＝「Part 1」など daimon の name） */
 function dLabel(n){ if (D && D.kind === "honbun"){ var d = D.daimon.filter(function(x){ return x.n === +n; })[0]; return d ? d.name.split("　")[0] : "Part " + n; } return "大問" + n; }
 var D = null;
@@ -323,14 +337,17 @@ function top0(){ window.scrollTo(0, 0); }
 
 /* ---------- データ読みこみ ---------- */
 function loadSet(id, cb){
+  if (PART){ var cb0 = cb; cb = function(d){ cb0(onlyPart(d)); }; }
   if (window.DRILL && window.DRILL[id]) return cb(window.DRILL[id]);
-  var s = document.createElement("script"); s.src = "data/" + id + ".js?v=2";
+  var s = document.createElement("script"); s.src = "data/" + id + ".js?v=3";
   s.onload = function(){ cb(window.DRILL[id]); };
   s.onerror = function(){ app.innerHTML = '<div class="card">データを読みこめませんでした。インターネットにつないで、もう一度開いてください。</div>'; };
   document.head.appendChild(s);
 }
 
 /* ---------- ホーム ---------- */
+var TICON = { "文法": "🧩", "指示語": "👉", "並べかえ": "🔀", "連語": "🔗", "英問英答": "💬", "内容理解": "📖" };
+function kindsOf(){ return Object.keys(TICON).filter(function(t){ return D.qs.some(function(q){ return q.tag === t; }); }); }
 function home(){
   stopAudio(); backFn = null; setDock(""); top0();
   setTitle(D.title, "タブレット演習・覚えるチェッカー");
@@ -340,9 +357,14 @@ function home(){
   if (list.length > 1){
     h += '<div class="seg">' + list.map(function(s){ return '<button type="button" data-set="' + s[0] + '" aria-pressed="' + (s[0] === SET) + '">' + esc(s[1]) + "</button>"; }).join("") + "</div>";
   }
-  h += '<div class="hello"><div class="mascot">🦉</div><div class="say">' + esc(pick([(D.kind === "honbun" ? "1問ずつでOK！まずは Part 1つからやってみよう" : "1問ずつでOK！まずは大問1つからやってみよう"), "まちがえても大丈夫。解説がすぐ出るよ", "自信がないときは「🤔なんとなく」をタップ！", "今日は何問いける？"])) + "</div></div>";
+  h += '<div class="hello"><div class="mascot">🦉</div><div class="say">' + esc(pick([(D.kind === "honbun" ? (D.part ? "1問ずつでOK！この Part だけなら、すぐ終わるよ" : "1問ずつでOK！まずは Part 1つからやってみよう") : "1問ずつでOK！まずは大問1つからやってみよう"), "まちがえても大丈夫。解説がすぐ出るよ", "自信がないときは「🤔なんとなく」をタップ！", "今日は何問いける？"])) + "</div></div>";
   h += '<button type="button" class="mode a" id="mAll"><span class="big">🎯 問題チャレンジ</span><span class="sm">' + esc(D.txtA || ("入試の問題を1問ずつ（全" + tot + "問）。まちがえた問題だけ解説が出る")) + '</span><span class="em">🔥</span></button>';
   h += '<button type="button" class="mode b" id="mChk"><span class="big">🧠 覚えるチェッカー</span><span class="sm">' + esc(D.txtB || ("この年の単語・熟語・連語・文法（" + D.words.length + "個）。まちがえたら最後に覚えて再テスト")) + '</span><span class="em">✨</span></button>';
+  if (D.part) h += '<div class="h2">問題の種類ごとにチャレンジ（短く終わる）</div><div class="dgrid">' + kindsOf().map(function(t){
+    var b = best["d" + D.part.n + t], n = D.qs.filter(function(q){ return q.tag === t; }).length;
+    return '<button type="button" class="dbtn" data-t="' + t + '"><span class="ic">' + (TICON[t] || "📘") + '</span><span class="nm">' + t + '</span><span class="st">' + n + "問" + (b != null ? '　<span class="stars">' + starStr(b) + "</span>" : "　まだ") + "</span></button>";
+  }).join("") + "</div>";
+  else {
   h += '<div class="h2">' + esc(D.txtD || "大問ごとにチャレンジ（短く終わる）") + '</div><div class="dgrid">';
   D.daimon.forEach(function(d){
     var n = D.qs.filter(function(q){ return q.d === d.n; }).length, b = best["d" + d.n];
@@ -351,12 +373,16 @@ function home(){
   var g = D.qs.filter(function(q){ return q.gram; }).length;
   h += '<button type="button" class="dbtn" data-d="g"><span class="ic">🧩</span><span class="nm">文法の問題だけ</span><span class="st">' + g + "問" + (best.g != null ? '　<span class="stars">' + starStr(best.g) + "</span>" : "　まだ") + "</span></button>";
   h += "</div>";
+  }
   h += '<p class="note">🤔「なんとなく」をタップしてから答えると、正解でも解説が出ます。解説でもわからないときは「もっとくわしく」。記録はこの機種だけに残ります。</p>';
   h += '<p class="copy">' + esc(D.copy || "学習空間　深谷上柴教室（入試問題の著作権は出題者および各原著作者に帰属します）") + '</p>';
   app.innerHTML = h;
   app.querySelectorAll("[data-set]").forEach(function(b){ b.onclick = function(){ SET = b.getAttribute("data-set"); loadSet(SET, function(d){ D = d; home(); }); }; });
-  document.getElementById("mAll").onclick = function(){ startQuiz(D.qs.slice(), "all", "全部の問題"); };
+  document.getElementById("mAll").onclick = function(){ startQuiz(D.qs.slice(), D.part ? "d" + D.part.n : "all", D.part ? "全部の問題（" + dLabel(D.part.n) + "）" : "全部の問題"); };
   document.getElementById("mChk").onclick = chkSetup;
+  app.querySelectorAll("[data-t]").forEach(function(b){
+    b.onclick = function(){ var t = b.getAttribute("data-t"); startQuiz(D.qs.filter(function(q){ return q.tag === t; }), "d" + D.part.n + t, t + "の問題"); };
+  });
   app.querySelectorAll("[data-d]").forEach(function(b){
     b.onclick = function(){
       var k = b.getAttribute("data-d");
@@ -661,7 +687,7 @@ function kanaLine(text){
 function makeChoices(w){
   if (w.t === "文法") return { q: w.q, ch: shuffle(w.ch.map(function(c, i){ return { t: c, ok: i === w.a }; })) };
   var ej = copt.dir === "ej";
-  var same = D.words.filter(function(x){ return x.t !== "文法" && x !== w && (x.t === w.t || (w.t !== "単語" && x.t !== "単語")); });
+  var same = (D.allWords || D.words).filter(function(x){ return x.t !== "文法" && x !== w && (x.t === w.t || (w.t !== "単語" && x.t !== "単語")); });
   var others = shuffle(same).filter(function(x, i, a){ return a.findIndex(function(y){ return (ej ? y.m : y.e) === (ej ? x.m : x.e); }) === i && (ej ? x.m : x.e) !== (ej ? w.m : w.e); }).slice(0, 3);
   return { q: ej ? w.e : w.m, ch: shuffle([{ t: ej ? w.m : w.e, ok: true }].concat(others.map(function(x){ return { t: ej ? x.m : x.e, ok: false }; }))) };
 }

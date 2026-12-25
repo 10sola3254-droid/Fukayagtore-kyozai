@@ -16,17 +16,23 @@ window.DRILL["nh1u7"] = {
   {
    "n": 1,
    "name": "Part 1　アンナからの電話",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "7-1"
   },
   {
    "n": 2,
    "name": "Part 2　ロンドンと湖水地方",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "7-2"
   },
   {
    "n": 3,
    "name": "Read and Think　お母さんからの電話",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "7-3"
   }
  ],
  "passages": {
@@ -1952,7 +1958,10 @@ window.DRILL["nh1u7"] = {
    ],
    "a": 0,
    "m": "every day（毎日）＝いつもの習慣 → 現在形。主語が I なので s はつけない。",
-   "ex": "私は毎日テレビを見ます。"
+   "ex": "私は毎日テレビを見ます。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -1965,7 +1974,10 @@ window.DRILL["nh1u7"] = {
    ],
    "a": 0,
    "m": "now（今）していること → be動詞 ＋ ing 形（現在進行形）。",
-   "ex": "私は今テレビを見ています。"
+   "ex": "私は今テレビを見ています。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -1978,7 +1990,10 @@ window.DRILL["nh1u7"] = {
    ],
    "a": 0,
    "m": "進行形の疑問文は be動詞を文の最初に。主語が you → Are。",
-   "ex": "あなたは湖のまわりを歩いていますか。"
+   "ex": "あなたは湖のまわりを歩いていますか。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -1991,7 +2006,10 @@ window.DRILL["nh1u7"] = {
    ],
    "a": 0,
    "m": "are のあとは ing 形。take は e をとって taking。",
-   "ex": "人々は何をしていますか。— 写真をとっています。"
+   "ex": "人々は何をしていますか。— 写真をとっています。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2004,7 +2022,10 @@ window.DRILL["nh1u7"] = {
    ],
    "a": 0,
    "m": "How ＋ ようすを表す語 ! ＝「なんて〜なんだろう」。名詞がないので How。",
-   "ex": "なんておもしろいのだろう！"
+   "ex": "なんておもしろいのだろう！",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2017,196 +2038,284 @@ window.DRILL["nh1u7"] = {
    ],
    "a": 0,
    "m": "What ＋ a ＋ ようすを表す語 ＋ 名詞 ! 。名詞 excuse があるので What。",
-   "ex": "なんておかしな言い訳なのだろう！"
+   "ex": "なんておかしな言い訳なのだろう！",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "This is 〜.",
    "k": "ズィス イズ",
    "m": "（電話で）こちらは〜です",
-   "ex": "<b>This is</b> Anna.<br><small>アンナよ。</small><br><small>× I&#x27;m Anna とは言わない。</small>"
+   "ex": "<b>This is</b> Anna.<br><small>アンナよ。</small><br><small>× I&#x27;m Anna とは言わない。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "What's up?",
    "k": "ワッツ アップ",
    "m": "どうしたの？",
-   "ex": "<b>What&#x27;s up</b>?<br><small>どうしたの？</small>"
+   "ex": "<b>What&#x27;s up</b>?<br><small>どうしたの？</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "think about 〜",
    "k": "スィンク アバウト",
    "m": "〜について考える",
-   "ex": "I&#x27;m <b>thinking about</b> tomorrow.<br><small>明日のことを考えているの。</small>"
+   "ex": "I&#x27;m <b>thinking about</b> tomorrow.<br><small>明日のことを考えているの。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "What do you mean?",
    "k": "ワット ドゥー ユー ミーン",
    "m": "どういう意味？",
-   "ex": "<b>What do you mean</b>?<br><small>どういう意味？</small>"
+   "ex": "<b>What do you mean</b>?<br><small>どういう意味？</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "sound like 〜",
    "k": "サウンド ライク",
    "m": "〜のように聞こえる",
-   "ex": "Wow, <b>sounds like</b> fun.<br><small>わあ、楽しそう。</small><br><small>（〜そう）</small>"
+   "ex": "Wow, <b>sounds like</b> fun.<br><small>わあ、楽しそう。</small><br><small>（〜そう）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "look forward to 〜",
    "k": "ルック フォーワード トゥー",
    "m": "〜を楽しみにする",
-   "ex": "I&#x27;m <b>looking forward to</b> it.<br><small>楽しみにしているよ。</small>"
+   "ex": "I&#x27;m <b>looking forward to</b> it.<br><small>楽しみにしているよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "Welcome to 〜.",
    "k": "ウェルカム トゥー",
    "m": "〜へようこそ",
-   "ex": "<b>Welcome to</b> our online tour.<br><small>オンラインツアーへようこそ。</small>"
+   "ex": "<b>Welcome to</b> our online tour.<br><small>オンラインツアーへようこそ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "take pictures",
    "k": "テイク ピクチャーズ",
    "m": "写真をとる",
-   "ex": "They&#x27;re <b>taking pictures</b>.<br><small>写真をとっています。</small>"
+   "ex": "They&#x27;re <b>taking pictures</b>.<br><small>写真をとっています。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "the home of 〜",
    "k": "ザ ホウム オヴ",
    "m": "〜のふるさと",
-   "ex": "This place is <b>the home of</b> Peter Rabbit.<br><small>ここはピーター・ラビットのふるさとです。</small>"
+   "ex": "This place is <b>the home of</b> Peter Rabbit.<br><small>ここはピーター・ラビットのふるさとです。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "take a tour",
    "k": "テイク ア トゥア",
    "m": "ツアーに参加する",
-   "ex": ""
+   "ex": "",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "look at 〜",
    "k": "ルック アット",
    "m": "〜を見る",
-   "ex": "We&#x27;re <b>looking at</b> Buckingham Palace now.<br><small>今、バッキンガム宮殿を見ているんだ。</small>"
+   "ex": "We&#x27;re <b>looking at</b> Buckingham Palace now.<br><small>今、バッキンガム宮殿を見ているんだ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "plans",
    "k": "プランズ",
    "m": "予定",
-   "ex": "Do you have any <b>plans</b>?<br><small>何か予定はある？</small>"
+   "ex": "Do you have any <b>plans</b>?<br><small>何か予定はある？</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "online",
    "k": "アンライン",
    "m": "オンラインの",
-   "ex": "Well, I&#x27;m talking about an <b>online</b> tour.<br><small>ええと、オンラインツアーのことよ。</small>"
+   "ex": "Well, I&#x27;m talking about an <b>online</b> tour.<br><small>ええと、オンラインツアーのことよ。</small>",
+   "p": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "tour",
    "k": "トゥア",
    "m": "ツアー・旅行",
-   "ex": "Well, I&#x27;m talking about an online <b>tour</b>.<br><small>ええと、オンラインツアーのことよ。</small>"
+   "ex": "Well, I&#x27;m talking about an online <b>tour</b>.<br><small>ええと、オンラインツアーのことよ。</small>",
+   "p": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "welcome",
    "k": "ウェルカム",
    "m": "ようこそ",
-   "ex": "<b>Welcome</b> to our online tour.<br><small>オンラインツアーへようこそ。</small>"
+   "ex": "<b>Welcome</b> to our online tour.<br><small>オンラインツアーへようこそ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "market",
    "k": "マーキット",
    "m": "市場",
-   "ex": "I&#x27;m at a <b>market</b> in London now.<br><small>今、ロンドンの市場にいます。</small>"
+   "ex": "I&#x27;m at a <b>market</b> in London now.<br><small>今、ロンドンの市場にいます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "souvenirs",
    "k": "スーヴェニアズ",
    "m": "おみやげ",
-   "ex": "You can buy food and <b>souvenirs</b> here.<br><small>ここでは食べ物やおみやげが買えます。</small>"
+   "ex": "You can buy food and <b>souvenirs</b> here.<br><small>ここでは食べ物やおみやげが買えます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "appears",
    "k": "アピアズ",
    "m": "登場する・現れる",
-   "ex": "Also, this place <b>appears</b> in the Harry Potter movies.<br><small>それに、この場所はハリー・ポッターの映画に出てきます。</small>"
+   "ex": "Also, this place <b>appears</b> in the Harry Potter movies.<br><small>それに、この場所はハリー・ポッターの映画に出てきます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "movies",
    "k": "ムーヴィズ",
    "m": "映画",
-   "ex": "Also, this place appears in the Harry Potter <b>movies</b>.<br><small>それに、この場所はハリー・ポッターの映画に出てきます。</small>"
+   "ex": "Also, this place appears in the Harry Potter <b>movies</b>.<br><small>それに、この場所はハリー・ポッターの映画に出てきます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "around",
    "k": "アラウンド",
    "m": "〜のまわりを",
-   "ex": "Are you walking <b>around</b> a lake?<br><small>湖のまわりを歩いているんですか？</small>"
+   "ex": "Are you walking <b>around</b> a lake?<br><small>湖のまわりを歩いているんですか？</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "lake",
    "k": "レイク",
    "m": "湖",
-   "ex": "I&#x27;m in the <b>Lake</b> District.<br><small>湖水地方にいます。</small>"
+   "ex": "I&#x27;m in the <b>Lake</b> District.<br><small>湖水地方にいます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "beautiful",
    "k": "ビューティフル",
    "m": "美しい",
-   "ex": "It&#x27;s very <b>beautiful</b>.<br><small>とても美しいですよ。</small>"
+   "ex": "It&#x27;s very <b>beautiful</b>.<br><small>とても美しいですよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "o'clock",
    "k": "オクラック",
    "m": "〜時",
-   "ex": "It&#x27;s 6 <b>o&#x27;clock</b>.<br><small>もう6時よ。</small>"
+   "ex": "It&#x27;s 6 <b>o&#x27;clock</b>.<br><small>もう6時よ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "traveling",
    "k": "トラヴェリング",
    "m": "旅行している",
-   "ex": "We&#x27;re <b>traveling</b> in London now.<br><small>今、ロンドンを旅行しているんだ。</small>"
+   "ex": "We&#x27;re <b>traveling</b> in London now.<br><small>今、ロンドンを旅行しているんだ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "funny",
    "k": "ファニ",
    "m": "おかしな",
-   "ex": "What a <b>funny</b> excuse!<br><small>なんておかしな言い訳なの！</small>"
+   "ex": "What a <b>funny</b> excuse!<br><small>なんておかしな言い訳なの！</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "excuse",
    "k": "イクスキュース",
    "m": "言い訳",
-   "ex": "What a funny <b>excuse</b>!<br><small>なんておかしな言い訳なの！</small>"
+   "ex": "What a funny <b>excuse</b>!<br><small>なんておかしな言い訳なの！</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "angry",
    "k": "アングリ",
    "m": "おこった",
-   "ex": "Don&#x27;t be <b>angry</b>.<br><small>怒らないで。</small>"
+   "ex": "Don&#x27;t be <b>angry</b>.<br><small>怒らないで。</small>",
+   "p": [
+    3
+   ]
   }
  ],
  "kana": {

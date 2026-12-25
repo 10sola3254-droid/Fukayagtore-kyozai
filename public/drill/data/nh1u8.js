@@ -16,17 +16,23 @@ window.DRILL["nh1u8"] = {
   {
    "n": 1,
    "name": "Part 1　ミナはどんな人？",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "8-1"
   },
   {
    "n": 2,
    "name": "Part 2　アフリカ料理のレストランで",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "8-2"
   },
   {
    "n": 3,
    "name": "Read and Think　井戸がない村の子どもたち",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "8-3"
   }
  ],
  "passages": {
@@ -3027,7 +3033,10 @@ window.DRILL["nh1u8"] = {
    ],
    "a": 0,
    "m": "want to ＋ 動詞の原形 ＝「〜したい」。wants のあとは to help。",
-   "ex": "彼女は困っている人々を助けたいと思っています。"
+   "ex": "彼女は困っている人々を助けたいと思っています。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -3040,7 +3049,10 @@ window.DRILL["nh1u8"] = {
    ],
    "a": 0,
    "m": "try to ＋ 動詞の原形 ＝「〜しようとする」。",
-   "ex": "彼女は最善を尽くそうとします。"
+   "ex": "彼女は最善を尽くそうとします。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -3053,7 +3065,10 @@ window.DRILL["nh1u8"] = {
    ],
    "a": 0,
    "m": "「何を食べたい？」＝ What do you want to eat? 。do があるので want に s はつけない。",
-   "ex": "あなたは何を食べたいですか。"
+   "ex": "あなたは何を食べたいですか。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -3066,7 +3081,10 @@ window.DRILL["nh1u8"] = {
    ],
    "a": 0,
    "m": "to のあとは動詞の原形。",
-   "ex": "私はチキンカレーを食べたいです。"
+   "ex": "私はチキンカレーを食べたいです。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -3079,301 +3097,434 @@ window.DRILL["nh1u8"] = {
    ],
    "a": 0,
    "m": "look ＋ ようすを表す語 ＝「〜に見える」。主語 children は2人以上なので s はつけない。",
-   "ex": "その子どもたちは幸せそうに見えます。"
+   "ex": "その子どもたちは幸せそうに見えます。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "ethnic restaurant",
    "k": "エスニック レストラント",
    "m": "民族料理のレストラン",
-   "ex": "She works in an <b>ethnic restaurant</b> in our town.<br><small>彼女は私たちの町の民族料理レストランで働いています。</small>"
+   "ex": "She works in an <b>ethnic restaurant</b> in our town.<br><small>彼女は私たちの町の民族料理レストランで働いています。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "every summer",
    "k": "エヴリ サマー",
    "m": "毎年夏に",
-   "ex": "<b>Every summer</b>, she visits Kenya as a volunteer.<br><small>毎年夏に、彼女はボランティアとしてケニアを訪れます。</small><br><small>（in はつけない）</small>"
+   "ex": "<b>Every summer</b>, she visits Kenya as a volunteer.<br><small>毎年夏に、彼女はボランティアとしてケニアを訪れます。</small><br><small>（in はつけない）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "as a volunteer",
    "k": "アズ ア ヴァランティア",
    "m": "ボランティアとして",
-   "ex": "Every summer, she visits Kenya <b>as a volunteer</b>.<br><small>毎年夏に、彼女はボランティアとしてケニアを訪れます。</small>"
+   "ex": "Every summer, she visits Kenya <b>as a volunteer</b>.<br><small>毎年夏に、彼女はボランティアとしてケニアを訪れます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "in need",
    "k": "イン ニード",
    "m": "困っている",
-   "ex": "She wants to help people <b>in need</b>.<br><small>彼女は困っている人々を助けたいと思っています。</small>"
+   "ex": "She wants to help people <b>in need</b>.<br><small>彼女は困っている人々を助けたいと思っています。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "go to school",
    "k": "ゴウ トゥー スクール",
    "m": "学校へ行く",
-   "ex": "Some children can&#x27;t <b>go to school</b>.<br><small>学校に行けない子どもたちもいます。</small><br><small>（the はつけない）</small>"
+   "ex": "Some children can&#x27;t <b>go to school</b>.<br><small>学校に行けない子どもたちもいます。</small><br><small>（the はつけない）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "do one's best",
    "k": "ドゥー ワンズ ベスト",
    "m": "最善を尽くす",
-   "ex": "She always tries to <b>do her best</b>.<br><small>彼女はいつも最善を尽くそうとしています。</small><br><small>（主語に合わせて her / my など）</small>"
+   "ex": "She always tries to <b>do her best</b>.<br><small>彼女はいつも最善を尽くそうとしています。</small><br><small>（主語に合わせて her / my など）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "African food",
    "k": "アフリカン フード",
    "m": "アフリカ料理",
-   "ex": "Let&#x27;s eat some <b>African food</b>.<br><small>アフリカ料理を食べようよ。</small>"
+   "ex": "Let&#x27;s eat some <b>African food</b>.<br><small>アフリカ料理を食べようよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "all that 〜",
    "k": "オール ザット",
    "m": "そのすべての〜",
-   "ex": "We can&#x27;t eat <b>all that</b> food, Eddy.<br><small>そんなにたくさんは食べられないよ、エディ。</small>"
+   "ex": "We can&#x27;t eat <b>all that</b> food, Eddy.<br><small>そんなにたくさんは食べられないよ、エディ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "food waste",
    "k": "フード ウェイスト",
    "m": "食べ物のむだ",
-   "ex": "We need to reduce <b>food waste</b>.<br><small>食べ物のむだを減らす必要があるよ。</small><br><small>（食品ロス）</small>"
+   "ex": "We need to reduce <b>food waste</b>.<br><small>食べ物のむだを減らす必要があるよ。</small><br><small>（食品ロス）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "You're right.",
    "k": "ユーア ライト",
    "m": "あなたの言うとおりです",
-   "ex": "<b>You&#x27;re right</b>.<br><small>きみの言うとおりだね。</small><br><small>（相手に賛成）</small>"
+   "ex": "<b>You&#x27;re right</b>.<br><small>きみの言うとおりだね。</small><br><small>（相手に賛成）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "plastic waste",
    "k": "プラスティック ウェイスト",
    "m": "プラスチックごみ",
-   "ex": "In our restaurant, we try to reduce <b>plastic waste</b>.<br><small>私たちのレストランでは、プラスチックごみを減らそうとしています。</small>"
+   "ex": "In our restaurant, we try to reduce <b>plastic waste</b>.<br><small>私たちのレストランでは、プラスチックごみを減らそうとしています。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "〜, too",
    "k": "トゥー",
    "m": "〜も",
-   "ex": "We make original reusable bags, <b>too</b>.<br><small>オリジナルの、くり返し使えるバッグも作っています。</small><br><small>（文の最後）</small>"
+   "ex": "We make original reusable bags, <b>too</b>.<br><small>オリジナルの、くり返し使えるバッグも作っています。</small><br><small>（文の最後）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "of course",
    "k": "アヴ コース",
    "m": "もちろん",
-   "ex": "Yes, <b>of course</b>!<br><small>うん、もちろん！</small>"
+   "ex": "Yes, <b>of course</b>!<br><small>うん、もちろん！</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "on the other hand",
    "k": "アン ズィ アザー ハンド",
    "m": "一方で",
-   "ex": "<b>On the other hand</b>, in some villages, children collect water at the river.<br><small>一方で、いくつかの村では、子どもたちは川で水を集めます。</small><br><small>（前と反対のことを言う合図）</small>"
+   "ex": "<b>On the other hand</b>, in some villages, children collect water at the river.<br><small>一方で、いくつかの村では、子どもたちは川で水を集めます。</small><br><small>（前と反対のことを言う合図）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "for a long time",
    "k": "フォー ア ロング タイム",
    "m": "長い間",
-   "ex": "They walk <b>for a long time</b> every day.<br><small>彼らは毎日長い時間歩きます。</small>"
+   "ex": "They walk <b>for a long time</b> every day.<br><small>彼らは毎日長い時間歩きます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "every day",
    "k": "エヴリ デイ",
    "m": "毎日",
-   "ex": "They walk for a long time <b>every day</b>.<br><small>彼らは毎日長い時間歩きます。</small><br><small>（文の最後）</small>"
+   "ex": "They walk for a long time <b>every day</b>.<br><small>彼らは毎日長い時間歩きます。</small><br><small>（文の最後）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "places like these",
    "k": "プレイスィズ ライク ズィーズ",
    "m": "このような場所",
-   "ex": "Our volunteer group builds wells in <b>places like these</b>.<br><small>私たちのボランティアグループは、このような場所に井戸をつくっています。</small>"
+   "ex": "Our volunteer group builds wells in <b>places like these</b>.<br><small>私たちのボランティアグループは、このような場所に井戸をつくっています。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "become like 〜",
    "k": "ビカムライク",
    "m": "～のようになる",
-   "ex": ""
+   "ex": "",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "want to 〜",
    "k": "ウォントトゥー",
    "m": "～したい",
-   "ex": ""
+   "ex": "",
+   "p": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "try to 〜",
    "k": "トライトゥー",
    "m": "～しようとする",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "need to 〜",
    "k": "ニードトゥー",
    "m": "～する必要がある",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "look ＋形容詞",
    "k": "ルック",
    "m": "～に見える",
-   "ex": ""
+   "ex": "",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "cousin",
    "k": "カズン",
    "m": "いとこ",
-   "ex": "This is Mina, my <b>cousin</b>.<br><small>これはミナです。私のいとこです。</small>"
+   "ex": "This is Mina, my <b>cousin</b>.<br><small>これはミナです。私のいとこです。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "restaurant",
    "k": "レストラント",
    "m": "レストラン",
-   "ex": "She works in an ethnic <b>restaurant</b> in our town.<br><small>彼女は私たちの町の民族料理レストランで働いています。</small>"
+   "ex": "She works in an ethnic <b>restaurant</b> in our town.<br><small>彼女は私たちの町の民族料理レストランで働いています。</small>",
+   "p": [
+    1,
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "volunteer",
    "k": "ヴァランティア",
    "m": "ボランティア",
-   "ex": "Every summer, she visits Kenya as a <b>volunteer</b>.<br><small>毎年夏に、彼女はボランティアとしてケニアを訪れます。</small>"
+   "ex": "Every summer, she visits Kenya as a <b>volunteer</b>.<br><small>毎年夏に、彼女はボランティアとしてケニアを訪れます。</small>",
+   "p": [
+    1,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "countries",
    "k": "カントリズ",
    "m": "国々",
-   "ex": "It&#x27;s a big problem in some <b>countries</b>.<br><small>それはいくつかの国々で大きな問題です。</small>"
+   "ex": "It&#x27;s a big problem in some <b>countries</b>.<br><small>それはいくつかの国々で大きな問題です。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "teaches",
    "k": "ティーチズ",
    "m": "教える",
-   "ex": "Mina <b>teaches</b> children in Kenya.<br><small>ミナはケニアで子どもたちを教えています。</small>"
+   "ex": "Mina <b>teaches</b> children in Kenya.<br><small>ミナはケニアで子どもたちを教えています。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "respect",
    "k": "リスペクト",
    "m": "尊敬する",
-   "ex": "I <b>respect</b> her, and I want to become like her.<br><small>私は彼女を尊敬していて、彼女のようになりたいと思っています。</small>"
+   "ex": "I <b>respect</b> her, and I want to become like her.<br><small>私は彼女を尊敬していて、彼女のようになりたいと思っています。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "become",
    "k": "ビカム",
    "m": "〜になる",
-   "ex": "I respect her, and I want to <b>become</b> like her.<br><small>私は彼女を尊敬していて、彼女のようになりたいと思っています。</small>"
+   "ex": "I respect her, and I want to <b>become</b> like her.<br><small>私は彼女を尊敬していて、彼女のようになりたいと思っています。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "meat",
    "k": "ミート",
    "m": "肉",
-   "ex": "I want to eat <b>meat</b> pie, bean soup, chicken curry, . . .<br><small>ミートパイと、豆のスープと、チキンカレーと…が食べたいな。</small>"
+   "ex": "I want to eat <b>meat</b> pie, bean soup, chicken curry, . . .<br><small>ミートパイと、豆のスープと、チキンカレーと…が食べたいな。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "reduce",
    "k": "リデュース",
    "m": "減らす",
-   "ex": "We need to <b>reduce</b> food waste.<br><small>食べ物のむだを減らす必要があるよ。</small>"
+   "ex": "We need to <b>reduce</b> food waste.<br><small>食べ物のむだを減らす必要があるよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "waste",
    "k": "ウェイスト",
    "m": "むだ・ごみ",
-   "ex": "We need to reduce food <b>waste</b>.<br><small>食べ物のむだを減らす必要があるよ。</small>"
+   "ex": "We need to reduce food <b>waste</b>.<br><small>食べ物のむだを減らす必要があるよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "plastic",
    "k": "プラスティック",
    "m": "プラスチック",
-   "ex": "In our restaurant, we try to reduce <b>plastic</b> waste.<br><small>私たちのレストランでは、プラスチックごみを減らそうとしています。</small>"
+   "ex": "In our restaurant, we try to reduce <b>plastic</b> waste.<br><small>私たちのレストランでは、プラスチックごみを減らそうとしています。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "paper",
    "k": "ペイパー",
    "m": "紙",
-   "ex": "We use <b>paper</b> straws.<br><small>紙のストローを使っています。</small>"
+   "ex": "We use <b>paper</b> straws.<br><small>紙のストローを使っています。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "reusable",
    "k": "リユーザブル",
    "m": "再利用できる",
-   "ex": "We make original <b>reusable</b> bags, too.<br><small>オリジナルの、くり返し使えるバッグも作っています。</small>"
+   "ex": "We make original <b>reusable</b> bags, too.<br><small>オリジナルの、くり返し使えるバッグも作っています。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "clean",
    "k": "クリーン",
    "m": "きれいな",
-   "ex": "The children in this picture are getting <b>clean</b> water from a well.<br><small>この写真の子どもたちは、井戸からきれいな水をくんでいます。</small>"
+   "ex": "The children in this picture are getting <b>clean</b> water from a well.<br><small>この写真の子どもたちは、井戸からきれいな水をくんでいます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "villages",
    "k": "ヴィリッジズ",
    "m": "村",
-   "ex": "On the other hand, in some <b>villages</b>, children collect water at the river.<br><small>一方で、いくつかの村では、子どもたちは川で水を集めます。</small>"
+   "ex": "On the other hand, in some <b>villages</b>, children collect water at the river.<br><small>一方で、いくつかの村では、子どもたちは川で水を集めます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "collect",
    "k": "カレクト",
    "m": "集める",
-   "ex": "On the other hand, in some villages, children <b>collect</b> water at the river.<br><small>一方で、いくつかの村では、子どもたちは川で水を集めます。</small>"
+   "ex": "On the other hand, in some villages, children <b>collect</b> water at the river.<br><small>一方で、いくつかの村では、子どもたちは川で水を集めます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "river",
    "k": "リヴァー",
    "m": "川",
-   "ex": "On the other hand, in some villages, children collect water at the <b>river</b>.<br><small>一方で、いくつかの村では、子どもたちは川で水を集めます。</small>"
+   "ex": "On the other hand, in some villages, children collect water at the <b>river</b>.<br><small>一方で、いくつかの村では、子どもたちは川で水を集めます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "wells",
    "k": "ウェルズ",
    "m": "井戸",
-   "ex": "Our volunteer group builds <b>wells</b> in places like these.<br><small>私たちのボランティアグループは、このような場所に井戸をつくっています。</small>"
+   "ex": "Our volunteer group builds <b>wells</b> in places like these.<br><small>私たちのボランティアグループは、このような場所に井戸をつくっています。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "money",
    "k": "マニ",
    "m": "お金",
-   "ex": "We are collecting <b>money</b> for them.<br><small>私たちはそのためにお金を集めています。</small>"
+   "ex": "We are collecting <b>money</b> for them.<br><small>私たちはそのためにお金を集めています。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "builds",
    "k": "ビルズ",
    "m": "建てる・つくる",
-   "ex": "Our volunteer group <b>builds</b> wells in places like these.<br><small>私たちのボランティアグループは、このような場所に井戸をつくっています。</small>"
+   "ex": "Our volunteer group <b>builds</b> wells in places like these.<br><small>私たちのボランティアグループは、このような場所に井戸をつくっています。</small>",
+   "p": [
+    3
+   ]
   }
  ],
  "kana": {

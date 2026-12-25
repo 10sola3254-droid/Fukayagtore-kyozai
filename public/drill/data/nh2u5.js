@@ -16,17 +16,23 @@ window.DRILL["nh2u5"] = {
   {
    "n": 1,
    "name": "Part 1　ユニバーサルデザインの展示会のお知らせ",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "5-1"
   },
   {
    "n": 2,
    "name": "Part 2　展示会で製品を使ってみる",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "5-2"
   },
   {
    "n": 3,
    "name": "Read and Think　アナの発表「街のユニバーサルデザイン」",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "5-3"
   }
  ],
  "passages": {
@@ -1779,7 +1785,10 @@ window.DRILL["nh2u5"] = {
    ],
    "a": 0,
    "m": "how to ＋ 動詞の原形 ＝「〜のしかた」。",
-   "ex": "私はこれらの製品の使い方を知っています。"
+   "ex": "私はこれらの製品の使い方を知っています。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -1792,7 +1801,10 @@ window.DRILL["nh2u5"] = {
    ],
    "a": 0,
    "m": "show ＋ 人 ＋ もの ＝「人に〜を見せる（教える）」。can のあとは原形。",
-   "ex": "私はあなたにこれらの製品の使い方を教えることができます。"
+   "ex": "私はあなたにこれらの製品の使い方を教えることができます。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -1805,231 +1817,338 @@ window.DRILL["nh2u5"] = {
    ],
    "a": 0,
    "m": "I am sure that ＋ 文 ＝「きっと〜だと思う」。",
-   "ex": "私はこれらの考えが多くの人々を助けると確信しています。"
+   "ex": "私はこれらの考えが多くの人々を助けると確信しています。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "with special shapes",
    "k": "ウィズ スペシャル シェイプス",
    "m": "特別な形をした",
-   "ex": "At supermarkets, we can find bottles <b>with special shapes</b>.<br><small>スーパーマーケットでは、特別な形のボトルを見つけることができます。</small><br><small>（with ＝ 〜をもった）</small>"
+   "ex": "At supermarkets, we can find bottles <b>with special shapes</b>.<br><small>スーパーマーケットでは、特別な形のボトルを見つけることができます。</small><br><small>（with ＝ 〜をもった）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "Look over here.",
    "k": "ルック オウヴァー ヒア",
    "m": "こちらを見てください",
-   "ex": "<b>Look over here</b>.<br><small>こちらを見てください。</small>"
+   "ex": "<b>Look over here</b>.<br><small>こちらを見てください。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "thanks to 〜",
    "k": "サンクス トゥー",
    "m": "〜のおかげで",
-   "ex": "Yes, they are. <b>Thanks to</b> their shape, you can cut the paper easily.<br><small>はい、そうです。形のおかげで、紙を簡単に切ることができます。</small>"
+   "ex": "Yes, they are. <b>Thanks to</b> their shape, you can cut the paper easily.<br><small>はい、そうです。形のおかげで、紙を簡単に切ることができます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "both A and B",
    "k": "ボウス",
    "m": "AもBも両方とも",
-   "ex": "<b>Both</b> left and right-handed people can use them.<br><small>左利きの人も右利きの人も使うことができます。</small>"
+   "ex": "<b>Both</b> left and right-handed people can use them.<br><small>左利きの人も右利きの人も使うことができます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "if you want",
    "k": "イフ ユー ウォント",
    "m": "もしよければ",
-   "ex": "I can tell you where to find facilities with a universal design in our city, <b>if you want</b>.<br><small>もしよければ、私たちの街のどこでユニバーサルデザインの施設を見つけられるか教えることができます。</small>"
+   "ex": "I can tell you where to find facilities with a universal design in our city, <b>if you want</b>.<br><small>もしよければ、私たちの街のどこでユニバーサルデザインの施設を見つけられるか教えることができます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "know about 〜",
    "k": "ノウ アバウト",
    "m": "〜について知っている",
-   "ex": "Do you <b>know about</b> universal design?<br><small>あなたはユニバーサルデザインについて知っていますか？</small>"
+   "ex": "Do you <b>know about</b> universal design?<br><small>あなたはユニバーサルデザインについて知っていますか？</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "be useful for 〜",
    "k": "ユースフル フォー",
    "m": "〜にとって役に立つ",
-   "ex": "So, universal design is <b>useful for</b> everyone.<br><small>だから、ユニバーサルデザインはすべての人にとって役に立ちます。</small>"
+   "ex": "So, universal design is <b>useful for</b> everyone.<br><small>だから、ユニバーサルデザインはすべての人にとって役に立ちます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "by 〜",
    "k": "バイ",
    "m": "〜のそばに",
-   "ex": "Next, do you see the ramp <b>by</b> the stairs?<br><small>次に、階段のそばにあるスロープが見えますか？</small>"
+   "ex": "Next, do you see the ramp <b>by</b> the stairs?<br><small>次に、階段のそばにあるスロープが見えますか？</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "the elderly",
    "k": "ズィ エルダリ",
    "m": "お年寄り",
-   "ex": "It also helps <b>the elderly</b> and people with babies or small children.<br><small>それはまた、高齢者や赤ちゃん・小さい子どもを連れた人々にも役立ちます。</small><br><small>（the＋形容詞＝〜な人々）</small>"
+   "ex": "It also helps <b>the elderly</b> and people with babies or small children.<br><small>それはまた、高齢者や赤ちゃん・小さい子どもを連れた人々にも役立ちます。</small><br><small>（the＋形容詞＝〜な人々）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "bottles",
    "k": "バトルズ",
    "m": "びん・ボトル",
-   "ex": "At supermarkets, we can find <b>bottles</b> with special shapes.<br><small>スーパーマーケットでは、特別な形のボトルを見つけることができます。</small>"
+   "ex": "At supermarkets, we can find <b>bottles</b> with special shapes.<br><small>スーパーマーケットでは、特別な形のボトルを見つけることができます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "special",
    "k": "スペシャル",
    "m": "特別な",
-   "ex": "At supermarkets, we can find bottles with <b>special</b> shapes.<br><small>スーパーマーケットでは、特別な形のボトルを見つけることができます。</small>"
+   "ex": "At supermarkets, we can find bottles with <b>special</b> shapes.<br><small>スーパーマーケットでは、特別な形のボトルを見つけることができます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "shapes",
    "k": "シェイプス",
    "m": "形",
-   "ex": "At supermarkets, we can find bottles with special <b>shapes</b>.<br><small>スーパーマーケットでは、特別な形のボトルを見つけることができます。</small>"
+   "ex": "At supermarkets, we can find bottles with special <b>shapes</b>.<br><small>スーパーマーケットでは、特別な形のボトルを見つけることができます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "automatic",
    "k": "オートマティック",
    "m": "自動の",
-   "ex": "There are <b>automatic</b> doors and adjustable desks at Midori Public Library.<br><small>みどり市立図書館には自動ドアや調節できる机があります。</small>"
+   "ex": "There are <b>automatic</b> doors and adjustable desks at Midori Public Library.<br><small>みどり市立図書館には自動ドアや調節できる机があります。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "adjustable",
    "k": "アジャスタブル",
    "m": "調節できる",
-   "ex": "There are automatic doors and <b>adjustable</b> desks at Midori Public Library.<br><small>みどり市立図書館には自動ドアや調節できる机があります。</small>"
+   "ex": "There are automatic doors and <b>adjustable</b> desks at Midori Public Library.<br><small>みどり市立図書館には自動ドアや調節できる机があります。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "event",
    "k": "イヴェント",
    "m": "行事・イベント",
-   "ex": "At this <b>event</b>, you can see and touch many products with a universal design.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>"
+   "ex": "At this <b>event</b>, you can see and touch many products with a universal design.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "touch",
    "k": "タッチ",
    "m": "さわる",
-   "ex": "At this event, you can see and <b>touch</b> many products with a universal design.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>"
+   "ex": "At this event, you can see and <b>touch</b> many products with a universal design.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "products",
    "k": "プラダクツ",
    "m": "製品",
-   "ex": "At this event, you can see and touch many <b>products</b> with a universal design.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>"
+   "ex": "At this event, you can see and touch many <b>products</b> with a universal design.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>",
+   "p": [
+    1,
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "universal",
    "k": "ユーニヴァーサル",
    "m": "すべての人の",
-   "ex": "At this event, you can see and touch many products with a <b>universal</b> design.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>"
+   "ex": "At this event, you can see and touch many products with a <b>universal</b> design.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>",
+   "p": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "design",
    "k": "ディザイン",
    "m": "デザイン",
-   "ex": "At this event, you can see and touch many products with a universal <b>design</b>.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>"
+   "ex": "At this event, you can see and touch many products with a universal <b>design</b>.<br><small>このイベントでは、ユニバーサルデザインの多くの製品を見たり触れたりできます。</small>",
+   "p": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "facilities",
    "k": "ファスィリティズ",
    "m": "施設",
-   "ex": "You will also learn where to find <b>facilities</b> with a universal design in our city.<br><small>また、私たちの街のどこにユニバーサルデザインの施設があるかも学びます。</small>"
+   "ex": "You will also learn where to find <b>facilities</b> with a universal design in our city.<br><small>また、私たちの街のどこにユニバーサルデザインの施設があるかも学びます。</small>",
+   "p": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "scissors",
    "k": "スィザズ",
    "m": "ハサミ",
-   "ex": "Are these <b>scissors</b>?<br><small>これはハサミですか？</small>"
+   "ex": "Are these <b>scissors</b>?<br><small>これはハサミですか？</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "easily",
    "k": "イーズィリ",
    "m": "かんたんに",
-   "ex": "Yes, they are. Thanks to their shape, you can cut the paper <b>easily</b>.<br><small>はい、そうです。形のおかげで、紙を簡単に切ることができます。</small>"
+   "ex": "Yes, they are. Thanks to their shape, you can cut the paper <b>easily</b>.<br><small>はい、そうです。形のおかげで、紙を簡単に切ることができます。</small>",
+   "p": [
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "both",
    "k": "ボウス",
    "m": "両方",
-   "ex": "<b>Both</b> left and right-handed people can use them.<br><small>左利きの人も右利きの人も使うことができます。</small>"
+   "ex": "<b>Both</b> left and right-handed people can use them.<br><small>左利きの人も右利きの人も使うことができます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "useful",
    "k": "ユースフル",
    "m": "役に立つ",
-   "ex": "So, universal design is <b>useful</b> for everyone.<br><small>だから、ユニバーサルデザインはすべての人にとって役に立ちます。</small>"
+   "ex": "So, universal design is <b>useful</b> for everyone.<br><small>だから、ユニバーサルデザインはすべての人にとって役に立ちます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "examples",
    "k": "イグザンプルズ",
    "m": "例",
-   "ex": "I&#x27;ll show you two <b>examples</b> of it in our city.<br><small>私たちの市にあるその例を2つ紹介します。</small>"
+   "ex": "I&#x27;ll show you two <b>examples</b> of it in our city.<br><small>私たちの市にあるその例を2つ紹介します。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "sign",
    "k": "サイン",
    "m": "標識",
-   "ex": "Look at this <b>sign</b>. It uses a picture, English, and easy Japanese.<br><small>この標識を見てください。これは絵、英語、そしてやさしい日本語を使っています。</small>"
+   "ex": "Look at this <b>sign</b>. It uses a picture, English, and easy Japanese.<br><small>この標識を見てください。これは絵、英語、そしてやさしい日本語を使っています。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "understand",
    "k": "アンダスタンド",
    "m": "理解する",
-   "ex": "I can <b>understand</b> it easily. Young children can understand it, too.<br><small>私はそれを簡単に理解できます。小さい子どもたちも理解できます。</small>"
+   "ex": "I can <b>understand</b> it easily. Young children can understand it, too.<br><small>私はそれを簡単に理解できます。小さい子どもたちも理解できます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "stairs",
    "k": "ステアズ",
    "m": "階段",
-   "ex": "Next, do you see the ramp by the <b>stairs</b>?<br><small>次に、階段のそばにあるスロープが見えますか？</small>"
+   "ex": "Next, do you see the ramp by the <b>stairs</b>?<br><small>次に、階段のそばにあるスロープが見えますか？</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "wheelchair",
    "k": "ウィールチェア",
    "m": "車いす",
-   "ex": "If you&#x27;re in a <b>wheelchair</b> or pulling heavy baggage, you can use the ramp.<br><small>もし車いすに乗っていたり、重い荷物を引いていたりするなら、そのスロープを使えます。</small>"
+   "ex": "If you&#x27;re in a <b>wheelchair</b> or pulling heavy baggage, you can use the ramp.<br><small>もし車いすに乗っていたり、重い荷物を引いていたりするなら、そのスロープを使えます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "heavy",
    "k": "ヘヴィ",
    "m": "重い",
-   "ex": "If you&#x27;re in a wheelchair or pulling <b>heavy</b> baggage, you can use the ramp.<br><small>もし車いすに乗っていたり、重い荷物を引いていたりするなら、そのスロープを使えます。</small>"
+   "ex": "If you&#x27;re in a wheelchair or pulling <b>heavy</b> baggage, you can use the ramp.<br><small>もし車いすに乗っていたり、重い荷物を引いていたりするなら、そのスロープを使えます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "baggage",
    "k": "バギッジ",
    "m": "荷物",
-   "ex": "If you&#x27;re in a wheelchair or pulling heavy <b>baggage</b>, you can use the ramp.<br><small>もし車いすに乗っていたり、重い荷物を引いていたりするなら、そのスロープを使えます。</small>"
+   "ex": "If you&#x27;re in a wheelchair or pulling heavy <b>baggage</b>, you can use the ramp.<br><small>もし車いすに乗っていたり、重い荷物を引いていたりするなら、そのスロープを使えます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "elderly",
    "k": "エルダリ",
    "m": "お年寄り",
-   "ex": "It also helps the <b>elderly</b> and people with babies or small children.<br><small>それはまた、高齢者や赤ちゃん・小さい子どもを連れた人々にも役立ちます。</small>"
+   "ex": "It also helps the <b>elderly</b> and people with babies or small children.<br><small>それはまた、高齢者や赤ちゃん・小さい子どもを連れた人々にも役立ちます。</small>",
+   "p": [
+    3
+   ]
   }
  ],
  "kana": {

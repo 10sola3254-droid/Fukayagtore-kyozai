@@ -16,22 +16,30 @@ window.DRILL["hwg2u7"] = {
   {
    "n": 1,
    "name": "Part 1　フェスティバルで何をする？",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "7-1"
   },
   {
    "n": 2,
    "name": "Part 2　オリジナル劇の台本",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "7-2"
   },
   {
    "n": 3,
    "name": "Part 3　リハーサルでけんか",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "7-3"
   },
   {
    "n": 4,
    "name": "Goal　ポスターのよいところを説明する",
-   "icon": "📕"
+   "icon": "📕",
+   "c": 4,
+   "u": "7-4"
   }
  ],
  "passages": {
@@ -2238,7 +2246,10 @@ window.DRILL["hwg2u7"] = {
    ],
    "a": 0,
    "m": "「一番〜」＝ the ＋ 最上級。big は g を重ねて biggest。",
-   "ex": "それは1年で一番大きなイベントです。"
+   "ex": "それは1年で一番大きなイベントです。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2251,7 +2262,10 @@ window.DRILL["hwg2u7"] = {
    ],
    "a": 0,
    "m": "than（〜より）があるので比較級。長い語は more をつける。",
-   "ex": "宇宙の学校はふつうの学校よりわくわくします。"
+   "ex": "宇宙の学校はふつうの学校よりわくわくします。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2264,7 +2278,10 @@ window.DRILL["hwg2u7"] = {
    ],
    "a": 0,
    "m": "「一番〜」で長い語 → the most ＋ もとの形。",
-   "ex": "チームワークが一番大切なことです。"
+   "ex": "チームワークが一番大切なことです。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2277,7 +2294,10 @@ window.DRILL["hwg2u7"] = {
    ],
    "a": 0,
    "m": "as ＋ もとの形 ＋ as ＝「…と同じくらい〜」。",
-   "ex": "私たちはコウタと同じくらい疲れています。"
+   "ex": "私たちはコウタと同じくらい疲れています。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2290,287 +2310,416 @@ window.DRILL["hwg2u7"] = {
    ],
    "a": 0,
    "m": "「一番〜」＝ the ＋ 最上級。easy は y を i にかえて easiest。",
-   "ex": "Aが一番いいと思います。一番読みやすいです。"
+   "ex": "Aが一番いいと思います。一番読みやすいです。",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "sound ＋ 形容詞",
    "k": "サウンド",
    "m": "〜に聞こえる",
-   "ex": ""
+   "ex": "",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "You're right.",
    "k": "ユーア ライト",
    "m": "その通り",
-   "ex": "I guess <b>you&#x27;re right</b>.<br><small>その通りだね。</small>"
+   "ex": "I guess <b>you&#x27;re right</b>.<br><small>その通りだね。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "come up with 〜",
    "k": "カム アップ ウィズ",
    "m": "〜を思いつく",
-   "ex": "Let&#x27;s try mapping. It&#x27;s the best way to <b>come up with</b> good ideas.<br><small>マッピングをやってみよう。いいアイデアを思いつくのに一番いい方法だよ。</small>"
+   "ex": "Let&#x27;s try mapping. It&#x27;s the best way to <b>come up with</b> good ideas.<br><small>マッピングをやってみよう。いいアイデアを思いつくのに一番いい方法だよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "take place",
    "k": "テイク プレイス",
    "m": "起こる・行われる",
-   "ex": "The story <b>takes place</b> on a spaceship. It&#x27;s a science fiction drama!<br><small>物語は宇宙船で起こるの。SF劇だよ！</small>"
+   "ex": "The story <b>takes place</b> on a spaceship. It&#x27;s a science fiction drama!<br><small>物語は宇宙船で起こるの。SF劇だよ！</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "blow one's lines",
    "k": "ブロウ ワンズ ラインズ",
    "m": "セリフをまちがえる",
-   "ex": "<br><small>（blew は blow の過去形）</small>"
+   "ex": "<br><small>（blew は blow の過去形）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "take a break",
    "k": "テイク ア ブレイク",
    "m": "ひと休みする",
-   "ex": "Let&#x27;s <b>take a break</b>. Kota is overworked.<br><small>休けいしようよ。コウタは働きすぎだよ。</small>"
+   "ex": "Let&#x27;s <b>take a break</b>. Kota is overworked.<br><small>休けいしようよ。コウタは働きすぎだよ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "need to 〜",
    "k": "ニード トゥ",
    "m": "〜する必要がある",
-   "ex": "We all are as tired as Kota, but we <b>need to</b> do it again now!<br><small>みんなコウタと同じくらい疲れてるけど、今もう一回やらなきゃ！</small>"
+   "ex": "We all are as tired as Kota, but we <b>need to</b> do it again now!<br><small>みんなコウタと同じくらい疲れてるけど、今もう一回やらなきゃ！</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "as 〜 as I can",
    "k": "アズ アズ アイ キャン",
    "m": "できるだけ〜",
-   "ex": "I&#x27;m trying as hard <b>as I can</b>. You too, Hajin.<br><small>ぼくはできるだけがんばってるよ。ハジン、きみもね。</small>"
+   "ex": "I&#x27;m trying as hard <b>as I can</b>. You too, Hajin.<br><small>ぼくはできるだけがんばってるよ。ハジン、きみもね。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "calm down",
    "k": "カーム ダウン",
    "m": "落ち着く",
-   "ex": "Hey, <b>calm down</b>, you two.<br><small>ちょっと、2人とも落ち着いて。</small>"
+   "ex": "Hey, <b>calm down</b>, you two.<br><small>ちょっと、2人とも落ち着いて。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "a few 〜",
    "k": "ア フュー",
    "m": "いくつかの〜",
-   "ex": "Hi, I made this poster. I&#x27;m going to explain <b>a few</b> points about its design.<br><small>やあ、ぼくがこのポスターを作ったよ。デザインについていくつかポイントを説明するね。</small>"
+   "ex": "Hi, I made this poster. I&#x27;m going to explain <b>a few</b> points about its design.<br><small>やあ、ぼくがこのポスターを作ったよ。デザインについていくつかポイントを説明するね。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "in the center of 〜",
    "k": "イン ザ センタ オヴ",
    "m": "〜の真ん中に",
-   "ex": "I drew two astronauts <b>in the center of</b> the poster because the play&#x27;s main character is an astronaut.<br><small>劇の主人公が宇宙飛行士だから、ポスターの真ん中に2人の宇宙飛行士をかいたんだ。</small>"
+   "ex": "I drew two astronauts <b>in the center of</b> the poster because the play&#x27;s main character is an astronaut.<br><small>劇の主人公が宇宙飛行士だから、ポスターの真ん中に2人の宇宙飛行士をかいたんだ。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "I'd like to 〜",
    "k": "アイド ライク トゥ",
    "m": "〜したいのですが",
-   "ex": "<b>I&#x27;d like to</b> explain my poster&#x27;s good points.<br><small>私のポスターのよいところを説明したいと思います。</small>"
+   "ex": "<b>I&#x27;d like to</b> explain my poster&#x27;s good points.<br><small>私のポスターのよいところを説明したいと思います。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "a lot of fun",
    "k": "ア ラット オヴ ファン",
    "m": "とても楽しいこと",
-   "ex": "When people see this poster, they&#x27;ll smile and think that our play is <b>a lot of fun</b>.<br><small>このポスターを見たら、みんなにっこりして、劇がとても楽しいと思うでしょう。</small>"
+   "ex": "When people see this poster, they&#x27;ll smile and think that our play is <b>a lot of fun</b>.<br><small>このポスターを見たら、みんなにっこりして、劇がとても楽しいと思うでしょう。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "in the middle",
    "k": "イン ザ ミドル",
    "m": "真ん中に",
-   "ex": "I put the words &quot;Working Together&quot; <b>in the middle</b>.<br><small>真ん中に「Working Together（協力）」という言葉を置きました。</small>"
+   "ex": "I put the words &quot;Working Together&quot; <b>in the middle</b>.<br><small>真ん中に「Working Together（協力）」という言葉を置きました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "one more 〜",
    "k": "ワン モア",
    "m": "もう1つの〜",
-   "ex": "I want to say <b>one more</b> thing. Look at the small picture at the top.<br><small>もう1つ言いたいことがあります。上の小さな絵を見てください。</small>"
+   "ex": "I want to say <b>one more</b> thing. Look at the small picture at the top.<br><small>もう1つ言いたいことがあります。上の小さな絵を見てください。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "biggest",
    "k": "ビゲスト",
    "m": "一番大きい",
-   "ex": "It&#x27;s the <b>biggest</b> event of the year.<br><small>1年で一番大きなイベントだね。</small>"
+   "ex": "It&#x27;s the <b>biggest</b> event of the year.<br><small>1年で一番大きなイベントだね。</small>",
+   "p": [
+    1,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "difficult",
    "k": "ディフィカルト",
    "m": "むずかしい",
-   "ex": "That&#x27;s too <b>difficult</b>. I think a play is easier than a musical.<br><small>それは難しすぎるよ。劇のほうがミュージカルより簡単だと思う。</small>"
+   "ex": "That&#x27;s too <b>difficult</b>. I think a play is easier than a musical.<br><small>それは難しすぎるよ。劇のほうがミュージカルより簡単だと思う。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "easier",
    "k": "イーズィア",
    "m": "よりかんたんな",
-   "ex": "That&#x27;s too difficult. I think a play is <b>easier</b> than a musical.<br><small>それは難しすぎるよ。劇のほうがミュージカルより簡単だと思う。</small>"
+   "ex": "That&#x27;s too difficult. I think a play is <b>easier</b> than a musical.<br><small>それは難しすぎるよ。劇のほうがミュージカルより簡単だと思う。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "guess",
    "k": "ゲス",
    "m": "推測する・思う",
-   "ex": "I <b>guess</b> you&#x27;re right.<br><small>その通りだね。</small>"
+   "ex": "I <b>guess</b> you&#x27;re right.<br><small>その通りだね。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "script",
    "k": "スクリプト",
    "m": "台本",
-   "ex": "Let&#x27;s write an original <b>script</b>. The theme is friendship.<br><small>オリジナルの台本を書こう。テーマは友情だよ。</small>"
+   "ex": "Let&#x27;s write an original <b>script</b>. The theme is friendship.<br><small>オリジナルの台本を書こう。テーマは友情だよ。</small>",
+   "p": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "theme",
    "k": "スィーム",
    "m": "テーマ",
-   "ex": "Let&#x27;s write an original script. The <b>theme</b> is friendship.<br><small>オリジナルの台本を書こう。テーマは友情だよ。</small>"
+   "ex": "Let&#x27;s write an original script. The <b>theme</b> is friendship.<br><small>オリジナルの台本を書こう。テーマは友情だよ。</small>",
+   "p": [
+    1,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "friendship",
    "k": "フレンドシップ",
    "m": "友情",
-   "ex": "Let&#x27;s write an original script. The theme is <b>friendship</b>.<br><small>オリジナルの台本を書こう。テーマは友情だよ。</small>"
+   "ex": "Let&#x27;s write an original script. The theme is <b>friendship</b>.<br><small>オリジナルの台本を書こう。テーマは友情だよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "character",
    "k": "キャラクタ",
    "m": "登場人物",
-   "ex": "Kota, you&#x27;re Jonathan, the main <b>character</b>.<br><small>コウタはジョナサン、主人公だよ。</small>"
+   "ex": "Kota, you&#x27;re Jonathan, the main <b>character</b>.<br><small>コウタはジョナサン、主人公だよ。</small>",
+   "p": [
+    2,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "spaceship",
    "k": "スペイスシップ",
    "m": "宇宙船",
-   "ex": "The story takes place on a <b>spaceship</b>. It&#x27;s a science fiction drama!<br><small>物語は宇宙船で起こるの。SF劇だよ！</small>"
+   "ex": "The story takes place on a <b>spaceship</b>. It&#x27;s a science fiction drama!<br><small>物語は宇宙船で起こるの。SF劇だよ！</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "space",
    "k": "スペイス",
    "m": "宇宙",
-   "ex": "Yes, but a school in <b>space</b> is more exciting than a normal one.<br><small>そうだけど、宇宙の学校はふつうの学校よりわくわくするよ。</small>"
+   "ex": "Yes, but a school in <b>space</b> is more exciting than a normal one.<br><small>そうだけど、宇宙の学校はふつうの学校よりわくわくするよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "exciting",
    "k": "イクサイティング",
    "m": "わくわくする",
-   "ex": "Yes, but a school in space is more <b>exciting</b> than a normal one.<br><small>そうだけど、宇宙の学校はふつうの学校よりわくわくするよ。</small>"
+   "ex": "Yes, but a school in space is more <b>exciting</b> than a normal one.<br><small>そうだけど、宇宙の学校はふつうの学校よりわくわくするよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "normal",
    "k": "ノーマル",
    "m": "ふつうの",
-   "ex": "Yes, but a school in space is more exciting than a <b>normal</b> one.<br><small>そうだけど、宇宙の学校はふつうの学校よりわくわくするよ。</small>"
+   "ex": "Yes, but a school in space is more exciting than a <b>normal</b> one.<br><small>そうだけど、宇宙の学校はふつうの学校よりわくわくするよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "teamwork",
    "k": "ティームワーク",
    "m": "チームワーク",
-   "ex": "<b>Teamwork</b> is the most important thing, everyone.<br><small>みんな、チームワークが一番大切なことだよ。</small>"
+   "ex": "<b>Teamwork</b> is the most important thing, everyone.<br><small>みんな、チームワークが一番大切なことだよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "important",
    "k": "インポータント",
    "m": "大切な",
-   "ex": "Teamwork is the most <b>important</b> thing, everyone.<br><small>みんな、チームワークが一番大切なことだよ。</small>"
+   "ex": "Teamwork is the most <b>important</b> thing, everyone.<br><small>みんな、チームワークが一番大切なことだよ。</small>",
+   "p": [
+    2,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "lines",
    "k": "ラインズ",
    "m": "セリフ",
-   "ex": "Kota, you blew your <b>lines</b> again!<br><small>コウタ、またセリフをとちったよ！</small>"
+   "ex": "Kota, you blew your <b>lines</b> again!<br><small>コウタ、またセリフをとちったよ！</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "tired",
    "k": "タイアド",
    "m": "つかれた",
-   "ex": "We all are as <b>tired</b> as Kota, but we need to do it again now!<br><small>みんなコウタと同じくらい疲れてるけど、今もう一回やらなきゃ！</small>"
+   "ex": "We all are as <b>tired</b> as Kota, but we need to do it again now!<br><small>みんなコウタと同じくらい疲れてるけど、今もう一回やらなきゃ！</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "calm",
    "k": "カーム",
    "m": "落ち着いた",
-   "ex": "Hey, <b>calm</b> down, you two.<br><small>ちょっと、2人とも落ち着いて。</small>"
+   "ex": "Hey, <b>calm</b> down, you two.<br><small>ちょっと、2人とも落ち着いて。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "explain",
    "k": "イクスプレイン",
    "m": "説明する",
-   "ex": "Hi, I made this poster. I&#x27;m going to <b>explain</b> a few points about its design.<br><small>やあ、ぼくがこのポスターを作ったよ。デザインについていくつかポイントを説明するね。</small>"
+   "ex": "Hi, I made this poster. I&#x27;m going to <b>explain</b> a few points about its design.<br><small>やあ、ぼくがこのポスターを作ったよ。デザインについていくつかポイントを説明するね。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "design",
    "k": "ディザイン",
    "m": "デザイン",
-   "ex": "Hi, I made this poster. I&#x27;m going to explain a few points about its <b>design</b>.<br><small>やあ、ぼくがこのポスターを作ったよ。デザインについていくつかポイントを説明するね。</small>"
+   "ex": "Hi, I made this poster. I&#x27;m going to explain a few points about its <b>design</b>.<br><small>やあ、ぼくがこのポスターを作ったよ。デザインについていくつかポイントを説明するね。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "astronauts",
    "k": "アストロノーツ",
    "m": "宇宙飛行士",
-   "ex": "I drew two <b>astronauts</b> in the center of the poster because the play&#x27;s main character is an astronaut.<br><small>劇の主人公が宇宙飛行士だから、ポスターの真ん中に2人の宇宙飛行士をかいたんだ。</small>"
+   "ex": "I drew two <b>astronauts</b> in the center of the poster because the play&#x27;s main character is an astronaut.<br><small>劇の主人公が宇宙飛行士だから、ポスターの真ん中に2人の宇宙飛行士をかいたんだ。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "center",
    "k": "センタ",
    "m": "中心",
-   "ex": "I drew two astronauts in the <b>center</b> of the poster because the play&#x27;s main character is an astronaut.<br><small>劇の主人公が宇宙飛行士だから、ポスターの真ん中に2人の宇宙飛行士をかいたんだ。</small>"
+   "ex": "I drew two astronauts in the <b>center</b> of the poster because the play&#x27;s main character is an astronaut.<br><small>劇の主人公が宇宙飛行士だから、ポスターの真ん中に2人の宇宙飛行士をかいたんだ。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "colorful",
    "k": "カラフル",
    "m": "色あざやかな",
-   "ex": "I use yellow, orange, red, pink, and violet. My poster is the most <b>colorful</b> of all.<br><small>黄色、オレンジ、赤、ピンク、むらさきを使っています。私のポスターがすべての中で一番カラフルです。</small>"
+   "ex": "I use yellow, orange, red, pink, and violet. My poster is the most <b>colorful</b> of all.<br><small>黄色、オレンジ、赤、ピンク、むらさきを使っています。私のポスターがすべての中で一番カラフルです。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "excitement",
    "k": "イクサイトメント",
    "m": "わくわく・興奮",
-   "ex": "I think the most important point is a feeling of <b>excitement</b>.<br><small>一番大切なのはわくわくする気持ちだと思います。</small>"
+   "ex": "I think the most important point is a feeling of <b>excitement</b>.<br><small>一番大切なのはわくわくする気持ちだと思います。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "middle",
    "k": "ミドル",
    "m": "まん中",
-   "ex": "I put the words &quot;Working Together&quot; in the <b>middle</b>.<br><small>真ん中に「Working Together（協力）」という言葉を置きました。</small>"
+   "ex": "I put the words &quot;Working Together&quot; in the <b>middle</b>.<br><small>真ん中に「Working Together（協力）」という言葉を置きました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "expresses",
    "k": "イクスプレスィズ",
    "m": "表す",
-   "ex": "The image of three hands <b>expresses</b> the theme of our play &quot;Working Together.&quot;<br><small>3つの手の絵が、劇のテーマ「協力」を表しています。</small>"
+   "ex": "The image of three hands <b>expresses</b> the theme of our play &quot;Working Together.&quot;<br><small>3つの手の絵が、劇のテーマ「協力」を表しています。</small>",
+   "p": [
+    4
+   ]
   }
  ],
  "kana": {

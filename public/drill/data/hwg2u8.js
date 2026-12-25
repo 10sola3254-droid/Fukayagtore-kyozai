@@ -16,22 +16,30 @@ window.DRILL["hwg2u8"] = {
   {
    "n": 1,
    "name": "Part 1　仲直り",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "8-1"
   },
   {
    "n": 2,
    "name": "Part 2　本番直前",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "8-2"
   },
   {
    "n": 3,
    "name": "Part 3　劇のあとで",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "8-3"
   },
   {
    "n": 4,
    "name": "Goal　エリからハジンへの手紙",
-   "icon": "📕"
+   "icon": "📕",
+   "c": 4,
+   "u": "8-4"
   }
  ],
  "passages": {
@@ -1737,7 +1745,10 @@ window.DRILL["hwg2u8"] = {
    ],
    "a": 0,
    "m": "want ＋ 人 ＋ to ＋ 動詞の原形 ＝「人に〜してほしい」。",
-   "ex": "私はあなたに手伝ってほしいです。"
+   "ex": "私はあなたに手伝ってほしいです。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -1750,7 +1761,10 @@ window.DRILL["hwg2u8"] = {
    ],
    "a": 0,
    "m": "make ＋ 人 ＋ ようす ＝「人を〜にする」。主語 That は1つ → makes。人は me の形。",
-   "ex": "それは私を緊張させます。"
+   "ex": "それは私を緊張させます。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -1763,7 +1777,10 @@ window.DRILL["hwg2u8"] = {
    ],
    "a": 0,
    "m": "be動詞 ＋ 過去分詞 ＝「〜される」（受け身）。",
-   "ex": "それはみんなに好評でした。"
+   "ex": "それはみんなに好評でした。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -1776,273 +1793,390 @@ window.DRILL["hwg2u8"] = {
    ],
    "a": 0,
    "m": "want ＋ 人 ＋ to ＋ 動詞の原形 ＝「人に〜してほしい」。",
-   "ex": "あなたに私の気持ちを知ってほしいです。"
+   "ex": "あなたに私の気持ちを知ってほしいです。",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "Come on!",
    "k": "カム オン",
    "m": "さあ",
-   "ex": "<b>Come on</b>! We need chairs.<br><small>さあ！いすが必要なの。</small><br><small>（早く）</small>"
+   "ex": "<b>Come on</b>! We need chairs.<br><small>さあ！いすが必要なの。</small><br><small>（早く）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "leave 〜",
    "k": "リーヴ",
    "m": "〜を出る",
-   "ex": "Tina pushes Kota out and they <b>leave</b> the room.<br><small>ティナはコウタを外へ押し出して、2人は部屋を出ます。</small>"
+   "ex": "Tina pushes Kota out and they <b>leave</b> the room.<br><small>ティナはコウタを外へ押し出して、2人は部屋を出ます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "I didn't mean it.",
    "k": "アイ ディドント ミーン イット",
    "m": "本気で言ったんじゃない",
-   "ex": "Sorry about yesterday. <b>I didn&#x27;t mean it</b> ... about your script.<br><small>きのうはごめん。本気じゃなかったんだ…きみの台本のこと。</small>"
+   "ex": "Sorry about yesterday. <b>I didn&#x27;t mean it</b> ... about your script.<br><small>きのうはごめん。本気じゃなかったんだ…きみの台本のこと。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "be hard on 人",
    "k": "ビー ハード オン",
    "m": "人にきびしくする",
-   "ex": "I understand. I&#x27;m sorry, too. I was too <b>hard on</b> you.<br><small>わかってる。私もごめん。あなたにきびしくしすぎた。</small>"
+   "ex": "I understand. I&#x27;m sorry, too. I was too <b>hard on</b> you.<br><small>わかってる。私もごめん。あなたにきびしくしすぎた。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "try one's best",
    "k": "トライ ワンズ ベスト",
    "m": "全力をつくす",
-   "ex": "I really think we can be great if we <b>try our best</b>.<br><small>全力を出せば、私たちはすごいものにできると本当に思う。</small>"
+   "ex": "I really think we can be great if we <b>try our best</b>.<br><small>全力を出せば、私たちはすごいものにできると本当に思う。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "do one's best",
    "k": "ドゥー ワンズ ベスト",
    "m": "最善をつくす",
-   "ex": "Yes, I&#x27;ll <b>do my best</b>. I promise.<br><small>うん、全力でやるよ。約束する。</small>"
+   "ex": "Yes, I&#x27;ll <b>do my best</b>. I promise.<br><small>うん、全力でやるよ。約束する。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "Here's 〜.",
    "k": "ヒアズ",
    "m": "はい、〜をどうぞ",
-   "ex": "<b>Here&#x27;s</b> your suit, Kota.<br><small>はい、コウタの宇宙服。</small>"
+   "ex": "<b>Here&#x27;s</b> your suit, Kota.<br><small>はい、コウタの宇宙服。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "do fine",
    "k": "ドゥー ファイン",
    "m": "うまくやる",
-   "ex": "Don&#x27;t worry, we&#x27;ll <b>do fine</b>.<br><small>心配ないよ、うまくいくさ。</small>"
+   "ex": "Don&#x27;t worry, we&#x27;ll <b>do fine</b>.<br><small>心配ないよ、うまくいくさ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "a bit",
    "k": "ア ビット",
    "m": "少し",
-   "ex": "Actually, I&#x27;m <b>a bit</b> nervous but it makes me excited, too.<br><small>実は少し緊張してるけど、わくわくもしてるよ。</small>"
+   "ex": "Actually, I&#x27;m <b>a bit</b> nervous but it makes me excited, too.<br><small>実は少し緊張してるけど、わくわくもしてるよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "get ready",
    "k": "ゲット レディ",
    "m": "準備する ／ in 〜 minutes … 〜分後に",
-   "ex": "OK, <b>get ready</b>, everyone. We&#x27;re on in five minutes.<br><small>さあ、みんな準備して。あと5分で出番だよ。</small>"
+   "ex": "OK, <b>get ready</b>, everyone. We&#x27;re on in five minutes.<br><small>さあ、みんな準備して。あと5分で出番だよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "We did it!",
    "k": "ウィー ディッド イット",
    "m": "やった！",
-   "ex": "<b>We did it</b>!<br><small>やったね！</small><br><small>（成功したとき）</small>"
+   "ex": "<b>We did it</b>!<br><small>やったね！</small><br><small>（成功したとき）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "go well",
    "k": "ゴウ ウェル",
    "m": "うまくいく",
-   "ex": "<br><small>（went は go の過去形）</small>"
+   "ex": "<br><small>（went は go の過去形）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "Do you have a second?",
    "k": "ドゥー ユー ハヴ ア セカンド",
    "m": "ちょっといい？",
-   "ex": "Hajin, <b>do you have a second</b>?<br><small>ハジン、ちょっといい？</small>"
+   "ex": "Hajin, <b>do you have a second</b>?<br><small>ハジン、ちょっといい？</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "be made of 〜",
    "k": "ビー メイド オヴ",
    "m": "〜でできている",
-   "ex": "It&#x27;s our spaceship. It&#x27;s <b>made of</b> chocolate. I hope you like it.<br><small>私たちの宇宙船だよ。チョコレートでできてるの。気に入ってくれるといいな。</small>"
+   "ex": "It&#x27;s our spaceship. It&#x27;s <b>made of</b> chocolate. I hope you like it.<br><small>私たちの宇宙船だよ。チョコレートでできてるの。気に入ってくれるといいな。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "keep 〜 as",
    "k": "キープ アズ",
    "m": "… 〜を…としてとっておく",
-   "ex": "I love it! Thanks. I&#x27;ll <b>keep</b> it as a treasure.<br><small>すごく気に入ったよ！ありがとう。宝物にするよ。</small>"
+   "ex": "I love it! Thanks. I&#x27;ll <b>keep</b> it as a treasure.<br><small>すごく気に入ったよ！ありがとう。宝物にするよ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "Dear 〜,",
    "k": "ディア",
    "m": "〜へ",
-   "ex": "<b>Dear</b> Hajin,<br><small>親愛なるハジンへ</small><br><small>（手紙の書き出し）</small>"
+   "ex": "<b>Dear</b> Hajin,<br><small>親愛なるハジンへ</small><br><small>（手紙の書き出し）</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "apologize to 人 for 〜",
    "k": "アパロジャイズ トゥ フォー",
    "m": "人に〜のことであやまる",
-   "ex": "I would like to <b>apologize to</b> you for my bad attitude toward you.<br><small>あなたへの私の悪い態度について、あやまりたいです。</small>"
+   "ex": "I would like to <b>apologize to</b> you for my bad attitude toward you.<br><small>あなたへの私の悪い態度について、あやまりたいです。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "be good at 〜",
    "k": "ビー グッド アット",
    "m": "〜が得意だ",
-   "ex": "I am not <b>good at</b> cooking, but I did my best.<br><small>料理は得意ではないけれど、がんばりました。</small><br><small>（at のあとは 〜ing）</small>"
+   "ex": "I am not <b>good at</b> cooking, but I did my best.<br><small>料理は得意ではないけれど、がんばりました。</small><br><small>（at のあとは 〜ing）</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "different",
    "k": "ディファレント",
    "m": "ちがう",
-   "ex": "You know, <b>different</b> ones ... Come with me!<br><small>ほら、ちがういすよ…。いっしょに来て！</small>"
+   "ex": "You know, <b>different</b> ones ... Come with me!<br><small>ほら、ちがういすよ…。いっしょに来て！</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "script",
    "k": "スクリプト",
    "m": "台本",
-   "ex": "Sorry about yesterday. I didn&#x27;t mean it ... about your <b>script</b>.<br><small>きのうはごめん。本気じゃなかったんだ…きみの台本のこと。</small>"
+   "ex": "Sorry about yesterday. I didn&#x27;t mean it ... about your <b>script</b>.<br><small>きのうはごめん。本気じゃなかったんだ…きみの台本のこと。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "understand",
    "k": "アンダスタンド",
    "m": "理解する",
-   "ex": "I <b>understand</b>. I&#x27;m sorry, too. I was too hard on you.<br><small>わかってる。私もごめん。あなたにきびしくしすぎた。</small>"
+   "ex": "I <b>understand</b>. I&#x27;m sorry, too. I was too hard on you.<br><small>わかってる。私もごめん。あなたにきびしくしすぎた。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "promise",
    "k": "プラミス",
    "m": "約束する",
-   "ex": "Yes, I&#x27;ll do my best. I <b>promise</b>.<br><small>うん、全力でやるよ。約束する。</small>"
+   "ex": "Yes, I&#x27;ll do my best. I <b>promise</b>.<br><small>うん、全力でやるよ。約束する。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "fixing",
    "k": "フィクスィング",
    "m": "直している",
-   "ex": "Don&#x27;t worry. Eri is <b>fixing</b> it. Last- minute preparation.<br><small>心配しないで。エリが直してるよ。最後の準備ね。</small>"
+   "ex": "Don&#x27;t worry. Eri is <b>fixing</b> it. Last- minute preparation.<br><small>心配しないで。エリが直してるよ。最後の準備ね。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "minute",
    "k": "プレパ",
    "m": "分",
-   "ex": "Don&#x27;t worry. Eri is fixing it. Last- <b>minute</b> preparation.<br><small>心配しないで。エリが直してるよ。最後の準備ね。</small>"
+   "ex": "Don&#x27;t worry. Eri is fixing it. Last- <b>minute</b> preparation.<br><small>心配しないで。エリが直してるよ。最後の準備ね。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "preparation",
    "k": "レイション",
    "m": "準備",
-   "ex": "Don&#x27;t worry. Eri is fixing it. Last- minute <b>preparation</b>.<br><small>心配しないで。エリが直してるよ。最後の準備ね。</small>"
+   "ex": "Don&#x27;t worry. Eri is fixing it. Last- minute <b>preparation</b>.<br><small>心配しないで。エリが直してるよ。最後の準備ね。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "lost",
    "k": "ロスト",
    "m": "なくした",
-   "ex": "Thanks! I thought I <b>lost</b> it.<br><small>ありがとう！なくしたかと思ったよ。</small>"
+   "ex": "Thanks! I thought I <b>lost</b> it.<br><small>ありがとう！なくしたかと思ったよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "audience",
    "k": "オーディエンス",
    "m": "観客",
-   "ex": "Hey guys, look. So many people in the <b>audience</b>!<br><small>みんな、見て。観客がすごくたくさんいるよ！</small>"
+   "ex": "Hey guys, look. So many people in the <b>audience</b>!<br><small>みんな、見て。観客がすごくたくさんいるよ！</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "nervous",
    "k": "ナーヴァス",
    "m": "緊張した",
-   "ex": "Wow. That makes me <b>nervous</b>.<br><small>うわあ。緊張するなあ。</small>"
+   "ex": "Wow. That makes me <b>nervous</b>.<br><small>うわあ。緊張するなあ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "excited",
    "k": "イクサイティド",
    "m": "わくわくした",
-   "ex": "Actually, I&#x27;m a bit nervous but it makes me <b>excited</b>, too.<br><small>実は少し緊張してるけど、わくわくもしてるよ。</small>"
+   "ex": "Actually, I&#x27;m a bit nervous but it makes me <b>excited</b>, too.<br><small>実は少し緊張してるけど、わくわくもしてるよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "ready",
    "k": "レディ",
    "m": "準備ができた",
-   "ex": "OK, get <b>ready</b>, everyone. We&#x27;re on in five minutes.<br><small>さあ、みんな準備して。あと5分で出番だよ。</small>"
+   "ex": "OK, get <b>ready</b>, everyone. We&#x27;re on in five minutes.<br><small>さあ、みんな準備して。あと5分で出番だよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "received",
    "k": "リスィーヴド",
    "m": "受け取られた",
-   "ex": "It was well <b>received</b> by everyone, I think.<br><small>みんなに好評だったと思う。</small>"
+   "ex": "It was well <b>received</b> by everyone, I think.<br><small>みんなに好評だったと思う。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "treasure",
    "k": "トレジャ",
    "m": "宝物",
-   "ex": "I love it! Thanks. I&#x27;ll keep it as a <b>treasure</b>.<br><small>すごく気に入ったよ！ありがとう。宝物にするよ。</small>"
+   "ex": "I love it! Thanks. I&#x27;ll keep it as a <b>treasure</b>.<br><small>すごく気に入ったよ！ありがとう。宝物にするよ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "apologize",
    "k": "アパロジャイズ",
    "m": "あやまる",
-   "ex": "I would like to <b>apologize</b> to you for my bad attitude toward you.<br><small>あなたへの私の悪い態度について、あやまりたいです。</small>"
+   "ex": "I would like to <b>apologize</b> to you for my bad attitude toward you.<br><small>あなたへの私の悪い態度について、あやまりたいです。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "attitude",
    "k": "アティテュード",
    "m": "態度",
-   "ex": "I would like to apologize to you for my bad <b>attitude</b> toward you.<br><small>あなたへの私の悪い態度について、あやまりたいです。</small>"
+   "ex": "I would like to apologize to you for my bad <b>attitude</b> toward you.<br><small>あなたへの私の悪い態度について、あやまりたいです。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "practiced",
    "k": "プラクティスト",
    "m": "練習した",
-   "ex": "I know that you <b>practiced</b> hard, but I felt pressure to improve our play.<br><small>あなたが一生けんめい練習したのはわかっています。でも私は劇をよくしなければというプレッシャーを感じていました。</small>"
+   "ex": "I know that you <b>practiced</b> hard, but I felt pressure to improve our play.<br><small>あなたが一生けんめい練習したのはわかっています。でも私は劇をよくしなければというプレッシャーを感じていました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "pressure",
    "k": "プレシャ",
    "m": "プレッシャー",
-   "ex": "I know that you practiced hard, but I felt <b>pressure</b> to improve our play.<br><small>あなたが一生けんめい練習したのはわかっています。でも私は劇をよくしなければというプレッシャーを感じていました。</small>"
+   "ex": "I know that you practiced hard, but I felt <b>pressure</b> to improve our play.<br><small>あなたが一生けんめい練習したのはわかっています。でも私は劇をよくしなければというプレッシャーを感じていました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "improve",
    "k": "インプルーヴ",
    "m": "よくする・上達する",
-   "ex": "I know that you practiced hard, but I felt pressure to <b>improve</b> our play.<br><small>あなたが一生けんめい練習したのはわかっています。でも私は劇をよくしなければというプレッシャーを感じていました。</small>"
+   "ex": "I know that you practiced hard, but I felt pressure to <b>improve</b> our play.<br><small>あなたが一生けんめい練習したのはわかっています。でも私は劇をよくしなければというプレッシャーを感じていました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "feelings",
    "k": "フィーリングズ",
    "m": "気持ち",
-   "ex": "I want you to know my <b>feelings</b> because you are my best friend.<br><small>あなたは私の親友だから、私の気持ちを知ってほしいです。</small>"
+   "ex": "I want you to know my <b>feelings</b> because you are my best friend.<br><small>あなたは私の親友だから、私の気持ちを知ってほしいです。</small>",
+   "p": [
+    4
+   ]
   }
  ],
  "kana": {

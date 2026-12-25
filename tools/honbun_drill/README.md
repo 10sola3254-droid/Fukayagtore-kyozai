@@ -27,7 +27,9 @@ python3 model.py            # 読み取りの確認（⚠ が出たら ov.py を
 python3 mkdrill.py          # → public/drill/data/<セット>.js（pip install cmudict）
 python3 check.py            # 検品：全問を本文と照合。「まちがい 0」にする
 python3 mkprint.py          # → public/materials/english-honbun-…-mondai*.pdf
-python3 ../compress_pdfs.py ../../public/materials/english-honbun-*-mondai*.pdf
+python3 mkguide.py          # Part ごとの本文ガイド（…-u5-1-sp.pdf）
+python3 mkprint.py --parts  # Part ごとの問題プリント（…-u5-1-mondai.pdf）
+python3 ../compress_pdfs.py ../../public/materials/english-honbun-*-mondai*.pdf ../../public/materials/english-honbun-?-*-u*-?-sp.pdf
 python3 register.py         # materials.json に登録（本文ガイドのある学校すべて。何回動かしてもよい）
 ```
 
@@ -55,3 +57,10 @@ python3 register.py         # materials.json に登録（本文ガイドのあ�
 - 並べかえは、本文ガイドのかたまり（意味のまとまり）でならべる。文のはじめの語は小文字にする（I と名前はそのまま）。
 - 英問英答：Yes / No は4択、3〜9語の答えは語をならべる、そのほかは4択。
 - やさしい解説（別冊）は作っていない。解説は STEP とかたまりカードで1冊にまとめてある。
+
+## Part ごとに分けたもの（U5-1・U5-2 …。2026-12-25 先生の指示）
+
+- 番号と教材名は `parts.py`。チェッカーは同じデータを `&p=番号` で開く（`mkdrill.py` が語ごとに `p`＝出てくる Part を付ける。決まらない語は `PART_HAND`）。
+- `mkguide.py` は、もとのガイドの枠（1文ごと）を切り取ってならべ直す。型カードを入れる Part が自動で決まらないときは `PAT` に書く。
+- プリントの解説の最後のページがほとんど空になるときは、解説だけ 96〜93% にしてページを減らす。
+- ガイドを直したら `parse.py` → `mkdrill.py` → `check.py` → `mkguide.py` → `mkprint.py`・`mkprint.py --parts` → 圧縮 → `register.py`。

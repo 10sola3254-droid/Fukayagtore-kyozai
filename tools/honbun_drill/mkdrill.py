@@ -191,10 +191,12 @@ def build(key, seed=7):
         for r in P["rengo"]:
             if r.get("hit") and len(r["hit"].split()) >= 2:
                 hits.append((r["hit"], r["m"], r["e"]))
+    import parts
+    code = {P["n"]: c for P, c in parts.codes(D)}          # U5-1 の「1」
     allqa = [clean_ans(x["a"]) for P in D["parts"] for x in P["qa"]]
     for P in D["parts"]:
         d = P["n"]
-        daimon.append(dict(n=d, name=P["name"] + ("　" + P["sub"] if P["sub"] else ""), icon=ICON[(d - 1) % len(ICON)]))
+        daimon.append(dict(n=d, name=P["name"] + ("　" + P["sub"] if P["sub"] else ""), icon=ICON[(d - 1) % len(ICON)], c=code[d], u="%s-%d" % (D["unit"][5:], code[d])))
         passages["p%d" % d] = dict(t=P["name"] + "　" + P["sub"], h="".join("<p>" + sp(s) + E(s["en"]) + "</p>" for s in P["sens"]))
         items = []   # (文の番号, 種類の順, 問題)
         # --- 文法（基本文の（　）） ---
@@ -209,7 +211,7 @@ def build(key, seed=7):
                            dict(h="選択肢をくらべる", ox=[[c, i == 0, "これが正しい形" if i == 0 else "この文では使えない"] for i, c in enumerate([x["blank"]] + x["ds"])],
                                 tip="基本文は、そのまま声に出して覚えよう。")])
             items.append((-1, 0, q))
-            words.append(dict(t="文法", q=en[:x["pos"][0]] + "(　)" + en[x["pos"][1]:], ch=[x["blank"]] + x["ds"], a=0, m=x["why"], ex=E(x["ja"])))
+            words.append(dict(t="文法", q=en[:x["pos"][0]] + "(　)" + en[x["pos"][1]:], ch=[x["blank"]] + x["ds"], a=0, m=x["why"], ex=E(x["ja"]), p=[d]))
         # --- 指示語 ---
         for x in P["shiji"]:
             s = P["sens"][x["si"]]
@@ -342,6 +344,16 @@ def build(key, seed=7):
     import ov
     for w, m in ov.W.get(key, []):
         add_word(w, "", m)
+    # --- 出てくる Part（U5-1 のように分けたときに使う） ---
+    own = {}
+    for P in D["parts"]:
+        for r in P["rengo"]:
+            own.setdefault(model.norm(r["e"]), []).append(P["n"])
+    for w in words:
+        if "p" not in w:
+            w["p"] = sorted(set(own.get(model.norm(w["e"])) or PART_HAND.get(w["e"]) or parts.where(D, w["e"])))
+            if not w["p"]:
+                raise SystemExit("⚠ どの Part の語か決まらない（mkdrill.py の PART_HAND に足す）: %s %s" % (key, w["e"]))
     # --- 発音カタカナ ---
     base = {}
     for P in D["parts"]:
@@ -379,6 +391,10 @@ def build(key, seed=7):
                copy="学習空間　深谷上柴教室（教科書本文の著作権は出版社および各原著作者に帰属します）",
                audioBase="", img="", daimon=daimon, passages=passages, qs=qs, words=words, kana=km)
     return D, out, miss
+
+
+# 本文からは Part が決まらない語（型の名前など）→ Part の順番（P["n"]）
+PART_HAND = {"look ＋形容詞": [3], "show A to 人": [2], "There is / are 〜": [3], "比較級 ＋ than 〜": [1], "the 最上級 of [in] 〜": [1]}
 
 
 def main(keys):

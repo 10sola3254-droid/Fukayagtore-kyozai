@@ -79,7 +79,8 @@ def parse(path):
     return U
 if __name__=="__main__":
     os.makedirs("raw",exist_ok=True)
-    for f in sorted(glob.glob("/home/claude/fukayagtore-kyozai/public/materials/english-honbun-*.pdf")):
+    for f in sorted(glob.glob("/home/claude/fukayagtore-kyozai/public/materials/english-honbun-*-sp.pdf")):
+        if not re.search(r"-u\d+-sp\.pdf$", f): continue      # Part ごとに分けたもの（…-u5-1-sp.pdf）は読まない
         U=parse(f); k=os.path.basename(f)[len("english-honbun-"):-len("-sp.pdf")]
         json.dump(U,open(f"raw/{k}.json","w"),ensure_ascii=False,indent=1)
         na={}

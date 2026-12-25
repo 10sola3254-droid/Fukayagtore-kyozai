@@ -681,8 +681,13 @@
       b.addEventListener("click", function () { go(r.subject, null, null, list[Number(b.getAttribute("data-f"))]); });
     });
   }
-  // 種類の中の教材：章があれば章ごとにたたむ／英語の教科書本文は Unit ごとに1行［ガイド｜チェッカー｜プリント］／「（アプリ）」は同じ番号の教材の横のボタン
+  // 種類の中の教材：章があれば章ごとにたたむ／英語の教科書本文は Unit の見出しの中に Part ごと（U5-1・U5-2…）の［ガイド｜チェッカー｜プリント］／「（アプリ）」は同じ番号の教材の横のボタン
   var HONBUN_RE = /^((?:NEW HORIZON|Here We Go!)\s*\d)\s+(.+?)\s*本文\s*(読みとりガイド|チェッカー|問題プリント)(?:（(.*)）)?$/;
+  // Part ごとに分けた教材（先生の指示：2026-12-25）：教材名「NEW HORIZON 2 Unit 5-1〔Part 1｜p.60〕題名 本文…」→ U5-1（tools/honbun_drill/parts.py と同じ形）
+  function honPart(name) {
+    var m = name.match(/^Unit (\d+)-(\d+)〔(.+?)｜(.+?)〕(.*)$/);
+    return m ? { unit: "Unit " + m[1], code: "U" + m[1] + "-" + m[2], part: m[3], page: m[4], sub: m[5] } : null;
+  }
   function teikiTopicsHTML(topics, key, sel) {
     function btn(i, cls, name, extra) {
       var ok = !!resolveMaterial(topics[i].url);
@@ -697,12 +702,26 @@
         at[k].b[m[3]] = i;
         if (m[3] === "読みとりガイド" && m[4]) at[k].note = m[4].split(/[／/]/).pop();
       });
-      return '<p class="screen-sub">' + esc(units[0].book) + '　「ガイド」で本文を読む →「チェッカー」「プリント」でたしかめよう。</p><ul class="list sw-list">' + units.map(function (u) {
-        return '<li class="sw-item"><span class="sw-name"><span class="topic-code">' + esc(u.name) + '</span><span class="item-title">' + esc(u.note) + '</span></span><span class="sw-btns">' +
+      // Unit ごとの見出しの中に、U5-1・U5-2…（Part ごと）→ 最後に「全部」（Unit まるごと）
+      var secs = [], sec = {};
+      units.forEach(function (u) {
+        var p = u.part = honPart(u.name), k = p ? p.unit : (u.name.match(/^Unit \d+/) || [u.name])[0];
+        if (!sec[k]) secs.push(sec[k] = { label: k, units: [], note: "" });
+        sec[k].units.push(u);
+        if (!p) { sec[k].note = u.note; sec[k].label = u.name; }
+      });
+      var row = function (u) {
+        var p = u.part;
+        return '<li class="sw-item hon-item' + (p ? "" : " hon-all") + '"><span class="sw-name"><span class="topic-code">' + esc(p ? p.code : "全部") + '</span><span class="item-title">' +
+          (p ? esc(p.sub) + "<small>" + esc(p.part + "　" + p.page) + "</small>" : esc(u.name) + " まるごと<small>テスト前のまとめに</small>") + '</span></span><span class="sw-btns">' +
           [["読みとりガイド", "ガイド", "is-a"], ["チェッカー", "チェッカー", "is-b"], ["問題プリント", "プリント", ""]].map(function (x) {
             return x[0] in u.b ? btn(u.b[x[0]], "sw-open " + x[2], x[1], ' aria-label="' + esc(topics[u.b[x[0]]].title) + '"') : "";
           }).join("") + "</span></li>";
-      }).join("") + "</ul>";
+      };
+      return '<p class="screen-sub">' + esc(units[0].book) + '　「ガイド」で本文を読む →「チェッカー」「プリント」でたしかめよう。</p>' + accListHTML(key, secs.map(function (x, n) {
+        var c = x.units.filter(function (u) { return u.part; }).length;
+        return { label: x.label + (x.note ? "　" + x.note : ""), count: c ? c + "つに分割" : "", html: '<ul class="list sw-list">' + x.units.map(row).join("") + "</ul>", first: n === 0 };
+      }));
     }
     var no = function (t) { return (norm(t.title).match(/^\d+(?=\s)/) || [""])[0]; }, isApp = function (t) { return /（アプリ）/.test(t.title); }, used = {}, app = {};
     topics.forEach(function (t, i) {

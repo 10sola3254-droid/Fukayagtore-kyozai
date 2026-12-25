@@ -16,17 +16,23 @@ window.DRILL["hwg1u7"] = {
   {
    "n": 1,
    "name": "Part 1　お正月のできごと",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "7-1"
   },
   {
    "n": 2,
    "name": "Part 2　年越しそば",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "7-2"
   },
   {
    "n": 3,
    "name": "Part 4　祖父母への手紙",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 4,
+   "u": "7-4"
   }
  ],
  "passages": {
@@ -1952,7 +1958,10 @@ window.DRILL["hwg1u7"] = {
    ],
    "a": 0,
    "m": "過去のことは過去形にする。go の過去形は went（goed は×。ed をつけない不規則動詞）。",
-   "ex": "私は大みそかにお寺に行きました。"
+   "ex": "私は大みそかにお寺に行きました。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -1965,7 +1974,10 @@ window.DRILL["hwg1u7"] = {
    ],
    "a": 0,
    "m": "過去のことは過去形にする。ふつうの動詞は ed をつける。watch → watched。",
-   "ex": "私は家族とテレビを見ました。"
+   "ex": "私は家族とテレビを見ました。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -1978,7 +1990,10 @@ window.DRILL["hwg1u7"] = {
    ],
    "a": 0,
    "m": "過去の疑問文は Did を文の最初に置く。あとの動詞は原形 eat。",
-   "ex": "あなたは伝統的な食べ物を食べましたか。"
+   "ex": "あなたは伝統的な食べ物を食べましたか。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -1991,7 +2006,10 @@ window.DRILL["hwg1u7"] = {
    ],
    "a": 0,
    "m": "didn't のあとの動詞は原形。didn't ate は×。",
-   "ex": "私は伝統的な食べ物を食べませんでした。"
+   "ex": "私は伝統的な食べ物を食べませんでした。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2004,7 +2022,10 @@ window.DRILL["hwg1u7"] = {
    ],
    "a": 0,
    "m": "be動詞の過去形。主語が It（1つ）→ was。",
-   "ex": "楽しかったです。"
+   "ex": "楽しかったです。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2017,238 +2038,342 @@ window.DRILL["hwg1u7"] = {
    ],
    "a": 0,
    "m": "be動詞の過去形。主語が buildings（2つ以上）→ were。",
-   "ex": "伝統的な建物は美しかったです。"
+   "ex": "伝統的な建物は美しかったです。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "Happy New Year!",
    "k": "ハピ ニュー イヤー",
    "m": "あけましておめでとう",
-   "ex": "<b>Happy New Year</b>!<br><small>あけましておめでとう！</small>"
+   "ex": "<b>Happy New Year</b>!<br><small>あけましておめでとう！</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "How are you doing?",
    "k": "ハウ アー ユー ドゥーイング",
    "m": "元気？",
-   "ex": "<b>How are you doing</b>?<br><small>元気？</small><br><small>（調子はどう？）</small>"
+   "ex": "<b>How are you doing</b>?<br><small>元気？</small><br><small>（調子はどう？）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "good luck charm",
    "k": "グッド ラック チャーム",
    "m": "お守り",
-   "ex": "It&#x27;s an omamori, a <b>good luck charm</b>.<br><small>お守りだよ。幸運のお守り。</small>"
+   "ex": "It&#x27;s an omamori, a <b>good luck charm</b>.<br><small>お守りだよ。幸運のお守り。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "I see.",
    "k": "アイ スィー",
    "m": "なるほど",
-   "ex": "<b>I see</b>.<br><small>なるほどね。</small>"
+   "ex": "<b>I see</b>.<br><small>なるほどね。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "New Year's Eve",
    "k": "ニュー イヤーズ イーヴ",
    "m": "大みそか",
-   "ex": "I also went to a temple on <b>New Year&#x27;s Eve</b>.<br><small>私も大みそかにお寺に行ったよ。</small>"
+   "ex": "I also went to a temple on <b>New Year&#x27;s Eve</b>.<br><small>私も大みそかにお寺に行ったよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "How about you?",
    "k": "ハウ アバウト ユー",
    "m": "あなたはどう？",
-   "ex": "Hajin, <b>how about you</b>?<br><small>ハジン、あなたは？</small>"
+   "ex": "Hajin, <b>how about you</b>?<br><small>ハジン、あなたは？</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "stay home",
    "k": "ステイ ホウム",
    "m": "家にいる",
-   "ex": "I <b>stayed home</b> and watched TV with my family.<br><small>家にいて、家族とテレビを見ていたよ。</small>"
+   "ex": "I <b>stayed home</b> and watched TV with my family.<br><small>家にいて、家族とテレビを見ていたよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "custom",
    "k": "カスタム",
    "m": "習慣",
-   "ex": "It&#x27;s a Japanese <b>custom</b>.<br><small>日本の習慣なんだ。</small>"
+   "ex": "It&#x27;s a Japanese <b>custom</b>.<br><small>日本の習慣なんだ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "a sign of 〜",
    "k": "ア サイン オヴ",
    "m": "〜のしるし",
-   "ex": "It&#x27;s <b>a sign of</b> long life.<br><small>長生きのしるしなの。</small>"
+   "ex": "It&#x27;s <b>a sign of</b> long life.<br><small>長生きのしるしなの。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "by the way",
    "k": "バイ ザ ウェイ",
    "m": "ところで",
-   "ex": "<b>By the way</b>, where&#x27;s Kota?<br><small>ところで、コウタはどこ？</small><br><small>（話題を変える）</small>"
+   "ex": "<b>By the way</b>, where&#x27;s Kota?<br><small>ところで、コウタはどこ？</small><br><small>（話題を変える）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "have a cold",
    "k": "ハヴ ア コウルド",
    "m": "かぜをひいている",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "That's too bad.",
    "k": "ザッツ トゥー バッド",
    "m": "それはお気の毒に",
-   "ex": "Oh, <b>that&#x27;s too bad</b>.<br><small>ああ、それは気の毒に。</small>"
+   "ex": "Oh, <b>that&#x27;s too bad</b>.<br><small>ああ、それは気の毒に。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "Dear 〜,",
    "k": "ディア",
    "m": "〜へ",
-   "ex": "<b>Dear</b> Grandma and Grandpa,<br><small>おばあちゃん、おじいちゃんへ</small><br><small>（手紙の書き出し）</small>"
+   "ex": "<b>Dear</b> Grandma and Grandpa,<br><small>おばあちゃん、おじいちゃんへ</small><br><small>（手紙の書き出し）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "Thank you for 〜.",
    "k": "サンキュー フォー",
    "m": "〜をありがとう",
-   "ex": "<b>Thank you for</b> your Christmas present.<br><small>クリスマスプレゼントをありがとう。</small>"
+   "ex": "<b>Thank you for</b> your Christmas present.<br><small>クリスマスプレゼントをありがとう。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "in 〜（服）",
    "k": "イン",
    "m": "〜を着て",
-   "ex": "I went to a famous temple <b>in</b> Asakusa with my friends yesterday.<br><small>昨日、友だちと浅草の有名なお寺に行きました。</small>"
+   "ex": "I went to a famous temple <b>in</b> Asakusa with my friends yesterday.<br><small>昨日、友だちと浅草の有名なお寺に行きました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "atmosphere",
    "k": "アトモスフィア",
    "m": "ふんいき",
-   "ex": "I liked the <b>atmosphere</b>.<br><small>ふんいきが気に入りました。</small>"
+   "ex": "I liked the <b>atmosphere</b>.<br><small>ふんいきが気に入りました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "this year",
    "k": "ズィス イヤー",
    "m": "今年",
-   "ex": "Can you come to Japan <b>this year</b>?<br><small>今年、日本に来られますか。</small>"
+   "ex": "Can you come to Japan <b>this year</b>?<br><small>今年、日本に来られますか。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "charm",
    "k": "チャーム",
    "m": "お守り",
-   "ex": "It&#x27;s an omamori, a good luck <b>charm</b>.<br><small>お守りだよ。幸運のお守り。</small>"
+   "ex": "It&#x27;s an omamori, a good luck <b>charm</b>.<br><small>お守りだよ。幸運のお守り。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "bought",
    "k": "ボート",
    "m": "買った",
-   "ex": "I <b>bought</b> it at a temple.<br><small>お寺で買ったんだ。</small>"
+   "ex": "I <b>bought</b> it at a temple.<br><small>お寺で買ったんだ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "temple",
    "k": "テンプル",
    "m": "お寺",
-   "ex": "I bought it at a <b>temple</b>.<br><small>お寺で買ったんだ。</small>"
+   "ex": "I bought it at a <b>temple</b>.<br><small>お寺で買ったんだ。</small>",
+   "p": [
+    1,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "rang",
    "k": "ラング",
    "m": "鳴らした",
-   "ex": "I <b>rang</b> a big bell.<br><small>大きな鐘をついたよ。</small>"
+   "ex": "I <b>rang</b> a big bell.<br><small>大きな鐘をついたよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "bell",
    "k": "ベル",
    "m": "鐘",
-   "ex": "I rang a big <b>bell</b>.<br><small>大きな鐘をついたよ。</small>"
+   "ex": "I rang a big <b>bell</b>.<br><small>大きな鐘をついたよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "stayed",
    "k": "ステイド",
    "m": "滞在した・いた",
-   "ex": "I <b>stayed</b> home and watched TV with my family.<br><small>家にいて、家族とテレビを見ていたよ。</small>"
+   "ex": "I <b>stayed</b> home and watched TV with my family.<br><small>家にいて、家族とテレビを見ていたよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "traditional",
    "k": "トラディショナル",
    "m": "伝統的な",
-   "ex": "Did you eat any <b>traditional</b> food?<br><small>何か伝統的な食べ物を食べた？</small>"
+   "ex": "Did you eat any <b>traditional</b> food?<br><small>何か伝統的な食べ物を食べた？</small>",
+   "p": [
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "because",
    "k": "ビコーズ",
    "m": "なぜなら〜だから",
-   "ex": "<b>Because</b> soba is long.<br><small>そばは長いからだよ。</small>"
+   "ex": "<b>Because</b> soba is long.<br><small>そばは長いからだよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "sign",
    "k": "サイン",
    "m": "しるし",
-   "ex": "It&#x27;s a <b>sign</b> of long life.<br><small>長生きのしるしなの。</small>"
+   "ex": "It&#x27;s a <b>sign</b> of long life.<br><small>長生きのしるしなの。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "life",
    "k": "ライフ",
    "m": "人生・命",
-   "ex": "It&#x27;s a sign of long <b>life</b>.<br><small>長生きのしるしなの。</small>"
+   "ex": "It&#x27;s a sign of long <b>life</b>.<br><small>長生きのしるしなの。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "interesting",
    "k": "インタレスティング",
    "m": "おもしろい",
-   "ex": "How <b>interesting</b>!<br><small>なんておもしろいんだ！</small>"
+   "ex": "How <b>interesting</b>!<br><small>なんておもしろいんだ！</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "hope",
    "k": "ホウプ",
    "m": "願う",
-   "ex": "I <b>hope</b> you are fine.<br><small>お元気だといいなと思います。</small>"
+   "ex": "I <b>hope</b> you are fine.<br><small>お元気だといいなと思います。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "present",
    "k": "プレゼント",
    "m": "プレゼント",
-   "ex": "Thank you for your Christmas <b>present</b>.<br><small>クリスマスプレゼントをありがとう。</small>"
+   "ex": "Thank you for your Christmas <b>present</b>.<br><small>クリスマスプレゼントをありがとう。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "famous",
    "k": "フェイマス",
    "m": "有名な",
-   "ex": "I went to a <b>famous</b> temple in Asakusa with my friends yesterday.<br><small>昨日、友だちと浅草の有名なお寺に行きました。</small>"
+   "ex": "I went to a <b>famous</b> temple in Asakusa with my friends yesterday.<br><small>昨日、友だちと浅草の有名なお寺に行きました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "buildings",
    "k": "ビルディングズ",
    "m": "建物",
-   "ex": "The traditional <b>buildings</b> were beautiful.<br><small>伝統的な建物が美しかったです。</small>"
+   "ex": "The traditional <b>buildings</b> were beautiful.<br><small>伝統的な建物が美しかったです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "beautiful",
    "k": "ビューティフル",
    "m": "美しい",
-   "ex": "The traditional buildings were <b>beautiful</b>.<br><small>伝統的な建物が美しかったです。</small>"
+   "ex": "The traditional buildings were <b>beautiful</b>.<br><small>伝統的な建物が美しかったです。</small>",
+   "p": [
+    3
+   ]
   }
  ],
  "kana": {

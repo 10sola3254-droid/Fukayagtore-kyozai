@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """教科書本文 → 問題プリント（本文つき・解答解説つき）の PDF を作る。
-使い方：python3 mkprint.py [2-nh-u6 ...]   → out/<id>.html と public/materials/english-honbun-…-mondai*.pdf
+使い方：python3 mkprint.py [2-nh-u6 ...]（Unit 1冊）、python3 mkprint.py --parts [2-nh-u6 ...]（Part ごと：…-u6-1-mondai.pdf など）   → out/<id>.html と public/materials/english-honbun-…-mondai*.pdf
 必要：/home/claude/build に puppeteer-core、/home/claude/fonts に BIZUDPGothic-*.ttf、pip install pymupdf
 """
 import json, os, re, sys, random, html, subprocess
-import model, mkdrill
+import model, mkdrill, parts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAT = os.path.join(HERE, "..", "..", "public", "materials")
@@ -155,11 +155,18 @@ def sent_html(s, ops, N):
     return out + E(en[last:])
 
 
-def build(key):
+def build(key, only=None):
+    """only＝Part の番号（parts.codes の番号）。なしなら Unit まるごと。"""
     D, J, _ = mkdrill.build(key)
+    unit = "Unit"
     km = J["kana"]
     rnd = random.Random(11)
     hits_all = [r["hit"] for P in D["parts"] for r in P["rengo"] if r.get("hit") and len(r["hit"].split()) >= 2]
+    if only is not None:
+        P, c = next(x for x in parts.codes(D) if x[1] == only)
+        J["words"] = [w for w in J["words"] if P["n"] in w["p"]]
+        P["n"], unit = 1, "Part"
+        D.update(parts=[P], full="%s %s" % (D["book"], parts.unit_code(D, c)), pages="教科書" + P["pg"].rstrip("〜～"), id="%s-%d" % (D["id"], c))
     Q, A = [], []          # 問題の HTML、解説の HTML
     g = "中%d" % D["grade"]
     title = "%s 教科書本文 問題プリント" % D["full"]
@@ -259,7 +266,7 @@ def build(key):
     dn = len(D["parts"]) + 1
     K = [x for P in D["parts"] for x in P["kihon"] if x.get("blank")]
     rg = [w for w in J["words"] if w["t"] == "連語" and not re.search(r"[ぁ-ん一-龥]", w["e"])][:20]
-    Q.append('<section class="part last"><div class="ph"><span>基本文・連語チェック</span><small>このUnitの基本文 %d文・連語 %d個</small></div>' % (len(K), len(rg)))
+    Q.append('<section class="part last"><div class="ph"><span>基本文・連語チェック</span><small>この%sの基本文 %d文・連語 %d個</small></div>' % (unit, len(K), len(rg)))
     A.append('<div class="aph">基本文・連語チェック</div>')
     n = 0
     if K:
@@ -293,9 +300,11 @@ def build(key):
     return D, title, doc
 
 
-def render(key):
+def render(key, only=None):
     import pymupdf
-    D, title, doc = build(key)
+    D, title, doc = build(key, only)
+    if only is not None:
+        key = "%s-%d" % (key, only)
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     hp = os.path.join(HERE, "out", D["id"] + ".html")
     open(hp, "w", encoding="utf-8").write(doc)
@@ -304,6 +313,16 @@ def render(key):
     foot = "学習空間 深谷上柴教室｜%s" % title
     subprocess.check_call(["node", os.path.join(HERE, "render.js"), hp, whole, foot], cwd="/home/claude/build")
     pdf = pymupdf.open(whole)
+    if only is not None:                   # 解説の最後のページがほとんど空になるときは、解説だけ少し小さくしてページを減らす
+        for z in (0.96, 0.93):
+            n0 = len(pdf)
+            open(hp, "w", encoding="utf-8").write(doc.replace("<div class='ansbook'>", "<div class='ansbook' style='zoom:%s'>" % z))
+            subprocess.check_call(["node", os.path.join(HERE, "render.js"), hp, whole + ".tmp", foot], cwd="/home/claude/build")
+            if len(pymupdf.open(whole + ".tmp")) < n0:
+                os.replace(whole + ".tmp", whole)
+                pdf = pymupdf.open(whole)
+                break
+            os.remove(whole + ".tmp")
     # 解答・解説のはじまりのページ
     first_a = next(i for i, p in enumerate(pdf) if p.search_for("§A1-1§"))
     out = {}
@@ -334,5 +353,10 @@ def render(key):
 
 
 if __name__ == "__main__":
-    for k in (sys.argv[1:] or model.KEYS):
-        render(k)
+    ks = [a for a in sys.argv[1:] if a != "--parts"] or model.KEYS
+    for k in ks:
+        if "--parts" in sys.argv:
+            for _, c in parts.codes(model.load(k)):
+                render(k, c)
+        else:
+            render(k)

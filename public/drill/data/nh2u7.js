@@ -16,22 +16,30 @@ window.DRILL["nh2u7"] = {
   {
    "n": 1,
    "name": "Part 1　世界遺産とは（ナレーション）",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "7-1"
   },
   {
    "n": 2,
    "name": "Part 2　エディのふるさとの世界遺産",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "7-2"
   },
   {
    "n": 3,
    "name": "Read and Think 1　タージ・マハル",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "7-3"
   },
   {
    "n": 4,
    "name": "Read and Think 2　富士山",
-   "icon": "📕"
+   "icon": "📕",
+   "c": 4,
+   "u": "7-4"
   }
  ],
  "passages": {
@@ -2593,7 +2601,10 @@ window.DRILL["nh2u7"] = {
    ],
    "a": 0,
    "m": "「選ばれる」＝ be動詞 ＋ 過去分詞（受け身）。",
-   "ex": "この場所は世界遺産として選ばれています。"
+   "ex": "この場所は世界遺産として選ばれています。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2606,7 +2617,10 @@ window.DRILL["nh2u7"] = {
    ],
    "a": 0,
    "m": "「〜と呼ばれる」＝ is called（be動詞 ＋ 過去分詞）。",
-   "ex": "それはケープ植物区と呼ばれています。"
+   "ex": "それはケープ植物区と呼ばれています。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2619,7 +2633,10 @@ window.DRILL["nh2u7"] = {
    ],
    "a": 0,
    "m": "受け身の疑問文は be動詞を文の最初に。",
-   "ex": "それはケープ植物区と呼ばれていますか。— はい。［いいえ。］"
+   "ex": "それはケープ植物区と呼ばれていますか。— はい。［いいえ。］",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2632,7 +2649,10 @@ window.DRILL["nh2u7"] = {
    ],
    "a": 0,
    "m": "受け身で「〜によって」は by。",
-   "ex": "タージ・マハルは多くの人々に愛されています。"
+   "ex": "タージ・マハルは多くの人々に愛されています。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2645,294 +2665,427 @@ window.DRILL["nh2u7"] = {
    ],
    "a": 0,
    "m": "will のあとは原形 be。「楽しまれるだろう」＝ will be ＋ 過去分詞。",
-   "ex": "富士山はずっと人々に楽しまれるでしょう。"
+   "ex": "富士山はずっと人々に楽しまれるでしょう。",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "in the world",
    "k": "イン ザ ワールド",
    "m": "世界に",
-   "ex": "There are many unique and precious places <b>in the world</b>.<br><small>世界にはたくさんの独特で貴重な場所があります。</small>"
+   "ex": "There are many unique and precious places <b>in the world</b>.<br><small>世界にはたくさんの独特で貴重な場所があります。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "as 〜",
    "k": "アズ",
    "m": "〜として",
-   "ex": "Some of them are selected <b>as</b> world heritage sites.<br><small>それらのうちのいくつかは、世界遺産として選ばれています。</small>"
+   "ex": "Some of them are selected <b>as</b> world heritage sites.<br><small>それらのうちのいくつかは、世界遺産として選ばれています。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "How was 〜?",
    "k": "ハウ ワズ",
    "m": "〜はどうでしたか",
-   "ex": "<b>How was</b> your time in South Africa, Eddy?<br><small>エディ、南アフリカでの時間はどうだった？</small>"
+   "ex": "<b>How was</b> your time in South Africa, Eddy?<br><small>エディ、南アフリカでの時間はどうだった？</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "be known for 〜",
    "k": "ノウン フォー",
    "m": "〜で知られている",
-   "ex": "It is called the Cape Floral Region. It is <b>known for</b> plant diversity.<br><small>ケープ植物区と呼ばれているよ。植物の多様性で知られているんだ。</small>"
+   "ex": "It is called the Cape Floral Region. It is <b>known for</b> plant diversity.<br><small>ケープ植物区と呼ばれているよ。植物の多様性で知られているんだ。</small>",
+   "p": [
+    2,
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "more than 〜",
    "k": "モア ザン",
    "m": "〜より多い",
-   "ex": "Yes, there are <b>more than</b> 9,000 species of plants.<br><small>うん、9,000種以上の植物があるんだ。</small><br><small>（〜以上）</small>"
+   "ex": "Yes, there are <b>more than</b> 9,000 species of plants.<br><small>うん、9,000種以上の植物があるんだ。</small><br><small>（〜以上）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "one of 〜",
    "k": "ワン アヴ",
    "m": "〜のうちの1つ",
-   "ex": "Rooibos is <b>one of</b> them.<br><small>ルイボスもその一つなんだ。</small>"
+   "ex": "Rooibos is <b>one of</b> them.<br><small>ルイボスもその一つなんだ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "in memory of 〜",
    "k": "イン メモリ アヴ",
    "m": "〜の思い出に",
-   "ex": "It was built by Emperor Shah Jahan <b>in memory of</b> his wife more than 350 years ago.<br><small>それは350年以上前に、皇帝シャー・ジャハーンによって妻の思い出のために建てられました。</small>"
+   "ex": "It was built by Emperor Shah Jahan <b>in memory of</b> his wife more than 350 years ago.<br><small>それは350年以上前に、皇帝シャー・ジャハーンによって妻の思い出のために建てられました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "be covered with 〜",
    "k": "カヴァード ウィズ",
    "m": "〜でおおわれている",
-   "ex": "The building is <b>covered with</b> white marble.<br><small>その建物は白い大理石でおおわれています。</small><br><small>（by ではなく with）</small>"
+   "ex": "The building is <b>covered with</b> white marble.<br><small>その建物は白い大理石でおおわれています。</small><br><small>（by ではなく with）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "from far away",
    "k": "フラム ファー アウェイ",
    "m": "遠くから",
-   "ex": "Some researchers say that about 1,000 elephants carried these materials <b>from far away</b>.<br><small>約1,000頭の象がそれらの材料を遠くから運んだと言う研究者もいます。</small>"
+   "ex": "Some researchers say that about 1,000 elephants carried these materials <b>from far away</b>.<br><small>約1,000頭の象がそれらの材料を遠くから運んだと言う研究者もいます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "because of 〜",
    "k": "ビコーズ アヴ",
    "m": "〜のせいで",
-   "ex": "Its white marble is turning yellow and green <b>because of</b> pollution from factories and cars.<br><small>工場や車からの汚染のせいで、白い大理石が黄色や緑色に変わりつつあります。</small><br><small>（後ろは名詞）</small>"
+   "ex": "Its white marble is turning yellow and green <b>because of</b> pollution from factories and cars.<br><small>工場や車からの汚染のせいで、白い大理石が黄色や緑色に変わりつつあります。</small><br><small>（後ろは名詞）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "try to 〜",
    "k": "トライ トゥー",
    "m": "〜しようとする",
-   "ex": "Now, the government of India is <b>trying to</b> protect the site.<br><small>今、インド政府はその遺産を守ろうとしています。</small>"
+   "ex": "Now, the government of India is <b>trying to</b> protect the site.<br><small>今、インド政府はその遺産を守ろうとしています。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "more and more 〜",
    "k": "モア アンド モア",
    "m": "ますます多くの〜",
-   "ex": "<b>More and more</b> tourists climb Mt. Fuji every year.<br><small>毎年ますます多くの観光客が富士山に登ります。</small>"
+   "ex": "<b>More and more</b> tourists climb Mt. Fuji every year.<br><small>毎年ますます多くの観光客が富士山に登ります。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "a sea of clouds",
    "k": "ア スィー オヴ クラウヅ",
    "m": "雲海",
-   "ex": "They can enjoy a wonderful sunrise and <b>a sea of clouds</b>.<br><small>彼らはすばらしい日の出や雲海を楽しむことができます。</small>"
+   "ex": "They can enjoy a wonderful sunrise and <b>a sea of clouds</b>.<br><small>彼らはすばらしい日の出や雲海を楽しむことができます。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "walk around 〜",
    "k": "ウォーク アラウンド",
    "m": "〜のまわりを歩く",
-   "ex": "Some of them <b>walk around</b> the crater.<br><small>噴火口のまわりを歩く人もいます。</small>"
+   "ex": "Some of them <b>walk around</b> the crater.<br><small>噴火口のまわりを歩く人もいます。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "a large amount of 〜",
    "k": "ア ラージ アマウント オヴ",
    "m": "大量の〜",
-   "ex": "<b>A large amount of</b> garbage is left on the mountain trails by tourists.<br><small>大量のごみが、観光客によって登山道に残されています。</small>"
+   "ex": "<b>A large amount of</b> garbage is left on the mountain trails by tourists.<br><small>大量のごみが、観光客によって登山道に残されています。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "unique",
    "k": "ユーニーク",
    "m": "独特な",
-   "ex": "There are many <b>unique</b> and precious places in the world.<br><small>世界にはたくさんの独特で貴重な場所があります。</small>"
+   "ex": "There are many <b>unique</b> and precious places in the world.<br><small>世界にはたくさんの独特で貴重な場所があります。</small>",
+   "p": [
+    1,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "precious",
    "k": "プレシャス",
    "m": "貴重な",
-   "ex": "There are many unique and <b>precious</b> places in the world.<br><small>世界にはたくさんの独特で貴重な場所があります。</small>"
+   "ex": "There are many unique and <b>precious</b> places in the world.<br><small>世界にはたくさんの独特で貴重な場所があります。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "selected",
    "k": "セレクティド",
    "m": "選ばれた",
-   "ex": "Some of them are <b>selected</b> as world heritage sites.<br><small>それらのうちのいくつかは、世界遺産として選ばれています。</small>"
+   "ex": "Some of them are <b>selected</b> as world heritage sites.<br><small>それらのうちのいくつかは、世界遺産として選ばれています。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "heritage",
    "k": "ヘリティッジ",
    "m": "遺産",
-   "ex": "Some of them are selected as world <b>heritage</b> sites.<br><small>それらのうちのいくつかは、世界遺産として選ばれています。</small>"
+   "ex": "Some of them are selected as world <b>heritage</b> sites.<br><small>それらのうちのいくつかは、世界遺産として選ばれています。</small>",
+   "p": [
+    1,
+    2,
+    3,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "natural",
    "k": "ナチュラル",
    "m": "自然の",
-   "ex": "There are three types of world heritage sites — <b>natural</b>, cultural, and mixed.<br><small>世界遺産には3つの種類があります。自然遺産、文化遺産、そして複合遺産です。</small>"
+   "ex": "There are three types of world heritage sites — <b>natural</b>, cultural, and mixed.<br><small>世界遺産には3つの種類があります。自然遺産、文化遺産、そして複合遺産です。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "cultural",
    "k": "カルチュラル",
    "m": "文化の",
-   "ex": "There are three types of world heritage sites — natural, <b>cultural</b>, and mixed.<br><small>世界遺産には3つの種類があります。自然遺産、文化遺産、そして複合遺産です。</small>"
+   "ex": "There are three types of world heritage sites — natural, <b>cultural</b>, and mixed.<br><small>世界遺産には3つの種類があります。自然遺産、文化遺産、そして複合遺産です。</small>",
+   "p": [
+    1,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "hometown",
    "k": "ホウムタウン",
    "m": "故郷",
-   "ex": "It was fantastic! I visited a world heritage site near my <b>hometown</b>.<br><small>すばらしかったよ！ぼくのふるさとの近くにある世界遺産をおとずれたんだ。</small>"
+   "ex": "It was fantastic! I visited a world heritage site near my <b>hometown</b>.<br><small>すばらしかったよ！ぼくのふるさとの近くにある世界遺産をおとずれたんだ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "diversity",
    "k": "ダイヴァースィティ",
    "m": "多様性",
-   "ex": "It is called the Cape Floral Region. It is known for plant <b>diversity</b>.<br><small>ケープ植物区と呼ばれているよ。植物の多様性で知られているんだ。</small>"
+   "ex": "It is called the Cape Floral Region. It is known for plant <b>diversity</b>.<br><small>ケープ植物区と呼ばれているよ。植物の多様性で知られているんだ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "species",
    "k": "スピーシズ",
    "m": "種",
-   "ex": "Yes, there are more than 9,000 <b>species</b> of plants.<br><small>うん、9,000種以上の植物があるんだ。</small><br><small>（しゅ）</small>"
+   "ex": "Yes, there are more than 9,000 <b>species</b> of plants.<br><small>うん、9,000種以上の植物があるんだ。</small><br><small>（しゅ）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "wife",
    "k": "ワイフ",
    "m": "妻",
-   "ex": "It was built by Emperor Shah Jahan in memory of his <b>wife</b> more than 350 years ago.<br><small>それは350年以上前に、皇帝シャー・ジャハーンによって妻の思い出のために建てられました。</small>"
+   "ex": "It was built by Emperor Shah Jahan in memory of his <b>wife</b> more than 350 years ago.<br><small>それは350年以上前に、皇帝シャー・ジャハーンによって妻の思い出のために建てられました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "architecture",
    "k": "アーキテクチャ",
    "m": "建築",
-   "ex": "The Taj Mahal is known for its unique <b>architecture</b>.<br><small>タージ・マハルはその独特な建築で知られています。</small>"
+   "ex": "The Taj Mahal is known for its unique <b>architecture</b>.<br><small>タージ・マハルはその独特な建築で知られています。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "covered",
    "k": "カヴァード",
    "m": "おおわれた",
-   "ex": "The building is <b>covered</b> with white marble.<br><small>その建物は白い大理石でおおわれています。</small>"
+   "ex": "The building is <b>covered</b> with white marble.<br><small>その建物は白い大理石でおおわれています。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "walls",
    "k": "ウォールズ",
    "m": "かべ",
-   "ex": "There are beautiful jewels on the <b>walls</b>.<br><small>壁には美しい宝石があります。</small>"
+   "ex": "There are beautiful jewels on the <b>walls</b>.<br><small>壁には美しい宝石があります。</small>",
+   "p": [
+    3,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "researchers",
    "k": "リーサァチャーズ",
    "m": "研究者",
-   "ex": "Some <b>researchers</b> say that about 1,000 elephants carried these materials from far away.<br><small>約1,000頭の象がそれらの材料を遠くから運んだと言う研究者もいます。</small>"
+   "ex": "Some <b>researchers</b> say that about 1,000 elephants carried these materials from far away.<br><small>約1,000頭の象がそれらの材料を遠くから運んだと言う研究者もいます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "carried",
    "k": "カリド",
    "m": "運んだ",
-   "ex": "Some researchers say that about 1,000 elephants <b>carried</b> these materials from far away.<br><small>約1,000頭の象がそれらの材料を遠くから運んだと言う研究者もいます。</small>"
+   "ex": "Some researchers say that about 1,000 elephants <b>carried</b> these materials from far away.<br><small>約1,000頭の象がそれらの材料を遠くから運んだと言う研究者もいます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "materials",
    "k": "マティリアルズ",
    "m": "材料",
-   "ex": "Some researchers say that about 1,000 elephants carried these <b>materials</b> from far away.<br><small>約1,000頭の象がそれらの材料を遠くから運んだと言う研究者もいます。</small>"
+   "ex": "Some researchers say that about 1,000 elephants carried these <b>materials</b> from far away.<br><small>約1,000頭の象がそれらの材料を遠くから運んだと言う研究者もいます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "pollution",
    "k": "ポルーション",
    "m": "汚染",
-   "ex": "Its white marble is turning yellow and green because of <b>pollution</b> from factories and cars.<br><small>工場や車からの汚染のせいで、白い大理石が黄色や緑色に変わりつつあります。</small>"
+   "ex": "Its white marble is turning yellow and green because of <b>pollution</b> from factories and cars.<br><small>工場や車からの汚染のせいで、白い大理石が黄色や緑色に変わりつつあります。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "factories",
    "k": "ファクトリズ",
    "m": "工場",
-   "ex": "Its white marble is turning yellow and green because of pollution from <b>factories</b> and cars.<br><small>工場や車からの汚染のせいで、白い大理石が黄色や緑色に変わりつつあります。</small>"
+   "ex": "Its white marble is turning yellow and green because of pollution from <b>factories</b> and cars.<br><small>工場や車からの汚染のせいで、白い大理石が黄色や緑色に変わりつつあります。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "government",
    "k": "ガヴァンメント",
    "m": "政府",
-   "ex": "Now, the <b>government</b> of India is trying to protect the site.<br><small>今、インド政府はその遺産を守ろうとしています。</small>"
+   "ex": "Now, the <b>government</b> of India is trying to protect the site.<br><small>今、インド政府はその遺産を守ろうとしています。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "protect",
    "k": "プロテクト",
    "m": "守る",
-   "ex": "Now, the government of India is trying to <b>protect</b> the site.<br><small>今、インド政府はその遺産を守ろうとしています。</small>"
+   "ex": "Now, the government of India is trying to <b>protect</b> the site.<br><small>今、インド政府はその遺産を守ろうとしています。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "tourists",
    "k": "トゥアリスツ",
    "m": "観光客",
-   "ex": "More and more <b>tourists</b> climb Mt. Fuji every year.<br><small>毎年ますます多くの観光客が富士山に登ります。</small>"
+   "ex": "More and more <b>tourists</b> climb Mt. Fuji every year.<br><small>毎年ますます多くの観光客が富士山に登ります。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "sunrise",
    "k": "サンライズ",
    "m": "日の出",
-   "ex": "They can enjoy a wonderful <b>sunrise</b> and a sea of clouds.<br><small>彼らはすばらしい日の出や雲海を楽しむことができます。</small>"
+   "ex": "They can enjoy a wonderful <b>sunrise</b> and a sea of clouds.<br><small>彼らはすばらしい日の出や雲海を楽しむことができます。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "clouds",
    "k": "クラウヅ",
    "m": "雲",
-   "ex": "They can enjoy a wonderful sunrise and a sea of <b>clouds</b>.<br><small>彼らはすばらしい日の出や雲海を楽しむことができます。</small>"
+   "ex": "They can enjoy a wonderful sunrise and a sea of <b>clouds</b>.<br><small>彼らはすばらしい日の出や雲海を楽しむことができます。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "amount",
    "k": "アマウント",
    "m": "量",
-   "ex": "A large <b>amount</b> of garbage is left on the mountain trails by tourists.<br><small>大量のごみが、観光客によって登山道に残されています。</small>"
+   "ex": "A large <b>amount</b> of garbage is left on the mountain trails by tourists.<br><small>大量のごみが、観光客によって登山道に残されています。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "garbage",
    "k": "ガービッジ",
    "m": "ごみ",
-   "ex": "A large amount of <b>garbage</b> is left on the mountain trails by tourists.<br><small>大量のごみが、観光客によって登山道に残されています。</small>"
+   "ex": "A large amount of <b>garbage</b> is left on the mountain trails by tourists.<br><small>大量のごみが、観光客によって登山道に残されています。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "trails",
    "k": "トレイルズ",
    "m": "登山道",
-   "ex": "A large amount of garbage is left on the mountain <b>trails</b> by tourists.<br><small>大量のごみが、観光客によって登山道に残されています。</small>"
+   "ex": "A large amount of garbage is left on the mountain <b>trails</b> by tourists.<br><small>大量のごみが、観光客によって登山道に残されています。</small>",
+   "p": [
+    4
+   ]
   }
  ],
  "kana": {

@@ -325,6 +325,9 @@
 - 定期試験対策 →「中1 ○○中」「中2 ○○中」→ 英語 →［教科書本文］。本文読みとりガイドのすぐ下に、単元ごとに2つならぶ：
   - 「… 本文チェッカー（タブレットで1問ずつ）」＝ `drill/eigo.html?set=nh2u6`（公立入試の📱演習と同じアプリ。問題チャレンジ＝文法・指示語・並べかえ・連語・英問英答・内容理解／覚えるチェッカー＝単語・連語・文法。答え・解説に1語ずつ発音カタカナ）。
   - 「… 本文 問題プリント（解答・解説つき）」＝ `english-honbun-2-nh-u6-mondai.pdf`（本文つき。［問題｜解説］と番号のボタンで同じ番号へ飛ぶ＝`.sets.json` の `"of"`。`-Q.pdf`・`-A.pdf`・`.daimon.json`）。
+- **Part ごとに分ける**（2026-12-25 先生の指示：「U5-1・U5-2」のように。中1・中2 の全学校）：Unit の見出しの中に U5-1・U5-2・U5-3…（47こ）と、最後に「全部」（Unit まるごと。今までのもの）。どれも［ガイド｜チェッカー｜プリント］。
+  - 番号＝教科書の Part の番号。Read and Think・Goal・Daily Life・Let's Read は、すぐ前の番号の次（`tools/honbun_drill/parts.py`）。教材名は「NEW HORIZON 2 Unit 5-1〔Part 1｜p.60〕題名 本文…」（app.js `honPart` が読む。形を変えない）。
+  - ガイド `english-honbun-2-nh-u5-1-sp.pdf`（`mkguide.py`：もとのガイドの枠を切り取ってならべ直し、その Part の型カードと連語・単語の表を付ける）、チェッカー `drill/eigo.html?set=nh2u5&p=1`（データは Unit と同じ。語の `p`＝出てくる Part。記録も共通）、プリント `…-u5-1-mondai.pdf`（`mkprint.py --parts`）。
 - 13単元（NEW HORIZON 1 Unit 7〜10・2 Unit 5〜7、Here We Go! 1 Unit 7〜8・2 Unit 5〜8）。もとは本文読みとりガイド（`english-honbun-*-sp.pdf`）で、英文は足していない。
 - 作り方・足し方・手で書く所（`ov.py`）は `tools/honbun_drill/README.md`。**データ（`drill/data/nh*.js`・`hwg*.js`）は手で直さず、`ov.py` を直して `mkdrill.py` → `check.py`（まちがい 0）→ `mkprint.py` → `register.py`**。
 - `eigo.html` は `?set=` だけ（`y` なし）で、年度のセットにない名前のとき教科書本文として開く（`HONBUN`・`dLabel`。「大問」→「Part」）。入試のセットは今までどおり `?y=2026`。

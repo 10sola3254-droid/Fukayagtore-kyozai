@@ -16,22 +16,30 @@ window.DRILL["hwg2u5"] = {
   {
    "n": 1,
    "name": "Part 3　非常袋の中身をたしかめる",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 3,
+   "u": "5-3"
   },
   {
    "n": 2,
    "name": "Goal　非常袋に入れる物",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 4,
+   "u": "5-4"
   },
   {
    "n": 3,
    "name": "Daily Life 5　道案内（乗りかえ）",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 5,
+   "u": "5-5"
   },
   {
    "n": 4,
    "name": "Daily Life 6　体調が悪いとき",
-   "icon": "📕"
+   "icon": "📕",
+   "c": 6,
+   "u": "5-6"
   }
  ],
  "passages": {
@@ -1528,224 +1536,320 @@ window.DRILL["hwg2u5"] = {
    ],
    "a": 0,
    "m": "It is … to ＋ 動詞の原形 ＝「〜することは…だ」。",
-   "ex": "緊急時に備えてよく準備することが大切です。"
+   "ex": "緊急時に備えてよく準備することが大切です。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "Here's 〜.",
    "k": "ヒアズ",
    "m": "ここに〜があります",
-   "ex": "<b>Here&#x27;s</b> a pamphlet about preparing for natural disasters.<br><small>これは自然災害への備えについてのパンフレットだよ。</small><br><small>（〜をどうぞ）</small>"
+   "ex": "<b>Here&#x27;s</b> a pamphlet about preparing for natural disasters.<br><small>これは自然災害への備えについてのパンフレットだよ。</small><br><small>（〜をどうぞ）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "prepare for 〜",
    "k": "プリペア フォー",
    "m": "〜に備える",
-   "ex": "Here&#x27;s a pamphlet about <b>preparing for</b> natural disasters.<br><small>これは自然災害への備えについてのパンフレットだよ。</small>"
+   "ex": "Here&#x27;s a pamphlet about <b>preparing for</b> natural disasters.<br><small>これは自然災害への備えについてのパンフレットだよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "the contents of 〜",
    "k": "ザ カンテンツ オヴ",
    "m": "〜の中身",
-   "ex": "Good. Let&#x27;s check <b>the contents of</b> the bag again.<br><small>いいね。もう一度袋の中身をたしかめましょう。</small>"
+   "ex": "Good. Let&#x27;s check <b>the contents of</b> the bag again.<br><small>いいね。もう一度袋の中身をたしかめましょう。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "Let's see.",
    "k": "レッツ スィー",
    "m": "ええと",
-   "ex": "<b>Let&#x27;s see</b>. We have a flashlight, a radio, a map, canned food, some water, and ...<br><small>ええと。懐中電灯、ラジオ、地図、缶詰、水、それから…。</small><br><small>（考えるとき）</small>"
+   "ex": "<b>Let&#x27;s see</b>. We have a flashlight, a radio, a map, canned food, some water, and ...<br><small>ええと。懐中電灯、ラジオ、地図、缶詰、水、それから…。</small><br><small>（考えるとき）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "call for help",
    "k": "コール フォー ヘルプ",
    "m": "助けを求める",
-   "ex": "It&#x27;s useful when you want to <b>call for help</b>.<br><small>助けを求めたいときに役に立ちます。</small>"
+   "ex": "It&#x27;s useful when you want to <b>call for help</b>.<br><small>助けを求めたいときに役に立ちます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "May I 〜?",
    "k": "メイ アイ",
    "m": "〜してもよろしいですか",
-   "ex": "Excuse me. <b>May I</b> ask you something?<br><small>すみません。ちょっとおたずねしてもいいですか？</small><br><small>（ていねい）</small>"
+   "ex": "Excuse me. <b>May I</b> ask you something?<br><small>すみません。ちょっとおたずねしてもいいですか？</small><br><small>（ていねい）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "take 〜（乗り物）",
    "k": "テイク",
    "m": "〜に乗る ／ get off at 〜 … 〜で降りる",
-   "ex": "<b>Take</b> the subway and get off at Odori Station.<br><small>地下鉄に乗って、大通駅で降りてください。</small>"
+   "ex": "<b>Take</b> the subway and get off at Odori Station.<br><small>地下鉄に乗って、大通駅で降りてください。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "change to 〜",
    "k": "チェインジ トゥー",
    "m": "〜に乗りかえる",
-   "ex": "Then, <b>change to</b> the Tozai Line and get off at Maruyama-koen Station.<br><small>それから東西線に乗りかえて、円山公園駅で降りてください。</small>"
+   "ex": "Then, <b>change to</b> the Tozai Line and get off at Maruyama-koen Station.<br><small>それから東西線に乗りかえて、円山公園駅で降りてください。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "Follow me.",
    "k": "ファロウ ミー",
    "m": "ついてきて",
-   "ex": "Sure. I&#x27;ll show you. <b>Follow me</b>, please.<br><small>いいですよ。お見せします。ついてきてください。</small>"
+   "ex": "Sure. I&#x27;ll show you. <b>Follow me</b>, please.<br><small>いいですよ。お見せします。ついてきてください。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "What's the matter?",
    "k": "ワッツ ザ マタ",
    "m": "どうしたの？",
-   "ex": "<b>What&#x27;s the matter</b>?<br><small>どうしたの？</small><br><small>（具合が悪そうな人に）</small>"
+   "ex": "<b>What&#x27;s the matter</b>?<br><small>どうしたの？</small><br><small>（具合が悪そうな人に）</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "have a headache",
    "k": "ハヴ ア ヘデイク",
    "m": "頭が痛い",
-   "ex": "Mm, I <b>have a headache</b>.<br><small>うーん、頭が痛いんだ。</small><br><small>（have a stomachache ＝ おなかが痛い）</small>"
+   "ex": "Mm, I <b>have a headache</b>.<br><small>うーん、頭が痛いんだ。</small><br><small>（have a stomachache ＝ おなかが痛い）</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "take a rest",
    "k": "テイク ア レスト",
    "m": "休む",
-   "ex": "I think you should <b>take a rest</b>.<br><small>休んだほうがいいと思うよ。</small>"
+   "ex": "I think you should <b>take a rest</b>.<br><small>休んだほうがいいと思うよ。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "pamphlet",
    "k": "パンフレット",
    "m": "パンフレット",
-   "ex": "Here&#x27;s a <b>pamphlet</b> about preparing for natural disasters.<br><small>これは自然災害への備えについてのパンフレットだよ。</small>"
+   "ex": "Here&#x27;s a <b>pamphlet</b> about preparing for natural disasters.<br><small>これは自然災害への備えについてのパンフレットだよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "natural",
    "k": "ナチュラル",
    "m": "自然の",
-   "ex": "Here&#x27;s a pamphlet about preparing for <b>natural</b> disasters.<br><small>これは自然災害への備えについてのパンフレットだよ。</small>"
+   "ex": "Here&#x27;s a pamphlet about preparing for <b>natural</b> disasters.<br><small>これは自然災害への備えについてのパンフレットだよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "disasters",
    "k": "ディザスタズ",
    "m": "災害",
-   "ex": "Here&#x27;s a pamphlet about preparing for natural <b>disasters</b>.<br><small>これは自然災害への備えについてのパンフレットだよ。</small>"
+   "ex": "Here&#x27;s a pamphlet about preparing for natural <b>disasters</b>.<br><small>これは自然災害への備えについてのパンフレットだよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "emergency",
    "k": "イマージェンスィ",
    "m": "緊急事態",
-   "ex": "It has a checklist of things for the <b>emergency</b> bag.<br><small>非常袋に入れる物のチェックリストがのっているよ。</small>"
+   "ex": "It has a checklist of things for the <b>emergency</b> bag.<br><small>非常袋に入れる物のチェックリストがのっているよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "check",
    "k": "チェック",
    "m": "確かめる",
-   "ex": "Good. Let&#x27;s <b>check</b> the contents of the bag again.<br><small>いいね。もう一度袋の中身をたしかめましょう。</small>"
+   "ex": "Good. Let&#x27;s <b>check</b> the contents of the bag again.<br><small>いいね。もう一度袋の中身をたしかめましょう。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "contents",
    "k": "カンテンツ",
    "m": "中身",
-   "ex": "Good. Let&#x27;s check the <b>contents</b> of the bag again.<br><small>いいね。もう一度袋の中身をたしかめましょう。</small>"
+   "ex": "Good. Let&#x27;s check the <b>contents</b> of the bag again.<br><small>いいね。もう一度袋の中身をたしかめましょう。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "important",
    "k": "インポータント",
    "m": "大切な",
-   "ex": "It&#x27;s <b>important</b> to prepare well for emergencies.<br><small>緊急時に備えてよく準備することが大切です。</small>"
+   "ex": "It&#x27;s <b>important</b> to prepare well for emergencies.<br><small>緊急時に備えてよく準備することが大切です。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "prepare",
    "k": "プリペア",
    "m": "準備する",
-   "ex": "It&#x27;s important to <b>prepare</b> well for emergencies.<br><small>緊急時に備えてよく準備することが大切です。</small>"
+   "ex": "It&#x27;s important to <b>prepare</b> well for emergencies.<br><small>緊急時に備えてよく準備することが大切です。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "flashlight",
    "k": "フラッシュライト",
    "m": "懐中電灯",
-   "ex": "Let&#x27;s see. We have a <b>flashlight</b>, a radio, a map, canned food, some water, and ...<br><small>ええと。懐中電灯、ラジオ、地図、缶詰、水、それから…。</small>"
+   "ex": "Let&#x27;s see. We have a <b>flashlight</b>, a radio, a map, canned food, some water, and ...<br><small>ええと。懐中電灯、ラジオ、地図、缶詰、水、それから…。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "canned",
    "k": "キャンド",
    "m": "缶詰の",
-   "ex": "Let&#x27;s see. We have a flashlight, a radio, a map, <b>canned</b> food, some water, and ...<br><small>ええと。懐中電灯、ラジオ、地図、缶詰、水、それから…。</small>"
+   "ex": "Let&#x27;s see. We have a flashlight, a radio, a map, <b>canned</b> food, some water, and ...<br><small>ええと。懐中電灯、ラジオ、地図、缶詰、水、それから…。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "forget",
    "k": "フォゲット",
    "m": "忘れる",
-   "ex": "Oh, and don&#x27;t <b>forget</b> cat food for Felix.<br><small>あ、それとフェリックスのキャットフードも忘れないで。</small>"
+   "ex": "Oh, and don&#x27;t <b>forget</b> cat food for Felix.<br><small>あ、それとフェリックスのキャットフードも忘れないで。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "bring",
    "k": "ブリング",
    "m": "持ってくる",
-   "ex": "OK, but I don&#x27;t think you have to <b>bring</b> them all.<br><small>いいけど、全部持っていく必要はないと思うよ。</small>"
+   "ex": "OK, but I don&#x27;t think you have to <b>bring</b> them all.<br><small>いいけど、全部持っていく必要はないと思うよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "whistle",
    "k": "ウィスル",
    "m": "ふえ",
-   "ex": "A <b>whistle</b><br><small>ホイッスル（笛）</small>"
+   "ex": "A <b>whistle</b><br><small>ホイッスル（笛）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "useful",
    "k": "ユースフル",
    "m": "役に立つ",
-   "ex": "It&#x27;s <b>useful</b> when you want to call for help.<br><small>助けを求めたいときに役に立ちます。</small>"
+   "ex": "It&#x27;s <b>useful</b> when you want to call for help.<br><small>助けを求めたいときに役に立ちます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "subway",
    "k": "サブウェイ",
    "m": "地下鉄",
-   "ex": "Take the <b>subway</b> and get off at Odori Station.<br><small>地下鉄に乗って、大通駅で降りてください。</small>"
+   "ex": "Take the <b>subway</b> and get off at Odori Station.<br><small>地下鉄に乗って、大通駅で降りてください。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "ticket",
    "k": "ティケット",
    "m": "切符",
-   "ex": "Do you know how to buy a subway <b>ticket</b>?<br><small>地下鉄の切符の買い方を知っていますか？</small>"
+   "ex": "Do you know how to buy a subway <b>ticket</b>?<br><small>地下鉄の切符の買い方を知っていますか？</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "pale",
    "k": "ペイル",
    "m": "顔色が悪い",
-   "ex": "You look <b>pale</b>.<br><small>顔色が悪いよ。</small>"
+   "ex": "You look <b>pale</b>.<br><small>顔色が悪いよ。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "headache",
    "k": "ヘデイク",
    "m": "頭痛",
-   "ex": "Mm, I have a <b>headache</b>.<br><small>うーん、頭が痛いんだ。</small>"
+   "ex": "Mm, I have a <b>headache</b>.<br><small>うーん、頭が痛いんだ。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "rest",
    "k": "レスト",
    "m": "休む",
-   "ex": "I think you should take a <b>rest</b>.<br><small>休んだほうがいいと思うよ。</small>"
+   "ex": "I think you should take a <b>rest</b>.<br><small>休んだほうがいいと思うよ。</small>",
+   "p": [
+    4
+   ]
   }
  ],
  "kana": {

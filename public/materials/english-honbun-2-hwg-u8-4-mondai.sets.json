@@ -1,0 +1,21 @@
+{
+ "sets": [
+  {
+   "key": "Q",
+   "name": "問題",
+   "desc": "問題プリント（本文つき）",
+   "file": "english-honbun-2-hwg-u8-4-mondai-Q.pdf",
+   "pages": 1,
+   "print": true
+  },
+  {
+   "key": "A",
+   "name": "解答・解説",
+   "desc": "解答・解説（問題文つき）",
+   "file": "english-honbun-2-hwg-u8-4-mondai-A.pdf",
+   "pages": 2,
+   "print": true,
+   "of": "Q"
+  }
+ ]
+}

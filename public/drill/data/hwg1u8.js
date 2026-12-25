@@ -16,22 +16,30 @@ window.DRILL["hwg1u8"] = {
   {
    "n": 1,
    "name": "Part 1　ニックからの電話",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "8-1"
   },
   {
    "n": 2,
    "name": "Part 2　パーティーの準備",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "8-2"
   },
   {
    "n": 3,
    "name": "Part 3　サプライズ！",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "8-3"
   },
   {
    "n": 4,
    "name": "Let's Read 2　ライオンとネズミ",
-   "icon": "📕"
+   "icon": "📕",
+   "c": 4,
+   "u": "8-4"
   }
  ],
  "passages": {
@@ -2415,7 +2423,10 @@ window.DRILL["hwg1u8"] = {
    ],
    "a": 0,
    "m": "on Sundays（毎週日曜日）＝いつもの習慣 → 現在形。主語が I なので s はつけない。",
-   "ex": "私は日曜日にケーキを焼きます。"
+   "ex": "私は日曜日にケーキを焼きます。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2428,7 +2439,10 @@ window.DRILL["hwg1u8"] = {
    ],
    "a": 0,
    "m": "now（今）していること → be動詞 ＋ 動詞の ing 形（現在進行形）。",
-   "ex": "私は今ケーキを焼いているところです。"
+   "ex": "私は今ケーキを焼いているところです。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2441,7 +2455,10 @@ window.DRILL["hwg1u8"] = {
    ],
    "a": 0,
    "m": "進行形の疑問文は be動詞を文の最初に。主語が you → Are。",
-   "ex": "あなたはケーキを焼いているところですか。"
+   "ex": "あなたはケーキを焼いているところですか。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2454,7 +2471,10 @@ window.DRILL["hwg1u8"] = {
    ],
    "a": 0,
    "m": "「何をしているところ？」＝ What are you doing?（be動詞 ＋ ing 形）。",
-   "ex": "何をしているのですか。— 今ケーキを飾りつけているところです。"
+   "ex": "何をしているのですか。— 今ケーキを飾りつけているところです。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2467,7 +2487,10 @@ window.DRILL["hwg1u8"] = {
    ],
    "a": 0,
    "m": "「〜していた」＝ was / were ＋ ing 形。主語が I → was。",
-   "ex": "（そのとき）何をしていましたか。— 買い物をしていました。"
+   "ex": "（そのとき）何をしていましたか。— 買い物をしていました。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2480,7 +2503,10 @@ window.DRILL["hwg1u8"] = {
    ],
    "a": 0,
    "m": "look ＋ ようすを表す語 ＝「〜に見える」。",
-   "ex": "おまえはおいしそうだ。"
+   "ex": "おまえはおいしそうだ。",
+   "p": [
+    4
+   ]
   },
   {
    "t": "文法",
@@ -2493,294 +2519,423 @@ window.DRILL["hwg1u8"] = {
    ],
    "a": 0,
    "m": "may ＋ 動詞の原形 ＝「〜してもよい」。",
-   "ex": "行ってもよい。"
+   "ex": "行ってもよい。",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "It's 〜.（電話）",
    "k": "イッツ",
    "m": "〜です",
-   "ex": "Kota, <b>it&#x27;s</b> Nick. How&#x27;s everything?<br><small>コウタ、ニックだよ。調子はどう？</small><br><small>（名乗るとき）</small>"
+   "ex": "Kota, <b>it&#x27;s</b> Nick. How&#x27;s everything?<br><small>コウタ、ニックだよ。調子はどう？</small><br><small>（名乗るとき）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "How's everything?",
    "k": "ハウズ エヴリスィング",
    "m": "調子はどう？",
-   "ex": "Kota, it&#x27;s Nick. <b>How&#x27;s everything</b>?<br><small>コウタ、ニックだよ。調子はどう？</small>"
+   "ex": "Kota, it&#x27;s Nick. <b>How&#x27;s everything</b>?<br><small>コウタ、ニックだよ。調子はどう？</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "See you later.",
    "k": "スィー ユー レイター",
    "m": "またあとで",
-   "ex": "OK, <b>see you later</b>.<br><small>わかった、またあとでね。</small>"
+   "ex": "OK, <b>see you later</b>.<br><small>わかった、またあとでね。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "Come in.",
    "k": "カム イン",
    "m": "入って",
-   "ex": "Hi, Nick. Welcome, guys! <b>Come in</b>.<br><small>こんにちは。ようこそ、みんな！入って。</small>"
+   "ex": "Hi, Nick. Welcome, guys! <b>Come in</b>.<br><small>こんにちは。ようこそ、みんな！入って。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "Don't worry.",
    "k": "ドウント ウォーリ",
    "m": "心配しないで",
-   "ex": "<b>Don&#x27;t worry</b>. She&#x27;s not here.<br><small>心配しないで。ここにはいないよ。</small>"
+   "ex": "<b>Don&#x27;t worry</b>. She&#x27;s not here.<br><small>心配しないで。ここにはいないよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "go shopping",
    "k": "ゴウ シャピング",
    "m": "買い物に行く",
-   "ex": "<br><small>（went は過去形）</small>"
+   "ex": "<br><small>（went は過去形）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "So far, so good.",
    "k": "ソウ ファー ソウ グッド",
    "m": "今のところ順調",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "put up 〜",
    "k": "プット アップ",
    "m": "〜を取りつける",
-   "ex": "OK. Let&#x27;s <b>put up</b> the decorations.<br><small>よし。飾りをつけよう。</small>"
+   "ex": "OK. Let&#x27;s <b>put up</b> the decorations.<br><small>よし。飾りをつけよう。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "We're home.",
    "k": "ウィア ホウム",
    "m": "ただいま",
-   "ex": "<b>We&#x27;re home</b>!<br><small>ただいま！</small>"
+   "ex": "<b>We&#x27;re home</b>!<br><small>ただいま！</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "have no idea",
    "k": "ハヴ ノウ アイディーア",
    "m": "全然わからない",
-   "ex": "<br><small>（had は過去形）</small>"
+   "ex": "<br><small>（had は過去形）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "Here's 〜 for you.",
    "k": "ヒアズ フォー ユー",
    "m": "はい、〜をどうぞ",
-   "ex": "Happy Birthday, Tina! Here&#x27;s a present <b>for you</b>.<br><small>誕生日おめでとう、ティナ！はい、プレゼントだよ。</small>"
+   "ex": "Happy Birthday, Tina! Here&#x27;s a present <b>for you</b>.<br><small>誕生日おめでとう、ティナ！はい、プレゼントだよ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "we all",
    "k": "ウィー オール",
    "m": "私たちみんな",
-   "ex": "And <b>we all</b> helped.<br><small>それに、ぼくたちみんなで手伝ったんだ。</small>"
+   "ex": "And <b>we all</b> helped.<br><small>それに、ぼくたちみんなで手伝ったんだ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "so much",
    "k": "ソウ マッチ",
    "m": "とても",
-   "ex": "Thank you all <b>so much</b>.<br><small>みんな、本当にありがとう。</small>"
+   "ex": "Thank you all <b>so much</b>.<br><small>みんな、本当にありがとう。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "one day",
    "k": "ワン デイ",
    "m": "ある日",
-   "ex": "<b>One day</b>, a mouse climbed up on a lion&#x27;s back.<br><small>ある日、1ぴきのネズミがライオンの背中によじのぼりました。</small>"
+   "ex": "<b>One day</b>, a mouse climbed up on a lion&#x27;s back.<br><small>ある日、1ぴきのネズミがライオンの背中によじのぼりました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "climb up 〜",
    "k": "クライム アップ",
    "m": "〜によじのぼる",
-   "ex": "One day, a mouse <b>climbed up</b> on a lion&#x27;s back.<br><small>ある日、1ぴきのネズミがライオンの背中によじのぼりました。</small>"
+   "ex": "One day, a mouse <b>climbed up</b> on a lion&#x27;s back.<br><small>ある日、1ぴきのネズミがライオンの背中によじのぼりました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "someday",
    "k": "サムデイ",
    "m": "いつか",
-   "ex": "Maybe I can help you <b>someday</b>.<br><small>いつかあなたを助けられるかもしれません。</small>"
+   "ex": "Maybe I can help you <b>someday</b>.<br><small>いつかあなたを助けられるかもしれません。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "the king of 〜",
    "k": "ザ キング オヴ",
    "m": "〜の王",
-   "ex": "I am <b>the king of</b> the jungle, and you are just a mouse!<br><small>わたしはジャングルの王で、おまえはただのネズミではないか！</small>"
+   "ex": "I am <b>the king of</b> the jungle, and you are just a mouse!<br><small>わたしはジャングルの王で、おまえはただのネズミではないか！</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "promise",
    "k": "プラミス",
    "m": "約束する",
-   "ex": "I <b>promise</b>!<br><small>約束します！</small>"
+   "ex": "I <b>promise</b>!<br><small>約束します！</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "the next day",
    "k": "ザ ネクスト デイ",
    "m": "次の日",
-   "ex": "<b>The next day</b>, the lion went to the jungle.<br><small>次の日、ライオンはジャングルへ行きました。</small>"
+   "ex": "<b>The next day</b>, the lion went to the jungle.<br><small>次の日、ライオンはジャングルへ行きました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "for help",
    "k": "フォー ヘルプ",
    "m": "助けを求めて",
-   "ex": "The lion roared <b>for help</b>.<br><small>ライオンは助けを求めてほえました。</small>"
+   "ex": "The lion roared <b>for help</b>.<br><small>ライオンは助けを求めてほえました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "chew on 〜",
    "k": "チュー アン",
    "m": "〜をかむ",
-   "ex": "The mouse climbed up on the net and <b>chewed on</b> it.<br><small>ネズミはあみによじのぼって、それをかじりました。</small>"
+   "ex": "The mouse climbed up on the net and <b>chewed on</b> it.<br><small>ネズミはあみによじのぼって、それをかじりました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "get away",
    "k": "ゲット アウェイ",
    "m": "にげ出す",
-   "ex": "<br><small>（got は過去形）</small>"
+   "ex": "<br><small>（got は過去形）</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "everything",
    "k": "エヴリスィング",
    "m": "すべて",
-   "ex": "Kota, it&#x27;s Nick. How&#x27;s <b>everything</b>?<br><small>コウタ、ニックだよ。調子はどう？</small>"
+   "ex": "Kota, it&#x27;s Nick. How&#x27;s <b>everything</b>?<br><small>コウタ、ニックだよ。調子はどう？</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "special",
    "k": "スペシャル",
    "m": "特別な",
-   "ex": "Fine. We&#x27;re still making a <b>special</b> photo album for Tina.<br><small>順調だよ。まだティナのための特別な写真アルバムを作っているところ。</small>"
+   "ex": "Fine. We&#x27;re still making a <b>special</b> photo album for Tina.<br><small>順調だよ。まだティナのための特別な写真アルバムを作っているところ。</small>",
+   "p": [
+    1,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "baking",
    "k": "ベイキング",
    "m": "焼いている",
-   "ex": "I&#x27;m <b>baking</b> a cake in the kitchen now.<br><small>ぼくは今、キッチンでケーキを焼いているよ。</small>"
+   "ex": "I&#x27;m <b>baking</b> a cake in the kitchen now.<br><small>ぼくは今、キッチンでケーキを焼いているよ。</small>",
+   "p": [
+    1,
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "kitchen",
    "k": "キチン",
    "m": "台所",
-   "ex": "I&#x27;m baking a cake in the <b>kitchen</b> now.<br><small>ぼくは今、キッチンでケーキを焼いているよ。</small>"
+   "ex": "I&#x27;m baking a cake in the <b>kitchen</b> now.<br><small>ぼくは今、キッチンでケーキを焼いているよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "helping",
    "k": "ヘルピング",
    "m": "手伝っている",
-   "ex": "My mother&#x27;s <b>helping</b> me.<br><small>お母さんが手伝ってくれているんだ。</small>"
+   "ex": "My mother&#x27;s <b>helping</b> me.<br><small>お母さんが手伝ってくれているんだ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "later",
    "k": "レイター",
    "m": "あとで",
-   "ex": "OK, see you <b>later</b>.<br><small>わかった、またあとでね。</small>"
+   "ex": "OK, see you <b>later</b>.<br><small>わかった、またあとでね。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "worry",
    "k": "ウォーリ",
    "m": "心配する",
-   "ex": "Don&#x27;t <b>worry</b>. She&#x27;s not here.<br><small>心配しないで。ここにはいないよ。</small>"
+   "ex": "Don&#x27;t <b>worry</b>. She&#x27;s not here.<br><small>心配しないで。ここにはいないよ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "shopping",
    "k": "シャピング",
    "m": "買い物",
-   "ex": "She went <b>shopping</b> with Dad.<br><small>お父さんと買い物に行ったんだ。</small>"
+   "ex": "She went <b>shopping</b> with Dad.<br><small>お父さんと買い物に行ったんだ。</small>",
+   "p": [
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "decorating",
    "k": "デコレイティング",
    "m": "かざっている",
-   "ex": "We&#x27;re <b>decorating</b> the cake now.<br><small>今、ケーキの飾りつけをしているの。</small>"
+   "ex": "We&#x27;re <b>decorating</b> the cake now.<br><small>今、ケーキの飾りつけをしているの。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "pretty",
    "k": "プリティ",
    "m": "きれいな・かわいい",
-   "ex": "It&#x27;s very <b>pretty</b>.<br><small>とてもかわいいですね。</small>"
+   "ex": "It&#x27;s very <b>pretty</b>.<br><small>とてもかわいいですね。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "late",
    "k": "レイト",
    "m": "おくれた",
-   "ex": "You&#x27;re <b>late</b>. What were you doing?<br><small>おそいよ。何をしていたの？</small>"
+   "ex": "You&#x27;re <b>late</b>. What were you doing?<br><small>おそいよ。何をしていたの？</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "surprise",
    "k": "サプライズ",
    "m": "おどろき",
-   "ex": "<b>Surprise</b>!<br><small>サプライズ！</small>"
+   "ex": "<b>Surprise</b>!<br><small>サプライズ！</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "inside",
    "k": "インサイド",
    "m": "中に",
-   "ex": "Thank you! What&#x27;s <b>inside</b>?<br><small>ありがとう！中身は何？</small>"
+   "ex": "Thank you! What&#x27;s <b>inside</b>?<br><small>ありがとう！中身は何？</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "mouse",
    "k": "マウス",
    "m": "ネズミ",
-   "ex": "One day, a <b>mouse</b> climbed up on a lion&#x27;s back.<br><small>ある日、1ぴきのネズミがライオンの背中によじのぼりました。</small>"
+   "ex": "One day, a <b>mouse</b> climbed up on a lion&#x27;s back.<br><small>ある日、1ぴきのネズミがライオンの背中によじのぼりました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "climbed",
    "k": "クライムド",
    "m": "のぼった",
-   "ex": "One day, a mouse <b>climbed</b> up on a lion&#x27;s back.<br><small>ある日、1ぴきのネズミがライオンの背中によじのぼりました。</small>"
+   "ex": "One day, a mouse <b>climbed</b> up on a lion&#x27;s back.<br><small>ある日、1ぴきのネズミがライオンの背中によじのぼりました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "caught",
    "k": "コート",
    "m": "つかまえた",
-   "ex": "The lion <b>caught</b> the mouse.<br><small>ライオンはネズミをつかまえました。</small>"
+   "ex": "The lion <b>caught</b> the mouse.<br><small>ライオンはネズミをつかまえました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "delicious",
    "k": "デリシャス",
    "m": "おいしい",
-   "ex": "You look <b>delicious</b>.<br><small>おまえはうまそうだな。</small>"
+   "ex": "You look <b>delicious</b>.<br><small>おまえはうまそうだな。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "hunters",
    "k": "ハンターズ",
    "m": "かりゅうど",
-   "ex": "Some <b>hunters</b> caught the lion with a net.<br><small>かりゅうどたちがあみでライオンをつかまえました。</small>"
+   "ex": "Some <b>hunters</b> caught the lion with a net.<br><small>かりゅうどたちがあみでライオンをつかまえました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "heard",
    "k": "ハード",
    "m": "聞いた",
-   "ex": "The mouse <b>heard</b> the cry.<br><small>ネズミがそのさけび声を聞きました。</small>"
+   "ex": "The mouse <b>heard</b> the cry.<br><small>ネズミがそのさけび声を聞きました。</small>",
+   "p": [
+    4
+   ]
   }
  ],
  "kana": {

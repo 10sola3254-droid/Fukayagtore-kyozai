@@ -16,22 +16,30 @@ window.DRILL["nh2u6"] = {
   {
    "n": 1,
    "name": "Part 1　スポーツクイズ",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "6-1"
   },
   {
    "n": 2,
    "name": "Part 2　エディの調査（インタビュー）",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "6-2"
   },
   {
    "n": 3,
    "name": "Read and Think 1　調査結果の発表",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "6-3"
   },
   {
    "n": 4,
    "name": "Read and Think 2　発表へのコメントとアドバイス",
-   "icon": "📕"
+   "icon": "📕",
+   "c": 4,
+   "u": "6-4"
   }
  ],
  "passages": {
@@ -2578,7 +2586,10 @@ window.DRILL["nh2u6"] = {
    ],
    "a": 0,
    "m": "than（〜より）があるので比較級。small → smaller。",
-   "ex": "バレーボールはバスケットボールより小さいです。"
+   "ex": "バレーボールはバスケットボールより小さいです。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2591,7 +2602,10 @@ window.DRILL["nh2u6"] = {
    ],
    "a": 0,
    "m": "of the three（3つの中で）→「一番〜」＝ the ＋ 最上級。",
-   "ex": "バレーボールは3つの中で最も小さいです。"
+   "ex": "バレーボールは3つの中で最も小さいです。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2604,7 +2618,10 @@ window.DRILL["nh2u6"] = {
    ],
    "a": 0,
    "m": "than があるので比較級。長い語は more をつける。",
-   "ex": "このスポーツはあのスポーツよりもおもしろいです。"
+   "ex": "このスポーツはあのスポーツよりもおもしろいです。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2617,7 +2634,10 @@ window.DRILL["nh2u6"] = {
    ],
    "a": 0,
    "m": "of all（すべての中で）→ 最上級。長い語は the most。",
-   "ex": "このスポーツはすべての中で最もおもしろいスポーツです。"
+   "ex": "このスポーツはすべての中で最もおもしろいスポーツです。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2630,7 +2650,10 @@ window.DRILL["nh2u6"] = {
    ],
    "a": 0,
    "m": "like A better than B ＝「BよりAが好き」。than があるので better。",
-   "ex": "クラスメートの多くはバスケットボールよりもほかのスポーツのほうが好きです。"
+   "ex": "クラスメートの多くはバスケットボールよりもほかのスポーツのほうが好きです。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2643,7 +2666,10 @@ window.DRILL["nh2u6"] = {
    ],
    "a": 0,
    "m": "like 〜 the best ＝「〜が一番好き」。",
-   "ex": "彼らのうち7人はテニスが一番好きです。"
+   "ex": "彼らのうち7人はテニスが一番好きです。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2656,343 +2682,504 @@ window.DRILL["nh2u6"] = {
    ],
    "a": 0,
    "m": "as ＋ もとの形 ＋ as ＝「…と同じくらい〜」。",
-   "ex": "サッカーはテニスと同じくらい人気があります。"
+   "ex": "サッカーはテニスと同じくらい人気があります。",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "I'd like to 〜",
    "k": "アイド ライク トゥー",
    "m": "〜したいのですが",
-   "ex": "Anna, <b>I&#x27;d like to</b> get your answers for a survey.<br><small>アナ、調査のためにあなたの答えをもらいたいんだ。</small><br><small>（want to のていねいな形）</small>"
+   "ex": "Anna, <b>I&#x27;d like to</b> get your answers for a survey.<br><small>アナ、調査のためにあなたの答えをもらいたいんだ。</small><br><small>（want to のていねいな形）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "favorite",
    "k": "フェイヴァリット",
    "m": "一番好きな",
-   "ex": "Great! What is your <b>favorite</b> sport?<br><small>すばらしい！好きなスポーツは何ですか？</small>"
+   "ex": "Great! What is your <b>favorite</b> sport?<br><small>すばらしい！好きなスポーツは何ですか？</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "a game of 〜",
    "k": "ア ゲイム オヴ",
    "m": "〜のゲーム",
-   "ex": "It&#x27;s <b>a game of</b> great strategy and skill.<br><small>それはすぐれた戦略と技術のゲームです。</small>"
+   "ex": "It&#x27;s <b>a game of</b> great strategy and skill.<br><small>それはすぐれた戦略と技術のゲームです。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "look at 〜",
    "k": "ルック アット",
    "m": "〜を見る",
-   "ex": "Please <b>look at</b> these graphs.<br><small>これらのグラフを見てください。</small>"
+   "ex": "Please <b>look at</b> these graphs.<br><small>これらのグラフを見てください。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "according to 〜",
    "k": "アコーディング トゥー",
    "m": "〜によると",
-   "ex": "<b>According to</b> our results, 80 percent of our classmates like sports.<br><small>結果によると、クラスメートの80パーセントがスポーツが好きです。</small>"
+   "ex": "<b>According to</b> our results, 80 percent of our classmates like sports.<br><small>結果によると、クラスメートの80パーセントがスポーツが好きです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "as for 〜",
    "k": "アズ フォー",
    "m": "〜について言えば",
-   "ex": "<b>As for</b> favorite sports, 12 of our classmates like basketball the best.<br><small>好きなスポーツについては、12人がバスケットボールを一番好きです。</small>"
+   "ex": "<b>As for</b> favorite sports, 12 of our classmates like basketball the best.<br><small>好きなスポーツについては、12人がバスケットボールを一番好きです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "the same 〜",
    "k": "ザ セイム",
    "m": "同じ〜",
-   "ex": "Seven of them like tennis the best, and soccer got <b>the same</b> number.<br><small>7人がテニスを一番好きで、サッカーも同じ人数でした。</small>"
+   "ex": "Seven of them like tennis the best, and soccer got <b>the same</b> number.<br><small>7人がテニスを一番好きで、サッカーも同じ人数でした。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "such as 〜",
    "k": "サッチ アズ",
    "m": "（たとえば）〜のような",
-   "ex": "Six like other sports, <b>such as</b> baseball, volleyball, or curling.<br><small>6人は野球やバレーボール、カーリングなど、ほかのスポーツが好きです。</small>"
+   "ex": "Six like other sports, <b>such as</b> baseball, volleyball, or curling.<br><small>6人は野球やバレーボール、カーリングなど、ほかのスポーツが好きです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "in conclusion",
    "k": "イン カンクルージョン",
    "m": "結論として",
-   "ex": "<b>In conclusion</b>, we found that basketball is the most popular sport in our class.<br><small>結論として、バスケットボールがクラスで最も人気のあるスポーツだとわかりました。</small>"
+   "ex": "<b>In conclusion</b>, we found that basketball is the most popular sport in our class.<br><small>結論として、バスケットボールがクラスで最も人気のあるスポーツだとわかりました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "more than 〜",
    "k": "モア ザン",
    "m": "〜より多く",
-   "ex": "However, <b>more than</b> half of our classmates like other sports better than basketball.<br><small>しかし、クラスメートの半分以上はバスケットボールよりほかのスポーツのほうが好きです。</small><br><small>more than half ＝ 半分以上。</small>"
+   "ex": "However, <b>more than</b> half of our classmates like other sports better than basketball.<br><small>しかし、クラスメートの半分以上はバスケットボールよりほかのスポーツのほうが好きです。</small><br><small>more than half ＝ 半分以上。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "the second ＋ 最上級",
    "k": "ザ セカンド",
    "m": "2番目に〜な",
-   "ex": "In our class, it is <b>the second</b> most popular sport, and it is as popular as tennis.<br><small>私たちのクラスでは、それは2番目に人気のあるスポーツで、テニスと同じくらい人気があります。</small>"
+   "ex": "In our class, it is <b>the second</b> most popular sport, and it is as popular as tennis.<br><small>私たちのクラスでは、それは2番目に人気のあるスポーツで、テニスと同じくらい人気があります。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "be glad to 〜",
    "k": "ビー グラッド トゥ",
    "m": "〜してうれしい",
-   "ex": "I am <b>glad to</b> know that.<br><small>それを知ってうれしいです。</small>"
+   "ex": "I am <b>glad to</b> know that.<br><small>それを知ってうれしいです。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "feel like 〜ing",
    "k": "フィール ライク",
    "m": "〜したい気分だ",
-   "ex": "Now I <b>feel like</b> talking about my favorite soccer player with my classmates.<br><small>今、クラスメートと好きなサッカー選手について話したい気分です。</small>"
+   "ex": "Now I <b>feel like</b> talking about my favorite soccer player with my classmates.<br><small>今、クラスメートと好きなサッカー選手について話したい気分です。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "the results of 〜",
    "k": "ザ リザルツ オヴ",
    "m": "〜の結果",
-   "ex": "I could easily understand <b>the results of</b> your survey.<br><small>調査の結果を簡単に理解できました。</small>"
+   "ex": "I could easily understand <b>the results of</b> your survey.<br><small>調査の結果を簡単に理解できました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "some of 〜",
    "k": "サム オヴ",
    "m": "〜のいくつか",
-   "ex": "Your slides were good, but <b>some of</b> the letters were too small.<br><small>スライドはよかったですが、いくつかの文字が小さすぎました。</small>"
+   "ex": "Your slides were good, but <b>some of</b> the letters were too small.<br><small>スライドはよかったですが、いくつかの文字が小さすぎました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "too 〜",
    "k": "トゥー",
    "m": "〜すぎる",
-   "ex": "Your slides were good, but some of the letters were <b>too</b> small.<br><small>スライドはよかったですが、いくつかの文字が小さすぎました。</small>"
+   "ex": "Your slides were good, but some of the letters were <b>too</b> small.<br><small>スライドはよかったですが、いくつかの文字が小さすぎました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "next time",
    "k": "ネクスト タイム",
    "m": "次回は",
-   "ex": "Please use larger letters <b>next time</b>.<br><small>次回はもっと大きな文字を使ってください。</small>"
+   "ex": "Please use larger letters <b>next time</b>.<br><small>次回はもっと大きな文字を使ってください。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "Which is 〜er, A or B?",
    "k": "ウィッチ",
    "m": "AとBではどちらが～か",
-   "ex": ""
+   "ex": "",
+   "p": [
+    1,
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "比較級 ＋ than 〜",
    "k": "ザン",
    "m": "～より…",
-   "ex": ""
+   "ex": "",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "the 最上級 of [in] 〜",
    "k": "ザ",
    "m": "～の中で一番…",
-   "ex": ""
+   "ex": "",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "more 〜 / the most 〜",
    "k": "モア/モウスト",
    "m": "長い語の比較級・最上級",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2,
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "like A better than B",
    "k": "ベター",
    "m": "BよりAが好き",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "like A the best",
    "k": "ザベスト",
    "m": "Aが一番好き",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "as 〜 as …",
    "k": "アズ",
    "m": "…と同じくらい～",
-   "ex": ""
+   "ex": "",
+   "p": [
+    3,
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "the second most 〜",
    "k": "セカンド",
    "m": "2番目に～な",
-   "ex": ""
+   "ex": "",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "more than half",
    "k": "モアザンハーフ",
    "m": "半分以上",
-   "ex": ""
+   "ex": "",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "be surprised that 〜",
    "k": "サプライズド",
    "m": "～におどろく",
-   "ex": ""
+   "ex": "",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "court",
    "k": "コート",
    "m": "コート",
-   "ex": "Which is larger, a basketball <b>court</b> or a tennis court?<br><small>バスケットボールのコートとテニスのコートでは、どちらがより大きいですか？</small>"
+   "ex": "Which is larger, a basketball <b>court</b> or a tennis court?<br><small>バスケットボールのコートとテニスのコートでは、どちらがより大きいですか？</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "survey",
    "k": "サーヴェイ",
    "m": "調査",
-   "ex": "Anna, I&#x27;d like to get your answers for a <b>survey</b>.<br><small>アナ、調査のためにあなたの答えをもらいたいんだ。</small>"
+   "ex": "Anna, I&#x27;d like to get your answers for a <b>survey</b>.<br><small>アナ、調査のためにあなたの答えをもらいたいんだ。</small>",
+   "p": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "popular",
    "k": "パピュラー",
    "m": "人気のある",
-   "ex": "I like curling. It&#x27;s <b>popular</b> in the U.K.<br><small>私はカーリングが好きです。イギリスで人気があります。</small>"
+   "ex": "I like curling. It&#x27;s <b>popular</b> in the U.K.<br><small>私はカーリングが好きです。イギリスで人気があります。</small>",
+   "p": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "interesting",
    "k": "インタレスティング",
    "m": "おもしろい",
-   "ex": "It&#x27;s more <b>interesting</b> than other sports.<br><small>それはほかのスポーツよりおもしろいんです。</small>"
+   "ex": "It&#x27;s more <b>interesting</b> than other sports.<br><small>それはほかのスポーツよりおもしろいんです。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "strategy",
    "k": "ストラテジ",
    "m": "戦略",
-   "ex": "It&#x27;s a game of great <b>strategy</b> and skill.<br><small>それはすぐれた戦略と技術のゲームです。</small>"
+   "ex": "It&#x27;s a game of great <b>strategy</b> and skill.<br><small>それはすぐれた戦略と技術のゲームです。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "skill",
    "k": "スキル",
    "m": "技術",
-   "ex": "It&#x27;s a game of great strategy and <b>skill</b>.<br><small>それはすぐれた戦略と技術のゲームです。</small>"
+   "ex": "It&#x27;s a game of great strategy and <b>skill</b>.<br><small>それはすぐれた戦略と技術のゲームです。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "classmates",
    "k": "クラスメイツ",
    "m": "クラスメート",
-   "ex": "&quot;Do you like sports?&quot; We asked our <b>classmates</b> this question first.<br><small>「スポーツは好きですか？」私たちはまずクラスメートにこの質問をしました。</small>"
+   "ex": "&quot;Do you like sports?&quot; We asked our <b>classmates</b> this question first.<br><small>「スポーツは好きですか？」私たちはまずクラスメートにこの質問をしました。</small>",
+   "p": [
+    3,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "graphs",
    "k": "グラフス",
    "m": "グラフ",
-   "ex": "Please look at these <b>graphs</b>.<br><small>これらのグラフを見てください。</small>"
+   "ex": "Please look at these <b>graphs</b>.<br><small>これらのグラフを見てください。</small>",
+   "p": [
+    3,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "results",
    "k": "リザルツ",
    "m": "結果",
-   "ex": "According to our <b>results</b>, 80 percent of our classmates like sports.<br><small>結果によると、クラスメートの80パーセントがスポーツが好きです。</small>"
+   "ex": "According to our <b>results</b>, 80 percent of our classmates like sports.<br><small>結果によると、クラスメートの80パーセントがスポーツが好きです。</small>",
+   "p": [
+    3,
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "percent",
    "k": "パセント",
    "m": "パーセント",
-   "ex": "According to our results, 80 <b>percent</b> of our classmates like sports.<br><small>結果によると、クラスメートの80パーセントがスポーツが好きです。</small>"
+   "ex": "According to our results, 80 <b>percent</b> of our classmates like sports.<br><small>結果によると、クラスメートの80パーセントがスポーツが好きです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "number",
    "k": "ナンバー",
    "m": "数",
-   "ex": "Seven of them like tennis the best, and soccer got the same <b>number</b>.<br><small>7人がテニスを一番好きで、サッカーも同じ人数でした。</small>"
+   "ex": "Seven of them like tennis the best, and soccer got the same <b>number</b>.<br><small>7人がテニスを一番好きで、サッカーも同じ人数でした。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "conclusion",
    "k": "カンクルージョン",
    "m": "結論",
-   "ex": "In <b>conclusion</b>, we found that basketball is the most popular sport in our class.<br><small>結論として、バスケットボールがクラスで最も人気のあるスポーツだとわかりました。</small>"
+   "ex": "In <b>conclusion</b>, we found that basketball is the most popular sport in our class.<br><small>結論として、バスケットボールがクラスで最も人気のあるスポーツだとわかりました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "however",
    "k": "ハウエヴァー",
    "m": "しかし",
-   "ex": "<b>However</b>, more than half of our classmates like other sports better than basketball.<br><small>しかし、クラスメートの半分以上はバスケットボールよりほかのスポーツのほうが好きです。</small>"
+   "ex": "<b>However</b>, more than half of our classmates like other sports better than basketball.<br><small>しかし、クラスメートの半分以上はバスケットボールよりほかのスポーツのほうが好きです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "half",
    "k": "ハーフ",
    "m": "半分",
-   "ex": "However, more than <b>half</b> of our classmates like other sports better than basketball.<br><small>しかし、クラスメートの半分以上はバスケットボールよりほかのスポーツのほうが好きです。</small>"
+   "ex": "However, more than <b>half</b> of our classmates like other sports better than basketball.<br><small>しかし、クラスメートの半分以上はバスケットボールよりほかのスポーツのほうが好きです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "surprised",
    "k": "サプライズド",
    "m": "おどろいた",
-   "ex": "We were <b>surprised</b> that soccer is not the most popular sport in our class.<br><small>私たちはサッカーがクラスで最も人気のあるスポーツではないことにおどろきました。</small>"
+   "ex": "We were <b>surprised</b> that soccer is not the most popular sport in our class.<br><small>私たちはサッカーがクラスで最も人気のあるスポーツではないことにおどろきました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "topic",
    "k": "タピック",
    "m": "話題",
-   "ex": "Your <b>topic</b> was good.<br><small>あなたの話題はよかったです。</small>"
+   "ex": "Your <b>topic</b> was good.<br><small>あなたの話題はよかったです。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "glad",
    "k": "グラッド",
    "m": "うれしい",
-   "ex": "I am <b>glad</b> to know that.<br><small>それを知ってうれしいです。</small>"
+   "ex": "I am <b>glad</b> to know that.<br><small>それを知ってうれしいです。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "clearly",
    "k": "クリアリ",
    "m": "はっきりと",
-   "ex": "You spoke <b>clearly</b>.<br><small>あなたははっきりと話しました。</small>"
+   "ex": "You spoke <b>clearly</b>.<br><small>あなたははっきりと話しました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "data",
    "k": "デイタ",
    "m": "データ",
-   "ex": "You also used graphs to show your <b>data</b>.<br><small>あなたはデータを示すためにグラフも使いました。</small>"
+   "ex": "You also used graphs to show your <b>data</b>.<br><small>あなたはデータを示すためにグラフも使いました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "letters",
    "k": "レターズ",
    "m": "文字",
-   "ex": "Your slides were good, but some of the <b>letters</b> were too small.<br><small>スライドはよかったですが、いくつかの文字が小さすぎました。</small>"
+   "ex": "Your slides were good, but some of the <b>letters</b> were too small.<br><small>スライドはよかったですが、いくつかの文字が小さすぎました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "slides",
    "k": "スライヅ",
    "m": "スライド",
-   "ex": "Your <b>slides</b> were good, but some of the letters were too small.<br><small>スライドはよかったですが、いくつかの文字が小さすぎました。</small>"
+   "ex": "Your <b>slides</b> were good, but some of the letters were too small.<br><small>スライドはよかったですが、いくつかの文字が小さすぎました。</small>",
+   "p": [
+    4
+   ]
   }
  ],
  "kana": {

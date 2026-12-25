@@ -16,17 +16,23 @@ window.DRILL["nh1u10"] = {
   {
    "n": 1,
    "name": "Part 1　合唱コンクールの思い出",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "10-1"
   },
   {
    "n": 2,
    "name": "Part 2　写真アルバム",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "10-2"
   },
   {
    "n": 3,
    "name": "Read and Think　キャンプの思い出",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "10-3"
   }
  ],
  "passages": {
@@ -2924,7 +2930,10 @@ window.DRILL["nh1u10"] = {
    ],
    "a": 0,
    "m": "be動詞の過去の疑問文。主語が you → Were を文の最初に。",
-   "ex": "あなたはコンテストの間、緊張していましたか。"
+   "ex": "あなたはコンテストの間、緊張していましたか。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2937,7 +2946,10 @@ window.DRILL["nh1u10"] = {
    ],
    "a": 0,
    "m": "Were you 〜? には was で答える（主語が I → was）。",
-   "ex": "はい、していました。／いいえ、していませんでした。"
+   "ex": "はい、していました。／いいえ、していませんでした。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2950,7 +2962,10 @@ window.DRILL["nh1u10"] = {
    ],
    "a": 0,
    "m": "now（今）していること → am ＋ ing 形（現在進行形）。",
-   "ex": "私は今サッカーをしています。"
+   "ex": "私は今サッカーをしています。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2963,7 +2978,10 @@ window.DRILL["nh1u10"] = {
    ],
    "a": 0,
    "m": "then（そのとき）していたこと → was ＋ ing 形（過去進行形）。主語が I → was。",
-   "ex": "私はそのときサッカーをしていました。"
+   "ex": "私はそのときサッカーをしていました。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2976,7 +2994,10 @@ window.DRILL["nh1u10"] = {
    ],
    "a": 0,
    "m": "There is ＋ 1つのもの。a campground は1つ → is。",
-   "ex": "湖の近くにキャンプ場があります。"
+   "ex": "湖の近くにキャンプ場があります。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2989,308 +3010,444 @@ window.DRILL["nh1u10"] = {
    ],
    "a": 0,
    "m": "There is の疑問文は Is を there の前に出す。",
-   "ex": "湖の近くにキャンプ場はありますか。— はい、あります。／いいえ、ありません。"
+   "ex": "湖の近くにキャンプ場はありますか。— はい、あります。／いいえ、ありません。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "chorus contest",
    "k": "コーラス カンテスト",
    "m": "合唱コンクール",
-   "ex": "I remember our <b>chorus contest</b>.<br><small>ぼくたちの合唱コンクールを思い出すよ。</small>"
+   "ex": "I remember our <b>chorus contest</b>.<br><small>ぼくたちの合唱コンクールを思い出すよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "at first",
    "k": "アット ファースト",
    "m": "最初は",
-   "ex": "<b>At first</b>, I didn&#x27;t like singing, so I was bored during practice.<br><small>最初は歌うのが好きじゃなかったから、練習中はつまらなかったんだ。</small>"
+   "ex": "<b>At first</b>, I didn&#x27;t like singing, so I was bored during practice.<br><small>最初は歌うのが好きじゃなかったから、練習中はつまらなかったんだ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "win first place",
    "k": "ウィン ファースト プレイス",
    "m": "1位になる",
-   "ex": "I wanted to <b>win first place</b>.<br><small>1位を取りたかったの。</small>"
+   "ex": "I wanted to <b>win first place</b>.<br><small>1位を取りたかったの。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "try hard",
    "k": "トライ ハード",
    "m": "一生けんめいがんばる",
-   "ex": ""
+   "ex": "",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "make a mistake",
    "k": "メイク ア ミステイク",
    "m": "まちがえる",
-   "ex": "<br><small>（made は過去形）</small>"
+   "ex": "<br><small>（made は過去形）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "anyway",
    "k": "エニウェイ",
    "m": "とにかく",
-   "ex": "We won <b>anyway</b>.<br><small>とにかく、私たちは勝ったんだから。</small>"
+   "ex": "We won <b>anyway</b>.<br><small>とにかく、私たちは勝ったんだから。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "my best memory",
    "k": "マイ ベスト メモリ",
    "m": "いちばんの思い出",
-   "ex": "It&#x27;s <b>my best memory</b>.<br><small>それがぼくのいちばんの思い出だよ。</small>"
+   "ex": "It&#x27;s <b>my best memory</b>.<br><small>それがぼくのいちばんの思い出だよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "lunch break",
    "k": "ランチ ブレイク",
    "m": "昼休み",
-   "ex": "I didn&#x27;t see you during <b>lunch break</b>.<br><small>昼休みにあなたを見かけなかったけど。</small>"
+   "ex": "I didn&#x27;t see you during <b>lunch break</b>.<br><small>昼休みにあなたを見かけなかったけど。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "look for 〜",
    "k": "ルック フォー",
    "m": "〜をさがす",
-   "ex": "Were you <b>looking for</b> me?<br><small>ぼくをさがしていたの？</small>"
+   "ex": "Were you <b>looking for</b> me?<br><small>ぼくをさがしていたの？</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "bring back 〜",
    "k": "ブリング バック",
    "m": "〜を思い出させる",
-   "ex": "These pictures <b>bring back</b> a lot of memories.<br><small>これらの写真を見ると、いろいろな思い出がよみがえるね。</small>"
+   "ex": "These pictures <b>bring back</b> a lot of memories.<br><small>これらの写真を見ると、いろいろな思い出がよみがえるね。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "a lot of 〜",
    "k": "ア ラット オヴ",
    "m": "たくさんの〜",
-   "ex": "These pictures bring back <b>a lot of</b> memories.<br><small>これらの写真を見ると、いろいろな思い出がよみがえるね。</small>"
+   "ex": "These pictures bring back <b>a lot of</b> memories.<br><small>これらの写真を見ると、いろいろな思い出がよみがえるね。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "the first day",
    "k": "ザ ファースト デイ",
    "m": "初日",
-   "ex": "I remember <b>the first day</b>.<br><small>最初の日のことを覚えているわ。</small><br><small>（入学した日）</small>"
+   "ex": "I remember <b>the first day</b>.<br><small>最初の日のことを覚えているわ。</small><br><small>（入学した日）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "on one's way to 〜",
    "k": "アン マイ ウェイ トゥー",
    "m": "〜へ行く途中で",
-   "ex": "My heart was beating fast <b>on my way to</b> school.<br><small>学校へ行く途中、心臓がどきどきしていたわ。</small>"
+   "ex": "My heart was beating fast <b>on my way to</b> school.<br><small>学校へ行く途中、心臓がどきどきしていたわ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "each and every day",
    "k": "イーチ アンド エヴリ デイ",
    "m": "毎日毎日",
-   "ex": "Now I enjoy <b>each and every day</b> with you all.<br><small>今は、みんなといっしょに毎日を楽しんでいるわ。</small>"
+   "ex": "Now I enjoy <b>each and every day</b> with you all.<br><small>今は、みんなといっしょに毎日を楽しんでいるわ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "you all",
    "k": "ユー オール",
    "m": "みなさん",
-   "ex": "Now I enjoy each and every day with <b>you all</b>.<br><small>今は、みんなといっしょに毎日を楽しんでいるわ。</small>"
+   "ex": "Now I enjoy each and every day with <b>you all</b>.<br><small>今は、みんなといっしょに毎日を楽しんでいるわ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "camping trip",
    "k": "キャンピング トリップ",
    "m": "キャンプ旅行",
-   "ex": "I remember our school <b>camping trip</b> in July.<br><small>7月の学校のキャンプ旅行を思い出します。</small>"
+   "ex": "I remember our school <b>camping trip</b> in July.<br><small>7月の学校のキャンプ旅行を思い出します。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "hot spring",
    "k": "ハット スプリング",
    "m": "温泉",
-   "ex": "There is a <b>hot spring</b>, too.<br><small>温泉もあります。</small>"
+   "ex": "There is a <b>hot spring</b>, too.<br><small>温泉もあります。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "set up 〜",
    "k": "セット アップ",
    "m": "〜を組み立てる",
-   "ex": "We <b>set up</b> our tents and stayed for two nights.<br><small>テントを張って、2泊しました。</small><br><small>（set は過去形も set）</small>"
+   "ex": "We <b>set up</b> our tents and stayed for two nights.<br><small>テントを張って、2泊しました。</small><br><small>（set は過去形も set）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "around 〜",
    "k": "アラウンド",
    "m": "〜のまわりに",
-   "ex": "There were many students <b>around</b> the campfire.<br><small>キャンプファイヤーのまわりにはたくさんの生徒がいました。</small>"
+   "ex": "There were many students <b>around</b> the campfire.<br><small>キャンプファイヤーのまわりにはたくさんの生徒がいました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "a lot",
    "k": "ア ラット",
    "m": "たくさん",
-   "ex": "These pictures bring back <b>a lot</b> of memories.<br><small>これらの写真を見ると、いろいろな思い出がよみがえるね。</small><br><small>（文の最後）</small>"
+   "ex": "These pictures bring back <b>a lot</b> of memories.<br><small>これらの写真を見ると、いろいろな思い出がよみがえるね。</small><br><small>（文の最後）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "like 〜ing",
    "k": "ライク",
    "m": "～するのが好き",
-   "ex": ""
+   "ex": "",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "show A to 人",
    "k": "ショウ…トゥー",
    "m": "人にAを見せる",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "for two nights",
    "k": "フォートゥーナイツ",
    "m": "2泊",
-   "ex": ""
+   "ex": "",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "There is / are 〜",
    "k": "ゼアイズ／アー",
    "m": "～がある",
-   "ex": ""
+   "ex": "",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "won（win）",
    "k": "ワン",
    "m": "勝った",
-   "ex": ""
+   "ex": "",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "remember",
    "k": "リメンバー",
    "m": "覚えている",
-   "ex": "I <b>remember</b> our chorus contest.<br><small>ぼくたちの合唱コンクールを思い出すよ。</small>"
+   "ex": "I <b>remember</b> our chorus contest.<br><small>ぼくたちの合唱コンクールを思い出すよ。</small>",
+   "p": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "contest",
    "k": "カンテスト",
    "m": "コンクール・大会",
-   "ex": "I remember our chorus <b>contest</b>.<br><small>ぼくたちの合唱コンクールを思い出すよ。</small>"
+   "ex": "I remember our chorus <b>contest</b>.<br><small>ぼくたちの合唱コンクールを思い出すよ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "bored",
    "k": "ボード",
    "m": "退屈した",
-   "ex": "At first, I didn&#x27;t like singing, so I was <b>bored</b> during practice.<br><small>最初は歌うのが好きじゃなかったから、練習中はつまらなかったんだ。</small>"
+   "ex": "At first, I didn&#x27;t like singing, so I was <b>bored</b> during practice.<br><small>最初は歌うのが好きじゃなかったから、練習中はつまらなかったんだ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "practice",
    "k": "プラクティス",
    "m": "練習",
-   "ex": "At first, I didn&#x27;t like singing, so I was bored during <b>practice</b>.<br><small>最初は歌うのが好きじゃなかったから、練習中はつまらなかったんだ。</small>"
+   "ex": "At first, I didn&#x27;t like singing, so I was bored during <b>practice</b>.<br><small>最初は歌うのが好きじゃなかったから、練習中はつまらなかったんだ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "realized",
    "k": "リアライズド",
    "m": "気づいた",
-   "ex": "I <b>realized</b> that, so I tried hard.<br><small>それに気づいたから、一生けんめいがんばったんだ。</small>"
+   "ex": "I <b>realized</b> that, so I tried hard.<br><small>それに気づいたから、一生けんめいがんばったんだ。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "nervous",
    "k": "ナーヴァス",
    "m": "緊張した",
-   "ex": "Were you <b>nervous</b> during the contest?<br><small>コンクールのとき、緊張してた？</small>"
+   "ex": "Were you <b>nervous</b> during the contest?<br><small>コンクールのとき、緊張してた？</small>",
+   "p": [
+    1,
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "mistakes",
    "k": "ミステイクス",
    "m": "まちがい",
-   "ex": "No, I wasn&#x27;t, but I made some <b>mistakes</b>.<br><small>ううん、してなかったけど、いくつかまちがえちゃった。</small>"
+   "ex": "No, I wasn&#x27;t, but I made some <b>mistakes</b>.<br><small>ううん、してなかったけど、いくつかまちがえちゃった。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "memory",
    "k": "メモリ",
    "m": "思い出",
-   "ex": "It&#x27;s my best <b>memory</b>.<br><small>それがぼくのいちばんの思い出だよ。</small>"
+   "ex": "It&#x27;s my best <b>memory</b>.<br><small>それがぼくのいちばんの思い出だよ。</small>",
+   "p": [
+    1,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "break",
    "k": "ブレイク",
    "m": "休けい",
-   "ex": "I didn&#x27;t see you during lunch <b>break</b>.<br><small>昼休みにあなたを見かけなかったけど。</small>"
+   "ex": "I didn&#x27;t see you during lunch <b>break</b>.<br><small>昼休みにあなたを見かけなかったけど。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "bring",
    "k": "ブリング",
    "m": "持ってくる",
-   "ex": "These pictures <b>bring</b> back a lot of memories.<br><small>これらの写真を見ると、いろいろな思い出がよみがえるね。</small>"
+   "ex": "These pictures <b>bring</b> back a lot of memories.<br><small>これらの写真を見ると、いろいろな思い出がよみがえるね。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "heart",
    "k": "ハート",
    "m": "心臓・心",
-   "ex": "My <b>heart</b> was beating fast on my way to school.<br><small>学校へ行く途中、心臓がどきどきしていたわ。</small>"
+   "ex": "My <b>heart</b> was beating fast on my way to school.<br><small>学校へ行く途中、心臓がどきどきしていたわ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "fast",
    "k": "ファスト",
    "m": "速く",
-   "ex": "My heart was beating <b>fast</b> on my way to school.<br><small>学校へ行く途中、心臓がどきどきしていたわ。</small>"
+   "ex": "My heart was beating <b>fast</b> on my way to school.<br><small>学校へ行く途中、心臓がどきどきしていたわ。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "trip",
    "k": "トリップ",
    "m": "旅行",
-   "ex": "I remember our school camping <b>trip</b> in July.<br><small>7月の学校のキャンプ旅行を思い出します。</small>"
+   "ex": "I remember our school camping <b>trip</b> in July.<br><small>7月の学校のキャンプ旅行を思い出します。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "near",
    "k": "ニア",
    "m": "〜の近くに",
-   "ex": "There is a campground <b>near</b> the lake.<br><small>湖の近くにキャンプ場があります。</small>"
+   "ex": "There is a campground <b>near</b> the lake.<br><small>湖の近くにキャンプ場があります。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "large",
    "k": "ラージ",
    "m": "大きい・広い",
-   "ex": "The campground is <b>large</b> and clean.<br><small>そのキャンプ場は広くてきれいです。</small>"
+   "ex": "The campground is <b>large</b> and clean.<br><small>そのキャンプ場は広くてきれいです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "tents",
    "k": "テンツ",
    "m": "テント",
-   "ex": "We set up our <b>tents</b> and stayed for two nights.<br><small>テントを張って、2泊しました。</small>"
+   "ex": "We set up our <b>tents</b> and stayed for two nights.<br><small>テントを張って、2泊しました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "event",
    "k": "イヴェント",
    "m": "行事",
-   "ex": "The main <b>event</b> on the second evening was a campfire.<br><small>2日目の夜のメインイベントはキャンプファイヤーでした。</small>"
+   "ex": "The main <b>event</b> on the second evening was a campfire.<br><small>2日目の夜のメインイベントはキャンプファイヤーでした。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "evening",
    "k": "イーヴニング",
    "m": "夕方・晩",
-   "ex": "The main event on the second <b>evening</b> was a campfire.<br><small>2日目の夜のメインイベントはキャンプファイヤーでした。</small>"
+   "ex": "The main event on the second <b>evening</b> was a campfire.<br><small>2日目の夜のメインイベントはキャンプファイヤーでした。</small>",
+   "p": [
+    3
+   ]
   }
  ],
  "kana": {

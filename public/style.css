@@ -1125,3 +1125,8 @@ body.has-listen .pdf-pages { padding-bottom: calc(80px + env(safe-area-inset-bot
   .teiki-body .sw-btns { flex: 1 1 100%; margin-left: 0; }
   .teiki-body .sw-open { flex: 1 1 0; min-width: 0; padding: 0 4px; }
 }
+
+/* 教科書本文：Part ごと（U5-1・U5-2…）の行（2026-12-25） */
+.hon-item .topic-code { min-width: 58px; text-align: center; }
+.hon-item .item-title small { display: block; font-size: 13px; font-weight: 500; opacity: .75; }
+.hon-all { background: rgba(127, 127, 127, .08); }

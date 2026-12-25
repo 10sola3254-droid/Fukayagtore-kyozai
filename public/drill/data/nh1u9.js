@@ -16,17 +16,23 @@ window.DRILL["nh1u9"] = {
   {
    "n": 1,
    "name": "Part 1　チェン先生の冬休み",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "9-1"
   },
   {
    "n": 2,
    "name": "Part 2　みんなのお正月",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "9-2"
   },
   {
    "n": 3,
    "name": "Read and Think　エディの初もうで",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "9-3"
   }
  ],
  "passages": {
@@ -2163,7 +2169,10 @@ window.DRILL["nh1u9"] = {
    ],
    "a": 0,
    "m": "過去のことは過去形にする。last winter（この前の冬）→ stay に ed。",
-   "ex": "私は去年の冬にカナダに滞在しました。"
+   "ex": "私は去年の冬にカナダに滞在しました。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2176,7 +2185,10 @@ window.DRILL["nh1u9"] = {
    ],
    "a": 0,
    "m": "過去のことは過去形にする。go の過去形は went（goed は×）。",
-   "ex": "私は冬休みの間にカナダに行きました。"
+   "ex": "私は冬休みの間にカナダに行きました。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2189,7 +2201,10 @@ window.DRILL["nh1u9"] = {
    ],
    "a": 0,
    "m": "過去の疑問文は Did を文の最初に置く。あとの動詞は原形 eat。",
-   "ex": "あなたはおもちを食べましたか。"
+   "ex": "あなたはおもちを食べましたか。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2202,7 +2217,10 @@ window.DRILL["nh1u9"] = {
    ],
    "a": 0,
    "m": "Did you 〜? には did で答える。",
-   "ex": "はい、食べました。／いいえ、食べませんでした。"
+   "ex": "はい、食べました。／いいえ、食べませんでした。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2215,7 +2233,10 @@ window.DRILL["nh1u9"] = {
    ],
    "a": 0,
    "m": "過去のことは過去形にする。buy の過去形は bought（buyed は×）。",
-   "ex": "私はおみくじを買いました。"
+   "ex": "私はおみくじを買いました。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2228,231 +2249,334 @@ window.DRILL["nh1u9"] = {
    ],
    "a": 0,
    "m": "did not のあとの動詞は原形。did not bought は×。",
-   "ex": "私はお守りを買いませんでした。"
+   "ex": "私はお守りを買いませんでした。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "go back to 〜",
    "k": "ゴウ バック トゥー",
    "m": "〜へ戻る",
-   "ex": "<br><small>went は go の過去形。</small>"
+   "ex": "<br><small>went は go の過去形。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "during 〜",
    "k": "デュアリング",
    "m": "〜の間に",
-   "ex": "I went back to Canada <b>during</b> the winter vacation.<br><small>私は冬休みの間にカナダに帰りました。</small>"
+   "ex": "I went back to Canada <b>during</b> the winter vacation.<br><small>私は冬休みの間にカナダに帰りました。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "be famous for 〜",
    "k": "フェイマス フォー",
    "m": "〜で有名だ",
-   "ex": "The village is <b>famous for</b> winter sports.<br><small>その村は冬のスポーツで有名です。</small>"
+   "ex": "The village is <b>famous for</b> winter sports.<br><small>その村は冬のスポーツで有名です。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "at home",
    "k": "アット ホウム",
    "m": "家で",
-   "ex": "On Christmas Day, I relaxed <b>at home</b> with my family in Vancouver.<br><small>クリスマスの日は、バンクーバーの家で家族とくつろぎました。</small>"
+   "ex": "On Christmas Day, I relaxed <b>at home</b> with my family in Vancouver.<br><small>クリスマスの日は、バンクーバーの家で家族とくつろぎました。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "very much",
    "k": "ヴェリ マッチ",
    "m": "とても",
-   "ex": "I enjoyed my vacation <b>very much</b>.<br><small>休みをとても楽しみました。</small><br><small>（文の最後）</small>"
+   "ex": "I enjoyed my vacation <b>very much</b>.<br><small>休みをとても楽しみました。</small><br><small>（文の最後）</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "traditional 〜",
    "k": "トラディショナル",
    "m": "伝統的な〜",
-   "ex": "I tried some <b>traditional</b> Japanese food with my family.<br><small>家族といっしょに、日本の伝統的な料理をいくつか食べてみました。</small>"
+   "ex": "I tried some <b>traditional</b> Japanese food with my family.<br><small>家族といっしょに、日本の伝統的な料理をいくつか食べてみました。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "rice cake(s)",
    "k": "ライス ケイク",
    "m": "もち",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "New Year's Eve",
    "k": "ニュー イヤーズ イーヴ",
    "m": "大みそか",
-   "ex": "But we ate special soba on <b>New Year&#x27;s Eve</b>.<br><small>でも、大みそかに特別なそばを食べました。</small>"
+   "ex": "But we ate special soba on <b>New Year&#x27;s Eve</b>.<br><small>でも、大みそかに特別なそばを食べました。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "How about you?",
    "k": "ハウ アバウト ユー",
    "m": "あなたはどうですか",
-   "ex": "<b>How about you</b>, Riko?<br><small>理子、あなたはどう？</small>"
+   "ex": "<b>How about you</b>, Riko?<br><small>理子、あなたはどう？</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "Good for you!",
    "k": "グッド フォー ユー",
    "m": "よかったね・えらいね",
-   "ex": "<b>Good for you</b>!<br><small>えらいわね！</small>"
+   "ex": "<b>Good for you</b>!<br><small>えらいわね！</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "after that",
    "k": "アフター ザット",
    "m": "そのあと",
-   "ex": "<b>After that</b>, I wrote New Year&#x27;s cards and watched TV.<br><small>そのあと、年賀状を書いてテレビを見ました。</small>"
+   "ex": "<b>After that</b>, I wrote New Year&#x27;s cards and watched TV.<br><small>そのあと、年賀状を書いてテレビを見ました。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "New Year's Day",
    "k": "ニュー イヤーズ デイ",
    "m": "元日",
-   "ex": "On <b>New Year&#x27;s Day</b>, Jun, his grandparents, and I went to a shrine.<br><small>元日に、ジュンと祖父母とぼくは神社へ行きました。</small>"
+   "ex": "On <b>New Year&#x27;s Day</b>, Jun, his grandparents, and I went to a shrine.<br><small>元日に、ジュンと祖父母とぼくは神社へ行きました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "fortune slip",
    "k": "フォーチュン スリップ",
    "m": "おみくじ",
-   "ex": "I bought a <b>fortune slip</b>.<br><small>ぼくはおみくじを買いました。</small>"
+   "ex": "I bought a <b>fortune slip</b>.<br><small>ぼくはおみくじを買いました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "not so 〜",
    "k": "ナット ソウ",
    "m": "それほど〜ない",
-   "ex": "Jun read it and said, &quot;It&#x27;s sue-kichi. Your future is <b>not so</b> bad.&quot;<br><small>ジュンはそれを読んで、「末吉だよ。きみの未来はそんなに悪くないよ」と言いました。</small>"
+   "ex": "Jun read it and said, &quot;It&#x27;s sue-kichi. Your future is <b>not so</b> bad.&quot;<br><small>ジュンはそれを読んで、「末吉だよ。きみの未来はそんなに悪くないよ」と言いました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "vacation",
    "k": "ヴェイケイション",
    "m": "休み",
-   "ex": "I went back to Canada during the winter <b>vacation</b>.<br><small>私は冬休みの間にカナダに帰りました。</small>"
+   "ex": "I went back to Canada during the winter <b>vacation</b>.<br><small>私は冬休みの間にカナダに帰りました。</small>",
+   "p": [
+    1,
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "mountains",
    "k": "マウンテンズ",
    "m": "山",
-   "ex": "I went to the <b>mountains</b> and stayed in Whistler Village for a week.<br><small>山へ行き、ウィスラー村に1週間滞在しました。</small>"
+   "ex": "I went to the <b>mountains</b> and stayed in Whistler Village for a week.<br><small>山へ行き、ウィスラー村に1週間滞在しました。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "stayed",
    "k": "ステイド",
    "m": "滞在した",
-   "ex": "I went to the mountains and <b>stayed</b> in Whistler Village for a week.<br><small>山へ行き、ウィスラー村に1週間滞在しました。</small>"
+   "ex": "I went to the mountains and <b>stayed</b> in Whistler Village for a week.<br><small>山へ行き、ウィスラー村に1週間滞在しました。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "village",
    "k": "ヴィリッジ",
    "m": "村",
-   "ex": "I went to the mountains and stayed in Whistler <b>Village</b> for a week.<br><small>山へ行き、ウィスラー村に1週間滞在しました。</small>"
+   "ex": "I went to the mountains and stayed in Whistler <b>Village</b> for a week.<br><small>山へ行き、ウィスラー村に1週間滞在しました。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "famous",
    "k": "フェイマス",
    "m": "有名な",
-   "ex": "The village is <b>famous</b> for winter sports.<br><small>その村は冬のスポーツで有名です。</small>"
+   "ex": "The village is <b>famous</b> for winter sports.<br><small>その村は冬のスポーツで有名です。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "relaxed",
    "k": "リラックスト",
    "m": "くつろいだ",
-   "ex": "On Christmas Day, I <b>relaxed</b> at home with my family in Vancouver.<br><small>クリスマスの日は、バンクーバーの家で家族とくつろぎました。</small>"
+   "ex": "On Christmas Day, I <b>relaxed</b> at home with my family in Vancouver.<br><small>クリスマスの日は、バンクーバーの家で家族とくつろぎました。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "favorite",
    "k": "フェイヴァリット",
    "m": "一番好きな",
-   "ex": "I saw my <b>favorite</b> player in that game.<br><small>その試合で大好きな選手を見ました。</small>"
+   "ex": "I saw my <b>favorite</b> player in that game.<br><small>その試合で大好きな選手を見ました。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "player",
    "k": "プレイヤー",
    "m": "選手",
-   "ex": "I saw my favorite <b>player</b> in that game.<br><small>その試合で大好きな選手を見ました。</small>"
+   "ex": "I saw my favorite <b>player</b> in that game.<br><small>その試合で大好きな選手を見ました。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "special",
    "k": "スペシャル",
    "m": "特別な",
-   "ex": "But we ate <b>special</b> soba on New Year&#x27;s Eve.<br><small>でも、大みそかに特別なそばを食べました。</small>"
+   "ex": "But we ate <b>special</b> soba on New Year&#x27;s Eve.<br><small>でも、大みそかに特別なそばを食べました。</small>",
+   "p": [
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "cleaned",
    "k": "クリーンド",
    "m": "そうじした",
-   "ex": "I <b>cleaned</b> my grandparents&#x27; house with my family.<br><small>家族といっしょに祖父母の家をそうじしました。</small>"
+   "ex": "I <b>cleaned</b> my grandparents&#x27; house with my family.<br><small>家族といっしょに祖父母の家をそうじしました。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "wrote",
    "k": "ロウト",
    "m": "書いた",
-   "ex": "After that, I <b>wrote</b> New Year&#x27;s cards and watched TV.<br><small>そのあと、年賀状を書いてテレビを見ました。</small>"
+   "ex": "After that, I <b>wrote</b> New Year&#x27;s cards and watched TV.<br><small>そのあと、年賀状を書いてテレビを見ました。</small>",
+   "p": [
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "spent",
    "k": "スペント",
    "m": "すごした",
-   "ex": "I <b>spent</b> the New Year at Jun&#x27;s grandparents&#x27; house.<br><small>ぼくはジュンの祖父母の家でお正月を過ごしました。</small>"
+   "ex": "I <b>spent</b> the New Year at Jun&#x27;s grandparents&#x27; house.<br><small>ぼくはジュンの祖父母の家でお正月を過ごしました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "grandparents",
    "k": "グランペアレンツ",
    "m": "祖父母",
-   "ex": "I cleaned my <b>grandparents</b>&#x27; house with my family.<br><small>家族といっしょに祖父母の家をそうじしました。</small>"
+   "ex": "I cleaned my <b>grandparents</b>&#x27; house with my family.<br><small>家族といっしょに祖父母の家をそうじしました。</small>",
+   "p": [
+    2,
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "shrine",
    "k": "シュライン",
    "m": "神社",
-   "ex": "On New Year&#x27;s Day, Jun, his grandparents, and I went to a <b>shrine</b>.<br><small>元日に、ジュンと祖父母とぼくは神社へ行きました。</small>"
+   "ex": "On New Year&#x27;s Day, Jun, his grandparents, and I went to a <b>shrine</b>.<br><small>元日に、ジュンと祖父母とぼくは神社へ行きました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "bought",
    "k": "ボート",
    "m": "買った",
-   "ex": "I <b>bought</b> a fortune slip.<br><small>ぼくはおみくじを買いました。</small>"
+   "ex": "I <b>bought</b> a fortune slip.<br><small>ぼくはおみくじを買いました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "future",
    "k": "フューチャー",
    "m": "未来",
-   "ex": "Jun read it and said, &quot;It&#x27;s sue-kichi. Your <b>future</b> is not so bad.&quot;<br><small>ジュンはそれを読んで、「末吉だよ。きみの未来はそんなに悪くないよ」と言いました。</small>"
+   "ex": "Jun read it and said, &quot;It&#x27;s sue-kichi. Your <b>future</b> is not so bad.&quot;<br><small>ジュンはそれを読んで、「末吉だよ。きみの未来はそんなに悪くないよ」と言いました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "wish",
    "k": "ウィッシュ",
    "m": "願い",
-   "ex": "I did not buy a good luck charm, but I got a special wooden tablet and wrote my <b>wish</b> on it.<br><small>お守りは買いませんでしたが、特別な木の板（絵馬）をもらって、そこに願いごとを書きました。</small>"
+   "ex": "I did not buy a good luck charm, but I got a special wooden tablet and wrote my <b>wish</b> on it.<br><small>お守りは買いませんでしたが、特別な木の板（絵馬）をもらって、そこに願いごとを書きました。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "wooden",
    "k": "ウドゥン",
    "m": "木の",
-   "ex": "I did not buy a good luck charm, but I got a special <b>wooden</b> tablet and wrote my wish on it.<br><small>お守りは買いませんでしたが、特別な木の板（絵馬）をもらって、そこに願いごとを書きました。</small>"
+   "ex": "I did not buy a good luck charm, but I got a special <b>wooden</b> tablet and wrote my wish on it.<br><small>お守りは買いませんでしたが、特別な木の板（絵馬）をもらって、そこに願いごとを書きました。</small>",
+   "p": [
+    3
+   ]
   }
  ],
  "kana": {

@@ -16,27 +16,37 @@ window.DRILL["hwg2u6"] = {
   {
    "n": 1,
    "name": "Part 1　盲導犬ココ",
-   "icon": "📗"
+   "icon": "📗",
+   "c": 1,
+   "u": "6-1"
   },
   {
    "n": 2,
    "name": "Part 2　盲導犬になるまで",
-   "icon": "📘"
+   "icon": "📘",
+   "c": 2,
+   "u": "6-2"
   },
   {
    "n": 3,
    "name": "Part 3　パピーウォーカーになってみたら？",
-   "icon": "📙"
+   "icon": "📙",
+   "c": 3,
+   "u": "6-3"
   },
   {
    "n": 4,
    "name": "Goal　ボランティアグループの紹介",
-   "icon": "📕"
+   "icon": "📕",
+   "c": 4,
+   "u": "6-4"
   },
   {
    "n": 5,
    "name": "Daily Life（オンラインツアーの感想）　オンラインツアーのレビュー",
-   "icon": "📓"
+   "icon": "📓",
+   "c": 5,
+   "u": "6-5"
   }
  ],
  "passages": {
@@ -2396,7 +2406,10 @@ window.DRILL["hwg2u6"] = {
    ],
    "a": 0,
    "m": "to ＋ 動詞の原形 ＝「〜するために」（目的）。",
-   "ex": "彼女はフレッドを助けるためにここにいます。"
+   "ex": "彼女はフレッドを助けるためにここにいます。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2409,7 +2422,10 @@ window.DRILL["hwg2u6"] = {
    ],
    "a": 0,
    "m": "to ＋ 動詞の原形 ＝「〜するために」（目的）。",
-   "ex": "私は海外旅行をするために英語を勉強します。"
+   "ex": "私は海外旅行をするために英語を勉強します。",
+   "p": [
+    1
+   ]
   },
   {
    "t": "文法",
@@ -2422,7 +2438,10 @@ window.DRILL["hwg2u6"] = {
    ],
    "a": 0,
    "m": "because ＋ 主語 ＋ 動詞 ＝「〜なので」（理由）。",
-   "ex": "盲導犬にとって不可欠なので、彼らは基本的な社会のルールも学びます。"
+   "ex": "盲導犬にとって不可欠なので、彼らは基本的な社会のルールも学びます。",
+   "p": [
+    2
+   ]
   },
   {
    "t": "文法",
@@ -2435,7 +2454,10 @@ window.DRILL["hwg2u6"] = {
    ],
    "a": 0,
    "m": "glad to ＋ 動詞の原形 ＝「〜してうれしい」（気持ちの理由）。",
-   "ex": "それを聞いてうれしいです。"
+   "ex": "それを聞いてうれしいです。",
+   "p": [
+    3
+   ]
   },
   {
    "t": "文法",
@@ -2448,7 +2470,10 @@ window.DRILL["hwg2u6"] = {
    ],
    "a": 0,
    "m": "名詞 ＋ to ＋ 動詞の原形 ＝「〜するための…」。",
-   "ex": "それは犬を救助するためのグループです。"
+   "ex": "それは犬を救助するためのグループです。",
+   "p": [
+    4
+   ]
   },
   {
    "t": "文法",
@@ -2461,315 +2486,452 @@ window.DRILL["hwg2u6"] = {
    ],
    "a": 0,
    "m": "ねだんをたずねるときは How much。",
-   "ex": "90分のツアーはいくらですか。"
+   "ex": "90分のツアーはいくらですか。",
+   "p": [
+    5
+   ]
   },
   {
    "t": "連語",
    "e": "Nice to meet you.",
    "k": "ナイス トゥ ミート ユー",
    "m": "はじめまして",
-   "ex": "Hi, Ms. Thusi. <b>Nice to meet you</b>, Fred.<br><small>こんにちは、トゥシ先生。はじめまして、フレッド。</small>"
+   "ex": "Hi, Ms. Thusi. <b>Nice to meet you</b>, Fred.<br><small>こんにちは、トゥシ先生。はじめまして、フレッド。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "visually impaired",
    "k": "ヴィジュアリ インペアド",
    "m": "目が不自由な",
-   "ex": "Well, I&#x27;m <b>visually impaired</b>, so Coco walks with me to my destination.<br><small>ええ、ぼくは目が不自由なので、ココがいっしょに目的地まで歩いてくれるんです。</small>"
+   "ex": "Well, I&#x27;m <b>visually impaired</b>, so Coco walks with me to my destination.<br><small>ええ、ぼくは目が不自由なので、ココがいっしょに目的地まで歩いてくれるんです。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "pay attention to 〜",
    "k": "ペイ アテンション トゥー",
    "m": "〜に注意を払う",
-   "ex": "Yes. If you see a guide dog with someone, please <b>pay attention to</b> the person, too.<br><small>ええ。もし盲導犬といっしょにいる人を見かけたら、その人にも気を配ってください。</small>"
+   "ex": "Yes. If you see a guide dog with someone, please <b>pay attention to</b> the person, too.<br><small>ええ。もし盲導犬といっしょにいる人を見かけたら、その人にも気を配ってください。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "連語",
    "e": "as 〜",
    "k": "アズ",
    "m": "〜のとき",
-   "ex": "<b>As</b> puppies, they spend ten months of their lives with puppy walkers.<br><small>子犬のとき、彼らは生涯のうち10か月をパピーウォーカーとすごします。</small><br><small>（〜として）</small>"
+   "ex": "<b>As</b> puppies, they spend ten months of their lives with puppy walkers.<br><small>子犬のとき、彼らは生涯のうち10か月をパピーウォーカーとすごします。</small><br><small>（〜として）</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "learn to 〜",
    "k": "ラーン トゥー",
    "m": "〜できるようになる",
-   "ex": "They need to <b>learn to</b> be comfortable with people.<br><small>彼らは人といっしょにいて落ち着いていられるようになる必要があります。</small>"
+   "ex": "They need to <b>learn to</b> be comfortable with people.<br><small>彼らは人といっしょにいて落ち着いていられるようになる必要があります。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "spend ＋ 時間 ＋ with 〜",
    "k": "スペンド ウィズ",
    "m": "〜と時間をすごす",
-   "ex": ""
+   "ex": "",
+   "p": [
+    2
+   ]
   },
   {
    "t": "連語",
    "e": "want to 〜",
    "k": "ワント トゥ",
    "m": "〜したい",
-   "ex": "I <b>want to</b> know more about guide dogs now.<br><small>今、盲導犬についてもっと知りたいんです。</small>"
+   "ex": "I <b>want to</b> know more about guide dogs now.<br><small>今、盲導犬についてもっと知りたいんです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "according to 〜",
    "k": "アコーディング トゥ",
    "m": "〜によると",
-   "ex": "<b>According to</b> the website, people can become puppy walkers and raise future guide dogs.<br><small>ウェブサイトによると、パピーウォーカーになって将来の盲導犬を育てることができるそうです。</small>"
+   "ex": "<b>According to</b> the website, people can become puppy walkers and raise future guide dogs.<br><small>ウェブサイトによると、パピーウォーカーになって将来の盲導犬を育てることができるそうです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "sound ＋ 形容詞",
    "k": "サウンド",
    "m": "〜に聞こえる",
-   "ex": "<br><small>（〜そうだ）</small>"
+   "ex": "<br><small>（〜そうだ）</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "Why don't you 〜?",
    "k": "ワイ ドウント ユー",
    "m": "〜したらどう？",
-   "ex": "<b>Why don&#x27;t you</b> become a puppy walker?<br><small>パピーウォーカーになってみたら？</small><br><small>（提案）</small>"
+   "ex": "<b>Why don&#x27;t you</b> become a puppy walker?<br><small>パピーウォーカーになってみたら？</small><br><small>（提案）</small>",
+   "p": [
+    3,
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "I think so.",
    "k": "アイ スィンク ソウ",
    "m": "そう思う",
-   "ex": "<b>I think so</b>. It&#x27;ll be a good experience for you.<br><small>そう思うよ。あなたにとっていい経験になるよ。</small>"
+   "ex": "<b>I think so</b>. It&#x27;ll be a good experience for you.<br><small>そう思うよ。あなたにとっていい経験になるよ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "talk to 人 about 〜",
    "k": "トーク トゥ アバウト",
    "m": "人に〜について話す",
-   "ex": "You should <b>talk to</b> your parents about it.<br><small>そのことについてご両親と話したほうがいいわ。</small>"
+   "ex": "You should <b>talk to</b> your parents about it.<br><small>そのことについてご両親と話したほうがいいわ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "think about 〜",
    "k": "スィンク アバウト",
    "m": "〜について考える",
-   "ex": "I&#x27;ll <b>think about</b> it.<br><small>考えてみます。</small>"
+   "ex": "I&#x27;ll <b>think about</b> it.<br><small>考えてみます。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "連語",
    "e": "be interested in 〜",
    "k": "ビー インタレスティド イン",
    "m": "〜に興味がある",
-   "ex": "Are you <b>interested in</b> volunteer work?<br><small>ボランティア活動に興味がありますか？</small>"
+   "ex": "Are you <b>interested in</b> volunteer work?<br><small>ボランティア活動に興味がありますか？</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "look up 〜",
    "k": "ルック アップ",
    "m": "〜を調べる",
-   "ex": "One day, when I was <b>looking up</b> some information about dogs, I learned about this group.<br><small>ある日、犬についての情報を調べていたとき、このグループのことを知りました。</small>"
+   "ex": "One day, when I was <b>looking up</b> some information about dogs, I learned about this group.<br><small>ある日、犬についての情報を調べていたとき、このグループのことを知りました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "look for 〜",
    "k": "ルック フォー",
    "m": "〜を探す",
-   "ex": "They also <b>look for</b> new families because dogs need a home and people&#x27;s love.<br><small>犬には家と人の愛が必要なので、新しい家族も探します。</small>"
+   "ex": "They also <b>look for</b> new families because dogs need a home and people&#x27;s love.<br><small>犬には家と人の愛が必要なので、新しい家族も探します。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "one of 〜",
    "k": "ワン オヴ",
    "m": "〜のうちの1人",
-   "ex": "<b>One of</b> the group members said to me, &quot;We hope all the dogs have happy lives.&quot;<br><small>メンバーの一人が私に「すべての犬が幸せな生活を送れることを願っています」と言いました。</small>"
+   "ex": "<b>One of</b> the group members said to me, &quot;We hope all the dogs have happy lives.&quot;<br><small>メンバーの一人が私に「すべての犬が幸せな生活を送れることを願っています」と言いました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "連語",
    "e": "up close",
    "k": "アップ クロウス",
    "m": "間近で",
-   "ex": "I was very happy to see it <b>up close</b>.<br><small>それを間近で見られてとてもうれしかったです。</small>"
+   "ex": "I was very happy to see it <b>up close</b>.<br><small>それを間近で見られてとてもうれしかったです。</small>",
+   "p": [
+    5
+   ]
   },
   {
    "t": "単語",
    "e": "destination",
    "k": "デスティネイション",
    "m": "目的地",
-   "ex": "Well, I&#x27;m visually impaired, so Coco walks with me to my <b>destination</b>.<br><small>ええ、ぼくは目が不自由なので、ココがいっしょに目的地まで歩いてくれるんです。</small>"
+   "ex": "Well, I&#x27;m visually impaired, so Coco walks with me to my <b>destination</b>.<br><small>ええ、ぼくは目が不自由なので、ココがいっしょに目的地まで歩いてくれるんです。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "warns",
    "k": "ウォーンズ",
    "m": "知らせる・警告する",
-   "ex": "She <b>warns</b> me about corners and steps.<br><small>角や段差について知らせてくれます。</small>"
+   "ex": "She <b>warns</b> me about corners and steps.<br><small>角や段差について知らせてくれます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "corners",
    "k": "コーナズ",
    "m": "角",
-   "ex": "She warns me about <b>corners</b> and steps.<br><small>角や段差について知らせてくれます。</small>"
+   "ex": "She warns me about <b>corners</b> and steps.<br><small>角や段差について知らせてくれます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "steps",
    "k": "ステップス",
    "m": "段差",
-   "ex": "She warns me about corners and <b>steps</b>.<br><small>角や段差について知らせてくれます。</small>"
+   "ex": "She warns me about corners and <b>steps</b>.<br><small>角や段差について知らせてくれます。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "smart",
    "k": "スマート",
    "m": "かしこい",
-   "ex": "I see. She&#x27;s cute and <b>smart</b>!<br><small>なるほど。かわいくてかしこいですね！</small>"
+   "ex": "I see. She&#x27;s cute and <b>smart</b>!<br><small>なるほど。かわいくてかしこいですね！</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "attention",
    "k": "アテンション",
    "m": "注意",
-   "ex": "Yes. If you see a guide dog with someone, please pay <b>attention</b> to the person, too.<br><small>ええ。もし盲導犬といっしょにいる人を見かけたら、その人にも気を配ってください。</small>"
+   "ex": "Yes. If you see a guide dog with someone, please pay <b>attention</b> to the person, too.<br><small>ええ。もし盲導犬といっしょにいる人を見かけたら、その人にも気を配ってください。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "assistance",
    "k": "アスィスタンス",
    "m": "助け",
-   "ex": "They might need <b>assistance</b> from you.<br><small>その人はあなたの助けが必要かもしれません。</small>"
+   "ex": "They might need <b>assistance</b> from you.<br><small>その人はあなたの助けが必要かもしれません。</small>",
+   "p": [
+    1
+   ]
   },
   {
    "t": "単語",
    "e": "puppies",
    "k": "パピズ",
    "m": "子犬",
-   "ex": "As <b>puppies</b>, they spend ten months of their lives with puppy walkers.<br><small>子犬のとき、彼らは生涯のうち10か月をパピーウォーカーとすごします。</small>"
+   "ex": "As <b>puppies</b>, they spend ten months of their lives with puppy walkers.<br><small>子犬のとき、彼らは生涯のうち10か月をパピーウォーカーとすごします。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "spend",
    "k": "スペンド",
    "m": "すごす",
-   "ex": "As puppies, they <b>spend</b> ten months of their lives with puppy walkers.<br><small>子犬のとき、彼らは生涯のうち10か月をパピーウォーカーとすごします。</small>"
+   "ex": "As puppies, they <b>spend</b> ten months of their lives with puppy walkers.<br><small>子犬のとき、彼らは生涯のうち10か月をパピーウォーカーとすごします。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "comfortable",
    "k": "カンファタブル",
    "m": "落ち着いた・快適な",
-   "ex": "They need to learn to be <b>comfortable</b> with people.<br><small>彼らは人といっしょにいて落ち着いていられるようになる必要があります。</small>"
+   "ex": "They need to learn to be <b>comfortable</b> with people.<br><small>彼らは人といっしょにいて落ち着いていられるようになる必要があります。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "basic",
    "k": "ベイスィック",
    "m": "基本的な",
-   "ex": "They also learn <b>basic</b> social rules because it&#x27;s essential for guide dogs.<br><small>盲導犬にとって不可欠なので、基本的な社会のルールも学びます。</small>"
+   "ex": "They also learn <b>basic</b> social rules because it&#x27;s essential for guide dogs.<br><small>盲導犬にとって不可欠なので、基本的な社会のルールも学びます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "social",
    "k": "ソウシャル",
    "m": "社会の",
-   "ex": "They also learn basic <b>social</b> rules because it&#x27;s essential for guide dogs.<br><small>盲導犬にとって不可欠なので、基本的な社会のルールも学びます。</small>"
+   "ex": "They also learn basic <b>social</b> rules because it&#x27;s essential for guide dogs.<br><small>盲導犬にとって不可欠なので、基本的な社会のルールも学びます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "rules",
    "k": "ルールズ",
    "m": "ルール",
-   "ex": "They also learn basic social <b>rules</b> because it&#x27;s essential for guide dogs.<br><small>盲導犬にとって不可欠なので、基本的な社会のルールも学びます。</small>"
+   "ex": "They also learn basic social <b>rules</b> because it&#x27;s essential for guide dogs.<br><small>盲導犬にとって不可欠なので、基本的な社会のルールも学びます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "essential",
    "k": "イセンシャル",
    "m": "不可欠な",
-   "ex": "They also learn basic social rules because it&#x27;s <b>essential</b> for guide dogs.<br><small>盲導犬にとって不可欠なので、基本的な社会のルールも学びます。</small>"
+   "ex": "They also learn basic social rules because it&#x27;s <b>essential</b> for guide dogs.<br><small>盲導犬にとって不可欠なので、基本的な社会のルールも学びます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "training",
    "k": "トレイニング",
    "m": "訓練",
-   "ex": "When the dogs are one year old, they go to a <b>training</b> center.<br><small>犬が1歳になると、訓練センターに行きます。</small>"
+   "ex": "When the dogs are one year old, they go to a <b>training</b> center.<br><small>犬が1歳になると、訓練センターに行きます。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "pass",
    "k": "パス",
    "m": "合格する",
-   "ex": "They have to <b>pass</b> some tests before they can work as guide dogs.<br><small>盲導犬として働けるようになる前に、いくつかの試験に合格しなければなりません。</small>"
+   "ex": "They have to <b>pass</b> some tests before they can work as guide dogs.<br><small>盲導犬として働けるようになる前に、いくつかの試験に合格しなければなりません。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "retire",
    "k": "リタイア",
    "m": "引退する",
-   "ex": "After eight years, they <b>retire</b>.<br><small>8年後、彼らは引退します。</small>"
+   "ex": "After eight years, they <b>retire</b>.<br><small>8年後、彼らは引退します。</small>",
+   "p": [
+    2
+   ]
   },
   {
    "t": "単語",
    "e": "raise",
    "k": "レイズ",
    "m": "育てる",
-   "ex": "According to the website, people can become puppy walkers and <b>raise</b> future guide dogs.<br><small>ウェブサイトによると、パピーウォーカーになって将来の盲導犬を育てることができるそうです。</small>"
+   "ex": "According to the website, people can become puppy walkers and <b>raise</b> future guide dogs.<br><small>ウェブサイトによると、パピーウォーカーになって将来の盲導犬を育てることができるそうです。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "experience",
    "k": "イクスピアリエンス",
    "m": "経験",
-   "ex": "I think so. It&#x27;ll be a good <b>experience</b> for you.<br><small>そう思うよ。あなたにとっていい経験になるよ。</small>"
+   "ex": "I think so. It&#x27;ll be a good <b>experience</b> for you.<br><small>そう思うよ。あなたにとっていい経験になるよ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "parents",
    "k": "ペアレンツ",
    "m": "両親",
-   "ex": "You should talk to your <b>parents</b> about it.<br><small>そのことについてご両親と話したほうがいいわ。</small>"
+   "ex": "You should talk to your <b>parents</b> about it.<br><small>そのことについてご両親と話したほうがいいわ。</small>",
+   "p": [
+    3
+   ]
   },
   {
    "t": "単語",
    "e": "introduce",
    "k": "イントロデュース",
    "m": "紹介する",
-   "ex": "I&#x27;m going to <b>introduce</b> a volunteer group.<br><small>あるボランティアグループを紹介します。</small>"
+   "ex": "I&#x27;m going to <b>introduce</b> a volunteer group.<br><small>あるボランティアグループを紹介します。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "rescue",
    "k": "レスキュー",
    "m": "救助する",
-   "ex": "It&#x27;s a group to <b>rescue</b> dogs and take care of them in shelters.<br><small>それは犬を救助して、保護施設で世話をするためのグループです。</small>"
+   "ex": "It&#x27;s a group to <b>rescue</b> dogs and take care of them in shelters.<br><small>それは犬を救助して、保護施設で世話をするためのグループです。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "shelters",
    "k": "シェルタズ",
    "m": "保護施設",
-   "ex": "It&#x27;s a group to rescue dogs and take care of them in <b>shelters</b>.<br><small>それは犬を救助して、保護施設で世話をするためのグループです。</small>"
+   "ex": "It&#x27;s a group to rescue dogs and take care of them in <b>shelters</b>.<br><small>それは犬を救助して、保護施設で世話をするためのグループです。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "feed",
    "k": "フィード",
    "m": "えさをやる",
-   "ex": "They <b>feed</b> them, walk them, and wash their bodies.<br><small>犬にえさをやり、散歩させ、体を洗います。</small>"
+   "ex": "They <b>feed</b> them, walk them, and wash their bodies.<br><small>犬にえさをやり、散歩させ、体を洗います。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "members",
    "k": "メンバズ",
    "m": "メンバー",
-   "ex": "One of the group <b>members</b> said to me, &quot;We hope all the dogs have happy lives.&quot;<br><small>メンバーの一人が私に「すべての犬が幸せな生活を送れることを願っています」と言いました。</small>"
+   "ex": "One of the group <b>members</b> said to me, &quot;We hope all the dogs have happy lives.&quot;<br><small>メンバーの一人が私に「すべての犬が幸せな生活を送れることを願っています」と言いました。</small>",
+   "p": [
+    4
+   ]
   },
   {
    "t": "単語",
    "e": "join",
    "k": "ジョイン",
    "m": "参加する",
-   "ex": "I&#x27;m going to <b>join</b> them again. Why don&#x27;t you join us?<br><small>私はまた参加するつもりです。あなたもいっしょに参加しませんか？</small>"
+   "ex": "I&#x27;m going to <b>join</b> them again. Why don&#x27;t you join us?<br><small>私はまた参加するつもりです。あなたもいっしょに参加しませんか？</small>",
+   "p": [
+    4,
+    5
+   ]
   }
  ],
  "kana": {
