@@ -253,7 +253,12 @@ if (window.DRILL_YEARS) Object.keys(SETS).forEach(function(y){ if (window.DRILL_
 var qs = new URLSearchParams(location.search);
 var YEAR = qs.get("y") || "2026";
 var list = SETS[YEAR] || SETS[Object.keys(SETS).sort().pop()];
+/* 教科書本文のセット（定期試験対策。?set=nh2u6 のように年度なしで開く。データは tools/honbun_drill で作る） */
+var HONBUN = qs.get("set") && !qs.get("y") && !Object.keys(SETS).some(function(y){ return SETS[y].some(function(x){ return x[0] === qs.get("set"); }); });
+if (HONBUN) list = [[qs.get("set"), ""]];
 var SET = qs.get("set") || list[0][0];
+/* 大問の呼び名（入試＝「大問1」、教科書本文＝「Part 1」など daimon の name） */
+function dLabel(n){ if (D && D.kind === "honbun"){ var d = D.daimon.filter(function(x){ return x.n === +n; })[0]; return d ? d.name.split("　")[0] : "Part " + n; } return "大問" + n; }
 var D = null;
 var app = document.getElementById("app"), dock = document.getElementById("dock"), dockIn = document.getElementById("dockIn");
 var au = document.getElementById("au");
@@ -335,19 +340,19 @@ function home(){
   if (list.length > 1){
     h += '<div class="seg">' + list.map(function(s){ return '<button type="button" data-set="' + s[0] + '" aria-pressed="' + (s[0] === SET) + '">' + esc(s[1]) + "</button>"; }).join("") + "</div>";
   }
-  h += '<div class="hello"><div class="mascot">🦉</div><div class="say">' + esc(pick(["1問ずつでOK！まずは大問1つからやってみよう", "まちがえても大丈夫。解説がすぐ出るよ", "自信がないときは「🤔なんとなく」をタップ！", "今日は何問いける？"])) + "</div></div>";
-  h += '<button type="button" class="mode a" id="mAll"><span class="big">🎯 問題チャレンジ</span><span class="sm">入試の問題を1問ずつ（全' + tot + '問）。まちがえた問題だけ解説が出る</span><span class="em">🔥</span></button>';
-  h += '<button type="button" class="mode b" id="mChk"><span class="big">🧠 覚えるチェッカー</span><span class="sm">この年の単語・熟語・連語・文法（' + D.words.length + '個）。まちがえたら最後に覚えて再テスト</span><span class="em">✨</span></button>';
-  h += '<div class="h2">大問ごとにチャレンジ（短く終わる）</div><div class="dgrid">';
+  h += '<div class="hello"><div class="mascot">🦉</div><div class="say">' + esc(pick([(D.kind === "honbun" ? "1問ずつでOK！まずは Part 1つからやってみよう" : "1問ずつでOK！まずは大問1つからやってみよう"), "まちがえても大丈夫。解説がすぐ出るよ", "自信がないときは「🤔なんとなく」をタップ！", "今日は何問いける？"])) + "</div></div>";
+  h += '<button type="button" class="mode a" id="mAll"><span class="big">🎯 問題チャレンジ</span><span class="sm">' + esc(D.txtA || ("入試の問題を1問ずつ（全" + tot + "問）。まちがえた問題だけ解説が出る")) + '</span><span class="em">🔥</span></button>';
+  h += '<button type="button" class="mode b" id="mChk"><span class="big">🧠 覚えるチェッカー</span><span class="sm">' + esc(D.txtB || ("この年の単語・熟語・連語・文法（" + D.words.length + "個）。まちがえたら最後に覚えて再テスト")) + '</span><span class="em">✨</span></button>';
+  h += '<div class="h2">' + esc(D.txtD || "大問ごとにチャレンジ（短く終わる）") + '</div><div class="dgrid">';
   D.daimon.forEach(function(d){
     var n = D.qs.filter(function(q){ return q.d === d.n; }).length, b = best["d" + d.n];
-    h += '<button type="button" class="dbtn" data-d="' + d.n + '"><span class="ic">' + d.icon + '</span><span class="nm">大問' + d.n + "　" + esc(d.name) + '</span><span class="st">' + n + "問" + (b != null ? '　<span class="stars">' + starStr(b) + "</span>" : "　まだ") + "</span></button>";
+    h += '<button type="button" class="dbtn" data-d="' + d.n + '"><span class="ic">' + d.icon + '</span><span class="nm">' + (D.kind === "honbun" ? "" : "大問" + d.n + "　") + esc(d.name) + '</span><span class="st">' + n + "問" + (b != null ? '　<span class="stars">' + starStr(b) + "</span>" : "　まだ") + "</span></button>";
   });
   var g = D.qs.filter(function(q){ return q.gram; }).length;
   h += '<button type="button" class="dbtn" data-d="g"><span class="ic">🧩</span><span class="nm">文法の問題だけ</span><span class="st">' + g + "問" + (best.g != null ? '　<span class="stars">' + starStr(best.g) + "</span>" : "　まだ") + "</span></button>";
   h += "</div>";
   h += '<p class="note">🤔「なんとなく」をタップしてから答えると、正解でも解説が出ます。解説でもわからないときは「もっとくわしく」。記録はこの機種だけに残ります。</p>';
-  h += '<p class="copy">学習空間　深谷上柴教室（入試問題の著作権は出題者および各原著作者に帰属します）</p>';
+  h += '<p class="copy">' + esc(D.copy || "学習空間　深谷上柴教室（入試問題の著作権は出題者および各原著作者に帰属します）") + '</p>';
   app.innerHTML = h;
   app.querySelectorAll("[data-set]").forEach(function(b){ b.onclick = function(){ SET = b.getAttribute("data-set"); loadSet(SET, function(d){ D = d; home(); }); }; });
   document.getElementById("mAll").onclick = function(){ startQuiz(D.qs.slice(), "all", "全部の問題"); };
@@ -356,7 +361,7 @@ function home(){
     b.onclick = function(){
       var k = b.getAttribute("data-d");
       if (k === "g") startQuiz(D.qs.filter(function(q){ return q.gram; }), "g", "文法の問題");
-      else startQuiz(D.qs.filter(function(q){ return q.d === +k; }), "d" + k, "大問" + k);
+      else startQuiz(D.qs.filter(function(q){ return q.d === +k; }), "d" + k, dLabel(k));
     };
   });
 }
@@ -376,7 +381,7 @@ function hudHTML(){
 }
 function tagHTML(q){
   var cls = q.gram ? "g" : q.tag === "リスニング" ? "l" : q.tag === "単語" ? "w" : q.tag === "会話" ? "k" : "";
-  return '<div class="qtag"><span>大問' + q.d + " " + esc(q.no) + '</span><span class="' + cls + '">' + esc(q.tag) + "</span></div>";
+  return '<div class="qtag"><span>' + esc(dLabel(q.d)) + " " + esc(q.no) + '</span><span class="' + cls + '">' + esc(q.tag) + "</span></div>";
 }
 var LETTERS = ["ア", "イ", "ウ", "エ", "オ"];
 function showQ(){
@@ -508,7 +513,7 @@ function result(){
     '<div class="kpis"><div>⭐ ' + Q.pts + "<small>ポイント</small></div><div>🔥 " + Q.maxCombo + "<small>最大連続</small></div><div>🤔 " + Q.res.filter(function(r){ return r.um; }).length + "<small>なんとなく</small></div></div></div>";
   if (rv.length){
     h += '<div class="h2">もう一度見ておきたい問題（❌まちがい・🤔なんとなく）</div><div class="rv">' + rv.map(function(x){
-      return '<div class="' + (x.r.ok ? "hm" : "") + '">' + (x.r.ok ? "🤔 " : "❌ ") + "<b>大問" + x.q.d + " " + esc(x.q.no) + "</b>　" + x.q.q.replace(/<br>/g, " ") + "</div>";
+      return '<div class="' + (x.r.ok ? "hm" : "") + '">' + (x.r.ok ? "🤔 " : "❌ ") + "<b>" + esc(dLabel(x.q.d)) + " " + esc(x.q.no) + "</b>　" + x.q.q.replace(/<br>/g, " ") + "</div>";
     }).join("") + "</div>";
   }
   app.innerHTML = h;
