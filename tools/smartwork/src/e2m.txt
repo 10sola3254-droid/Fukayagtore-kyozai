@@ -1,0 +1,106 @@
+# 英語の学校ワーク 中2 三尻中（Here We Go! 2 準拠）。書き方は e1.txt と同じ。ページは e2m.src.json の通し番号。答えはワークに解答がないため自分で解いたもの
+== 52|Unit 5-3 It is ～（for 人）to …「（人が）…するのは～です」|p.52〜53|1-2|[[It is ＋ 様子 ＋ to ＋ 動詞のもとの形]]＝「…することは～です」。はじめの It は「それは」と訳さない。\n「（人）にとって」は、to の前に [[for ＋ 人]] を置く（for me・for him・for us）。
+@1:495 A1 #it
+[It] is interesting / to read books. = おもしろいです / 本を読むのは !本当の主語は to read books（本を読むこと）。長いのでうしろに置き、前には形だけの主語 It を置く。That は使わない
+It is easy / [to] use computers. = 簡単です / コンピュータを使うのは !うしろが動詞の use なので to。for のうしろに来るのは「人」
+It is fun / for me / to [sing] / together. = 楽しいです / 私にとって / 歌うのは / いっしょに !to のあとは動詞のもとの形。singing にしない
+@1:724 A2 #it
+It's necessary / [to] clean your room. = 必要です / 部屋を掃除することは !「掃除すること」＝to clean
+[It's] exciting / [for] me / [to] play soccer. = わくわくします / 私にとって / サッカーをするのは !「私にとって」＝for me。It is を1語にした It's を入れる
+[It's] important / [to] [try] / many times. = 重要です / 挑戦することは / 何度も !「挑戦する」＝try。to try で「挑戦すること」
+@1:912 A3 #it
+It is interesting / for [me] / to read books. = おもしろいです / 私にとって / 本を読むのは !for のうしろは「～を・～に」の形。I → me
+It's necessary / for [us] / to study. = 必要です / 私たちが / 勉強することは !for のうしろは「～を・～に」の形。we → us
+@2:62 語句 #voc b=208 | 97,88 361,88 97,115 361,115 97,142 399,142 97,169 97,196
+[schedule] = 予定（表） !schedule＝予定（表）、スケジュール
+drink [water] = 飲む / 水を !water＝水。数えられないので a も s もつけない
+a bus [route] = バスの経路 !route＝経路、ルート
+the [content] / of an email = 内容 / メールの !content＝内容、中身。contents と書くこともある
+[useful] information = 有用な情報 !useful＝有用な、役に立つ。use（使う）＋ ful
+try [again] = もう一度やってみる !again＝もう一度、再び
+[Let's] [see]. = ええっと !Let's see.＝ええっと、そうですね（考えているときに言う）。Let me see. も同じ意味だが、空らんが2つなので Let's see.
+Please / [remember] [to] / buy eggs. = どうか / 忘れずに～して / たまごを買う !remember to ～＝忘れずに～する、～することを覚えている
+@2:270 B1 #it | 88,295 88,350 88,406
+[It is important] / [to enjoy our lives]. = 重要です / 自分たちの生活を楽しむことは !It is → 重要（important）→ to enjoy（楽しむこと）→ our lives の順
+[It's exciting] / [for him] / [to catch fish]. = わくわくします / 彼にとって / 魚を捕まえることは !「彼にとって」for him は、to catch の前に置く
+[Is it necessary] / [for us] / [to eat breakfast]? = 必要ですか / 私たちにとって / 朝食を食べることは !「～ですか」なので Is を It の前に出す。そのあとの順番はふつうの文と同じ
+@2:505 B2 #it | 288,580 288,632 287,681
+It's difficult / to [study] [math]. = 難しいです / 数学を勉強することは !表は「数学＝難しい」。to のあとは動詞のもとの形 study
+[It's] [exciting] / to study history. = わくわくします / 歴史を勉強することは !表は「歴史＝わくわくする」。人が「わくわくしている」は excited、ものごとが「わくわくさせる」は exciting
+It's / [necessary] [to] / study English. = ～です / 必要な / 英語を勉強することは !表は「英語＝必要」。necessary のあとに to study と続ける
+@2:747 B3 #itx L=(1)①,(1)②,(2) b=985 | 282,845 282,873 282,914
+[It's interesting] / [for me] / [to play the guitar.] = おもしろいです / 私にとって / ギターを弾くことは !表の「興味のあること」から1つ選ぶ。ほかに to speak English（英語を話す）／to study science（理科を勉強する）
+[It's difficult] / [for me] / [to get up early.] = 難しいです / 私にとって / 早起きすることは !表の「難しいこと」から1つ選ぶ。ほかに to understand math（数学を理解する）。2つの文は、ちがう内容にする
+[It's fun] / [for me] / [to play video games.] = 楽しいです / 私にとって / テレビゲームをすることは !自分のことを書く。It's ＋ 様子（interesting・difficult・easy・fun）＋ for me ＋ to ＋ 動詞のもとの形
+== 54|Unit 5 まとめテスト|p.54〜55|3-4|Unit 5 のまとめ。[[must]]＝～しなければならない、[[must not]]＝～してはいけない。\n[[have to]]＝～する必要がある、[[don't have to]]＝～する必要はない。[[It is ～ (for 人) to …]]＝（人が）…するのは～です。
+@3:142 テスト1 #jd
+You / [have] to clean / your room. = あなたは / 掃除しなければなりません / 自分の部屋を !うしろに to があるので have。must のうしろには to を置かない
+You / [don't] have to sleep / before nine. = あなたは / 寝る必要はありません / 9時より前に !主語が You なので don't。doesn't は、主語が1人（I・you 以外）のとき
+I / [must] stay home. = 私は / 家にいなければなりません !うしろがすぐ動詞の stay なので must。have を使うなら have to stay
+It is interesting / [to read] / many kinds of books. = おもしろいです / 読むことは / たくさんの種類の本を !to のあとは動詞のもとの形 read #it
+@3:345 テスト2 #jd
+[Do I have] to go / to the library? = 私は行く必要がありますか / 図書館へ !have to の疑問文は、主語の前に Do を置く。have を前に出さない（Have I to ～ は×）
+Meg / [has to] check / today's weather. = メグは / 確認する必要があります / 今日の天気を !主語の Meg は1人なので has to。to のあとはもとの形なので checks → check
+It's fun / [for them] / to catch fish. = 楽しいです / 彼らにとって / 魚を捕まえることは !「彼らにとって」＝for them。for のうしろは they ではなく them #it
+@3:603 テスト3 #ph2
+[Go] [into] / the room. = 入りなさい / 部屋に !go into ～＝「～の中へ入る」。Come into the room.（部屋の中から「入って」と言うとき）でもよい
+Stay / [away] [from] the car. = いなさい / 車から離れて
+@3:761 テスト4 #jd
+You / [must not play baseball] / [here]. = あなたは / 野球をしてはいけません / ここで !「～してはいけない」＝must not ＋ 動詞のもとの形。here（ここで）は最後
+[It is easy] / [for me] / [to make dinner]. = 簡単です / 私にとって / 夕食を作ることは !It is easy → for me → to make dinner の順 #it
+It will be rainy. = 雨が降るでしょう // You / [don't have to walk] / [our dog]. = あなたは / 散歩させる必要はありません / 私たちのイヌを !walk ＋ 動物＝「～を散歩させる」。don't have to ～＝「～する必要はない」
+@4:75 テスト5 #jd b=270
+[You don't have to] / [buy eggs.] = あなたは～する必要はありません / たまごを買う !「買わなくていい」＝don't have to buy。don't need to buy でもよい #jdx
+[You must not eat] / [cookies.] = あなたは食べてはいけません / クッキーを !「食べたらダメ」＝must not eat。Don't eat cookies. でもよい #jdx
+@4:310 テスト6 #read b=855
+P The event at Mizuho Park / starts at ten / next Saturday. = みずほ公園でのイベントは / 10時に始まります / 次の土曜日の
+P You must go / to the park / by nine forty-five. = 行かなければなりません / 公園に / 9時45分までに
+P Take a bus / from Minami Station / and get off / at Mizuho Park. = バスに乗りなさい / 南駅から / そして降りなさい / みずほ公園で
+P It takes / fifteen minutes. = （時間が）かかります / 15分
+P Students from many countries / come to the event. = たくさんの国から来た生徒が / イベントに来ます
+P During the event, / everyone must talk / in English. = イベントの間は / みんな話さなければなりません / 英語で
+P You must not talk / in Japanese. = 話してはいけません / 日本語で
+P Take a lunch / with you / to eat / with the other students. = 昼食を持ってきなさい / あなたといっしょに / 食べるために / ほかの生徒たちと
+P Water, orange juice, tea, and coffee / are free, / so you don't have to take / anything to drink. = 水・オレンジジュース・お茶・コーヒーは / 無料です / だから持ってくる必要はありません / 飲み物を
+P It's fun to talk / a lot / with the students / from other countries. = 話すのは楽しいです / たくさん / 生徒たちと / ほかの国から来た
+P Enjoy the event! = イベントを楽しんで
+[It's fun to talk] / a lot / with the students / from other countries. = 話すのは楽しいです / たくさん / 生徒たちと / ほかの国から来た !「～するのは楽しい」＝It's fun to ～（It is fun to talk でもよい）。( ) のうしろに a lot があるので、talk まで補う #it
+>(a) 30　(b) 15　(c) 10　(d) 英語　(e) 昼食（お弁当）　(f) 飲み物 | (a) 公園に着くのは by nine forty-five（9時45分まで）、バスは fifteen minutes（15分）かかる。9時45分の15分前なので 9時30分。(b) It takes fifteen minutes. ＝ 15分。(c) starts at ten ＝ 10時。(d) must talk in English ＝ 英語で話す。(e) Take a lunch with you ＝ 昼食を持ってくる。(f) don't have to take anything to drink ＝ 飲み物はいらない。
+== 56|文法2 助動詞（can・will・must・may・should・have to）|p.56|5-5|助動詞は、動詞に意味をつけ加える言葉。[[助動詞 ＋ 動詞のもとの形]]。主語が何でも同じ形。\n[[must not]]＝～してはいけない（禁止）、[[don't have to]]＝～する必要はない。意味がまったくちがう。
+@5:628 文法1 #jd
+Kazuya / [can] play the guitar. = 和也は / ギターを弾くことができます !「～できます」＝can。主語が1人でも play に s はつけない
+[May] I use / this computer? = 使ってもよいですか / このコンピュータを !「～してもよいですか」＝May I ～?
+My sister / [has to] go to school / at seven. = 私の姉は / 学校に行く必要があります / 7時に !「～する必要がある」＝have to。主語の My sister は1人なので has to
+@5:845 文法2 #jd
+You / [must not] run / in this room. = あなたは / 走ってはいけません / この部屋で !否定文は、助動詞のうしろに not を置く。don't must とは言わない。1語で mustn't でもよい
+[Aya doesn't have to study] / [today.] = 綾は勉強する必要がありません / 今日は !have to の否定文は don't／doesn't を使う。主語の Aya は1人なので doesn't have to
+== 58|Daily Life 5 電車の乗り換え|p.58|6-6|道をたずねる：[[Could you tell me the way to ～?]]＝「～への行き方を教えていただけますか」。\n案内する：[[Take ～ and get off at …]]＝「～に乗って、…で降りてください」、[[Change to ～]]＝「～に乗り換えてください」。
+@6:426 単語 #voc b=505 | 102,461 221,461 344,461 465,461 588,464
+[market] = 市場 !market＝市場、マーケット
+[subway] = 地下鉄 !subway＝地下鉄
+[tower] = 塔、タワー !tower＝塔、タワー
+[ticket] = 切符、チケット !ticket＝切符、チケット
+[follow] = ～の後について行く（来る） !follow＝～の後について行く。Follow me.（私についてきてください）でよく使う
+@6:540 表現 #tr
+[Get] [off] / at Gojo Station. = 降りてください / 五条駅で
+[Change] [to] / the Namboku Line. = 乗り換えてください / 南北線に
+@6:643 会話 #tr
+[Could you tell me] / [the way] / [to the city hospital?] = 私に教えていただけますか / 道を / 市立病院への !相手が「電車に乗って市民病院前で降りて」と答えているので、病院への行き方をたずねる文
+[Do you know] / [how to buy] / [a train ticket?] = あなたは知っていますか / 買い方を / 電車の切符の !相手が No.（知りません）と答え、「どうやるか教えて」とたのんでいるので、Do you know ～? の文
+[Sure.] = もちろん // [I'll show you.] = お見せしましょう // [Follow me,] / [please.] = 私についてきて / ください !相手が Thank you.（ありがとう）と言っているので、助けてあげる文
+== 59|Daily Life 6 体調不良|p.59|7-7|体調をきく：[[What's the matter?]]＝どうしましたか。相手のようすを言う：[[You look ～.]]＝～のようですね。\n助言する：[[I think you should ～.]]＝～したほうがよいと思います。
+@7:363 単語 #voc b=440 | 96,397 217,397 334,398 449,395 567,397
+dizzy = [目まいがする] #ej
+stomachache = [腹痛] #ej
+pale = [（顔色が）青白い] #ej
+[headache] = 頭痛 !headache＝頭痛。head（頭）＋ ache（痛み）
+[doctor] = 医者、医師 !doctor＝医者、医師
+@7:478 表現 #ta
+You / [look] [tired]. = あなたは / 疲れているようですね
+I think / you should [lie] [down]. = 私は思います / 横になったほうがよいと
+[Are] [you] OK? = 大丈夫ですか !OK は様子を表す言葉なので、be動詞の文。Do you ～ は使わない
+I'll [take] you / [to] the station. = 私があなたを連れて行きましょう / 駅へ
+@7:667 会話 #ta
+[I feel a little cold.] = 少し寒いです !「顔色が悪いよ、マイク」と言われたマイクの答え。自分の体調を言う文
+[You should go to bed] / [soon.] = 寝たほうがいいよ / すぐに !should ～＝「～したほうがよい」という助言。体調が悪いマイクにすすめている
+[Do you want] / [some hot milk?] = ほしいですか / 温かい牛乳が !マイクが Yes, please.（はい、お願いします）と答えているので、ものをすすめる文

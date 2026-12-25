@@ -38,7 +38,7 @@ def sen(s):
     A = re.sub(r' … ', ' … ', ' '.join(an)); ja = re.findall(r'\[([^\]]*)\]', j)
     return dict(dash=dash, C=C, pl=pl, A=A or (ja[0] if ja else ''), parts=[a for a, _ in parts], jaA=bool(ja))
 # ================ 英文（1語ずつカタカナ）＋区切りの下に日本語
-SPW = {'a.m.': 'エイエム', 'p.m.': 'ピーエム', 'u.k.': 'ユーケイ', 'mt.': 'マウント', '&': ''}
+SPW = {'1st': 'ファースト', '2nd': 'セカンド', '3rd': 'サード', '7th': 'セヴンス', '15th': 'フィフティーンス', '10th': 'テンス', '20th': 'トゥエンティイス', '25th': 'トゥエンティフィフス', '$10': 'テンダラーズ', '$15': 'フィフティーンダラーズ', 'a.m.': 'エイエム', 'p.m.': 'ピーエム', 'u.k.': 'ユーケイ', 'mt.': 'マウント', '&': ''}
 RDP = re.compile(r"(mother (?:\[?did not )?read (?:the newspaper|this book)|Jun read it|^I read a book / about|^I read a book about)")
 def _kw(w, nx, red):
     lw = w.lower().strip('“”"\',!?()'); lw = lw if lw in SPW else lw.rstrip('.,')

@@ -838,6 +838,8 @@
   // 理科の見出し（学校ごとに、はじめのページ番号 → 見出し）
   var RIKA_WORK_GROUPS = {
     "中1 上柴中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]], "中1 幡羅中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]],
+    "中2 三尻中 英語": [[52, "Unit 5　It is ～（for 人）to …"], [56, "文法2　助動詞"], [58, "Daily Life 5・6"]],   // 2026-12-25
+    "中1 上柴中 英語": [[105, "Unit 8　want to ～・look"], [117, "Real Life English 4・長文（My Life in Japan 5・Active Reading 3）"], [120, "Unit 9　過去形"], [132, "Real Life English 5・文法のまとめ7・長文（My Life in Japan 6・Active Reading 4）"], [136, "Unit 10　was・were・There is ～"], [148, "Real Life English 6・文法のまとめ8・長文・Let's Read"]],
     "中2 上柴中 英語": [[70, "Unit 5　be動詞＋形容詞＋that・think that"], [78, "Unit 6　比較（-er・-est・more・most・better・best・as ～ as）"], [92, "Real Life English 6・Stage Activity 2・読解のコツ"]], "中2 藤沢中 英語": [[78, "Unit 6　比較（-er・-est・more・most・better・best・as ～ as）"], [92, "Real Life English 6・Stage Activity 2・読解のコツ"]],   // 英語の学校ワーク（2026-12-25）
     "中2 上柴中": [[86, "天気"], [106, "電気"]], "中2 江南中": [[86, "天気"], [106, "電気"]],
     "中2 川本中": [[71, "天気"], [92, "電気"]], "中2 三尻中": [[71, "天気"], [92, "電気"]],
