@@ -610,6 +610,9 @@
   }
   /* 見やすいレイアウト（先生の指示：2026-12-25）：教材の種類＝同じ大きさのカード、単元＝見出しをタップで開く「たたみ」。
        最初は先頭の見出しだけ開く。開いた見出しはタブを閉じるまで覚える（teikiTab.open。教材からもどっても同じ所が開いている） */
+  // GKT 冬休みの宿題は、2027年1月15日からは種類のいちばん後ろへ（先生の指示：2026-12-25）。日付は生徒の機種の時計で見る
+  var GKT_LATE = new Date(2027, 0, 15);
+  function isLateKind(k) { return /^GKT/.test(k.kind) && new Date() >= GKT_LATE; }
   function kindNote(sub, k) {
     if (/^GKT/.test(k.kind)) return "学力アップ問題集";
     if (/冬休み課題$/.test(k.kind)) return "問題と解説";
@@ -745,6 +748,7 @@
     var fuyu = works.filter(isFuyu);
     if (fuyu.length) by[FUYU] = fuyu.map(function (w) { var k = (by[smartSubject(w)] || []).filter(function (x) { return x.smart === w; })[0]; return { kind: fuyuName(w), smart: w, item: k && workKind(w) === "冬休み課題" ? k.item : undefined }; }).sort(function (a, b) { function k(x) { return /期末/.test(x.kind) ? 1 : /^数学/.test(x.kind) ? 0 : 2; } return k(a) - k(b); });
     if (by["国語"]) by["国語"].sort(function (a, b) { return (b.smart ? 1 : 0) - (a.smart ? 1 : 0); });   // 国語は学校ワーク（番号ごとの解説・教科書つき）を先に
+    Object.keys(by).forEach(function (sj) { by[sj] = by[sj].filter(function (k) { return !isLateKind(k); }).concat(by[sj].filter(isLateKind)); });
     var subs = Object.keys(by).sort(function (a, b) {
       if (a === FUYU || b === FUYU) return a === FUYU ? -1 : 1;
       var x = TEIKI_SUBJECTS.indexOf(a), y = TEIKI_SUBJECTS.indexOf(b);
