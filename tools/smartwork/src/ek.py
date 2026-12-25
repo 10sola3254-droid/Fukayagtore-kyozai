@@ -436,7 +436,10 @@ def ybot(u, d, k=None):
         h = 118 if e['ja'] is not None else 62 + 27 * (n - 1); h = max(h, g[len(g) // 2] - 8 if g and not d['e']['P'] else 0, 105 if n > 1 else 0, 82 if len(I) == 1 or 'pic' in d['e']['fl'] else 0)
         if d['e']['P'] and n > 1: h = 175
         end = I[-1]['y'] + h
-    if k is not None and k + 1 < len(I): end = I[k + 1]['y'] - 14
+    if k is not None:
+        if I[k].get('b'): return min(I[k]['b'], bt)      # 下はしを決めてある（語句の2列。ekm.py）
+        lo = [q for q in I[k + 1:] if q['y'] > I[k]['y'] + 6]      # 同じ行の右の問題はとばす
+        if lo: end = lo[0]['y'] - 14
     return min(end, bt)
 def crop_doc(f):
     import pymupdf
@@ -470,7 +473,7 @@ def item(u, d, n, k):
     if not MODE['ez']:
         h = hd + badge(d, n, t, f'<b class="ra">{A}</b>') + ''.join(line(s) for s in it['S'])
         return h + f'<div class="rw">{T(w)}</div></div>'
-    y1 = ybot(u, d, k); im = crop(src, t['x'] - 12, t['y'] - 15, d['xr'], min(y1, t['y'] + 330), 590)
+    y1 = ybot(u, d, k); im = crop(src, t['x'] - 12, t['y'] - 15, t.get('xr') or d['xr'], min(y1, t['y'] + 330), 590)
     h = hd + badge(d, n, t) + f'<div class="rq">{im}</div>'; z = 0
     if it['S']:
         z += 1; h += km(z, '英語は、この順番で言う', '<div data-wide>' + ''.join(line(s, blank=True) for s in it['S']) + '</div>', '')

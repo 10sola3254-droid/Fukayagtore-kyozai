@@ -1,0 +1,256 @@
+# 英語 学校ワーク 中1 三尻中（Here We Go! 準拠）。書き方は e1.txt と同じ ＋ ekm.py の先頭（位置は @ の行、{番号}、（例））
+== 72|Daily Life 4 道のたずね方・How long ～?|p.72〜73|1-2|行き方をたずねる：[[How can I get to ～?]]（～へはどうやって行けばいいですか）。\n時間をたずねる：[[How long does it take?]]（どれぐらい時間がかかりますか）― It takes ～ minutes.（～分かかります）。\n道案内：Go straight.（まっすぐ行く）／ Turn right〔left〕 at ～.（～を右〔左〕に曲がる）。
+@1:533 A❶ #way | 59,678 59,707 58,737
+[How] / can I get / to the festival? = どうやって / 私は行けますか / お祭りに !行き方（方法）をたずねているので How
+[How] / do you come / to the library? = どうやって / あなたは来ますか / 図書館に !「何を」ではなく「どうやって」なので How
+[How long] / does it take / to the park? = どれぐらい（の時間） / かかりますか / 公園まで
+@1:800 A❷ #way | 58,838 58,899 58,960 57,1022
+[How] / [can] I get / to Asahi Junior High School? = どうやって / 私は行けますか / 朝日中学校へ
+[Turn] [right] / at that corner / and [go] straight. = 右に曲がって / あの角を / そしてまっすぐ行ってください
+How [long] / does [it] [take] / to the school? = どれぐらい（の時間） / かかりますか / 学校まで !時間を表す文の主語は it（「それは」と訳さない）
+About 15 minutes / [on] [foot]. = 約15分です / 徒歩で
+@2:42 語句 #vo | 73,83 376,84 73,114 376,115 73,145 376,145 74,176 74,206 74,237
+[museum] = 博物館
+[corner] = （道の）曲がり角
+[street] = 通り
+on his [left] = 彼の左に !「～の右に」は on one's right
+a [long] way = 長い道のり
+walk [straight] = まっすぐ歩く
+[along] the river = 川に沿って
+[get] to the station = 駅に着く !get to ～＝「～に着く」
+It takes ten minutes / [on] [foot]. = 10分かかります / 徒歩で
+@2:308 B❶ #way | 66,361 66,454
+[How long / does it take / to Minami Station?] = どれぐらい（の時間） / かかりますか / 南駅まで !How long を最初に置き、次は疑問文の順番（does it take）
+[It takes / about ten minutes / by bus.] = かかります / 約10分 / バスで
+@2:549 B❷ #way | 230,625 231,685 230,746
+[How / do you take / good pictures?] = どうやって / あなたは撮りますか / よい写真を !つけ足す1語は How。「どう（やって）」と方法をたずねているので、文の最初に置く
+[I visit / many places.] = ぼくは訪れます / たくさんの場所を !つけ足す1語は visit（～を訪れる）。順番は「だれが → どうする → 何を」 #x
+[How / do you go / there?] = どうやって / あなたは行きますか / そこに !つけ足す1語は How
+@2:814 B❸ #way | 218,863 218,952
+[How / do you go / to school?] = どうやって / あなたは行きますか / 学校に // - I go / to school / by bicycle. = 私は行きます / 学校に / 自転車で !（例）。Lucy が by bicycle（自転車で）と答えているので、行き方をたずねる文にする
+[How / do you make / cookies?] = どうやって / あなたは作りますか / クッキーを // [How / do you draw / pictures?] = どうやって / あなたはかきますか / 絵を !（例）。特技（クッキーを作る・ダンスをする・絵をかく）のやり方をたずねる。How do you dance? でもよい
+== 80|Unit 7-1 一般動詞の過去形「～しました」|p.80〜81|7-8|「～しました」（過去）は、動詞を[[過去形]]にする。\n・ed をつける動詞：play → [[played]]、use → [[used]]（e で終わる → d だけ）、study → [[studied]]（y を i にかえて ed）\n・形がかわる動詞：go → [[went]]、see → [[saw]]、take → [[took]]、buy → [[bought]]、eat → [[ate]]\n過去形は、主語が何でも同じ形。
+@7:593 A❶ #pst | 84,734 84,763 84,792
+I / [helped] / my mother / yesterday. = 私は / 手伝いました / 母を / 昨日
+We / [played] / soccer / yesterday. = 私たちは / しました / サッカーを / 昨日
+Sho / [worked] / with me / yesterday. = 翔は / 働きました / 私といっしょに / 昨日
+@7:820 A❷ #pst | 84,857 85,886
+I / [went] / to Nara. = 私は / 行きました / 奈良に
+We / [took] / some pictures / yesterday. = 私たちは / 撮りました / 何枚かの写真を / 昨日
+@7:915 A❸ #pst | 84,952 84,996
+[I / used / Ken's computer / yesterday.] = 私は / 使いました / 健のコンピュータを / 昨日 !もとの文は I use Ken's computer.
+[Mai / studied / English / yesterday.] = 舞は / 勉強しました / 英語を / 昨日 !もとの文は Mai studies English.（studies を studied にかえる）
+@8:57 語句 #vo | 78,93 392,94 78,120 392,122 78,148 392,150 78,177 78,205 78,234 78,263
+New Year's Eve = [大みそか]
+sunrise = [日の出]
+[volunteer] = ボランティア
+go [shopping] = 買い物に行く
+a big [house] = 大きな家
+[buy] a bag = かばんを買う
+a famous [temple] = 有名な寺 !「神社」は shrine
+[clean] the room = 部屋を掃除する
+Let's [take] [part] / in the festival. = 参加しよう / お祭りに !take part in ～＝「～に参加する」
+[How] [are] you [doing]? = 調子はどう？
+@8:329 B❶ #pst | 70,379 70,436 70,493
+[I / practiced / the piano / yesterday.] = 私は / 練習しました / ピアノを / 昨日 !順番は「だれが → どうした → 何を → いつ」
+[Rie / bought / some pens.] = 理恵は / 買いました / ペンを何本か
+[Yuto / saw / a beautiful picture.] = 悠斗は / 見ました / 美しい絵を
+@8:535 B❷ #pst | 274,608 274,658 274,709
+I / [visited] / the park / yesterday. = 私は / 訪れました / 公園を / 昨日
+I / [saw] / [many] birds. = 私は / 見ました / たくさんの鳥を
+I / [took] / [pictures] / of them. = 私は / 撮りました / 写真を / それらの
+@8:795 B❸ #pst | 264,880 264,910 70,954
+{(1)①} I / [visited the castle] / in Nagano. = 私は / 城を訪れました / 長野で !（例）。メモの「お城を訪れる」を過去形で書く
+{(1)②} I / [ate soba] / in Nagano. = 私は / そばを食べました / 長野で !（例）。メモの「そばを食べる」を過去形で書く
+{(2)} [I / went / to Hokkaido / with my family / in December.] = 私は / 行きました / 北海道に / 家族と / 12月に // [I / saw / a lot of animals / at Asahiyama Zoo.] = 私は / 見ました / たくさんの動物を / 旭山動物園で !（例）。自分が冬休みにしたことを、過去形で書く
+== 82|Unit 7-2 Did ～?・didn't「～しましたか」「～しませんでした」|p.82〜83|9-10|「～しましたか」は [[Did ＋ 主語 ＋ 動詞のもとの形 ～?]]。答えは Yes, ～ did.／No, ～ didn't.\n「～しませんでした」は [[didn't（did not）＋ 動詞のもとの形]]。\ndid を使ったら、動詞は必ず[[もとの形]]にもどす（× Did you went → ○ Did you go）。
+@9:509 A❶ #pstq | 86,649 85,693 85,722
+[Did] you visit / your grandfather / yesterday? = あなたは訪ねましたか / おじいさんを / 昨日 !yesterday（昨日）があるので、Do ではなく Did
+[Did] Saki study / yesterday? = 早紀は勉強しましたか / 昨日 !yesterday（昨日）があるので、Does ではなく Did
+My sister / [did] not go / to school / today. = 私の姉（妹）は / 行きませんでした / 学校へ / 今日 #pstn
+@9:746 A❷ #pstq | 84,782 83,826
+[Did] you listen / to music / yesterday? = あなたは聞きましたか / 音楽を / 昨日 // - Yes, / I [did]. = はい / 聞きました
+[Did] Mari watch / TV / yesterday? = 真理は見ましたか / テレビを / 昨日 // - No, / she [didn't]. = いいえ / 見ませんでした
+@9:871 A❸ #pstq | 81,908 79,966
+[Did you go / fishing] / today? = あなたは行きましたか / 釣りに / 今日
+[Kana didn't play / soccer] / yesterday. = 加奈はしませんでした / サッカーを / 昨日 #pstn
+@10:54 語句 #vo | 80,90 393,94 79,118 393,121 79,146 392,149 79,175 78,203
+custom = [習慣、風習]
+[tell] = （人）に話す、～を伝える !say は「（～と）言う」
+[traditional] = 伝統的な
+[drink] milk = 牛乳を飲む
+an [interesting] book = おもしろい本
+That's too [bad]. = それは残念だ。
+[By] the [way], / why do you like him? = ところで / なぜ彼が好きなの？ !by the way＝「ところで」
+[Because] / he is kind. = なぜなら（～だから） / 彼は親切です
+@10:269 B❶ #pstq | 70,319 70,376 70,433
+[When / did you go / to the park] / today? = いつ / あなたは行きましたか / 公園へ / 今日
+[I went / there / at four.] = 私は行きました / そこへ / 4時に #pst
+Yuri / [didn't read / a book / yesterday.] = 友里は / 読みませんでした / 本を / 昨日 #pstn !read の過去形は、つづりが同じ read（読み方は「レッド」）。ここは didn't のあとなので、もとの形（読み方は「リード」）
+@10:485 B❷ #pstq | 244,556 244,643 243,701
+[Did you play / soccer / yesterday?] = あなたたちはしましたか / サッカーを / 昨日 !つけ足す1語は Did
+[No, / we didn't.] = いいえ / しませんでした #dans !つけ足す1語は didn't
+[We played / video games / at home.] = ぼくたちはしました / テレビゲームを / 家で #pst !つけ足す1語は played。「（ゲームを）する」は play
+@10:786 B❸ #pstq | 60,800
+[Did you go / to bed / before ten / last night?] = あなたは行きましたか / ベッドに / 10時前に / 昨夜 // [Did you have / breakfast / this morning?] = あなたは食べましたか / 朝食を / 今朝 // [Did you study / kanji / last weekend?] = あなたは勉強しましたか / 漢字を / 先週末 // [Did you swim / this summer?] = あなたは泳ぎましたか / 今年の夏 !（例）。質問①〜⑤から2つ以上えらんで、Did you ＋ 動詞のもとの形 ～? でたずねる。go to bed＝「寝る」
+== 84|Unit 7-3 感嘆文 How ～!・What a ～!|p.84〜85|11-12|「なんて～なんだ！」は How か What で始める。\n・うしろが、様子を表す単語だけ → [[How ～!]]（How big!）\n・うしろに、もの・人がある → [[What a ～!]]（What a big apple!）\n最後は「!」をつける。
+@11:431 A❶ #exc | 93,571 93,599 93,628
+[How] big! = なんて大きいんだ！
+[What] / a beautiful picture! = なんて / 美しい絵なんだ！
+[How] kind! = なんて親切なんだ！
+@11:708 A❷ #exc | 94,745 94,774 93,803
+[How] heavy! = なんて重いんだ！
+[What] / a cool song! = なんて / かっこいい歌なんだ！
+What [a] nice team! = なんてすてきなチームなんだ！
+@11:901 A❸ #exc | 93,938 93,968 93,997
+[What] [a] / big apple! = なんて / 大きなリンゴなんだ！
+[What] a [cute] dog! = なんてかわいいイヌなんだ！ !「かわいい」は cute
+[How] lucky! = なんて幸運なんだ！
+@12:51 語句 #vo | 84,87 390,90 84,115 390,118 83,142 83,170 83,199 83,227 83,255
+[wish] = 願いごと、望み
+[lucky] = 運のよい、幸運な
+[drank] = drink の過去形 !drink（飲む）→ drank（飲んだ）。形がかわる動詞
+her [secret] = 彼女の秘密
+I'm [still] happy. = 私はまだうれしい。
+Come [soon]. = すぐに来て。
+Let's [take] a [photo] / here. = 写真を撮ろう / ここで !photo は picture でもよい
+You [have] a [fever]. = あなたは熱があるよ。 !have a fever＝「熱がある」、have a cold＝「かぜをひいている」
+[Sorry] to [hear] that. = それは残念だね。 !Sorry. だけなら「ごめんなさい」
+@12:321 B❶ #exc | 75,370 75,427 76,483
+[What a beautiful beach!] = なんて美しい浜辺なんだ！
+[How funny!] = なんておかしいんだ！
+[What a kind student!] = なんて親切な生徒なんだ！
+@12:525 B❷ #exc | 270,596 270,655 269,714
+[How] [cool]! = なんてかっこいいんだ！
+[What] [a] nice play! = なんてすてきなプレーなんだ！
+[What] a [powerful] live commentary! = なんて力強い実況なんだ！ !「力強い」は powerful
+@12:810 B❸ #exc | 60,828
+[What a wonderful mountain!] = なんてすばらしい山なんだ！ // [What a beautiful flower!] = なんて美しい花なんだ！ // [How cool!] = なんてかっこいいんだ！ // [How cute!] = なんてかわいいんだ！ !（例）。写真を見て感じたことを、How ～! か What a ～! で書く
+== 86|Unit 7-4 was・were「～でした」「～にいました」|p.86〜87|13-14|「～でした・～にいました」は、be動詞を過去形にする。\n・I／1人・1つ → [[was]]（am・is の過去形）\n・you／2人（2つ）以上 → [[were]]（are の過去形）\n疑問文は Was〔Were〕を主語の前に出す。否定文はうしろに not（wasn't・weren't）。
+@13:481 A❶ #be | 93,622 92,651 92,680
+I / [was] / a soccer fan. = 私は / でした / サッカーファン
+My cat / [was] not / at home / this morning. = 私のネコは / いませんでした / 家に / 今朝 #ben !this morning（今朝）は過去のことなので、is ではなく was
+They / [were] / in Tokyo / yesterday. = 彼女たちは / いました / 東京に / 昨日
+@13:725 A❷ #be | 92,762 91,791 91,820
+I / [was] hungry / at noon / yesterday. = 私は / 空腹でした / 正午に / 昨日
+[Were] you / in the park / at 3 p.m. / yesterday? = あなたはいましたか / 公園に / 午後3時に / 昨日 #beq
+We / [were] / at home / after school / yesterday. = 私たちは / いました / 家に / 放課後 / 昨日
+@13:866 A❸ #beq | 90,904 89,962
+[Were] you / in Osaka / yesterday? = あなたはいましたか / 大阪に / 昨日 // - Yes, / I [was]. = はい / いました
+[Was] it hot / yesterday morning? = 暑かったですか / 昨日の朝は // - No, / it [wasn't]. = いいえ / 暑くありませんでした
+@14:55 語句 #vo | 91,91 393,89 90,118 393,117 90,146 90,174 90,203 90,231 90,259
+[present] = 贈り物、プレゼント
+[wonderful] = すばらしい、見事な
+[delicious] = とてもおいしい
+[people] in Osaka = 大阪の人々
+an [exciting] book = わくわくさせる本
+[this] [year] = 今年 !「昨年」は last year
+[Thank] you [for] / the new bicycle. = ありがとう / 新しい自転車を !Thank you for ～.＝「～をありがとう」
+He saw sumo / for the [first] [time]. = 彼は相撲を見た / 初めて !for the first time＝「初めて」
+[I] [hope] / you like it. = ～といいな / それを気に入ってくれると !I hope ～.＝「～だといいな」
+@14:326 B❶ #be | 81,377 81,434
+[Her dance / was / very powerful.] = 彼女のダンスは / でした / とても力強い
+[The tennis player / wasn't / famous.] = そのテニス選手は / ではありませんでした / 有名 #ben
+@14:522 B❷ #be | 248,594 248,644 247,695
+It / [was] sunny / today. = （天気は） / 晴れでした / 今日
+Cindy / [was] / [in] the park. = シンディは / いました / 公園に !in は at でもよい
+We / [were] happy. = 私たちは / うれしかったです
+@14:771 B❸ #be | 267,859 267,890 267,920 265,964
+{(1)①} I / [was excited] / at the music class. = 私は / わくわくしました / 音楽の授業で !（例）
+{(1)②} I / [was hungry] / at the math class. = 私は / おなかがすきました / 数学の授業で !（例）
+{(1)③} I / [was tired / at the P.E. class.] = 私は / 疲れていました / 体育の授業で !（例）
+{(2)} [I / was happy / at the soccer game / yesterday.] = 私は / うれしかったです / サッカーの試合で / 昨日 !（例）。自分の最近の学校生活について、I was ～. で書く
+== 94|Unit 8-1 現在進行形「（今）～しています」|p.94〜95|18-19|「（今）～しています」は [[be動詞（am・are・is）＋ 動詞の ing 形]]。\n・I → am ／ you・2人（2つ）以上 → are ／ 1人・1つ → is\n・ing のつけ方：play → playing（そのまま）、use → using（e をとる）、run → running（最後の字を重ねる）
+@18:468 A❶ #ing | 98,608 98,637 98,681
+I / [am] running / now. = 私は / 走っています / 今
+The students / [are] practicing / baseball / now. = 生徒たちは / 練習しています / 野球を / 今
+My brother / is [playing] / the guitar. = 私の兄は / ひいています / ギターを !前に is があるので、plays ではなく ing 形
+@18:724 A❷ #ing | 98,760 98,789 98,819
+Jim / is [using] / a computer / now. = ジムは / 使っています / コンピュータを / 今
+They / are [watching] / TV / now. = 彼らは / 見ています / テレビを / 今
+My friends / [are] playing / baseball / now. = 私の友人たちは / しています / 野球を / 今
+@18:840 A❸ #ing | 98,877 98,907 98,966
+I'm / [swimming] / now. = 私は / 泳いでいます / 今
+Eric / [is] [playing] / the piano / now. = エリックは / ひいています / ピアノを / 今
+They / [are] [having] / lunch / now. = 彼らは / 食べています / 昼食を / 今 !having は eating でもよい
+@19:57 語句 #vo | 81,93 351,91 81,121 351,120 80,149 80,177 80,206 79,234 79,263
+[kitchen] = 台所
+[stand] = 立つ、立っている !「座る」は sit
+[we're] = we are の短い形 !I am ＝ I'm、you are ＝ you're、they are ＝ they're
+an [album] / of my family = アルバム / 私の家族の
+[Everything] here / is wonderful. = ここの全てのことが / すばらしいです
+[See] you [later]. = また後でね。
+[How's] [everything]? = うまくいっていますか。
+[Get] [ready] / soon. = 準備しなさい / すぐに
+Is this Yui? = これはユイ？ // - [That's] [right]. = そのとおり。
+@19:360 B❶ #ing | 69,408 69,466 69,524
+[Alex is dancing / with Anne] / now. = アレックスは踊っています / アンと / 今
+[They're drinking / tea.] = 彼らは飲んでいます / 紅茶を
+Makoto and Yumi / [are talking / about Japanese festivals] / now. = 誠と由美は / 話しています / 日本の祭りについて / 今
+@19:608 B❷ #ing | 67,658 67,716
+I play / the piano / on weekends. = 私はひきます / ピアノを / 毎週末に // [I'm playing / the piano / now.] = 私はひいています / ピアノを / 今 !いつもすること（on weekends）は play、今していること（now）は am playing。I'm は I am でもよい
+Ryo studies / English / every day. = 亮は勉強します / 英語を / 毎日 // [Ryo is studying / English / now.] = 亮は勉強しています / 英語を / 今 !いつもすること（every day）は studies、今していること（now）は is studying
+@19:772 B❸ #ing | 262,860 262,889 261,932
+{(1)①} Ken / is [playing soccer] / now. = 健は / サッカーをしています / 今 !（例）
+{(1)②} Miki / is [eating lunch / with Yuji] / now. = 美希は / 昼食を食べています / 祐二と / 今 !（例）
+{(2)} [Takuya is running / with his dog] / now. = 拓哉は走っています / イヌと / 今 // [Ayaka is playing / the guitar] / now. = 綾香はひいています / ギターを / 今 !（例）。絵の中のほかの人について、～ is ＋ ing 形 で書く
+== 96|Unit 8-2 現在進行形の疑問文・What are you doing?|p.96〜97|20-21|「～しているところですか」は、be動詞を主語の前に出す：[[Are you ～ing?]] ― Yes, I am.／No, I'm not.\n「何をしているところですか」は [[What are you doing?]]。答えは I'm ～ing. と、していることを言う。\nDo・Does は使わない。
+@20:548 A❶ #ingq | 83,689 83,717 83,746
+[Are] you eating / tempura? = あなたは食べているところですか / てんぷらを !うしろに eating（ing 形）があるので、Do ではなく be動詞
+Is Alex [going] / to the park? = アレックスは行くところですか / 公園に !前に Is があるので、goes ではなく ing 形の going
+What / is Shin [doing]? = 何を / 慎はしているところですか !前に is があるので、does ではなく ing 形の doing
+@20:789 A❷ #ingq | 82,826 82,855 81,884
+[Are] you playing / the piano? = あなたはひいているところですか / ピアノを
+[Is] Kota drinking / milk? = 康太は飲んでいるところですか / 牛乳を
+[Are] Yuka and Mami watching / TV? = 由香と真美は見ているところですか / テレビを
+@20:926 A❸ #ingq | 80,940
+[What] / are you [doing]? = 何を / あなたはしているところですか // - I'm [studying] / science. = 私は勉強しているところです / 理科を
+@21:53 語句 #vo | 96,89 95,116 95,142 95,169 95,196
+a [message] / from him = メッセージ / 彼からの
+[decorate] / the classroom = 飾る / 教室を
+a [pretty] bag = かわいいかばん !pretty は cute でもよい
+So [far], / so [good]. = 今のところ / 順調です
+Let's [put] [up] / pictures. = 取り付けましょう / 絵を !put up ～＝「～を取り付ける」
+@21:263 B❶ #ingq | 86,312 85,399
+[Is your brother using] / his computer / now? = あなたのお兄さんは使っているところですか / コンピュータを / 今
+[What / are the students watching?] = 何を / 生徒たちは見ているところですか
+@21:450 B❷ #ingq | 251,520 251,578 249,666
+[Is Ken making / a desk?] = 健は作っているの？ / 机を !つけ足す1語は Is
+Ken, / [what / are you making?] = 健 / 何を / あなたは作っているの？ !つけ足す1語は what。Ken, のあとなので、小文字で始める
+[I'm making / a box.] = ぼくは作っているんだ / 箱を #ing !つけ足す1語は I'm
+@21:722 B❸ #ingq | 257,791 256,906
+Is Liz reading / a book? = リズは読んでいるところですか / 本を // - [No, / she isn't.] = いいえ / 読んでいません // [She's playing / the piano.] = 彼女はひいています / ピアノを !（例）。絵の Liz はピアノをひいているので No
+[Is Kent watching / TV?] = ケントは見ているところですか / テレビを // [What / is Becky doing?] = 何を / ベッキーはしているところですか !（例）。ほかの子について、Is ～ ＋ ing 形?／What is ～ doing? でたずねる
+== 98|Unit 8-3 過去進行形「（そのとき）～していました」|p.98〜99|22-23|「（そのとき）～していました」は [[was／were ＋ 動詞の ing 形]]。\n・I／1人・1つ → was ／ you・2人（2つ）以上 → were\n疑問文は Was〔Were〕を主語の前に出す。「何をしていましたか」は [[What were you doing?]]。\n否定文は wasn't〔weren't〕＋ ing 形。
+@22:463 A❶ #ing | 91,605 91,633 91,677
+I / [was] watching / TV / then. = 私は / 見ていました / テレビを / そのとき !then（そのとき）があるので、am ではなく過去の was
+Anna / [was] reading / a book / in the library / at four. = アンナは / 読んでいました / 本を / 図書館で / 4時に
+We / [were] playing / tennis. = 私たちは / していました / テニスを
+@22:723 A❷ #ing | 92,760 91,789 91,818
+I / [was] singing / then. = 私は / 歌っていました / そのとき
+Moe / [was] [studying] / then. = 萌は / 勉強していました / そのとき
+Lisa and I / [were] [playing] / soccer / then. = リサと私は / していました / サッカーを / そのとき
+@22:893 A❸ #ingq | 92,930 92,974
+[Were] you having / lunch / then? = あなたは食べていたのですか / 昼食を / そのとき // - Yes, / I was. = はい / そうです
+Was Kaito walking / to school? = 海斗は歩いていたのですか / 学校へ // - No, / he [wasn't]. = いいえ / 違います !空らんが1つなので、was not の短い形
+@23:51 語句 #vo | 96,87 396,86 96,114 395,114 95,142 394,142 94,171 94,199 93,228
+[tonight] = 今夜（は）
+[surprise] = びっくりさせること（もの）
+a radio [program] = ラジオ番組 !「テレビ番組」は TV program
+a sad [story] = 悲しい物語
+Look [inside]. = 内側を見て。
+[last] Sunday = この前の日曜日 !「次の日曜日」は next Sunday
+[last] [night] = 昨夜
+I have [no] [idea]. = 私は全然わかりません。
+Joe, / thank you [so] [much]. = ジョー / 本当にありがとう。 !so は very でもよい
+@23:295 B❶ #ing | 83,347 82,405 81,493
+[Ken wasn't listening / to music] / then. = 健は聞いていませんでした / 音楽を / そのとき #ingn
+[What / were you doing] / at 11 / this morning? = 何を / あなたはしていたのですか / 11時に / 今朝の #ingq
+[I was working / at the hospital] / then. = 私は働いていました / 病院で / そのとき
+@23:566 B❷ #ing | 236,636 235,725
+[What / were you doing / this morning?] = 何を / あなたはしていたの？ / 今朝 #ingq !つけ足す1語は were
+[I was running] / in the park. = ぼくは走っていたんだ / 公園で !つけ足す1語は running
+@23:825 B❸ #ing | 237,878 237,909 235,953
+{(1)①} I / [was] [reading] / a book. = 私は / 読んでいました / 本を
+{(1)②} I / [was playing / the guitar.] = 私は / ひいていました / ギターを !（例）
+{(2)} What / were you doing / at eight / last night? = 何を / あなたはしていましたか / 8時に / 昨夜 // [I was studying / math] / then. = 私は勉強していました / 数学を / そのとき !（例）。自分が昨夜8時にしていたことを、I was ＋ ing 形 で書く

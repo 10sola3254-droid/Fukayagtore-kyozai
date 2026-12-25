@@ -819,7 +819,7 @@
   function isWorkFolder(f) { return !!(f && f.parent && WORK_RE.test(norm(f.name))); }   // 「英語スマートワーク」もここ（数学スマートワークは別：SMART_NAME）
   function isEigoSmart(f) { return isWorkFolder(f) && /^英語スマートワーク$/.test(norm(f.name)); }
   function isShakaiWork(f) { return isWorkFolder(f) && /^(地理|歴史)/.test(norm(f.name)); }
-  function isRikaWork(f) { return isWorkFolder(f) && (/^(理科|地理|歴史)/.test(norm(f.name)) || /^(国語学校|英語スマート)ワーク/.test(norm(f.name))); }   // 単元の番号＝はじめのページ番号のもの
+  function isRikaWork(f) { return isWorkFolder(f) && (/^(理科|地理|歴史)/.test(norm(f.name)) || /^(国語学校|英語スマート|英語学校)ワーク/.test(norm(f.name))); }   // 単元の番号＝はじめのページ番号のもの（英語学校ワーク＝三尻中1年 2026-12-25）
   function workKind(f) { var m = norm(f.name).match(WORK_RE); return m[2] === "学力アップ問題集" ? "GKT 冬休みの宿題" : (isShakaiWork(f) ? m[1] + "・" : "") + m[2]; }
   // 上柴中1年・2年の冬休み課題と期末テスト（先生の指示：2026-12-24）：学校の画面のいちばん先頭に［冬休み］タブを出す。教科のタブの中でも先頭
   var FUYU = "冬休み";
@@ -855,6 +855,8 @@
     "中2 明戸中 国語": KOKU_K2Y,
     "中2 南中 国語": KOKU_K2Y,
     "中2 江南中 国語": [[83, "坊っちゃん"], [114, "学ぶ力"], [118, "話し合い・文法"], [123, "漢字"], [124, "豚・走れメロス"]],
+    // 英語の学校ワーク：「学校 英語」（Here We Go! 準拠。2026-12-25 先生の指示：解説を作成・発音をのせる）
+    "中1 三尻中 英語": [[72, "Daily Life 4　道案内・How long"], [80, "Unit 7　過去形・感嘆文・was／were"], [94, "Unit 8　現在進行形・過去進行形"]],
     // 社会：「学校 地理／歴史」
     "中2 上柴中 歴史": [[26, "5章 開国と近代日本の歩み"], [52, "6章 二度の世界大戦と日本"]],
     "中2 三尻中 歴史": [[2, "4章 近世の日本"], [26, "5章 開国と近代日本の歩み"]],
@@ -903,7 +905,7 @@
       else if (isFuyu(f)) g = fuyuGroup(f, s.no);
       else if (isWorkFolder(f) && workKind(f) === "冬休み課題") g = "冬休み課題（実戦問題）";
       else if (isEigoSmart(f)) (EIGO_SMART_GROUPS[/^中\s*1/.test(norm(f.parent.name)) ? 1 : 2]).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
-      else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name) + (isShakaiWork(f) || smartSubject(f) === "国語" ? " " + norm(f.name).slice(0, 2) : "")] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
+      else if (isRikaWork(f)) (RIKA_WORK_GROUPS[norm(f.parent.name) + (isShakaiWork(f) || smartSubject(f) === "国語" || smartSubject(f) === "英語" ? " " + norm(f.name).slice(0, 2) : "")] || []).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       else if (isWorkFolder(f)) g = s.no + "章";
       else smartGroups(f).forEach(function (x) { if (s.no >= x[0]) g = x[1]; });
       if (back) g = "復習：前の範囲も出る（" + g + "）";
