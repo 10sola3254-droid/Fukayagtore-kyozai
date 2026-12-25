@@ -1,0 +1,443 @@
+# 英語の学校ワーク 中2 明戸中（NEW HORIZON 2 準拠・めきめき English 2）。書き方は e1.txt と同じ。ページは e2a.src.json の通し番号。答えはワークに解答がないため自分で解いたもの
+== 122|Unit 6-4 as ～ as「同じくらい～」|p.122〜125|1-4|「…と同じくらい～」＝[[as ＋ もとの形 ＋ as …]]。er や more はつけない。\n「…ほど～ではない」＝[[not as ＋ もとの形 ＋ as …]]。
+@1:153 ふり返り #c1 x=160 | 183 248
+This snowman is / [taller] [than] Sota. = この雪だるまは～です / ソウタよりも背が高い
+This snowman is / [the] [tallest] of all. = この雪だるまは～です / 全ての中でいちばん背が高い #c2
+@1:918 確認 #c5 x=135 | 950
+Soccer is / [as] popular [as] tennis. = サッカーは～です / テニスと同じくらい人気がある
+@2:115 S1 #c5 L=(1)①,(1)②,(2)①,(2)② x=100 | 138 200 262 325
+This picture / is [famous]. = この絵は / 有名です !famous＝有名な #nt
+This picture is / [as] famous [as] that one. = この絵は～です / あの絵と同じくらい有名
+You must / study [hard]. = あなたは～しなければなりません / 熱心に勉強する !「熱心に」＝hard #nt
+You must study / [as] [hard] [as] Naoki. = あなたは勉強しなければなりません / 直樹と同じくらい熱心に
+@2:428 S2 #c5
+My bag is / [as] [small] [as] Mia's. = 私のかばんは～です / ミアのものと同じくらい小さい
+This tree is / [as] [old] [as] our school. = この木は～です / 私たちの学校と同じくらい古い
+My cat is / [not] as [big] [as] yours. = 私のネコは～です / あなたのネコほど大きくない !large でもよい
+I / [can't] play the piano / [as] [well] as my sister. = 私は / ピアノをひくことができません / 姉ほどじょうずに !「じょうずに」＝well。can't（cannot）を使った否定文＋as ～ as
+@2:768 S3 #c5
+This box is / [as] [heavy] [as] that one. = この箱は～です / あの箱と同じくらい重い
+This hotel is / [not] [as] new [as] that one. = このホテルは～です / あのホテルほど新しくない
+I get up / [as] [early] [as] my mother. = 私は起きます / 母と同じくらい早く
+@3:118 S4 #c5 L=①,②,③,④,⑤ x=128 | 155 328 445 503 612
+[Koalas are] / [as popular as pandas.] = コアラは～です / パンダと同じくらい人気がある
+[Japanese is] / [as difficult as math] / [for me.] = 日本語は～です / 数学と同じくらい難しい / ぼくにとって
+>イ | 「日本語は数学と同じくらい難しいよ」と困っている人への言葉。イ I'll teach you Japanese.（日本語を教えてあげるよ）が合う。ア は「英語を勉強しなければならない」で、話が合わない。
+[This book is] / [as interesting as that one.] = この本は～です / あの本と同じくらいおもしろい
+Which / [should] I read first? = どちらを / 最初に私は読むべきですか !「～すべき」＝should #nt
+@3:720 S5 #c5
+[Austria is] / [as large as Hokkaido.] = オーストリアは～です / 北海道と同じくらい広い
+[Your speech was] / [as good as Kazuya's.] = きみのスピーチは～でした / 和也のものと同じくらいよい !Kazuya's＝Kazuya's speech。「よかった」なので was
+[I can't swim] / [as fast as you.] = 私は泳げません / あなたほど速く
+@4:85 作 #c5 L=①,② x=110 b=478 | 360 392
+[Line A] / [is as long as Line B.] = 線Aは / 線Bと同じ長さです !矢印のせいで長さがちがって見えるが、本当は同じ長さ（目の錯覚）。見えたとおりに Line A is longer than Line B. と書いてもよい（答えは例）
+[Circle A] / [is as big as Circle B.] = 円Aは / 円Bと同じ大きさです !まわりの円のせいで大きさがちがって見えるが、オレンジ色の円は同じ大きさ（目の錯覚）。Circle B is bigger than Circle A. と書いてもよい（答えは例）
+@4:555 単1 #voc | 70,587 332,587 70,620 332,620
+[letter] = 文字 !letter＝文字、手紙
+[content] = 中身、内容 !content＝中身、内容
+[comment] = コメント !comment＝コメント
+[delivery] = 話しぶり !delivery＝話しぶり、配達
+@4:663 単2 #nt
+What [topic] / will you talk about? = どんな話題について / あなたは話しますか !topic＝「話題」
+Who is / the next [speaker]? = だれですか / 次に話す人は !speaker＝「話す人」。speak（話す）＋ er
+They will collect / [data] / for the survey. = 彼らは集めるでしょう / データを / その調査のために !data＝「データ、資料」
+== 126|Unit 6 のまとめ|p.126〜127|5-6|比較のまとめ。[[-er／more ～ than]]（…よりも～）、[[the -est／the most ～]]（いちばん～）、[[as ～ as]]（同じくらい～）。\n[[like A better than B]]・[[like A the best]]。
+@5:112 M1 #c1
+My brother's room / [is larger than mine]. = 兄の部屋は / 私のものよりも広いです !「私のもの」＝mine。使わない語は my
+This car / [is the newest of all]. = この車は / 全部の中でいちばん新しいです !all の前は of。使わない語は in #c2
+[This book is] / [as difficult as] that one. = この本は～です / あの本と同じくらい難しい !使わない語は more #c5
+Misaki / [likes dogs the best] / [of all animals]. = 美咲は / イヌがいちばん好きです / 全ての動物の中で !使わない語は better #c4
+@5:525 M2 #c4 L=①,② x=100 | 690 738
+Because / Eri [likes purple] [the best]. = なぜなら / 絵里は紫色がいちばん好きだから !purple＝紫色。Eri は1人なので likes
+Also, / this purple one is / [cuter than] that one. = それに / この紫色のものは～です / あれよりもかわいい !「かわいい」＝cute。e で終わるので r だけ。prettier than でもよい #c1
+@5:845 M3 #c1
+My bike is / [older] than yours. = 私の自転車は～です / あなたのより古い !うしろに than があるので -er
+Kenta can run / as [fast] as Tom. = 健太は走ることができます / トムと同じくらい速く !as と as の間は、もとの形のまま #c5
+What is / the [most popular] movie / in Japan? = 何ですか / いちばん人気のある映画は / 日本で !前に the、うしろに in Japan があるので最上級 #c3
+Soccer is / [more interesting] than baseball / for me. = サッカーは～です / 野球よりもおもしろい / 私にとって !うしろに than があるので more #c3
+@6:60 M4 #read x=95 b=485 | 450
+P Quiz time! / I'll ask you some questions / about Japan. = クイズの時間です / いくつか質問をします / 日本について
+P - OK. / I'll try to answer. = いいですよ / 答えてみます
+P - Japan's largest lake is / Lake Biwa, right? / So, / what is the deepest lake? = 日本でいちばん大きい湖は～です / 琵琶湖ですよね / では / いちばん深い湖は何ですか
+P - Well... / Lake Tazawa? = ええと / 田沢湖ですか
+P - That's right. / Next, / the longest river is the Shinano River. = そのとおりです / 次に / いちばん長い川は信濃川です
+P Do you know / the shortest river? = 知っていますか / いちばん短い川を
+P - Umm... / I don't know. / Please tell me. = うーん / わかりません / 教えてください
+P - It's the Butsubutsu River / in Wakayama Prefecture. / It's only 13.5 meters long. = それはぶつぶつ川です / 和歌山県の / 長さはたった13.5メートルです
+P - What a cute name! / I want to go there / someday. = なんてかわいい名前でしょう / そこに行きたいです / いつか
+[It's the Butsubutsu River] / [in Wakayama Prefecture.] = それはぶつぶつ川です / 和歌山県の !アンは最後に I want to go there someday. と言っている。there（そこ）は、すぐ前に出てきた「ぶつぶつ川」のこと #nt
+@6:515 M5 #read x=95 | 917
+P “What school lunch menu / do you like the best?” = 「どの学校給食のメニューが / いちばん好きですか」
+P I asked my classmates / this question. = ぼくは同級生にたずねました / この質問を
+P Fifteen of them answered, / “I like curry and rice / the best.” = そのうち15人が答えました / 「カレーライスが好きです / いちばん」と
+P It's the most popular menu / in my class. = それはいちばん人気のあるメニューです / ぼくのクラスで
+P Seven like ramen, / but spaghetti is more popular / than ramen / in my class. = 7人はラーメンが好きです / でもスパゲッティのほうが人気があります / ラーメンよりも / ぼくのクラスでは
+P I think / school lunches are very good. = ぼくは思います / 学校給食はとてもよいと
+P They are healthy and delicious. / We can have balanced meals. = それらは健康的でおいしいです / バランスのとれた食事ができます
+P Some of my friends / don't like vegetables, / but they try to eat them. = 友達の何人かは / 野菜が好きではありません / でも食べようとします
+P We can learn / the importance of food. = 学ぶことができます / 食べ物の重要性を
+P Many foreign people say, / “Japanese school lunches / are wonderful.” = 多くの外国の人が言います / 「日本の学校給食は / すばらしい」と
+P School lunches are very important / for our happy and healthy school lives. = 学校給食はとても大切です / 幸せで健康な学校生活のために
+>イ → ア → ウ | 1つ目の段落：好きなメニューを同級生にたずねた結果（イ）。2つ目の段落：healthy and delicious、balanced meals（ア よいところ）。3つ目の段落：Many foreign people say（ウ 外国の人の意見）。
+== 128|Real Life English 6 電車の乗りかえ|p.128|7-7|道をたずねる：[[Could you tell me how to get to ～?]]。案内する：[[Take the ～ Line.]]（～線に乗ってください）、[[change trains]]（電車を乗りかえる）。\n[[Shall I ～?]]＝（私が）～しましょうか。
+@7:315 M1 #tr
+[Could] you tell me / [how] [to] get to Harajuku Station? = 私に教えてくださいませんか / 原宿駅までの行き方を
+[Take] the JR Chuo Line / to Shinjuku Station. = JR中央線に乗ってください / 新宿駅まで
+[Which] line / [should] I take / from Shinjuku? = どの路線に / 私は乗るべきですか / 新宿から
+[Shall] [I] go with you? = 私がいっしょに行きましょうか
+@7:615 M2 #tr L=①,②,③,④ x=120 | 710 760 873 975
+Could you [tell] [me] / how to get to Shibuya Station? = 私に教えてくださいませんか / 渋谷駅までの行き方を
+Sure. / [Take] the Marunouchi Line / to Akasaka-mitsuke, = もちろん / 丸ノ内線に乗ってください / 赤坂見附まで // and [change] [trains] there. = そしてそこで電車を乗りかえてください !乗りかえるときは2本の電車が必要なので、複数形の trains
+[How] [many] stops / is Shibuya Station / from Akasaka-mitsuke? = 何駅 / 渋谷駅は～ですか / 赤坂見附から !Four stops.（4駅です）と答えているので、数をたずねる How many
+I see. / Thank you very much. = わかりました / どうもありがとうございます // [Goodbye]. = さようなら !Bye. でもよい #nt
+== 129|文法のまとめ 5 比較表現|p.129|8-8|2つを比べる＝[[-er／more ～ than]]、いちばん＝[[the -est／the most ～]]、同じくらい＝[[as ～ as]]。\n長い語（popular・interesting・exciting）は more・most をつける。
+@8:425 M1 #c2 | 472 535 600 664 729 794 862 928
+This picture is / [the oldest] of the five. = この絵は～です / 5枚の中でいちばん古い
+Shota's dog is / [smaller than] Shiori's. = 翔太のイヌは～です / 詩織のイヌよりも小さい #c1
+I like math / [the best] / of all subjects. = 私は数学が好きです / いちばん / 全ての教科の中で !very much（とても）の最上級は the best #c4
+This movie is / [the most popular] / of the three. = この映画は～です / いちばん人気がある / 3つの中で #c3
+Science is / [as interesting as] English. = 理科は～です / 英語と同じくらいおもしろい #c5
+Kenta can't swim / [as fast as] his brother. = 健太は泳ぐことができません / お兄さんほど速く #c5
+I think / baseball is [more exciting than] soccer. = 私は思います / 野球はサッカーよりもわくわくすると #c3
+My mother is / [the busiest] in my family. = 私の母は～です / 家族の中でいちばん忙しい !busy は y を i にかえて est
+== 130|My Life in Japan 6 日本のコンビニ（長文）|p.130〜131|9-10|日本のコンビニを、アメリカとくらべながら紹介するメール。\n[[as good as ～]]（～と同じくらいよい）・[[a little cheaper]]（少し安い）・[[better]]（もっとよい）に注目して読む。
+@10:98 読解 #read L=(1),(2),(3),(4),(5),(6)ⓐ,(6)ⓑ,(7),(8) x=98 | 127 246 307 396 458 546 604 667 883
+P There are / a lot of convenience stores / in Japan, / and they are very near / each other. = あります / たくさんのコンビニが / 日本には / そしてとても近くにあります / おたがいに
+P I can walk / to five different ones / near my house! = 歩いて行けます / 5つの別々のコンビニに / 私の家の近くの
+P They have some good food / here. = よい食べ物があります / ここには
+P I really like / the steamed meat bun, “nikuman.” = 本当に好きです / 蒸した肉まんじゅう「肉まん」が
+P Another one of my favorites / is an “American dog.” / It's a corn dog! = お気に入りのもう1つは / 「アメリカンドッグ」です / それはコーンドッグです
+P Japanese corn dogs / are as good as the corn dogs / in the United States, / and they are a little cheaper. = 日本のコーンドッグは / コーンドッグと同じくらいおいしいです / アメリカの / そして少し安いです
+P Of course, / every convenience store has / Japanese fast food, too. = もちろん / どのコンビニにもあります / 日本のファストフードも
+P People here / eat balls of rice / with something salty inside! = ここの人々は / お米の玉を食べます / 塩気のあるものが中に入った
+P The rice balls have dried seaweed / on them. = おにぎりにはのりがあります / 上に
+P I know / they don't sound very good, / but people here love rice balls. = わかっています / あまりおいしそうに聞こえないと / でもここの人々はおにぎりが大好きです
+P There are some great drinks / here, too. = すばらしい飲み物があります / ここにも
+P In the United States, / we have Coke, Sprite, / grape and orange soda. = アメリカには / コーラ・スプライトがあります / グレープやオレンジのソーダも
+P Here / they have Coke and Sprite, / but they also have tropical fruit juices, / sports drinks, / and many kinds of tea. = ここには / コーラとスプライトがあります / でもトロピカルフルーツジュースもあります / スポーツドリンクも / そしてたくさんの種類のお茶も
+P Everyone likes tea, / but I like the sports drinks / better. = みんなお茶が好きです / でも私はスポーツドリンクが好きです / もっと
+P People go / to different convenience stores / for different things. = 人々は行きます / 別々のコンビニに / 別々のもののために
+P The rice balls are better / at one convenience store, / but the noodles are better / at another store. = おにぎりはもっとおいしいです / あるコンビニでは / でもめんはもっとおいしいです / 別の店では
+P I go to one convenience store / because it sells / American candy bars. = 私はあるコンビニに行きます / 売っているので / アメリカのチョコレートバーを
+>ウ | 肉まん・アメリカンドッグ・おにぎり・いろいろな飲み物など、コンビニで売っているものの豊富さを書いている。短所は書いていないので、イ はちがう。ファストフード店の話でもないので、ア もちがう。
+>steamed meat bun ・ corn dog | I really like the steamed meat bun（肉まんが本当に好き）と、Another one of my favorites is an “American dog.” It's a corn dog! から。おにぎりが好きなのは people here（日本の人々）。
+>アメリカのものと同じくらい（よい・おいしい）／アメリカのものよりも（少し安い） | as good as the corn dogs in the United States（同じくらいよい）と、a little cheaper（少し安い）から。
+>おにぎり | Japanese fast food のあとに、balls of rice with something salty inside（中に塩気のあるものが入ったお米の玉）、The rice balls have dried seaweed（のりがついている）とある。
+>sports drink | Everyone likes tea, but I like the sports drinks better.（みんなお茶が好きだけれど、私はスポーツドリンクのほうが好き）から。
+[There are five] / [(convenience stores).] = 5つあります / コンビニが !「エミリーの家の近くには、コンビニがいくつありますか」。I can walk to five different ones near my house! から。How many ～ are there? には There are ～. で答える
+[Because it sells] / [American candy bars.] = 売っているからです / アメリカのチョコレートバーを !Why ～?（なぜ）には Because ～. で答える。本文の最後の文から
+>① convenience stores　② food　③ drinks　④ different | ① There are a lot of convenience stores in Japan、② They have some good food、③ There are some great drinks、④ People go to different convenience stores for different things から抜き出す。
+[I often buy sweets.] = 私はよくスイーツを買います !コンビニでよく買うものを書く（答えは例）。I sometimes buy fried chicken.（ときどきとり肉のからあげを買います）なども書ける。often・sometimes は動詞の前 #nt
+== 132|Let's Read 2 A Glass of Milk|p.132|11-11|貧しい少年にコップ1杯の牛乳をあげた女性が、年をとって病気になり、医師になった少年に助けられる話。\n[[a glass of ～]]＝コップ1杯の～、[[a few ～]]＝少しの～、[[in front of ～]]＝～の前に。
+@11:125 M1 #nt | 65,160 311,160 65,186 311,186 65,214 65,271 65,328 65,385 65,442
+[poor] = 貧しい !poor＝貧しい #voc
+[pay] = （代金などを）払う !pay＝払う。過去形・過去分詞は paid #voc
+[sell] = …を売る !sell＝売る。過去形・過去分詞は sold #voc
+[away] = はなれて、去って !away＝はなれて、去って #voc
+Can I have / [a] [glass] [of] water? = もらえますか / コップ1杯の水を !a glass of ～＝「コップ1杯の～」
+He was here / [a] [few] minutes ago. = 彼はここにいました / 数分前に !a few ＋ 複数形＝「2、3の、少しの」
+There is a park / [in] [front] [of] the station. = 公園があります / 駅の前に !in front of ～＝「～の前に」
+You should go home / [right] [away]. = あなたは家に帰るべきです / すぐに !right away＝「すぐに」。right now でもよい
+I [woke] [up] / at seven / this morning. = 私は目が覚めました / 7時に / 今朝 !wake up＝「目が覚める」。過去形は woke up
+@11:595 M2 #nt x=70 b=815 | 627
+>① boy　② school　③ milk　④ money　⑤ note | ① 貧しい少年が、② 学校に通うためのお金をかせごうとキャンディーを売っていた。③ 女性はコップ1杯の牛乳をくれた。④ 何年もあと、手術を受けた女性には、払うお金がなかった。⑤ 医師は「1杯の牛乳で全部支払い済み」と書いたメモを渡した。教科書 p.84〜86 の言葉で確かめよう。
+@11:847 M3 #nt x=70 | 895
+>イ | Paid in full, with one glass of milk.＝「コップ1杯の牛乳で、全部支払い済み」。医師は、昔この女性に牛乳をもらった少年だった。だから、もう手術代を払う必要はない。ウ は「これから牛乳で払ってください」という意味になるのでちがう。
+== 133|Active Reading 2 ピザの注文|p.133|12-12|メニューから必要な情報（場所・値段・具）を読み取る。\n[[If you order $10 or more, you will get a free cup!]]＝10ドル以上注文すると、カップが無料でもらえる。
+@12:120 案内 #read L=(1),(2)①,(2)② x=95 | 625 750 885
+P Get an order sheet / at the door / and wait at the table. = 注文用紙をとってください / 入口で / そしてテーブルで待ってください
+P A server will come / and take your order. = 給仕の人が来ます / そして注文をとります
+P Step 1: / Choose the sauce. = ステップ1 / ソースを選んでください
+P Step 2: / Choose the main topping. = ステップ2 / メインのトッピングを選んでください
+P Step 3: / Choose the side dish. = ステップ3 / サイドメニューを選んでください
+P If you order $10 or more, / you will get a free cup! = 10ドル以上注文すると / 無料のカップがもらえます
+P - I don't like tomatoes or avocados. / I want to eat seafood. / I love French fries. = 私はトマトもアボカドも好きではありません / シーフードが食べたいです / フライドポテトが大好きです
+P - I want the free cup. / I don't like seafood. = ぼくは無料のカップがほしいです / シーフードは好きではありません
+>イ | wait at the table. A server will come and take your order.（テーブルで待つと、給仕の人が来て注文をとる）とある。入口（at the door）では、注文用紙をもらうだけ。
+>ソース A　メインのトッピング C　サイドメニュー A | トマトとアボカドが好きではない → カレーソース（A）。シーフードが食べたい → C。フライドポテト（French fries）が大好き → A。
+>ソース C　メインのトッピング B　サイドメニュー C | カップがほしい → 合計10ドル以上にする。シーフードは好きではないので、トッピングは B チキン（4ドル）まで。いちばん高い組み合わせの 3 ＋ 4 ＋ 3 ＝ 10ドルで、ちょうど10ドルになる。ほかの組み合わせでは10ドルに届かない。
+== 134|Unit 7-1 受け身「～される」|p.134〜137|13-16|「～される・されている」＝[[be動詞（am・are・is）＋ 過去分詞]]。「～された」＝[[was・were ＋ 過去分詞]]。\n過去分詞は、ふつうは過去形と同じ（-ed）。
+@13:175 ふり返り #isa x=162 | 202 267
+This is Kai. = こちらはカイです // He [is] a singer. = 彼は歌手です !主語が He なので is
+His songs / [are] wonderful. = 彼の歌は / すばらしいです !songs は複数なので are
+@13:918 確認 #pas x=135 | 950
+This place / [is] [selected] / as a World Heritage site. = この場所は / 選ばれています / 世界遺産に
+@14:112 S1 #pas
+This bread / [was] [baked] / this morning. = このパンは / 焼かれました / 今朝 !今朝のことで「焼かれました」なので was
+Chicken / [is] [cooked] / in different ways. = とり肉は / 調理されます / いろいろな方法で
+I / [am] [called] Nana. = 私は / ナナと呼ばれています #call
+@14:425 S2 #pas
+English / [is] [studied] / all over the world. = 英語は / 勉強されています / 世界中で !study は y を i にかえて studied
+More doctors / [are] [needed] / in the country. = もっと多くの医師が / 必要とされています / その国では
+The piano / [was] [carried] / to the gym. = そのピアノは / 運ばれました / 体育館へ
+These plans / [were] [started] / 10 years ago. = これらの計画は / 始められました / 10年前に
+@14:758 S3 #pas
+These buses / [are] [washed] / every day. = これらのバスは / 洗われます / 毎日 !主語が These buses（複数）になるので is → are
+Old newspapers / [were] [collected] / last Sunday. = 古い新聞は / 集められました / この前の日曜日に !last Sunday（過去）になるので are → were
+I / [was] [selected] / as a starter / for the soccer game. = 私は / 選ばれました / 先発メンバーとして / そのサッカーの試合の !select＝「選ぶ」。chosen（choose の過去分詞）でもよい
+@15:120 S4 #pas L=①,②,③,④,⑤ x=125 | 160 335 452 510 620
+[This game] / [was created] / in 2012. = このゲームは / つくり出されました / 2012年に
+[Our school] / [was founded] / [70 years] ago. = ぼくたちの学校は / 創立されました / 70年前に !found（創立する）の過去分詞は founded。find の過去形 found とまちがえない
+>イ | 「70年前に創立されたんだよ」と聞いた人の言葉。イ I didn't know that.（知らなかった）が合う。ア は「私は70歳です」。
+[Smartphones] / [are used] / [for many things.] = スマートフォンは / 使われています / たくさんのことに
+Yes. / I can't live / [without] smartphones. = うん / 生きられません / スマートフォンなしでは !without ～＝「～なしで」 #nt
+@15:723 S5 #pas
+[The job] / [was finished] / [by noon.] = その仕事は / 終えられました / 正午までに !by noon の by は「～までに」
+[Soccer] / [is played] / [in many schools.] = サッカーは / プレーされています / 多くの学校で !at many schools でもよい
+[This book] / [is loved] / [all over the world.] = この本は / 愛されています / 世界中で
+@16:60 S6 #nt L=①,② x=108 | 187 275
+[How about a furoshiki?] = ふろしきはどうですか !How about ～?＝「～はどうですか」。日本のものを1つすすめる（答えは例）。a yunomi（湯呑み）・a Japanese fan（扇子）でもよい
+[It is used] / [when you wrap things.] = それは使われます / ものを包むときに !It is used when ～.＝「～するときに使われる」（答えは例）。湯呑みなら when you drink Japanese tea、扇子なら when it is hot #pas
+@16:463 単1 #voc | 68,496 330,496 68,528 330,528 68,560 330,560
+[cultural] = 文化の !cultural＝文化の、文化的な
+[selection] = 選択 !selection＝選択
+[mixed] = 混合した !mixed＝混合した、混ざった
+[standard] = 基準 !standard＝基準、標準
+[general] = 一般的な !general＝一般的な、全体的な
+[conference] = 会議、評議会 !conference＝会議、評議会
+@16:600 単2 #nt
+Okinawa / is full of [natural] beauty. = 沖縄は / 自然の美しさでいっぱいです !natural＝「自然の」。nature は「自然」という名詞
+Let's [decide] / where to go first. = 決めましょう / まずどこに行くかを !decide＝「決める」。Let's のうしろはもとの形
+Five players / were [selected] / for the next game. = 5人の選手が / 選ばれました / 次の試合のために !select＝「選ぶ」。were があるので過去分詞。chosen でもよい #pas
+Mt. Fuji is one / of the World Heritage [sites]. = 富士山は1つです / 世界遺産の !site＝「場所、遺跡」。one of the ～（～の1つ）のうしろは複数形なので sites
+== 138|Unit 7-2 受け身の疑問文|p.138〜141|17-20|疑問文は [[be動詞 ＋ 主語 ＋ 過去分詞 ～?]]。be動詞を主語の前に出すだけ。Do・Did は使わない。\n答えるときも be動詞を使う。「どこで・いつ」などは Where・When を最初に置く。
+@17:165 ふり返り #pas x=162 | 198 262
+Japanese anime / [is] [watched] / in Canada. = 日本のアニメは / 見られています / カナダで
+His songs / [are] [used] / in many movies. = 彼の歌は / 使われています / いろいろな映画に
+@17:920 確認 #pasq x=135 | 952
+[Is] it [called] / the Cape Floral Region? = それは呼ばれていますか / ケープ植物区と #nt !be called ～＝「～と呼ばれている」。疑問文は is を主語 it の前に出す
+@18:108 S1 #pasq
+[Are] volunteers needed / for the event? = ボランティアは必要とされていますか / そのイベントのために
+[Was] this car washed / yesterday? = この車は洗われましたか / 昨日
+[Were] these cookies baked / this morning? = これらのクッキーは焼かれたのですか / 今朝
+@18:367 S2 #pasq
+[Is] the dance lesson / [started] / at 5 p.m.? = そのダンスレッスンは～か / 始められます / 午後5時に
+[Are] their songs / [known] in Japan? = 彼らの歌は～か / 日本で知られています // - Yes, [they] [are]. = はい、知られています !know の過去分詞は known
+[Was] the music room / [cleaned] yesterday? = 音楽室は～か / 昨日そうじされました // - No, [it] [wasn't]. = いいえ、そうじされていません
+[Where] [was] / my bag [found]? = どこで～か / 私のかばんは見つけられました !「どこ」＝Where を最初に置く。find の過去分詞は found
+@18:767 S3 #pasq
+[Is] Japanese / [studied] in China? = 日本語は～か / 中国で勉強されています
+[Are] these games / [played] / all over the world? = これらのゲームは～か / 遊ばれています / 世界中で
+[Was] the table / [carried] / to the living room? = そのテーブルは～か / 運ばれました / リビングルームに
+@19:122 S4 #pasq L=①,②,③,④,⑤ x=128 | 157 332 449 507 617
+[Was this curry cooked] / yesterday? = このカレーは作られたのですか / 昨日
+[Is the bookstore closed] / [at 7 p.m.?] = その書店は閉められるのですか / 午後7時に !close の過去分詞は closed
+>イ | Is ～? とたずねられたので、is を使って Yes, it is. と答える。ア No. It opens at 10 a.m. は、開く時刻の話なので合わない。
+[Was Ryo selected] / [as the best player?] = リョウは選ばれたのですか / 最優秀選手として
+Yes. / Let's / [give] [him] a present. = そうだよ / ～しよう / 彼にプレゼントを渡す !give ＋ 人（him）＋ もの（a present）の順。「だれに」を先に言う #nt
+@19:723 S5 #pasq
+[Were those books carried] / [to the library?] = あれらの本は運ばれましたか / 図書室へ
+[Is this park used] / [for the summer festival?] = この公園は使われますか / 夏祭りに
+[Why was he called Segodon?] = なぜ彼はせごどんと呼ばれていたのですか !「なぜ」＝Why を最初に置き、was ＋ 主語 ＋ called の順 #nt
+@20:60 S6 #pas L=①,② x=112 | 136 276
+[Japanese manga] / [is loved] / [in my country.] = 日本のマンガは / 愛されています / 私の国で
+[Is Japanese tea loved] / [in your country?] = 日本のお茶は愛されていますか / あなたの国で !マンガ以外の日本のものを入れる（答えは例）。kabuki・anime・ramen・judo なども使える #pasq
+@20:463 単1 #voc | 80,493 380,493 80,527 380,527 80,560 380,560
+[plant] = 植物 !plant＝植物
+[floral] = 花の !floral＝花の。flower（花）の仲間
+[region] = 地方、地域 !region＝地方、地域
+[hometown] = 故郷 !hometown＝故郷
+[species] = （生物学上の）種 !species＝種（しゅ）。単数も複数も同じ形
+[diversity] = 多様性 !diversity＝多様性
+@20:605 単2 #nt
+This restaurant is [known] / for its delicious pizza. = このレストランは知られています / とてもおいしいピザで !be known for ～＝「～で知られている」。know の過去分詞は known。famous（有名な）でもよい
+I had / a [fantastic] time / on my birthday. = 私は過ごしました / すてきな時間を / 誕生日に !fantastic＝「すばらしい、すてきな」。wonderful・great でもよい
+My watch / was [found] / in the library. = 私の腕時計は / 見つかりました / 図書館で !find の過去分詞は found #pas
+There are / [more] [than] 100 kinds of animals / in the zoo. = います / 100種類より多くの動物が / その動物園には !more than ～＝「～より多くの」
+== 142|Unit 7-3 受け身 ＋ by ～「～によって」|p.142〜145|21-24|「（人）によって～される」＝[[be動詞 ＋ 過去分詞 ＋ by ＋ 人]]。\nふつうの文の「～を」が主語になり、もとの主語は by のうしろへ行く。
+@21:165 ふり返り #pas x=165 | 199 264
+Ninja movies / [are] [watched] / in other countries. = 忍者の映画は / 見られています / ほかの国で
+My umbrella / [was] [found] / in the train. = 私の傘は / 発見されました / 電車の中で
+@21:922 確認 #by x=160 | 954
+The Taj Mahal / [is] [loved] [by] many people. = タージ・マハルは / 多くの人々に愛されています
+@22:105 S1 #by
+Hiroki is [called] Hiro / [by] his friends. = 弘輝はヒロと呼ばれています / 友達に !be called ～ by …＝「…に～と呼ばれている」 #nt
+This cake / was [baked] / [by] my mother. = このケーキは / 焼かれました / 私の母によって
+Nagoya Castle / was [built] / [by] Tokugawa Ieyasu. = 名古屋城は / 建てられました / 徳川家康によって
+@22:470 S2 #by
+English / [is] studied / [by] people around the world. = 英語は / 勉強されています / 世界中の人々に
+These board games / [are] [played] [by] many children. = これらのボードゲームは / 多くの子供たちにプレーされています
+This character / [is] [loved] [by] many people. = このキャラクターは / 多くの人々に愛されています
+We / [were] [helped] [by] a kind woman. = 私たちは / 親切な女性に助けられました
+@22:818 S3 #by
+Our homework / [was] [checked] [by] Ms. Brown / yesterday. = 私たちの宿題は / ブラウン先生によってチェックされました / 昨日 !homework は数えられないので was
+The beach / [is] [cleaned] [by] volunteers / every week. = その浜辺は / ボランティアによってきれいにされます / 毎週
+@23:117 S4 #by L=①,②,③,④,⑤ x=122 | 155 330 448 510 622
+[This dog] / [is called Ponta] / [by everyone.] = このイヌは / ポン太と呼ばれています / みんなに !is called Ponta（ポン太と呼ばれている）のあとに by everyone #nt
+[Mr. Suzuki] / [is liked] / [by many students.] = 鈴木先生は / 好かれています / 多くの生徒から
+>イ | 「鈴木先生は多くの生徒から好かれているよ」と聞いた人の言葉。イ Why is he so popular?（どうして彼はそんなに人気があるの）が合う。ア の Because ～. は、理由をたずねられたときの答え方。
+[Tokyo] / [is visited] / [by many people.] = 東京は / 訪れられています / たくさんの人に
+There are many places / [to] see in Tokyo. = たくさんの場所があります / 東京には見るべき !places to see＝「見るべき場所」。to ＋ 動詞のもとの形で、前の名詞を説明する #nt
+@23:723 S5 #by
+[Kaho was found] / [by Nick.] = 夏帆は見つけられました / ニックによって
+[This scientist] / [is respected] / [by many people.] = この科学者は / 尊敬されています / 多くの人々に !「尊敬する」＝respect #nt
+[The library] / [is used] / [by many students] / [every day.] = 図書室は / 利用されています / 多くの生徒に / 毎日
+@24:60 S6 #by L=①,② x=145 | 135 274
+[Is this book popular now?] = この本は今、人気があるのですか !「人気がある」は様子を表す popular なので、be動詞の疑問文 #nt
+[It is loved] / [by young people.] = それは愛されています / 若い人たちに !どんな本か想像して by ～ の文を書く（答えは例）。It was introduced by a famous actor.（有名な俳優に紹介されました）／It was written by a Naoki Prize winner. なども書ける
+@24:457 単1 #voc | 70,488 368,488 70,520 368,520 70,553 368,553
+[wife] = 妻 !wife＝妻。複数形は wives
+[cover] = …をおおう、包む !cover＝おおう、包む
+[material] = 原料、材料 !material＝原料、材料
+[pollution] = 汚染、汚れ !pollution＝汚染、汚れ
+[face] = …に直面する !face＝～に直面する。「顔」という名詞と同じつづり
+[government] = 政府 !government＝政府
+@24:597 単2 #nt
+I'm interested / in [architecture]. = 私は興味があります / 建築学に !architecture＝「建築、建築学」。つづりに注意
+He is wearing a cap / to [protect] his head. = 彼は帽子をかぶっています / 頭を守るために !protect＝「守る」。to protect ～＝「～を守るために」
+The train stopped / [because] [of] the rain. = 電車がとまりました / 雨のために !because of ＋ 名詞（the rain）＝「～のために」。うしろに文が続くときは because だけ
+They made a statue / [in] [memory] of the king. = 彼らは彫像を作りました / 国王を記念して !in memory of ～＝「～を記念して」
+== 146|Unit 7-4 助動詞 ＋ 受け身|p.146〜149|25-28|[[助動詞（can・will・must・should）＋ be ＋ 過去分詞]]。助動詞のうしろは、いつでも be。\ncan be ～＝～されることができる、will be ～＝～されるだろう、must be ～＝～されなければならない、should be ～＝～されるべきだ。
+@25:165 ふり返り #voc x=160 | 199 232 266
+[can] = …することができる !can＝～することができる
+[will] = …するつもりだ、…だろう !will＝～するつもりだ、～だろう
+[must] = …しなければならない !must＝～しなければならない
+@25:920 確認 #aux x=135 | 950
+Mt. Fuji / [will] [be] [enjoyed] / by people / forever. = 富士山は / 楽しまれるでしょう / 人々に / 永遠に
+@26:110 S1 #aux
+AI / [can] [be] used / for many things. = 人工知能は / 利用されることができます / たくさんのことに
+The house rules / [must] [be] followed. = 家のルールは / 守られなければなりません !follow＝「（規則を）守る」 #nt
+The song / [will] [be] loved / by many people. = その歌は / 愛されるでしょう / 多くの人々に
+@26:432 S2 #aux
+Kaito / [will] [be] known as a writer / in the future. = 海斗は / 作家として知られるでしょう / 将来
+This board game / [can] [be] [played] / by everyone. = このボードゲームは / プレーされることができます / だれにでも
+This door / [must] [be] [closed] / at night. = このドアは / 閉められなければなりません / 夜は
+The new museum / [will] [be] [visited] / by many people. = 新しい美術館は / 訪れられるでしょう / 多くの人に
+The river / [should] [be] [cleaned] / right now. = その川は / きれいにされるべきです / 今すぐに !「～すべきである」＝should。should be ＋ 過去分詞 #nt
+@26:832 S3 #aux
+The fish / [will] [be] [cooked] / tomorrow. = その魚は / 料理されるでしょう / 明日 !tomorrow（明日）で未来のことになるので was → will be
+The chairs / [must] [be] removed / from the room. = いすは / 取り除かれなければなりません / その部屋から !remove＝「取り除く」 #nt
+@27:120 S4 #aux L=①,②,③,④,⑤ x=125 | 158 334 452 512 622
+[This movie] / [should be seen] / [by more people.] = この映画は / 見られるべきです / もっと多くの人々に !see の過去分詞は seen #nt
+[His new video] / [can be found] / on this website. = 彼の新しい動画は / 見つけられることができます / このウェブサイトで
+>イ | 「彼の新しい動画はこのウェブサイトで見つかるよ」と教えてもらった人の言葉。イ Really? Thank you.（本当？ ありがとう）が合う。ア「どこで見つけたの」は、もう場所を聞いているので合わない。
+[This work] / [must be finished] / [by tomorrow.] = この仕事は / 終えられなければなりません / 明日までに
+Oh. / [Good] luck. = ああ / がんばってね !Good luck.＝「がんばって、幸運を祈る」 #nt
+@27:725 S5 #aux
+[These bags] / [must be carried] / [to the bus.] = これらのかばんは / 運ばれなければなりません / バスまで
+[Forests] / [should be protected] / [by people.] = 森林は / 守られるべきです / 人々に !「～べきです」＝should be ＋ 過去分詞。The forest で始めてもよい #nt
+[Foxes] / [can be seen] / [in this area.] = キツネが / 見られることがあります / この地域では
+@28:78 作 #nt x=90 b=475 | 372
+[A flashlight and batteries] / [will be needed.] = 懐中電灯と電池が / 必要とされるでしょう // [They are useful at night.] = それらは夜に役に立ちます !絵や［参考］から必要なものをえらんで、～ will be needed. で書く（答えは例）。plastic bags（ビニールぶくろ）・a portable radio（携帯用ラジオ）なども使える
+@28:563 単1 #voc | 70,594 345,594 70,628 345,628
+[climb] = …にのぼる !climb＝～にのぼる。b は読まない
+[tourist] = 観光客、旅行者 !tourist＝観光客
+[sunrise] = 日の出 !sunrise＝日の出
+[recently] = 最近、近ごろ !recently＝最近、近ごろ
+@28:670 単2 #nt
+These stars / are [seen] in summer. = これらの星は / 夏に見られます !see の過去分詞は seen（see - saw - seen） #pas
+I hope / that you will be happy / [forever]. = 私は願っています / あなたが幸せであることを / 永遠に !forever＝「永遠に」
+[More] and [more] foreign people / visit Hokkaido. = ますます多くの外国人が / 北海道を訪れています !more and more ～＝「ますます多くの～」
+== 150|Unit 7 のまとめ|p.150〜151|29-30|受け身のまとめ。[[be動詞 ＋ 過去分詞]]。疑問文は be動詞を前に、「～によって」は by、助動詞があれば [[助動詞 ＋ be ＋ 過去分詞]]。
+@29:112 M1 #pas
+English / [is learned] / [all over the world]. = 英語は / 学ばれています / 世界中で !使わない語は learning
+[Is this room used] / [every day?] = この部屋は使われていますか / 毎日 !使わない語は using #pasq
+[Was this temple built] / [by Ashikaga Takauji?] = この寺は建てられたのですか / 足利尊氏によって !使わない語は build（もとの形） #pasq
+[Many kinds of flowers] / [can be seen] / in Midori Park. = たくさんの種類の花が / 見られます / 緑公園では !使わない語は see #aux
+@29:533 M2 #pas L=①,② x=95 | 632 712
+It / [is known] / in many countries. = それは / 知られています / 多くの国で !know の過去分詞は known
+No, but it / [is used] [with] sushi. = ちがうけれど、それは / すしといっしょに使われます !「～といっしょに」＝with
+@29:848 M3 #pas
+I / [was selected] / as a member of the relay team / yesterday. = 私は / 選ばれました / リレーチームのメンバーとして / 昨日 !yesterday（昨日）があるので was
+Sapporo / [is visited] / by many people / every year. = 札幌は / 訪れられています / 多くの人々に / 毎年 !every year（毎年）＝いつものことなので is #by
+Our house / [was built] / seven years ago. = 私たちの家は / 建てられました / 7年前に !～ years ago（～年前）があるので was
+Ohtani Shohei / [is known] / all over the world / now. = 大谷翔平は / 知られています / 世界中で / 今
+@30:55 M4 #read x=65 b=468 | 440
+P Hi, Chris. / You went to London / during the winter vacation, right? = こんにちは、クリス / あなたはロンドンに行ったよね / 冬休みの間に
+P - Yes. / I went there / with my family. = うん / ぼくはそこに行ったよ / 家族と
+P We visited many interesting places, / such as the British Museum / and Big Ben. = たくさんのおもしろい場所を訪れたよ / 大英博物館のような / そしてビッグベンの
+P - Great! / What place / did you like the best? = すごい / どの場所が / いちばん気に入ったの
+P - I liked Stonehenge the best. = ストーンヘンジがいちばん気に入ったよ
+P It took about two hours / by car / from London. = 約2時間かかったよ / 車で / ロンドンから
+P Stonehenge was built / thousands of years ago. = ストーンヘンジは建てられたんだ / 何千年も前に
+P We saw many huge stones / there. / It was amazing. = 巨大な石をたくさん見たよ / そこで / 驚くべきものだったよ
+P - Is it listed / as a World Heritage site? = それは登録されているの / 世界遺産として
+P - Yes. / Stonehenge is historically important. = うん / ストーンヘンジは歴史的に大切なんだ
+P Please go there / someday. / I think / you'll like the place. = そこに行ってみて / いつか / ぼくは思うよ / 君はその場所を気に入ると
+[I liked Stonehenge the best.] = ぼくはストーンヘンジがいちばん気に入ったよ !What place did you like the best?（どの場所がいちばん気に入ったの）の答えの文。like A the best＝「A がいちばん好き」 #nt
+@30:498 M5 #read x=65 | 910
+P I want to go somewhere / in Japan / during the spring vacation. = ぼくはどこかに行きたいな / 日本の / 春休みの間に
+P - How about Kyoto? / Several historical sites / in Kyoto / are listed / as a World Heritage site. = 京都はどう / いくつかの歴史的な場所が / 京都の / 登録されているよ / 世界遺産として
+P Kiyomizu-dera Temple / is very popular. = 清水寺は / とても人気だよ
+P - I want to go, / but I think / there are too many tourists / in Kyoto. = 行きたいけれど / 思うんだ / 観光客が多すぎると / 京都には
+P I want to visit / a quieter place. = 訪れたいな / もっと静かな場所を
+P - How about Nara? / It's also famous / for its old temples and shrines. = 奈良はどう / そこも有名だよ / 古い寺や神社で
+P About 1,300 years ago, / the capital of Japan / was in Nara. = 約1300年前 / 日本の首都は / 奈良にあったんだ
+P You can see / many historical sites / there. = 見られるよ / たくさんの歴史的な場所を / そこで
+P - Sounds interesting. / Are there / any other good places / in Nara? = おもしろそうだね / ある / ほかによい場所は / 奈良に
+P - Yes. / There are beautiful mountain areas, / too. = うん / 美しい山の地域があるよ / も
+P Yoshino-yama is known / for its beautiful cherry blossoms. = 吉野山は知られているよ / 美しいサクラの花で
+>ウ | マイクの there are too many tourists in Kyoto（京都は観光客が多すぎる）と、I want to visit a quieter place.（もっと静かな場所を訪れたい）から。出かけたくないとは言っていないので、ア はちがう。
+== 152|Real Life English 7 買い物|p.152|31-31|店員：[[May I help you?]]。客：[[I'm looking for ～.]]（～をさがしています）、[[How much is it?]]（いくらですか）、[[Can I try this on?]]（試着してもよいですか）、[[I'll take it.]]（それを買います）。
+@31:308 M1 #shp | 103,342 298,342 103,375 103,441 103,473 103,506 103,538 103,571
+[size] = サイズ !size＝サイズ #voc
+[price] = 値段 !price＝値段 #voc
+[May] I [help] you? = 何かおさがしですか !May I help you? は店員が最初に言う言葉。Can I ～? でもよい
+[Yes], [please]. = はい、お願いします !May I help you? に答えるときの言い方 #nt
+I'm / [looking] [for] a T-shirt. = 私は / Tシャツをさがしています
+[How] [much] is it? = それはいくらですか
+[How] [about] this one? = これはどうですか
+I'll [take] it. = それを買います !店で「それを買います」と決めたときは I'll take it. と言う。buy ではなく take を使う #nt
+@31:638 M2 #shp L=①①,①②,②①,②② x=105 | 705 753 878 927
+This sweater / [looks] nice. = このセーターは / よさそうに見えます !look ＋ 様子＝「～に見える」。主語が1つなので looks #nt
+Can I / [try] this on? = ～してもよいですか / これを試着する
+This sweater is / [too] [big] for me. = このセーターは～です / 私には大きすぎる !too ～＝「～すぎる」。large でもよい #nt
+Do you have / a [smaller] [one]? = ありますか / もっと小さいものは !small の比較級 smaller。one は sweater のこと。smaller size でもよい
+== 153|文法のまとめ 6 受け身|p.153|32-32|受け身＝[[be動詞 ＋ 過去分詞]]。否定文は be動詞のあとに [[not]]、疑問文は be動詞を主語の前に。\n助動詞があれば [[助動詞 ＋ be ＋ 過去分詞]]。主語と「いつのことか」で be動詞をえらぶ。
+@32:343 M1 #pasq | 375 439 505 571 636 702 768 835 903
+When [are] these rooms / [cleaned]? = いつこれらの部屋は～か / そうじされます !「そうじされるのですか」＝いまのこと。rooms は複数なので are
+My brother / [is called] Hiro / by his friends. = 私の弟は / ヒロと呼ばれています / 彼の友達に !be called ～＝「～と呼ばれている」 #nt
+This curry / [was cooked by] my sister. = このカレーは / 私の姉によって料理されました #by
+[Were] these pictures / [found] in the U.K.? = これらの絵は～か / 英国で発見されたのです
+That song / [was not played] / at yesterday's concert. = その曲は / 演奏されませんでした / 昨日のコンサートでは !wasn't played でもよい #pasn
+Where [was] this picture / [taken]? = どこでこの写真は～か / 撮影されたのです !take の過去分詞は taken（take - took - taken）
+A new hospital / [will be built] here / next year. = 新しい病院が / ここに建てられるでしょう / 来年 #aux
+This movie / [is not known in] Japan. = この映画は / 日本では知られていません !isn't known in でもよい。know の過去分詞は known #pasn
+Kyoto / [is visited by] many foreign people. = 京都は / 多くの外国人に訪問されています #by
+== 154|My Life in Japan 7 スリーヒントクイズ（長文）|p.154〜155|33-34|3つのヒントで答えを当てるゲームの会話。\n[[They are made of ～.]]＝～で作られている、[[They are used when ～.]]＝～するときに使われる、に注目して読む。
+@34:100 読解 #read L=(1),(2),(3)ⓐ,(3)ⓑ,(4),(5),(6) x=95 | 127 221 372 401 466 499 857
+P Let's play a game, Yu. / It's called “Three Hints.” = ゲームをしよう、ユウ / それは「スリーヒント」と呼ばれているの
+P - OK. / How do you play? = いいよ / どうやって遊ぶの
+P - I choose / a person, a place, or a thing / and give you a hint. = 私が選ぶの / 人か場所かものを / そしてあなたにヒントを出すの
+P You make a guess. = あなたは推測するの
+P If you get the right answer / after the first hint, / you get three points. = 正しい答えを当てたら / 1つ目のヒントのあとに / 3点もらえるの
+P You get two points / after the second hint / if your guess is right. = 2点もらえるの / 2つ目のヒントのあとは / 推測が正しければ
+P You only get one point / if you guess right / after the third hint. = 1点だけもらえるの / 正しく言い当てたら / 3つ目のヒントのあとに
+P - OK, it sounds like fun. = いいね、楽しそうだ
+P - I'll start. / Here's my first hint. / They are made of wood or plastic. = 私から始めるね / 1つ目のヒントよ / それらは木かプラスチックで作られているわ
+P - Are they toys? = おもちゃかな
+P - No. / They are used / when you eat Japanese or Chinese food. = いいえ / それらは使われるわ / 日本料理か中国料理を食べるときに
+P - They are chopsticks, right? = はしだね
+P - That's right. / Now you have two points. / It's your turn. = そのとおり / あなたは2点ね / あなたの番よ
+P - OK. / Here's my first hint. / It's sweet. = よし / 1つ目のヒントだよ / それはあまい
+P - Is it candy? = キャンディーかしら
+P - No. / It's made of rice flour and beans. = ちがうよ / それは米粉と豆で作られている
+P - Is it daifuku? / I know you love it. = 大福ね / あなたが大好きだって知ってるわ
+P - That's right. / Two points for you! = そのとおり / 君に2点
+P - I have a more difficult one / for you. / I'll give you / all the hints together. = もっと難しいのがあるの / あなたに / 出すわね / 全部のヒントをいっしょに
+P It's a table. / There is a heater / under it. = それはテーブルよ / 暖房があるの / その下に
+P It's used in winter / when you want to keep your legs warm. = 冬に使われるの / 脚を温かくしておきたいときに
+P What's the answer? = 答えは何でしょう
+>ウ | ヒントを出して答えを当てる「スリーヒント」という遊びなので、ウ クイズ。a game と言っているが、テレビゲームではない。
+>① 場所　② もの　③ 3　④ 2　⑤ 1 | ①② I choose a person, a place, or a thing（人か、場所か、もの）、③ after the first hint … three points、④ two points after the second hint、⑤ only get one point … after the third hint。
+[Yu does.] = ユウです !「だれが大福を大好きですか」。Is it daifuku? I know you love it. と言ったのはエミリー。you（あなた）はユウのこと。Who loves ～? には「名前 ＋ does.」で答える #nt
+[She got two points.] = 彼女は2点とりました !ユウが Two points for you!（君に2点）と言っている。Did ～ get? なので got で答える #nt
+>こたつ | It's a table.（テーブルです）、There is a heater under it.（下に暖房がある）、It's used in winter when you want to keep your legs warm.（冬に脚を温めたいときに使われる）の3つのヒントから。
+>① wood or plastic　② when you eat Japanese or Chinese food　③ chopsticks　④ sweet　⑤ rice flour and beans　⑥ daifuku | ①②③ はエミリーのクイズ（はし）、④⑤⑥ はユウのクイズ（大福）。They are made of ～、They are used ～、It's ～ のうしろを、本文からそのまま抜き出す。
+[It's red or green.] = それは赤か緑です // [It's a fruit.] = それはくだものです // [It's made into juice.] = それはジュースに作られます // [It's an apple.] = それはリンゴです !先に答えを決めてから、難しいヒント → 簡単なヒントの順に作る（答えは例）。It's used when ～.（～するときに使われる）／It's made of ～.（～で作られている）を使うとよい #nt
+== 156|Let's Read 3 Pictures and Our Beautiful Planet|p.156|35-35|アラスカで写真を撮りつづけた写真家、星野道夫の話。\n[[invite 人 to ～]]＝人を～に招待する、[[come true]]＝実現する、[[turn into ～]]＝～に変わる、[[remind 人 of ～]]＝人に～を思い出させる。
+@35:130 M1 #nt | 105,164 363,164 105,192 363,192 105,225 105,290 105,356 105,420 105,487 105,551
+[return] = 戻る !return＝戻る、もどす。come back でも表せる #voc
+[enough] = 十分な !enough＝十分な #voc
+[slowly] = ゆっくりと !slowly＝ゆっくりと。slow ＋ ly #voc
+[twice] = 2倍 !twice＝2倍、2度 #voc
+Sho wanted to build a house / [by] [himself]. = 翔は家を建てたいと思いました / 自分で !by oneself＝「自分で、ひとりで」。Sho は男性なので himself
+Rachel / [invited] [me] / to her birthday party. = レイチェルが / 私を招待してくれました / 彼女の誕生日パーティーに !invite ＋ 人 ＋ to ～＝「人を～に招待する」
+A few years later, / my father's dream / [came] [true]. = 数年後 / 私の父の夢は / 実現しました !come true＝「実現する」。過去形は came true
+The world is / [getting] [smaller] / these days. = 世界は～です / より小さくなっている / 近ごろ !get ＋ 比較級＝「より～になる」。「なっています」なので getting。becoming でもよい
+The rain / [turned] [into] snow. = 雨が / 雪に変わりました !turn into ～＝「～に変わる」。changed into でもよい
+This place / [reminds] me [of] my childhood. = この場所は / 私に子供のころを思い出させます !remind ＋ 人 ＋ of ～＝「人に～を思い出させる」。主語が1つなので s をつける
+@35:675 M2 #nt x=105 b=905 | 710
+>ア → エ → イ → オ → ウ | ア アラスカの本の写真にひかれる → エ その村の村長に手紙を書き、招待される → イ ひと夏、イヌイットの人々と暮らす → オ 大学を卒業して、写真家としてアラスカをまわる → ウ キャンプ中にクマにおそわれて亡くなる、の順。
+@35:912 M3 #nt x=105 | 948
+>④ 自然（①〜③は教科書 p.107 の本文から書く） | traditional way of life＝「伝統的な生活のしかた」。「（①）を求めて（②）をしたり、食料の（③）を集めたりする、自然（④）と調和した生活」。教科書 p.107 の7行目の前後から、何を求めて移動・狩りをし、何を集めたかを読み取って書こう。

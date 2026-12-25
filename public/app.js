@@ -839,6 +839,7 @@
   var RIKA_WORK_GROUPS = {
     "中1 上柴中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]], "中1 幡羅中": [[76, "大地"], [104, "光・音"], [118, "力のはたらき"]],
     "中2 川本中 英語": [[72, "Unit 5　be sure that ～・数えられない名詞"], [78, "Unit 6　比較（-er・-est・more・most・better・best・as ～ as）"], [89, "Real Life English 6・シャッフルテスト"], [94, "Stage Activity 2・Let's Read 2"], [98, "Unit 7　受け身"], [109, "Real Life English 7・受け身の使い分け"]],   // 2026-12-25
+    "中2 明戸中 英語": [[122, "Unit 6　as ～ as・Unit のまとめ"], [128, "Real Life English 6・文法のまとめ5・長文・Let's Read 2"], [134, "Unit 7　受け身"], [150, "Unit 7 のまとめ・Real Life English 7・文法のまとめ6"], [154, "長文（My Life in Japan 7）・Let's Read 3"]],
     "中2 三尻中 英語": [[52, "Unit 5　It is ～（for 人）to …"], [56, "文法2　助動詞"], [58, "Daily Life 5・6"]],   // 2026-12-25
     "中1 藤沢中 英語": [[76, "Unit 7　現在進行形・感嘆文"], [84, "Real Life English 3　道案内"], [86, "Unit 8　want to ～・look"], [94, "Real Life English 4・Stage Activity 2"], [98, "Unit 9　過去形"], [106, "Real Life English 5　絵はがき"], [108, "Unit 10　was・were・There is ～"], [116, "Real Life English 6・Stage Activity 3"]],
     "中1 幡羅中 英語": [[47, "Unit 8　want to ～・look"], [51, "Unit 9　過去形"], [57, "Unit 10　was・were・There is ～"], [63, "Real Life English 6・文法チェック"]],

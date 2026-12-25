@@ -8,6 +8,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 TTL = {'語句': '必ず覚えたい語句', 'A': 'Ａ 基本を確認する！ ', 'B': 'Ｂ 伝える練習をする！ ', '問題': '問題練習 ', 'テスト': 'まとめテスト ', 'まとめ': '文法のまとめ ', '単語': '単語チェック', '表現': '重要表現', '会話': '会話練習', '作文': '作文練習', 'ドリル': '場面別ドリル', '言いかえ': '日本語パラフレーズ', '読解': '読解のコツ'}
 ek.TTL.clear(); ek.TTL.update(TTL)
 _R = 'close select sell'.split(); ek.IRR['sell'] = ['sold', 'sold']; ek.VB |= set(_R); ek.PAST.update({ek.ed(v): v for v in _R}); ek.PP.update({ek.pp(v): v for v in _R})
+ek.PP.update({x.split('=')[0]: x.split('=')[1] for x in 'baked=bake created=create founded=found checked=check learned=learn respected=respect removed=remove followed=follow'.split()})
 # ---------------- 型
 ADJ = [('sure', 'きっと～だと思う（確信している）'), ('glad', '～してうれしい'), ('happy', '～してうれしい'), ('sorry', '～してすまなく思う'), ('surprised', '～に驚いている'), ('excited', '～にわくわくしている'), ('sad', '～で悲しい')]
 AJ = dict(ADJ); AC = [(j.split('（')[0], e) for e, j in ADJ if e != 'happy']
@@ -98,6 +99,9 @@ def TB(name, ttl, L):
         if not on: BAD.append(f'{name} 表に合う行がない: {pl[:60]}')
         return ''.join(f'「{L[k][1]}」は [[{L[k][0].rstrip(".")}]]。' for k in on[:3]), ttl, phr(R, on)
     G[name] = h
+# 中2：電車・買い物（e2w・e2a）
+TB('tr', '電車の案内で使う言い方', [('Could you tell me how to get to ～?', '～への行き方を教えてくださいませんか', r'Could you'), ('Take the ～ Line.', '～線に乗ってください', r'Take the'), ('change trains', '電車を乗りかえる', r'change'), ('Which line should I take?', 'どの路線に乗ればよいですか', r'Which line'), ("It'll take about ～ minutes.", '約～分かかります', r"It'll"), ('It is ～ stops from here.', 'ここから～駅です', r'stops'), ('Shall I ～?', '（私が）～しましょうか', r'Shall')])
+TB('shp', '買い物で使う言い方', [('May I help you?', '何かおさがしですか（店員）', r'May'), ("I'm looking for ～.", '～をさがしています', r"I'm looking"), ('How about this one?', 'これはどうですか', r'How\]? ?\[?about'), ('Do you have a smaller size?', 'もっと小さいサイズはありますか', r'(?i)do you have'), ('What color are you looking for?', '何色をおさがしですか', r'color'), ('Can I try this on?', '試着してもよいですか', r'try'), ('How much is it?', 'いくらですか', r'much')])
 # ---------------- 読みこみ（元のPDFが2つ以上。□が番号の下にある問題・2列の語句）
 def load(k):
     PG = [(f, p) for f, n in json.load(open(f'{H}/e{k}.src.json')) for p in range(1, n + 1)]

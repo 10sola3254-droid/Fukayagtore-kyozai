@@ -38,7 +38,7 @@ def sen(s):
     A = re.sub(r' … ', ' … ', ' '.join(an)); ja = re.findall(r'\[([^\]]*)\]', j)
     return dict(dash=dash, C=C, pl=pl, A=A or (ja[0] if ja else ''), parts=[a for a, _ in parts], jaA=bool(ja))
 # ================ 英文（1語ずつカタカナ）＋区切りの下に日本語
-SPW = {'1st': 'ファースト', '2nd': 'セカンド', '3rd': 'サード', '7th': 'セヴンス', '15th': 'フィフティーンス', '10th': 'テンス', '20th': 'トゥエンティイス', '25th': 'トゥエンティフィフス', '$10': 'テンダラーズ', '$15': 'フィフティーンダラーズ', 'a.m.': 'エイエム', 'p.m.': 'ピーエム', 'u.k.': 'ユーケイ', 'mt.': 'マウント', '&': ''}
+SPW = {'13.5': 'サーティーンポイントファイヴ', '1,300': 'ワンサウザンドスリーハンドレッド', '$3': 'スリーダラーズ', '1st': 'ファースト', '2nd': 'セカンド', '3rd': 'サード', '7th': 'セヴンス', '15th': 'フィフティーンス', '10th': 'テンス', '20th': 'トゥエンティイス', '25th': 'トゥエンティフィフス', '$10': 'テンダラーズ', '$15': 'フィフティーンダラーズ', 'a.m.': 'エイエム', 'p.m.': 'ピーエム', 'u.k.': 'ユーケイ', 'mt.': 'マウント', '&': ''}
 RDP = re.compile(r"(mother (?:\[?did not )?read (?:the newspaper|this book)|Jun read it|^I read a book / about|^I read a book about)")
 def _kw(w, nx, red):
     lw = w.lower().strip('“”"\',!?()'); lw = lw if lw in SPW else lw.rstrip('.,')
@@ -494,7 +494,8 @@ def render():
             HM[0] = (640 if n == 1 else 770) * (.93 if MODE['ez'] else 1)
             y1 = ybot(u, d); x0 = min(d['I'][0]['x'], 60) - 24
             if not MODE['ez'] or e['P'] or 'pic' in e['fl'] or 'pick' in e['fl']: b += f'<div class="rl"><b>問題</b>{crop(u["src"][d["p"] - 1], max(0, x0), d["y"] - 15, d["xr"], y1, 575 if MODE["ez"] else 600)}</div>'
-            if e['P']: b += f'<div class="ld2"><b>本文を読もう（スラッシュの所で区切って、前から順に）</b>{"".join(line(s) for s in e["P"])}</div>'
+            Ps = e['P']; cn = 11 if len(Ps) > 18 else 99      # 長い本文は1ページに入らないので分ける
+            for c0 in range(0, len(Ps), cn): b += f'<div class="ld2"><b>本文を読もう{"（つづき）" if c0 else "（スラッシュの所で区切って、前から順に）"}</b>{"".join(line(s) for s in Ps[c0:c0 + cn])}</div>'
             b += ''.join(item(u, d, n, k) for k in range(len(d['I'])))
         SECS.append((u['no'], u['t'], u['pr'], b))
     if NG: print('要確認', len(NG), *NG, sep='\n  ')

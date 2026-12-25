@@ -22,10 +22,10 @@ def num(n):
     return num(n // 1000) + 'サウザンド' + (num(n % 1000) if n % 1000 else '')
 def _num(w):
     if re.fullmatch(r'\d{1,2}:\d\d', w): a, b = map(int, w.split(':')); return num(a) + (('オウ' if b < 10 else '') + num(b) if b else '')
-    w = w.replace(',', '')
+    w = w.replace(',', '').rstrip(':')
     if not w.isdigit(): return None
     n = int(w)
-    if len(w) == 4 and 1100 <= n < 2000: return num(n // 100) + num(n % 100)
+    if len(w) == 4 and 1100 <= n < 2000: return num(n // 100) + (num(n % 100) if n % 100 else 'ハンドレッド')
     if len(w) == 4 and 2010 <= n < 2100: return 'トゥエンティ' + num(n % 100)
     return num(n)
 _R = {}
