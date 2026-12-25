@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""本庄東 英語：問題用紙とくわしい解説の .daimon.json（問題⇔解説の切りかえ・大問/番号へジャンプ）を作る。
+  python3 tools/honjo_eigo/daimon.py 2026_1
+解説：build.py が書いた y{key}/heads.json の見出しを、PDFの中で上から順にさがす。
+問題用紙：スキャンなので、位置を下の MONDAI に手で書く（tesseract の行の位置から。ページ, 上からの割合, 大問, 小問）。
+make_daimon_map.py・make_shomon_map.py・make_nav_map.py は使わない（keep）。
+"""
+import os, re, sys, json, glob
+import pymupdf as fitz
+BASE = os.path.dirname(os.path.abspath(__file__))
+MAT = os.path.join(BASE, '..', '..', 'public', 'materials')
+MONDAI = {
+    '2026_1': [(1, 0.135, 1, 0), (2, 0.535, 1, 1), (2, 0.712, 1, 2), (2, 0.897, 1, 3), (3, 0.028, 1, 4), (3, 0.237, 1, 5), (3, 0.422, 1, 6), (3, 0.555, 1, 7), (3, 0.637, 1, 8), (3, 0.741, 1, 9),
+               (4, 0.02, 2, 0), (4, 0.565, 2, 1), (4, 0.727, 2, 2), (5, 0.027, 2, 3), (5, 0.183, 2, 4),
+               (6, 0.02, 3, 0), (6, 0.114, 3, 1), (6, 0.191, 3, 2), (6, 0.269, 3, 3), (6, 0.346, 3, 4),
+               (6, 0.431, 4, 0), (6, 0.563, 4, 1), (6, 0.642, 4, 2), (6, 0.724, 4, 3), (6, 0.808, 4, 4),
+               (7, 0.022, 5, 0), (7, 0.159, 5, 1), (7, 0.236, 5, 2), (7, 0.368, 5, 3), (7, 0.473, 5, 4),
+               (7, 0.761, 6, 0), (7, 0.80, 6, 1)],
+}
+
+
+def latest(stem):
+    c = glob.glob(os.path.join(MAT, stem + '.pdf')) + glob.glob(os.path.join(MAT, stem + '-r[0-9]*.pdf'))
+    return max(c, key=lambda p: int((re.search(r'-r(\d+)\.pdf$', p) or [0, 1])[1])) if c else None
+
+
+def pack(marks, labels, npages):
+    marks = sorted(marks)
+    pages, cur = [], marks[0][2]
+    for p in range(1, npages + 1):
+        on = [m for m in marks if m[0] == p]
+        if on and on[0][1] < 0.2: cur = on[0][2]
+        pages.append(cur)
+        if on: cur = on[-1][2]
+    nav = [[p, y, d, s, '' if s == 0 else labels[(d, s)]] for p, y, d, s in marks]
+    return {'pages': pages, 'keep': True, 'marks': [list(m) for m in marks], 'nav': nav}
+
+
+def kaisetsu(pdf, heads):
+    doc = fitz.open(pdf); marks = []; cp, cy = 0, -1.0
+    for d, s, no, ttl in heads:
+        found = None
+        for key in (ttl, ttl[:10], ttl[:6]):
+            for pn in range(cp, len(doc)):
+                hits = [r for r in doc[pn].search_for(key) if (pn > cp or r.y0 > cy + 2)]
+                if hits:
+                    r = min(hits, key=lambda r: r.y0); found = (pn, r.y0); break
+            if found: break
+        if not found:
+            print('  ⚠ 見出しが見つからない', d, s, ttl); continue
+        cp, cy = found
+        marks.append((cp + 1, round(max(cy - 6, 0) / doc[cp].rect.height, 4), d, s))
+    return marks, len(doc)
+
+
+def main(key):
+    y, k = key.split('_')
+    heads = json.load(open(os.path.join(BASE, 'y' + key, 'heads.json')))
+    labels = {(d, s): no for d, s, no, ttl in heads}
+    out = []
+    for kind in ('kaisetsu',):
+        pdf = latest('honjo-%s-%s-eigo-%s' % (y, k, kind))
+        if pdf:
+            m, n = kaisetsu(pdf, heads); out.append((pdf, pack(m, labels, n)))
+    q = os.path.join(MAT, 'honjo-%s-%s-eigo-mondai.pdf' % (y, k))
+    out.append((q, pack(MONDAI[key], labels, len(fitz.open(q)))))
+    keys = [sorted((m[2], m[3]) for m in d['marks']) for _, d in out]
+    for (pdf, d), ks in zip(out, keys):
+        json.dump(d, open(pdf[:-4] + '.daimon.json', 'w'), ensure_ascii=False)
+        print(os.path.basename(pdf), len(d['marks']), '番号', 'pages', d['pages'], '' if ks == keys[-1] else '⚠ 問題用紙と番号の組がちがう')
+
+
+if __name__ == '__main__':
+    for a in sys.argv[1:]: main(a)
