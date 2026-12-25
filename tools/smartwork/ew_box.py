@@ -29,24 +29,27 @@ def snap(p, x, y):
             s = None
     c = [q for q in r if abs(q - y) < 12]
     return round(min(c, key=lambda q: abs(q - y)), 1) if c else y
-NUM = ('1k', '2a')      # □のないワーク
+NUM = ('1k', '2a', '1h'); TH = .62 if k == '1h' else .7      # □のないワーク
 N_ = {}; pos = {}; bad = 0
 for j, d in enumerate(L):
     p, y = d['p'], d['y']; key = f'{p}:{y}'; assert key not in pos, key
     if d['xy']:
         dx = next((float(f[2:]) for f in d['fl'] if f.startswith('x=')), None); b = []
         if dx is None:      # x を書いていないとき：同じページで見つかった (1)(2)… の x
-            if k in NUM and p not in N_: N_[p] = __import__('ew_num').nums(doc[p - 1])
+            if k in NUM and p not in N_: N_[p] = __import__('ew_num').nums(doc[p - 1], TH)
             q = [x for _, x, v in N_.get(p, []) if x < 170 and any(',' not in t and abs(float(t) - v) < 9 for t in d['xy'].split())]; dx = float(np.median(q)) if q else 92.
         if d['xy'].startswith('2x='): t = d['xy'][3:].split(); d['xy'] = ' '.join(f'{x},{y_}' for y_ in t[1:] for x in t[0].split(','))      # 2列（左・右・左・右…の順）
         for t in d['xy'].split():
             v = [float(q) for q in t.split(',')]; x, yy = v if len(v) == 2 else (dx, v[0]); b.append((x, snap(p, x, yy)))
     elif key in FIX: b = FIX[key]
     else:
+        rg = next((f[2:] for f in d['fl'] if f.startswith('r=')), None)
         nx = min([e['y'] for e in L if e['p'] == p and e['y'] > y], default=1e9)
-        if p not in B: B[p] = [(x, v) for _, x, v in __import__('ew_num').nums(doc[p - 1])] if k in NUM else boxes(doc[p - 1])
+        if p not in B: B[p] = [(x, v) for _, x, v in __import__('ew_num').nums(doc[p - 1], TH)] if k in NUM else boxes(doc[p - 1])
         b = [q for q in B[p] if y + 6 < q[1] < nx - 6 and q[0] < (170 if k in NUM else 130) and not (k in NUM and q[1] > 1035)]
-        if b: m = np.median([q[0] for q in b]); b = [q for q in b if abs(q[0] - m) < 25]
+        if rg: u, w = map(float, rg.split('-')); b = [q for q in B[p] if y + 6 < q[1] < nx - 6 and u < q[0] < w]
+        if b: m = np.median([q[0] for q in b]); b = [q for q in b if abs(q[0] - m) < (8 if k == '1h' else 25)]
+    if 'up' in d['fl']: b = [(x, v - 15) for x, v in b]      # □が番号の下にある問題
     if len(b) != d['c']: bad += 1; print('△', key, d['n'], '問', d['c'], '位置', [(round(x), round(v)) for x, v in b])
     pos[key] = [[round(x, 1), round(v, 1)] for x, v in b]
 json.dump(pos, open(f'{H}/src/e{k}.pos.json', 'w')); print('大問', len(L), '合わない', bad)

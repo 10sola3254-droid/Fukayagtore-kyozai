@@ -6,6 +6,15 @@ from ekm import becards
 ek.TTL.clear(); ek.TTL.update(TTL); ek.TTL.update({'ふり返り': 'ふり返り', '確認': '教科書の確認', 'S': 'Step ', '作': '表現しよう', 'M': 'Unit のまとめ '})
 ek.ttl = lambda n: next((b + n[len(a):] for a, b in ek.TTL.items() if n.startswith(a)), n)
 G['nt'] = lambda it: ('', 'ここに注目', None); G['x'] = G['nt']
+ek.IRR.update({x.split()[0]: x.split()[1:] for x in 'ride rode ridden|fall fell fallen|wear wore worn|hold held held|break broke broken|lose lost lost'.split('|')})
+_R2 = 'skate ski close bake travel talk cook call join wait change smile laugh move rain arrive receive'.split()
+ek.VB |= {'ride', 'fall', 'wear', 'hold', 'break', 'lose'} | set(_R2); ek.PAST.update({ek.ed(v): v for v in ek.VB}); ek.PP.update({ek.pp(v): v for v in ek.VB})
+_nn = ek._noun
+def _noun(s):
+    m = re.match(r"(?:There \w+|\w+ there) ((?:one|four|five|six|seven|eight|nine|ten|twenty|a lot of|a new|a good|a big|a famous|an? \w+|not any|any) \w+)", s)
+    try: return m[1] if m and not re.match(r'(any|an?) \w+$', m[1]) else _nn(s)
+    except TypeError: return m[1]
+ek._noun = _noun
 # ---------------- 足した型
 def _doq(it):
     s = it['S'][0]['pl']; m = re.match(r"(?:(What|Where|When|How|Who|Which) )?(Do|Does|do|does) (.+?) (\w+)\b", s); w, d, sj, v = m.groups(); s3 = d.lower() == 'does'
@@ -26,6 +35,10 @@ def _dontp(it):
 def _edf(it):
     pl = it['S'][0]['pl']; v, w = pl.split(' → '); k = ek.edr(v)
     return f'{v} → [[{w}]]（{ek.EDN[k]}）。', '過去形の作り方', stack(form((v, 'いま'), '→', (w, '過去', 1)), cards(ek.EDC, k))
+def _ingf(it):
+    v, w = it['S'][0]['pl'].split(' → '); b, k, r = ekm._ingr(w)
+    return f'{v} → [[{w}]]（{r}）。', 'ing 形の作り方', stack(form((v, 'もとの形'), '→', (w, 'ing 形', 1)), cards(ekm.INGC, k))
+G['ingf'] = _ingf
 G['pres'], G['dontp'], G['edf'] = _pres, _dontp, _edf
 for _n in list(G): G[_n] = _safe(G[_n], _n)
 __all__ = [n for n in dir() if not n.startswith('__')]
