@@ -180,3 +180,9 @@ BOOKS2={}
 for S_ in(SE,NO,TO,KO):
     for t in TT:
         if (S_,t) in B2: BOOKS2[(S_[0],S_[1],t,TT[t])]=B2[(S_,t)]
+# 問題は、かんたんな順にならべる（2026-12-25 先生の指示）。数字は上に書いた順の番号
+ORDER={('seichi','chokusen'):(0,2,1,3),('seichi','houbutsu'):(1,3,0,2),('nousan','chokusen'):(1,3,2,0),('nousan','tenbin'):(1,0),('koritsu','chokusen'):(2,1,0,3),('tokyoseitoku','kaku'):(1,0)}
+for k_o in BOOKS2:
+    o_=ORDER.get((k_o[1],k_o[2]))
+    if o_:
+        assert sorted(o_)==list(range(len(BOOKS2[k_o])));BOOKS2[k_o]=[BOOKS2[k_o][i] for i in o_]
