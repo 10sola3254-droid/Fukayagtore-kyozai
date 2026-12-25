@@ -36,7 +36,7 @@ P = passage("本文（エバーグレーズ国立公園）",
  s("In the 18th century, / people from Europe came to the Everglades, / but their large boats / could not travel through the water.", "18世紀に、 / ヨーロッパから人びとがエバーグレーズに来た、 / でも彼らの大きな船は / その水の中を進めなかった。") +
  para("第3段落：開発と反対") +
  s("[[3:During the early 1900s, / land developers wanted to use the area / to build new houses,]] / [[3:but many local people disagreed / with the idea.]]", "1900年代のはじめ、 / 土地の開発業者はその地域を使いたがった / 新しい家を建てるために、 / でも地元の多くの人が反対した / その考えに。") +
- s("[[3:The Everglades has so many trees and plants / that produce a lot of oxygen (O₂).]]", "エバーグレーズにはとても多くの木や植物がある / たくさんの酸素（O₂）を生み出す。") +
+ s("[[3:The Everglades has so many trees and plants / that produce a lot of oxygen (O<sub>2</sub>).]]", "エバーグレーズにはとても多くの木や植物がある / たくさんの酸素（O<sub>2</sub>）を生み出す。") +
  s("If the trees and plants were destroyed, / the air in Florida / would not be so clean.", "もし木や植物がこわされたら、 / フロリダの空気は / こんなにきれいではないだろう。") +
  para("第4段落：国立公園になった今") +
  s("In 1947, / President Harry Truman announced / that the area should become a National Park.", "1947年、 / ハリー・トルーマン大統領は発表した / その地域を国立公園にするべきだと。") +
