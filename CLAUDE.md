@@ -299,6 +299,7 @@
 - 2026-12-17（先生の指示）：2026学校選択・2025・2024（学力・選択）を追加。2023〜2021 は講師アプリの過去問ページ（artifact）の drill/ に置く（Gトレには入れない。`window.DRILL_YEARS` で出す年度をしぼる）。
 - 2026g 以外のデータは r6 のくわしい解説データから自動で作る：`cd tools/eigo_drill && python3 conv.py y2025g 2025g "2025入試 英語（学力検査）" "2025 学力" ../listen/audio/nyushi-2025-eigo- ../../public/drill`（音声は 2025選択 nyushi2025s-、2026選択 nyushi2026s-、講師アプリ kako-YYYY-）。記号の問題→選ぶ、書く問題→減点ミスを選択肢にした4択、並べかえ→タップ、日本語・英作文→「答えを見る」→自分で ○/🤔/× の自己採点（`type: "self"`）。文法の型カード（eigo.html の `GRAM`）は `gp` で出る。放送文・本文はスラッシュ訳（かたまりの下に日本語）。r6 のデータを直したら作り直す。
 - **チェッカーで答えを出したら、選択肢・問題の英語の1語ずつに発音カタカナを出す**（先生の指示：2026-12-17）。読みはデータ末尾の `window.DRILL[id].kana`（`python3 tools/eigo_drill/kana.py public/drill/data/*.js`。教材の読み → なければ CMU 発音辞書から。`pip install cmudict`。強く読む所は `*…*` → 赤い太字）。conv.py で作り直したら必ず kana.py もかける。
+- **解説・答えの上にボタンをかぶせない**（2026-12-25 先生の指示。英語のアプリすべて：`drill/eigo.html`・`study/`・`eiken/study/`）：解説が出ているとき・「覚えよう」のカードでは、「つぎへ」「まだわからない」を画面の下に固定（fixed・sticky）せず、解説の下に置く。`drill/eigo.html` は `setDock(html, true)`、農三（study.js）は `flowFoot()`。
 ## 英語のタブレット学習アプリ（2026-12-16 先生の指示：やる気が出ない生徒向け）
 
 - 東京成徳深谷 英語の過去問フォルダに「英語 1問ずつ学習（タブレット用・…）」＝ `public/study/tokyoseitoku-YYYY-eigo.html`。農三と同じ `isStudy` のしくみで［問題｜解説｜やさしい解説｜1問ずつ］の4つ目（オレンジの .qa-tablet）のボタンになる。農三（study.js）とは別の共通部品で作ってある。

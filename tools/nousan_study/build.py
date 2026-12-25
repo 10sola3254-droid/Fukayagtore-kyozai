@@ -190,11 +190,11 @@ def build(key):
 <meta name="robots" content="noindex, nofollow">
 <title>{_h.escape(title)}</title>
 <link rel="stylesheet" href="lv.css?v=1">
-<link rel="stylesheet" href="study.css?v=3">
+<link rel="stylesheet" href="study.css?v=4">
 </head><body>
 <div id="app"></div>
 <script>var DATA = {js};</script>
-<script src="study.js?v=3"></script>
+<script src="study.js?v=4"></script>
 </body></html>
 """
     os.makedirs(PUB, exist_ok=True)

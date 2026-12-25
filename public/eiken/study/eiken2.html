@@ -156,7 +156,8 @@ h2{font-size:19px;margin:0 0 10px;color:var(--navy)}
 .memo .ctx .en{font-family:Georgia,serif;font-size:18px}
 .memo .yb{background:var(--mk);font-weight:800;padding:0 2px}
 .cnt{font-weight:800;color:var(--soft);text-align:center}
-.next{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4}
+/* 「次へ」は解説・答えにかぶせない（2026-12-25） */
+#after,#deep,.judge{scroll-margin-top:76px}
 .fade{animation:fd .25s ease}
 @keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pop{animation:pp .35s ease}
@@ -375,6 +376,7 @@ function check(){
       const af=v.querySelector('#after');
       af.innerHTML=`<div class="judge ${ok?'ok':'ng'} pop">${ok?'⭕ 正解！':'❌ ざんねん'}${ok?'':`<small>${esc(it.en)} ＝ ${esc(it.ja)}</small>`}</div><button class="big next" id="nx">${i+1>=items.length?'結果を見る':'次へ ➜'}</button>`;
       af.querySelector('#nx').onclick=()=>{i++;show();};
+      af.querySelector('#nx').scrollIntoView({behavior:'smooth',block:'nearest'});
       // 正解でも自動で次へ進まない（発音を見て・聞いてから「次へ」）
     });
   }

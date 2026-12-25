@@ -164,6 +164,8 @@
     if (q.hint) $("#hint").onclick = function () { lightUp(q); };
     $("#go").onclick = function () { if (!S.done) answer(); else next(); };
   }
+  // 解説が出たら、下のボタンを固定からはずして解説の下に置く
+  function flowFoot() { [".foot", ".wrap"].forEach(function (x) { var e = app.querySelector(x); if (e) e.classList.add("flow"); }); }
   function confirmLeave() { return true; }
   function lightUp(q) {
     var pt = $("#pt"), d = $("#psg");
@@ -213,6 +215,7 @@
       $("#lv2").scrollIntoView({ behavior: "smooth", block: "start" });
     };
     var go = $("#go");
+    flowFoot();
     go.textContent = S.i + 1 < S.list.length ? "次の問題へ ▶" : "結果を見る ▶";
     $("#after").scrollIntoView({ behavior: "smooth", block: "start" });
     // 前にまちがえた問題の記録
@@ -298,8 +301,10 @@
         $$(".ch").forEach(function (x, i) { x.disabled = true; if (it.ch[i] === it.c.a) x.classList.add("ok"); else if (x === b) x.classList.add("ng"); });
         $("#after").innerHTML = (ok ? '<div class="judge ok"><div class="big">⭕ 正解！</div></div>' : '<div class="judge ng"><div class="big">❌</div><div class="msg">答えは <b>' + it.c.a + "</b></div></div>") + memoHTML(it.c);
         var go = $("#go"); go.classList.remove("hide");
+        flowFoot();
         go.textContent = S.i + 1 < S.items.length ? "次へ ▶" : "結果を見る ▶";
         go.onclick = function () { S.i++; if (S.i < S.items.length) showC(); else chkResult(); };
+        app.querySelector(".foot").scrollIntoView({ behavior: "smooth", block: "nearest" });
       };
     });
   }
@@ -353,6 +358,7 @@
     var last = S.mi + 1 >= S.miss.length;
     var foot = '<div class="foot"><div class="in">' + (S.mi ? '<button class="sub2" id="prev">‹ 前</button>' : "") + '<button id="go">' + (last ? "覚えた！再テストへ ▶" : "覚えた！次へ ▶") + "</button></div></div>";
     frame("覚えよう｜" + HEAD, body, { back: home, backLabel: "やめる", progress: (S.mi + 1) / S.miss.length, foot: foot });
+    flowFoot();
     if ($("#prev")) $("#prev").onclick = function () { S.mi--; showMemo(); };
     $("#go").onclick = function () {
       if (!last) { S.mi++; showMemo(); return; }
