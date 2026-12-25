@@ -871,7 +871,6 @@ body.ink-hand .pdf-page canvas.ink-layer { pointer-events: none; cursor: auto; }
 .quick-btn { display: block; width: 100%; min-height: 40px; margin: 3px 0; padding: 6px 2px; border: 2px solid var(--c); border-radius: 10px; background: #fff; color: var(--c); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 .quick-btn:active, .quick-btn:hover { background: var(--c); color: #fff; }
 .quick-none { color: #b8bec9; }
-.quick-sub { margin: 0 4px 10px; font-size: 15px; font-weight: 800; color: var(--ink-soft); }
 
 /* =========================================================
    2026-12-08 教材画面をタブレットでも見やすく

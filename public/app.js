@@ -268,6 +268,10 @@
     var r = { subject: null, folder: null, unit: null, topic: null, missing: "" };
     var s = q.get("subject");
     if (!s) return r;
+    // 英語にあった「英検３級 二次試験」は英検対策だけにした。前のURL・QRコードでも開けるように（2026-12-25）
+    if (norm(s) === norm("英語") && norm(q.get("unit") || "") === norm("英検３級 二次試験")) {
+      s = "英検対策"; q.set("folder", "英検3級"); q.set("unit", "二次試験（面接）");
+    }
     r.subject = findSubject(s);
     if (!r.subject) { r.missing = "教科「" + s + "」"; return r; }
     var f = q.get("folder");
@@ -1260,7 +1264,7 @@
     var units = r.folder ? r.folder.units : DATA[r.subject];
     var folders = r.folder ? r.folder.folders : (FOLDERS[r.subject] || []);
     var html = notice + '<h1 class="screen-title">' + esc(r.folder ? (r.folder.parent ? folderLabel(r.folder) : r.subject + "　" + r.folder.name) : r.subject) +
-      (folders.length && !units.length ? "：フォルダをえらぼう" : "：単元をえらぼう") + "</h1>";
+      (quickGrid(r, folders) ? "：年度と教科をえらぼう" : folders.length && !units.length ? "：フォルダをえらぼう" : "：単元をえらぼう") + "</h1>";
     var folderItem = function (f, fi) {
       var n = f.units.length, sub = f.folders.length;
       var note = sub ? sub + "フォルダ" + (n ? "・教材 " + n + "セット" : "") : (n ? "教材 " + n + "セット" : "これから入ります");
@@ -1279,8 +1283,9 @@
       html += "</ul>";
     }
     var grid = quickGridHTML(r, folders);
-    if (grid) html += grid + '<h2 class="quick-sub">フォルダから探す</h2>';
-    if (folders.length) {
+    // 表がある画面（公立入試対策・私立入試対策の各高校）には、表の下のフォルダ一覧を出さない（先生の指示：2026-12-25）
+    if (grid) html += grid;
+    else if (folders.length) {
       html += '<ul class="list folder-list">';
       folders.forEach(function (f, fi) { if (!isTop(f)) html += folderItem(f, fi); });
       html += "</ul>";
