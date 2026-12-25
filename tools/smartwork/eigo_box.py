@@ -27,13 +27,18 @@ def boxes(pg):
         if not any(abs(p[0] - q[0]) < 8 and abs(p[1] - q[1]) < 8 for q in o): o.append(p)
     return o
 if __name__ == '__main__':
-    k = sys.argv[1]; doc = pymupdf.open(f'{H}/../../public/materials/eigo-smart{k}.pdf'); L = heads(k); pos = {}; bad = 0
+    k = sys.argv[1]; L = heads(k); pos = {}; bad = 0
+    sf = f'{H}/src/e{k}.src.json'      # 学校ワーク（2k など）：元のPDFが2つ以上。ページは通し番号
+    if os.path.exists(sf):
+        _ds = [(pymupdf.open(f'{H}/../../public/materials/{f}'), n) for f, n in json.load(open(sf))]; doc = [d[p] for d, n in _ds for p in range(n)]
+    else: doc = pymupdf.open(f'{H}/../../public/materials/eigo-smart{k}.pdf')
     fixf = f'{H}/src/e{k}.fix.json'; FIX = json.load(open(fixf)) if os.path.exists(fixf) else {}
     B = {}
     for j, (p, y, n, c) in enumerate(L):
         if p not in B: B[p] = boxes(doc[p - 1])
         nx = L[j + 1][1] if j + 1 < len(L) and L[j + 1][0] == p else 1e9
         b = [q for q in B[p] if y + 6 < q[1] < nx - 6 and q[0] < 250]
+        if os.path.exists(sf): b = [q for q in b if q[0] < 130]      # 学校ワーク：□は左はし
         if b:     # いちばん左の列だけ（語句の表などを除く）
             m = np.median([q[0] for q in b]); b = [q for q in b if abs(q[0] - m) < 25]
         key = f'{p}:{y}'

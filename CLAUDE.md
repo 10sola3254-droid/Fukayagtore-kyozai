@@ -256,6 +256,7 @@
   - 入っている単元（9つ）：Daily Life 3（p.70〜71。`english-work-mika1-dl3.pdf`、2026-12-25 追加）、Daily Life 4（p.72〜73）、Unit 7-1〜7-4（p.80〜87）、Unit 8-1〜8-3（p.94〜99）。**まだ：文法5・読解のコツ・You Can Do It!・場面別ドリル・まとめテスト・Daily Life 5・文法6・Let's Read 2**（別冊解答は先生の CamScanner 共有で確認ずみ。問題ページは english-work-mika1-*.pdf にある）。くわしい・やさしい解説のファイル名は `-r2`（区切りをまたぐ答えも全部、赤・空らんにした版。`register_work.py` が付ける）。
   - 中身は `tools/smartwork/src/em1.txt`（1行1問。番号の位置は @ の行に書く）、型は `src/ekm.py`（tim・way・pst・pstq・pstn・exc・be・beq・ben・ing・ingq・ingn・vo）、問題ページの表は `src/em1.src.json`、単元表は `wk_em1.py`。答えは別冊解答と照合ずみ。**別冊解答のページは公開しない**。
   - 作り直し：`SMART_SET=em1 python3 make_work.py 出力 [確認画像]` → `cd src && SMART_SET=em1 python3 build.py 出力`（`--easy` も。「注意なし」にする）→ `public/materials/` へ → `python3 tools/smartwork/register_work.py`。読みの直しは `src/ekana.txt`。
+- **英語の学校ワーク**（2026-12-25 先生の指示：答えが載っていないワークに、解説・やさしい解説・発音カタカナ。問題⇔解説⇔やさしい解説は同じ番号へ）：フォルダ「中2 上柴中/英語学校ワーク」（`work-e2k-*`。藤沢中2年は Unit 6 だけ同じワーク）。しくみは英語スマートワークと同じ。見出しは app.js の `RIKA_WORK_GROUPS`（「中2 上柴中 英語」）。作り方・進みぐあい・自信が低い問は README の「英語の学校ワーク」。✅ 中2 上柴中 Unit 5・6（p.70〜95・98）。まだ：Let's Read 2（p.96〜97）、中1 上柴・藤沢・幡羅、中2 川本・明戸・三尻（どれも別のワーク。中1 三尻中は em1 で公開ずみ）。
 - **上柴中の［冬休み］タブ**（中1：数学 冬休み課題・2学期期末テスト・社会／中2：社会。先頭に出す）：app.js の `FUYU`・`isFuyu`。作り方は README の「上柴中の冬休み課題・期末テスト」。
 
 - **藤沢中1年の冬休み課題**（2026-12-25 先生の指示）：「中1 藤沢中」→［冬休み］→ 数学（10単元）・英語（6単元）・理科（6単元）。しくみは上柴中の冬休み課題と同じ（`isFuyu`・`fuyuGroup`）。

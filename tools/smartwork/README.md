@@ -163,3 +163,14 @@
 - `KK_EV=/どこか SMART_SET=k2y python3 src/build.py 出力` → `work-k2y-*-kaisetsu-r2.pdf`。`kk.py` が pack を読み、`.ov`（本文の一覧＝build.py の JS が横向きページ `.page.land` に1見開きずつ置く）と `.ev2`（教科書のここを読む）を組む。
 - 切り抜きの決め方（`kk_book.crops`）：マーカーの行の右2行・左1行、上下5字。2段組みの1段は切らずに全部。つづけて並ぶ V は1つの枠にまとめる。切り抜きが多い問は文の下にならべ、高さ330・横1行に入るよう縮める（`kk.py`）。
 - 画像は file:// で読むので、KK_EV のフォルダは build.py が終わるまで消さない。登録は `register_work.py`（国語は `-kaisetsu-r2`）。
+
+## 英語の学校ワーク（中2 上柴中＝藤沢中の Unit 6。SMART_SET=e2k。2026-12-25 先生の指示：答えが載っていないワークに解説・やさしい解説）
+
+- しくみは英語スマートワークと同じ（`src/ek.py`）。中身は `src/e2k.txt`、入口は `wk_e2k.py`・`src/w_e2k.py`。フォルダ「中2 上柴中/英語学校ワーク」、単元＝はじめのページ番号＋題名、ファイル `work-e2k-*`。
+- 元のPDFが2つ以上あるので、ページは `src/e2k.src.json`（[ファイル, ページ数]…）の通し番号で書く（Unit 5＝1〜6、Unit 6＝7〜25）。
+- 作る順：`python3 eigo_ruler.py 2k 出力 [ページ…]`（ページ画像に□の位置と y の目もり。見出しの y を読む）→ `src/e2k.txt` に書く → `python3 eigo_box.py 2k`（「合わない 0」に。□が番号の下・2列・□なしの大問は `src/e2k.fix.json` に手で書く）→ `SMART_SET=e2k python3 src/build.py 出力 [--easy]` → `SMART_SET=e2k python3 make_work.py 出力` → public/materials → `python3 register_work.py`。
+- `@` の行に足せるもの：`b=数`（大問の下はし）、`L=(1)①,(1)②,(2)`（番号の名前）。大問の名前は `w_e2k.py` の TTL（A・B・語句・問題・テスト・まとめ・単語・表現・会話・作文・ドリル・言いかえ・読解）。
+- 型（`w_e2k.py`）：bt＝be動詞＋形容詞＋that、tt＝think／know that、cj＝接続詞、ej＝英語→日本語の語句、ph＝連語、ex・exc＝自分で文を作る問題（答えは例）、nt＝ひとことだけ、c1〜c5＝比較（-er／the -est／more・most／better・best／as ～ as）。
+- 横向きに入っていた Unit 6 の10ページは、まっすぐに直して `english-work-kami2-u6-r2.pdf` に差しかえた。
+- 答えはワークに解答がないため自分で解いたもの。自信が低い問：p.74 3(1) Look over here／p.87 語句⑤ 文字＝letter／p.93 2(4) belong to／p.94 ③ can't・⑪ get／p.95 (2) friendly／p.98 (2)⑤ hotel（地図の読み取り）。学校の解答で照合してもらう。
+- まだ：Let's Read 2「A Glass of Milk」（p.96〜97。本文読解は教科書 p.84〜87 の本文が必要）。ほかの学校（中1 上柴・藤沢・幡羅、中2 川本・明戸・三尻）は別のワークなので、同じ手順でセットを足す（中1 三尻中は em1 で公開ずみ）。

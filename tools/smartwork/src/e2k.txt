@@ -1,0 +1,371 @@
+# 英語の学校ワーク 中2 上柴中（＝藤沢中の Unit 6）。書き方は e1.txt と同じ。ページは e2k.src.json の通し番号。答えはワークに解答がないため自分で解いたもの
+== 70|Unit 5 ③ be動詞＋形容詞＋that ～「きっと…だ」「…してうれしい」|p.70〜71|1-2|[[be動詞 ＋ 形容詞 ＋ that ＋ 文]]で、気持ちとその理由を言う。\nI am [[sure]] that ～＝きっと～だと思う、[[glad・happy]]＝～してうれしい、[[sorry]]＝～してすまない、[[surprised]]＝～に驚いている、[[excited]]＝～にわくわくしている、[[sad]]＝～で悲しい。
+@1:410 A1 #bt
+[I'm] sure / that Mike will like / this cap. = 私は確信しています / マイクが気に入ると / この帽子を !sure は「確信している」という様子を表す言葉（形容詞）なので、前に be動詞が必要。I'm は I am の短い形。I だけだと be動詞がない
+Ken [is] sure / that he can ski. = 健は確信しています / 自分がスキーができると !sure の前には be動詞。主語の Ken は1人なので is。will は be動詞ではないので × #bt
+I'm sure / [that] the team will win. = 私は確信しています / そのチームが勝つと !うしろに「主語＋動詞」の文（the team will win）が続くので、文をつなぐ that。to のうしろは動詞のもとの形だけ #bt
+@1:690 A2 #bt
+I'm [glad] / that you joined / our club. = 私はうれしいです / あなたが入ってくれて / 私たちのクラブに !「うれしい」＝glad（happy でもよい）
+I'm [sorry] [that] / I am late. = すみません / 私が遅刻して !「すまなく思って」＝sorry。うしろの文 I am late をつなぐ that も書く
+I'm [excited] [that] / the singer will come / to this town. = 私はわくわくしています / その歌手が来ることに / この町に !「わくわくして」＝excited。うしろの文をつなぐ that も書く
+@1:886 A3 #bt
+[Ann is sure] / [that] Bob will come. = アンは確信しています / ボブが来ると !はじめに「だれが・どう思う」（Ann is sure）、次に that、最後に中身の文
+[I am glad] / [that] we met again. = 私はうれしいです / 私たちがまた会えて !はじめに I am glad（私はうれしい）、次に that、最後に we met again
+@2:57 語句 #voc b=195
+presentation = [発表、プレゼンテーション] #ej
+baggage = [手荷物] #ej
+[sign] = 標識、看板、掲示 !sign＝標識、看板、掲示
+three [babies] = 3人の赤ん坊 !baby＝赤ん坊。3人なので複数形。y を i にかえて es → babies
+[pull] / a horse = ひく / ウマを !pull＝ひく、引っぱる
+[young] people = 若い人々 !young＝若い
+This computer is / [useful]. = このコンピュータは～です / 役に立つ !useful＝役に立つ
+@2:250 B1 #bt
+[I'm sorry] / [that I can't] go / to the party. = 申し訳ありません / 私が行けなくて / パーティーに !「申し訳ない」I'm sorry → that → 「私は行けない」I can't go の順
+[We are happy] / [that we can have] dinner / with you. = 私たちはうれしいです / 夕食を食べることができて / あなたといっしょに !we が2つある。1つ目は We are happy、2つ目は that のうしろの we can have
+[I'm surprised] / [that Mike speaks Japanese] well. = 私は驚いています / マイクが日本語をじょうずに話すことに !「驚いている」I'm surprised → that → 「マイクが日本語を話す」Mike speaks Japanese
+@2:530 B2 #bt
+[I'm glad] / [that we won.] = ぼくはうれしいです / ぼくたちが勝って !（ ）の文 We won. を that のうしろにそのまま続ける。文のとちゅうなので we は小文字。glad は happy でもよい
+[I'm surprised] / [that you ran] / [very fast.] = ぼくは驚いています / 君が走ったことに / とても速く !「驚いている」＝I'm surprised。You ran very fast. を that のうしろに続ける（you は小文字）
+[I'm sure] / [that you'll become popular] / [at school.] = ぼくは確信しています / 君が人気者になると / 学校で !「きっと～だろう」＝I'm sure。You'll become … を that のうしろに続ける（you'll は小文字）
+@2:795 B3 #bt b=1010
+I was / [glad that] / many people talked / to me. = ぼくは～でした / うれしい / たくさんの人が話しかけてくれて / ぼくに // [I was excited] / [that the band was cool.] = ぼくはわくわくしました / バンドがかっこよくて !1文目は表の「うれしかった」＝glad（happy）。2文目は表の残りから1つ選ぶ（例）。ほかに I was surprised that Kota played the guitar well.／I was sad that Ayumi didn't come. #ex
+[I was happy] / [that I won the game.] = 私はうれしかったです / 試合に勝って !自分のことを書く問題。I was ＋ 気持ち（happy・excited・surprised・sad）＋ that ＋ 経験したこと（過去の文）の形で書く #ex
+== 72|Unit 5 ④ think that ～・know that ～（これまでに習った表現）|p.72|3-3|[[think that ＋ 文]]＝「～だと思う」、[[know that ＋ 文]]＝「～ということを知っている」。\nthat のうしろは、いつも[[主語＋動詞]]の順。「～ではないと思う」は [[I don't think that ～]]（think のほうを否定する）。
+@3:212 語句 #voc b=508
+childhood = [子供のころ、子供時代] #ej
+professor = [教授] #ej
+disabled = [障がいのある] #ej
+[ability] = （…する）能力、才能 !ability＝能力、才能
+an [American] singer = アメリカ人の歌手 !American＝アメリカ人の、アメリカの。はじめの A は大文字
+The [situation] / is changing. = 状況は / 変化しています !situation＝状況
+Let's [spread] / new music. = 広めましょう / 新しい音楽を !spread＝広める、広がる。Let's のあとは動詞のもとの形
+The city is going to [found] / a school. = その市は創立する予定です / 学校を !found＝創立する、設立する。find（見つける）の過去形 found と同じつづり
+We must [remove] / the garbage / in the park. = 私たちは取り除かなければなりません / ごみを / 公園の !remove＝取り除く。must のあとは動詞のもとの形
+We'll leave / [regardless] [of] the weather. = 私たちは出発するつもりです / 天気にかかわらず !regardless of ～＝～にかかわらず（2語でひとまとまりの連語）
+@3:583 問題1 #tt
+I know / [that] [there] is a bookstore / near here. = 私は知っています / 書店があることを / この近くに !「～がある」は There is ～。that のうしろなので there は小文字
+I don't [think] / [that] it [will] be rainy / tomorrow. = 私は思いません / 雨になるとは / 明日 !「雨にならないと思う」は、英語では「雨になるとは思わない」と言う（don't think that ～）。明日のことなので will。will のあとは be
+[Do] you think / [that] we should practice / every day? = あなたは思いますか / 私たちは練習するべきだと / 毎日 !「思いますか」＝Do you think ～?。that のうしろは、ふつうの文の順番（we should practice）のまま
+@3:824 問題2 #tt
+[I think] / [that you have] / a great future. = 私は思います / あなたたちにはあると / すばらしい未来が !はじめに I think（私は思う）、次に that、最後に you have a great future
+[Are there any ideas] / [for making] / a wonderful world? = 何かアイディアはありますか / 作るための / すばらしい世界を !「～はありますか」＝Are there ～?（ideas が複数なので are）。疑問文なので any。「作るための」＝for making（for のあとは ing の形） #nt
+== 74|Unit 5 まとめテスト|p.74〜75|4-5|Unit 5 のまとめ。[[how to ～]]＝～のし方、[[what・when・where to ～]]＝何を・いつ・どこで～すべきか。\n[[show・tell・teach ＋ 人 ＋ how to ～]]＝人に～のし方を見せる・教える。[[I'm sure・glad that ～]]＝きっと～だと思う・～してうれしい。
+@4:148 テスト1 #qto
+I want to know / where to [stay]. = 私は知りたいです / どこに泊まるべきかを
+My father teaches / [us] / how to ski. = 父は教えてくれます / 私たちに / スキーのし方を !teach ＋ 人 ＋ how to ～＝「人に～のし方を教える」。動詞のあとの「人」は「～に」の形：us（私たちに）。our は「私たちの」、ours は「私たちのもの」 #nt
+I'm sure / [that] you will like / the bag. = 私は確信しています / あなたが気に入ると / そのかばんを !うしろに you will like ～ という「主語＋動詞」の文が続くので、文をつなぐ that #bt
+I'll learn / [how to] make curry. = 私は学ぶつもりです / カレーの作り方を !うしろに動詞のもとの形 make があるので、to まで入った how to。which・how だけでは make につながらない
+@4:335 テスト2 #qto
+I will show you / how to play the guitar. = 私があなたに教えてあげます / [ギターのひき方] を
+I'm sure / that his idea is great. = 私は [確信しています] / 彼のアイディアはすばらしいと !I'm sure that ～＝「～だと確信している」「きっと～だと思う」 #bt
+I don't know / when to eat lunch. = 私はわかりません / [いつ昼食を食べるべきか]
+@4:541 テスト3 #ph
+Look [over] [here]. = こちら側を見て // This cat is cute. = このネコ、かわいいよ !over here＝こちらに、こちら側に（反対は over there＝向こうに）
+[Thanks] [to] you, / I could enjoy / the trip. = あなたのおかげで / 私は楽しむことができました / 旅行を !thanks to ～＝～のおかげで。文のはじめなので T は大文字
+@4:694 テスト4 #qto
+[I will tell you] / [when to leave the hotel]. = 私はあなたにお伝えしましょう / いつホテルを出発するかを !tell ＋ 人（you）＋ when to ～ の順。「だれに」を先に言う #qh
+I [didn't know] / [where to go] / then. = 私はわかりませんでした / どこへ行くべきか / そのとき !「わかりませんでした」＝didn't know。そのうしろに where to go を続ける
+- Kate is going to join / a dance contest / in Tokyo. = ケイトは参加する予定です / ダンスコンテストに / 東京での // - [I am glad] / [that she will visit Japan]. = 私はうれしいです / 彼女が日本を訪れて !はじめに I am glad（私はうれしい）、次に that、最後に she will visit Japan #bt
+@5:58 テスト5 #ex b=222
+[Please tell me] / [when to visit] / [Canada.] = 私に教えてください / いつ訪れるべきかを / カナダを !メモから選んで、Please tell me ＋ when／what／how／where ＋ to ＋ 動詞のもとの形 で書く。「いつ訪れるべき？」＝when to visit
+[Please tell me] / [what to see] / [in Canada.] = 私に教えてください / 何を見るべきかを / カナダで !「何を見るべき？」＝what to see。ほかに Please tell me how to go to Canada.（どうやって行くか）／Please tell me where to visit in Canada.（どこを訪れるべきか）でもよい
+@5:250 テスト6 #read b=905
+P - Let's take the bus / to the museum there. = バスに乗りましょう / あそこの博物館まで
+P - OK. / Oh, / that bus has no steps. = いいですよ / おや / あのバスには段がありません
+P We can get on / easily. = ぼくたちは乗ることができます / 簡単に
+P - I want to go / to the restroom. = ぼくは行きたいです / トイレに
+P Oh, / this restroom is large! = おや / このトイレは大きいですね
+P And I remember / that the gate of the museum / is wide, too. = それにぼくは覚えています / 博物館の入口も / 広いことを
+P These things help / people like me in wheelchairs / a lot. = これらのものは助けます / ぼくのような車いすに乗った人々を / 大いに
+P There are / a lot of universal design facilities / here. = あります / たくさんのユニバーサルデザインの施設が / ここには
+P - Universal design? / What's that? = ユニバーサルデザイン？ / それは何ですか
+P - It's design / for all people. = それはデザインです / すべての人々のための
+P - I see. / I think / universal design is important / for the world. = わかりました / ぼくは思います / ユニバーサルデザインは大切だと / 世界にとって
+>ア・イ・エ | that bus has no steps（段がないバス）＝ア、this restroom is large（大きいトイレ）＝イ、the gate of the museum is wide（入口が広い）＝エ。スロープの話は出てこないので、ウはちがう。
+[Kevin did.] = ケビンです !「だれがトイレに行きたがりましたか」。I want to go to the restroom. と言ったのは Kevin。Who ～? には「名前 ＋ did.」で答える（過去の文なので did）
+Today, / I thought / about universal design. = 今日 / ぼくは考えました / ユニバーサルデザインについて // I learned / that it means / design for [everyone]. = ぼくは学びました / それは意味すると / みんなのためのデザインを // I'm sure / that it's very [important] / for our future. = ぼくは確信しています / それはとても大切だと / ぼくたちの未来にとって !① 本文の It's design for all people.（すべての人々のためのデザイン）を、e で始まる1語にすると everyone（みんな）。② 本文の universal design is important for the world. から、i で始まる important（大切な）
+== 77|文法のまとめ 接続詞（when・if・because・that）|p.77|6-6|文と文をつなぐ言葉（接続詞）のまとめ。[[when]]＝～のとき、[[if]]＝もし～ならば、[[because]]＝（なぜなら）～だから、[[that]]＝～ということ。\n[[after]]＝～したあとに、[[before]]＝～する前に。if・when のうしろでは、未来のことも[[現在形]]で言う。
+@6:50 まとめ1 #cj
+I can't help you / [because] I'm doing my homework / now. = 私はあなたを手伝うことができません / 宿題をしているところなので / 今 !「～なので」と理由を言うのは because。if は「もし～ならば」
+I started to learn / the piano / [when] I was six. = 私は習い始めました / ピアノを / 6歳のときに !「～のときに」は when
+Let's stay home / if it [is] rainy / tomorrow. = 家にいましょう / もし雨なら / 明日 !if（もし～ならば）のうしろでは、明日のことでも will を使わず、現在形の is
+I watched TV / [after] I had dinner / with my family. = 私はテレビを見ました / 夕食を食べたあとに / 家族と !「～したあとに」は after。before は「～する前に」
+Why do you like / Mr. Tanaka? = あなたはなぜ好きなのですか / 田中先生のことが // - [Because] he is kind. = 彼は親切だからです !Why ～?（なぜ）には Because ～.（～だからです）で答える
+@6:400 まとめ2 #tt
+I [think] [that] / Rina has a cat. = 私は思います / 里奈はネコを飼っていると !文のはじめに I think that（私は～だと思う）をつける。うしろの文 Rina has a cat はそのまま
+[Does] Koji know / that [you] [are] from Okinawa? = 浩二は知っていますか / あなたが沖縄出身だということを !主語の Koji は1人なので Does で始め、knows は know にもどす。that のうしろは疑問文にしても順番をかえない（you are のまま） #nt
+Kumi [doesn't] think / that I [can] run fast. = 久美は思っていません / 私が速く走れるとは !主語の Kumi は1人なので doesn't を入れ、thinks は think にもどす。that のうしろ（I can run fast）はかえない #nt
+@6:658 まとめ3 #tt
+I [know] / [that you are tired]. = 私は知っています / あなたが疲れているということを !「～ということ」＝that。I know → that → you are tired（主語＋動詞）の順
+My mother / [was cleaning my room] / [when I got home]. = 母は / 私の部屋をそうじしていました / 私が家に帰ったとき !「～したとき」＝when ＋ 主語 ＋ 動詞（when I got home）。「そうじしていました」＝was cleaning #cj
+@6:838 まとめ4 #cj
+I am hungry / [because] I didn't have breakfast. = 私はおなかがすいています / 朝食を食べなかったので !「～なので」と理由を言うときは because。that は「～ということ」で、理由は表せない
+[If it is sunny] / [tomorrow,] / [we will go] / [to the mountains.] = もし晴れなら / 明日 / 私たちは行きます / 山に !if のうしろでは、未来のこと（明日）も現在形で言う。will be → is に直す。うしろの we will go はそのまま
+== 78|Unit 6 ①-1 比較級「～よりも…」（-er than）|p.78|7-7|2つ（2人）を比べて「～よりも…」は [[比較級（-er）＋ than ～]]。\n-er のつけ方：ふつうは er（long → longer）、e で終わる語は r（large → larger）、big・hot は最後の字を重ねて er（bigger・hotter）、y で終わる語は y を i にかえて er（easy → easier）。
+@7:463 A1 #c1
+My bag is / [older] / than yours. = 私のかばんは～です / もっと古い / あなたのよりも !うしろに than（～よりも）があるので、比べる形の older
+Yuzo's dog is / [smaller] / than mine. = 雄三のイヌは～です / もっと小さい / 私のよりも !うしろに than があるので、比べる形の smaller
+Megumi is taller / [than] Ann. = めぐみは背が高いです / アンよりも !taller（比べる形）のあとは than（～よりも）。to は使わない
+@7:712 A2 #c1
+The panda is / [bigger] / than the koala. = パンダは～です / もっと大きい / コアラよりも !big は最後の g を重ねて er → bigger
+My mother is / [busier] / than my father. = 母は～です / もっと忙しい / 父よりも !busy は y を i にかえて er → busier
+August is / [hotter] / than October. = 8月は～です / もっと暑い / 10月よりも !hot は最後の t を重ねて er → hotter
+Becky runs / [faster] / than Alex. = ベッキーは走ります / もっと速く / アレックスよりも !fast は、そのまま er をつけて faster
+@7:888 A3 #c1
+China is / [larger] / than Japan. = 中国は～です / もっと広い / 日本よりも !「広い」＝large。e で終わるので r だけつけて larger
+This guitar is / [newer] [than] / that one. = このギターは～です / よりも新しい / あのギター !「新しい」new → newer。「～よりも」の than も書く。that one の one は guitar のこと
+== 79|Unit 6 ①-2 最上級「いちばん…」（the -est）・伝える練習|p.79〜80|8-9|3つ（3人）以上を比べて「～の中でいちばん…」は [[the ＋ 最上級（-est）＋ in／of ～]]。\n「～の中で」は、場所・グループなら [[in]]（in Japan・in my class）、数・all なら [[of]]（of the three・of all）。
+@8:466 A1 #c2
+My bike is / the [oldest] / of the three. = 私の自転車は～です / いちばん古い / 3台の中で !前に the、うしろに of the three（3台の中で）があるので、いちばんの形 oldest
+This river is / the [longest] / of all rivers / in Japan. = この川は～です / いちばん長い / 全ての川の中で / 日本の !the と of all（全ての中で）があるので、いちばんの形 longest
+That car is / the [newest] / of the three. = あの車は～です / いちばん新しい / 3台の中で !the と of the three があるので、いちばんの形 newest
+@8:710 A2 #c2
+Ken runs / the [fastest] / in his class. = 健は走ります / いちばん速く / クラスで !fast は、そのまま est をつけて fastest
+August is / the [hottest] / in Japan. = 8月は～です / いちばん暑い / 日本では !hot は最後の t を重ねて est → hottest
+I get up / the [earliest] / in my family. = 私は起きます / いちばん早く / 家族の中で !early は y を i にかえて est → earliest
+This is / the [biggest] / of all fish. = これは～です / いちばん大きい / 全ての魚の中で !big は最後の g を重ねて est → biggest
+@8:860 A3 #c2
+[February is the coldest] / of all months / in Japan. = 2月はいちばん寒いです / 全ての月の中で / 日本では !主語 February → is → the coldest（いちばん寒い）の順。the は coldest のすぐ前
+Jun / [is the tallest in] / my class. = 淳は / いちばん背が高いです / 私のクラスの中で !is → the tallest → in my class（クラスの中で）の順
+@9:67 語句 #voc b=112
+[trivia] = 雑学的な知識 !trivia＝雑学的な知識、トリビア
+an easy [quiz] = 簡単なクイズ !quiz＝クイズ、小テスト
+@9:168 B1 #c2
+This watch / [is the lightest] / [in the world]. = この腕時計は / いちばん軽いです / 世界で !is → the lightest（いちばん軽い）→ in the world（世界で）の順
+[Taku comes to school] / [earlier than Shota]. = 拓は登校します / 翔太よりも早く !「登校する」＝come to school。そのうしろに earlier than Shota（翔太よりも早く） #c1
+[Making a box] / [is easier] / [than making] a table. = 箱を作ることは / もっと簡単です / テーブルを作ることよりも !「箱を作ること」＝Making a box が主語。is easier than のうしろも making a table（作ること）にそろえる #c1
+[Which is warmer,] / [this sweater or that one]? = どちらのほうがあたたかいですか / このセーターとあのセーターでは !「どちらのほうが…ですか」＝Which is ＋ 比べる形, A or B?。コンマ（,）は warmer のあと #nt
+@9:487 B2 #c2
+[Who is the youngest?] = だれがいちばん若いですか !「いちばん若い」＝the youngest。つけ足す1語は youngest。Who（だれが）が主語なので、Who is ～? の順
+[Kana is the youngest] / [of the three.] = カナがいちばん若いです / 3人の中で !「3人の中で」は数なので of the three。つけ足す1語は of
+[Yoshi is younger] / [than Taka.] = ヨシはもっと若いです / タカよりも !2人を比べるので、young を比べる形の younger にする。つけ足す1語は younger #c1
+@9:770 B3 #c1 b=1010 L=(1)①,(1)②,(2)
+Bike A is / [bigger] [than] / Bike B. = 自転車Aは～です / よりも大きい / 自転車B !絵を見ると A のほうが大きい。「大きい」big → bigger（g を重ねる）
+Bike B is / [newer] [than] / Bike A. = 自転車Bは～です / よりも新しい / 自転車A !A は3年前のモデル、B は昨年のモデル。B のほうが新しいので newer than
+[Bike B is cheaper] / [than Bike A,] / so I want / Bike [B]. = 自転車Bはもっと安いです / 自転車Aよりも / だから私はほしいです / 自転車Bが !自分の考えを書く問題（例）。A は 35,000円、B は 10,000円なので B is cheaper（安い）。ほかに Bike A is cooler than Bike B, so I want Bike A.／Bike B is cuter than Bike A, so I want Bike B. など #exc
+== 82|Unit 6 ② more・most を使った比較（長い単語）|p.82〜83|10-11|つづりの長い語（popular・famous・difficult・interesting・useful・beautiful・exciting・important など）は、形をかえずに前に [[more]]（比較級）・[[the most]]（最上級）を置く。\n「～よりも…」＝[[more ＋ 語 ＋ than ～]]、「～の中でいちばん…」＝[[the most ＋ 語 ＋ in／of ～]]。
+@10:497 A1 #c3
+Your computer is / [more] useful / than mine. = あなたのコンピュータは～です / もっと役に立つ / 私のよりも !うしろに than（～よりも）があるので、2つを比べる more。most は「いちばん」
+Soccer is / more exciting / [than] baseball / for me. = サッカーは～です / もっとわくわくする / 野球よりも / 私にとって !more exciting（比べる形）のあとは than（～よりも）。that ではない
+This picture is / [more] beautiful / than that one. = この絵は～です / もっと美しい / あの絵よりも !うしろに than があるので、2つを比べる more
+@10:773 A2 #c3
+He is / the [most] famous player / in Japan. = 彼は～です / いちばん有名な選手 / 日本で !famous は長い語なので、「いちばん」は the most famous
+Science is / [the] [most] difficult / of all subjects / for me. = 理科は～です / いちばん難しい / 全ての教科の中で / 私にとって !difficult は長い語なので、「いちばん」は the most difficult。the を忘れない
+@10:921 A3 #c3 b=1030
+This book is / [more interesting than] / that one. = この本は～です / よりもおもしろい / あの本 !more → interesting → than の順。「～よりも」の than は、比べる相手（that one）のすぐ前
+@11:52 語句 #voc b=135
+curling = [カーリング] #ej
+[strategy] = 戦略、作戦、計画、対策 !strategy＝戦略、作戦
+a great [technique] = すぐれた技術 !technique＝技術、テクニック
+do a [survey] = 調査を行う !survey＝調査。do a survey＝調査を行う
+@11:190 B1 #c3
+[You are more careful] / [than] Mike. = あなたはもっと注意深いです / マイクよりも !You are → more careful（もっと注意深い）→ than Mike の順
+[English is] / [the most useful language]. = 英語は～です / いちばん役に立つ言語 !the most useful（いちばん役に立つ）を language（言語）の前に置く
+[Water is] / [the most necessary thing] / in the country. = 水は～です / いちばん必要なもの / その国では !the most necessary（いちばん必要な）を thing（もの）の前に置く
+[This problem is] / [the easiest] / [in the homework]. = この問題は～です / いちばん簡単 / 宿題の中で !easy は短い語なので most は使わず the easiest。the easiest がひとまとまり #c2
+@11:525 B2 #c3
+[What] sport is / the [most] popular / in our class? = 何のスポーツが～ですか / いちばん人気がある / 私たちのクラスで !「何の（どの）スポーツ」＝What sport（Which sport でもよい）。「いちばん人気がある」＝the most popular
+[Soccer] is / the [most] [popular] / in our class. = サッカーが～です / いちばん人気がある / 私たちのクラスで !表の No.1 はサッカー。「いちばん人気がある」＝the most popular
+Tennis is / [more] [popular] [than] / baseball. = テニスは～です / よりも人気がある / 野球 !テニスは No.2、野球は No.3。2つを比べるので more popular than
+@11:768 B3 #c3 b=1030 L=(1)①,(1)②,(2)①,(2)②
+Math is / [more] [difficult] / than Japanese / for Beth. = 算数は～です / もっと難しい / 国語よりも / ベスにとって !表の「難しい」で、算数は No.2、国語は No.3。算数のほうが難しいので more difficult
+Music is / [the most interesting] / of all / for Beth. = 音楽は～です / いちばん興味深い / 全ての中で / ベスにとって !表の「興味深い」の No.1 が音楽。of all（全ての中で）があるので the most interesting
+[Math is more difficult] / [than English] / [for me.] = 数学はもっと難しいです / 英語よりも / 私にとって !自分の考えを書く問題（例）。2つを比べるので「教科 is more ＋ difficult／interesting／important ＋ than 教科 for me.」の形 #exc
+[English is the most important] / [of all] / [for me.] = 英語はいちばん重要です / 全ての中で / 私にとって !自分の考えを書く問題（例）。全体で比べるので「教科 is the most ＋ difficult／interesting／important ＋ of all for me.」の形 #exc
+== 84|Unit 6 ③ better・best を使った比較|p.84〜85|12-13|good（よい）・well（じょうずに）・very much（とても）は形がかわる：[[better]]（比較級）→ [[the best]]（最上級）。\n「B よりも A が好き」＝[[like A better than B]]、「A がいちばん好き」＝[[like A the best]]。
+@12:508 A1 #c4
+I like dogs / [better] / than cats. = 私はイヌが好きです / もっと / ネコよりも !うしろに than（～よりも）があるので、2つを比べる better。best は「いちばん」
+I like blue / [better] / than red. = 私は青が好きです / もっと / 赤よりも !うしろに than があるので、2つを比べる better
+I like winter / better / [than] summer. = 私は冬が好きです / もっと / 夏よりも !better（比べる形）のあとは than（～よりも）。more は使わない
+@12:723 A2 #c4
+I like pizza / the [best] / of all food. = 私はピザが好きです / いちばん / 全ての食べ物の中で !「いちばん好き」＝like ～ the best
+Shota plays soccer / [the] [best] / in our class. = 翔太はサッカーをします / いちばんじょうずに / 私たちのクラスの中で !well（じょうずに）の「いちばん」は the best
+@12:865 A3 #c4
+I like / [English better than] / math. = 私は好きです / 英語のほうが（～よりも） / 数学 !like のすぐあとに、好きなほうの English。そのあと better than math
+I like / [summer the best of] / all seasons. = 私は好きです / 夏がいちばん / 全ての季節の中で !like のすぐあとに、好きな summer。そのあと the best、最後に of all seasons
+@13:62 語句 #voc b=248
+graph = [グラフ、図表] #ej
+conclusion = [結論] #ej
+[half] of the students = 生徒の半分 !half＝半分。half of ～＝～の半分
+[According] [to] the survey = 調査によれば !according to ～＝～によれば（連語）
+He has / [more] [than] five pets. = 彼は飼っています / 5匹より多くのペットを !more than ～＝～より多くの（連語）
+I love Japanese food / [such] [as] sushi. = 私は和食が大好きです / 寿司のような !such as ～＝～のような（連語）
+@13:300 B1 #c4
+I / [like this cap the best] / [of] the three. = 私は / この帽子がいちばん好きです / 3つの中で !like → this cap → the best の順。「3つの中で」は数なので of the three
+[Does Kana play tennis] / [better than] Yumi? = 加奈はテニスをしますか / 由美よりもじょうずに !疑問文なので Does Kana play ～ の順。well（じょうずに）の比べる形 better を than の前に
+[What animal] / [do you like] / [the best]? = 何の動物が / あなたは好きですか / いちばん !「何の動物」What animal を最初に。そのあと疑問文の順（do you like）、最後に the best
+@13:545 B2 #c4
+I like noodles / the [best] [of] / all food. = ぼくはめん類が好きです / いちばん / 全ての食べ物の中で !メモ「めん類がいちばん好き」。例の文 I like sushi the best of all food. と同じ形
+I like / [udon] [better] [than] / ramen. = ぼくは好きです / うどんのほうが / ラーメンよりも !メモ「ラーメンよりうどん派」。好きなほうの udon を like のすぐあとに置く
+@13:778 B3 #c4 b=1010 L=(1)①,(1)②,(2)
+I like Murakami Haruki / [the] [best] / of all writers. = ぼくは村上春樹が好きです / いちばん / 全ての作家の中で !表の「最高の作家」が村上春樹。「いちばん好き」＝like ～ the best
+I think / that “Stand by Me” is / [the best song] / of all. = ぼくは思います / 「スタンド・バイ・ミー」は～だと / いちばんよい歌 / 全ての中で !表の「最高の歌」。good（よい）の「いちばん」は the best。the best song＝いちばんよい歌
+[I like baseball the best] / [of all sports.] = 私は野球がいちばん好きです / 全てのスポーツの中で !自分のことを書く問題（例）。「I like ＋ 好きなもの ＋ the best of all ＋ ジャンル.」または「I think that ～ is the best ＋ ジャンル ＋ of all.」の形 #exc
+== 86|Unit 6 ④ as ～ as …「…と同じくらい～」|p.86〜87|14-15|「…と同じくらい～」は [[as ＋ もとの形（原級）＋ as …]]。as と as の間は、er や more をつけない形。\n「…ほど～ではない」は [[not as ～ as …]]。
+@14:451 A1 #c5
+My hair is / as [long] as / yours. = 私の髪は～です / 同じくらいの長さ / あなたの髪と !as と as の間は、もとの形の long。longer にはしない
+I am / as tall [as] / my mother. = 私は～です / 同じくらいの背の高さ / 母と !as tall のうしろは as（…と同じくらい）。than は比べる形（taller）のとき
+Shiu plays soccer / [as] well as / Kevin. = シウはサッカーをします / 同じくらいじょうずに / ケビンと !うしろに well as があるので、前も as。as well as ～＝～と同じくらいじょうずに
+@14:702 A2 #c5
+I studied / as hard [as] / Ann. = 私は勉強しました / 同じくらい熱心に / アンと !as hard as ～＝～と同じくらい熱心に
+Baseball is / [not] as popular [as] / soccer / in our class. = 野球は～です / ほど人気がありません / サッカー / 私たちのクラスでは !「～ほど…ではない」＝not as … as ～。is のあとに not
+@14:830 A3 #c5
+Time is / [as important as] / money. = 時間は～です / 同じくらい重要 / お金と !as と as で important をはさむ
+I / [can't swim as] / fast as Kumi. = 私は / 泳ぐことができません / 久美ほど速く !can't → swim（動詞）→ as fast as Kumi の順。「～ほど…できない」＝can't … as ～ as
+Tom / [sings as well as] / Kota. = トムは / 同じくらいじょうずに歌います / 浩太と !sings（動詞）のあとに、as well as（同じくらいじょうずに）
+@15:62 語句 #voc b=218
+feedback = [フィードバック、反応、意見] #ej
+delivery = [配達] #ej
+[spoke] = speak の過去形 !speak（話す）の過去形は spoke。形がかわる動詞
+choose a [topic] = トピックを選ぶ !topic＝トピック、話題
+[letter] = 文字 !letter＝文字（「手紙」の意味もある）
+collect [data] = データを集める !data＝データ、資料
+I added / a [comment] / about the movie. = 私は付け加えました / コメントを / その映画について !comment＝コメント、意見
+I made / eye [contact] / with the player. = 私はとりました / アイコンタクトを / その選手と !contact＝接触、連絡。make eye contact with ～＝～と目を合わせる
+@15:270 B1 #c5
+Mary / [is as kind as Kate]. = メアリーは / ケイトと同じくらい親切です !is → as kind as → Kate の順。as と as で kind をはさむ
+[I'm not as tired as] / Takuya. = 私は疲れていません / 拓哉ほど !「～ほど…ではない」＝not as … as ～。I'm のすぐあとに not
+[I get up] / [as early as my mother]. = 私は起きます / 母と同じくらい早く !I get up（私は起きる）のあとに、as early as my mother
+@15:490 B2 #c5
+[Ryo runs faster] / [than Ken.] = 亮は速く走ります / 健よりも !2人を比べるので fast を比べる形の faster にする。つけ足す1語は faster #c1
+[Ken can run] / [as fast as Ryo.] = 健は走ることができます / 亮と同じくらい速く !「同じくらい速く」＝as fast as。つけ足す1語は fast（もとの形）
+[I can't run] / [as fast as those two.] = ぼくは走ることができません / あの2人ほど速く !「～ほど…できない」なので、can を can't にする。つけ足す1語は can't
+@15:760 B3 #c5 b=985 L=身長,走る速さ
+[Mai is as tall as Erika.] = マイはエリカと同じくらいの背の高さです // [Sayuri is as tall as Minami.] = サユリはミナミと同じくらいの背の高さです !表の「身長」が同じ人をさがす。マイとエリカ（164cm）、サユリとミナミ（154cm）。「同じくらいの背の高さ」＝as tall as
+[Asuka runs as fast as Hina.] = アスカはヒナと同じくらい速く走ります // [Erika runs as fast as Minami.] = エリカはミナミと同じくらい速く走ります !表の「50m走の速さ」が同じ人をさがす。アスカとヒナ（8.3秒）、エリカとミナミ（9.4秒）。「同じくらい速く」＝as fast as
+== 88|Unit 6 まとめテスト|p.88〜89|16-17|Unit 6 のまとめ。比較級 [[-er／more ～ ＋ than]]、最上級 [[the -est／the most ～ ＋ in・of]]、[[better・the best]]、[[as ～ as]]。\n連語：[[such as ～]]＝～のような、[[according to ～]]＝～によれば、[[more than ～]]＝～より多くの。
+@16:152 テスト1 #c1
+July is / [hotter] / than June / in Japan. = 7月は～です / もっと暑い / 6月よりも / 日本では !うしろに than があるので比べる形。hot は t を重ねて hotter
+The Shinano River is / the [longest] river / in Japan. = 信濃川は～です / いちばん長い川 / 日本で !前に the、うしろに in Japan があるので、いちばんの形 longest #c2
+This book is / the [most famous] / of all. = この本は～です / いちばん有名 / 全ての中で !the と of all があるので、いちばんの形。famous は長い語なので most famous（2語になる） #c3
+I was / as [tired] as / my mother / then. = 私は～でした / 同じくらい疲れて / 母と / そのとき !as と as の間は、もとの形のまま。tired はかえない #c5
+@16:345 テスト2 #c2
+Hayato / [is the kindest boy] / in my class. = 隼人は / いちばん親切な少年です / 私のクラスで !a kind boy → the kindest boy。「いちばん」になると、a は the にかわる
+This clock / [is the best] / of the three. = この時計は / いちばんよいです / 3つの中で !good（よい）の「いちばん」は the best。goodest とは言わない #c4
+Ken / [plays soccer the best] / in our club. = 健は / いちばんじょうずにサッカーをします / 私たちのクラブで !well（じょうずに）の「いちばん」は the best。plays soccer のうしろに置く #c4
+@16:573 テスト3 #ph
+I like desserts, / [such] [as] ice cream and cake. = 私はデザートが好きです / アイスクリームやケーキのような !such as ～＝～のような
+[According] [to] my brother, / Ann has birds. = 私の兄によると / アンは鳥を飼っています !according to ～＝～によると。文のはじめなので A は大文字
+@16:747 テスト4 #c4 b=905
+Aya / [likes soccer better than baseball]. = 彩は / 野球よりもサッカーが好きです !likes のすぐあとに、好きなほうの soccer。そのあと better than baseball
+My mother / [is the busiest in] / my family. = 母は / いちばん忙しいです / 家族の中で !is → the busiest（いちばん忙しい）→ in my family の順 #c2
+- This / [computer is newer than mine]. = この / コンピュータは私のよりも新しいです // - I bought it / last week. = 私はそれを買いました / 先週 !This computer（主語）→ is → newer → than mine（私のものよりも）の順 #c1
+@17:62 テスト5 #exc b=245 L=①,②
+For me, / English [is easier] / [than social studies.] = 私にとって / 英語はもっと簡単です / 社会よりも !図を見て書く問題（例）。英語は社会・理科・数学よりも簡単。ほかに For me, English is more difficult than Japanese.（国語よりも難しい）でもよい
+For me, / math [is the most difficult] / [of all.] = 私にとって / 数学はいちばん難しいです / 全ての中で !図を見て書く問題（例）。数学はいちばん右（難しい）にあるので the most difficult。ほかに math is more difficult than science. でもよい
+@17:270 テスト6 #read b=905
+P In Japan, / there are four seasons. = 日本には / 四季があります
+P Which season / do you like / the best? = どの季節が / あなたは好きですか / いちばん
+P I asked this question / of 80 tourists / from foreign countries. = 私はこの質問をしました / 80人の旅行者に / 外国からの
+P This graph shows / their answers. = このグラフは示しています / 彼らの答えを
+P According to the graph, / fall is the most popular season / of the four. = グラフによれば / 秋がいちばん人気のある季節です / 4つの中で
+P I understand that / because they can see / beautiful leaves. = 私はそれがわかります / 彼らは見ることができるから / 美しい葉を
+P Spring comes next. = 春が次に来ます
+P Cherry blossoms are also popular / among foreign people. = 桜の花も人気があります / 外国の人々の間で
+P Summer is not as popular / as the other three seasons. = 夏は人気がありません / ほかの3つの季節ほど
+P People in Japan enjoy summer, / but people in foreign countries often say / that it's too hot and humid / in Japan in summer. = 日本の人々は夏を楽しみます / しかし外国の人々はよく言います / 暑すぎて湿気が多いと / 夏の日本は
+P However, / many tourists said, / “Japan has four seasons / and Japanese people enjoy each one. = しかし / 多くの旅行者は言いました / 「日本には四季があり / 日本の人々はそれぞれを楽しんでいます
+P That's the most wonderful thing.” = それがいちばんすばらしいことです」
+>(a) 秋　(b) 春　(c) 冬　(d) 夏 | fall is the most popular season（秋がいちばん人気）→ いちばん多い (a) が秋。Spring comes next.（春が次）→ (b) が春。Summer is not as popular as the other three seasons.（夏はほかの3つほど人気がない）→ いちばん少ない (d) が夏。残りの (c) が冬。
+>秋：美しい葉（紅葉）を見る　春：桜の花 | 秋は because they can see beautiful leaves（美しい葉を見ることができるから）。春は Cherry blossoms are also popular among foreign people.（桜の花も外国の人々の間で人気がある）。
+>日本には四季があり、日本の人々がそれぞれの季節を楽しんでいること。 | 最後の旅行者の言葉 Japan has four seasons and Japanese people enjoy each one. のすぐあとに That's the most wonderful thing.（それがいちばんすばらしいことです）とある。That は、すぐ前の文をさす。
+== 91|文法のまとめ 比較（-er・-est・more・most・better・best・as ～ as）|p.91|18-18|比較のまとめ。[[than]] があれば比較級、[[the]] と in・of があれば最上級、[[as ～ as]] の間はもとの形。\n長い語は more・the most、good・well は better・the best。
+@18:38 まとめ1 #c1
+Ben is / [taller] / than his father. = ベンは～です / もっと背が高い / 父親よりも !うしろに than があるので、比べる形の taller
+My school is / as [old] as / yours. = 私の学校は～です / 同じくらい古い / あなたの学校と !as と as の間は、もとの形の old #c5
+This river is / the [longest] / in the city. = この川は～です / いちばん長い / その市で !前に the、うしろに in the city があるので、いちばんの形 longest #c2
+@18:190 まとめ2 #c1
+This computer is / [better] / than that one. = このコンピュータは～です / もっとよい / あのコンピュータよりも !than があるので比べる形。good は形がかわって better #c4
+I get up / the [earliest] / in my family. = 私は起きます / いちばん早く / 家族の中で !the と in があるので、いちばんの形。early は y を i にかえて est #c2
+That game is / [more popular] / than this one. = あの試合は～です / もっと人気がある / この試合よりも !than があるので比べる形。popular は長い語なので more popular（2語） #c3
+This quiz is / as [easy] as / that one. = このクイズは～です / 同じくらい簡単 / あのクイズと !as と as の間は、もとの形のまま easy #c5
+Yui can dance / the [best] / of the three. = 結衣はおどることができます / いちばんじょうずに / 3人の中で !the と of the three があるので、いちばんの形。well は形がかわって best #c4
+Ichiro's bag is / [bigger] / than Sakura's. = 一郎のかばんは～です / もっと大きい / さくらのよりも !than があるので比べる形。big は g を重ねて bigger
+Is this book / the [most interesting] / of all? = この本は～ですか / いちばんおもしろい / 全ての中で !the と of all があるので、いちばんの形。interesting は長い語なので most interesting（2語） #c3
+@18:463 まとめ3 #c5
+My computer is / [as] new [as] / yours. = 私のコンピュータは～です / 同じくらい新しい / あなたのと !「～と同じくらい…」＝as … as ～。new をはさむ
+This story is / [more] [famous] / than that one. = この物語は～です / もっと有名 / あの物語より !「～より有名」。famous は長い語なので more famous #c3
+I like spring / [better] [than] / summer. = 私は春が好きです / よりも / 夏 !「B よりも A が好き」＝like A better than B #c4
+Mary likes sushi / the [best] [of] / all food. = メアリーはすしが好きです / いちばん / 全ての食べ物の中で !「いちばん好き」＝like ～ the best。「全ての～の中で」は of all ～ #c4
+Shingo is / the [tallest] student / [in] my class. = 慎吾は～です / いちばん背の高い生徒 / 私のクラスの中で !「いちばん背の高い」＝the tallest。クラスはグループなので in my class #c2
+Hokkaido is / [colder] [than] / Tokyo. = 北海道は～です / よりも寒い / 東京 !「寒い」cold → colder。「～よりも」の than も書く #c1
+@18:822 まとめ4 #c3
+Playing the piano is / [the most] important / of all / to me. = ピアノをひくことは～です / いちばん大切 / 全ての中で / 私にとって !最上級（いちばん）の前には the をつける。most → the most
+This song is / [as] popular / as that one. = この歌は～です / 同じくらい人気がある / あの歌と !うしろが as that one で、than がないので「同じくらい」の文。more → as #c5
+Ken runs / [the fastest] / of the three. = 健は走ります / いちばん速く / 3人の中で !of the three（3人の中で）があるので、いちばんの形。faster → the fastest（fastest だけでもよい） #c2
+== 92|Real Life English 6 電車の乗りかえ（道案内）|p.92|19-19|道をたずねる：[[Could you tell me how to get to ～?]]＝～までの行き方を教えてくださいませんか。\n答える：[[Take the ～ Line.]]＝～線に乗ってください、[[Change trains at ～.]]＝～で乗りかえてください。[[Which line should I take?]]＝どの路線に乗ればよいですか。
+@19:434 単語 #voc b=572
+direction = [方向、方角] #ej
+stop = [停車駅、停留所] #ej
+[there] = そこに（で、へ） !there＝そこに、そこで、そこへ
+[goodbye] = さようなら !goodbye＝さようなら
+[change] = （電車など）を乗りかえる !change＝乗りかえる、かえる
+[take] = （乗り物など）に乗る !take＝（乗り物）に乗る、利用する
+[tell] = …に（～を）話す、教える !tell＝話す、教える
+[train] = 列車、電車 !train＝列車、電車
+[line] = 路線 !line＝路線、線
+[which] = どちらの、どの !which＝どちらの、どの
+@19:592 表現 #nt
+[Change] [trains] / there. = 電車を乗りかえてください / そこで !「電車を乗りかえる」＝change trains。乗る前と乗ったあとで電車が2つあるので trains（複数形）。「～してください」は動詞で文を始める
+[Shall] [I] go / with you? = 行きましょうか / あなたといっしょに !Shall I ～?＝（私が）～しましょうか。相手に申し出る言い方
+[Which] [line] / should I take? = どの路線に / 乗ればよいですか !「どの路線」＝Which line。should I take＝乗ればよいですか
+@19:708 会話 #nt b=1040
+- Could you tell me / how to get to Midori Station? = 教えてくださいませんか / みどり駅までの行き方を // - [Take the South Park Line.] = サウスパーク線に乗ってください !行き方をたずねられたので、「～線に乗ってください」と答える
+- [How many stops is it?] = 何駅ですか // - Five stops. = 5駅です !駅員が Five stops.（5駅です）と答えているので、駅の数をたずねる文
+- [Thank you very much.] = どうもありがとうございます // - You're welcome. = どういたしまして !駅員が You're welcome.（どういたしまして）と答えているので、お礼の文
+== 93|Stage Activity 2 My School and School Life（学校の紹介）|p.93〜95|20-22|学校や学校生活を紹介する表現。[[tell ＋ 人 ＋ about ～]]＝人に～について話す、[[have to ～]]＝～しなければならない、[[There are ～]]＝～がある、[[I'm glad that ～]]＝～してうれしい。
+@20:150 単語 #voc b=228
+turf = [芝、芝生] #ej
+artificial = [人工の] #ej
+[field] = 競技場、フィールド !field＝競技場、フィールド、畑
+[unique] = 特有の、独特な !unique＝特有の、独特な
+[almost] = ほとんど !almost＝ほとんど
+@20:264 表現 #nt
+I will [tell] you / [about] my classmates. = 私はあなたたちに話しましょう / 私のクラスメートについて !tell ＋ 人 ＋ about ～＝人に～について話す
+We [have] to [clean] up / after the party. = 私たちはきれいにそうじしなければなりません / パーティーのあとは !have to ～＝～しなければならない。clean up＝きれいにそうじする
+Our school [has] / various [kinds] of clubs. = 私たちの学校にはあります / さまざまな種類のクラブが !主語の Our school は1つなので has。「さまざまな種類の」＝various kinds of ～（複数形の kinds）
+I don't [belong] [to] / clubs / at school. = 私は入っていません / クラブに / 学校の !belong to ～＝～に所属している、～に入っている
+@20:538 作文 #nt b=1045 L=(1)①,(1)②,(1)③,(1)④,(1)⑤,(2)①,(2)②
+At our school, / [there] are / a lot of clubs. = 私たちの学校には / あります / たくさんのクラブが !メモ「たくさんのクラブがある」。「～がある」＝there are ～
+During the school [festival], / we can [enjoy] performances / from many clubs. = 学校祭の間 / 私たちはパフォーマンスを楽しむことができます / 多くのクラブの !メモ「学校祭では多くのクラブのパフォーマンスが楽しめる」。学校祭＝school festival、楽しむ＝enjoy
+Especially, / the music performances [are] very exciting / and many students sing or [dance]. = 特に / 音楽演奏はとても盛り上がります / そして多くの生徒が歌ったりおどったりします !主語 the music performances は複数なので are。「おどる」＝dance
+We can choose / [where] to go / and [what] to eat / on our school trip. = 私たちは選ぶことができます / どこへ行くかを / そして何を食べるかを / 修学旅行で !「どこへ行くか」＝where to go、「何を食べるか」＝what to eat
+I'm [glad] / that we have many events. = 私はうれしいです / たくさんの行事があって !メモ「多くの行事があってうれしい」。I'm glad that ～＝～してうれしい（happy でもよい） #bt
+[What is a good point] / [of your school?] = よい点は何ですか / あなたの学校の !たずねる文を自分で作る問題（例）。「～は何ですか」＝What is ～?。ほかに What do you like about our school? でもよい
+[Why do you think so?] = なぜあなたはそう思うのですか !たずねる文を自分で作る問題（例）。「なぜ」＝Why、「そう思う」＝think so
+@21:152 ドリル #nt b=1050
+I [joined] / the volleyball team / at this school. = 私は入りました / バレー部に / この学校で !「（部に）入る」＝join。過去のことなので joined
+I was not [good] [at] / playing volleyball / at first. = 私は得意ではありませんでした / バレーボールをすることが / はじめは !be good at ～＝～が得意だ。at のあとの動詞は ing の形
+We [can't] win / the games / so much. = 私たちは勝てません / 試合に / あまり !「勝てません」＝can't win
+However, / we always enjoy / [playing] together. = しかし / 私たちはいつも楽しんでいます / いっしょにプレーすることを !enjoy のあとの動詞は ing の形。enjoy playing＝プレーして楽しむ
+There are / about 20 [kinds] [of] club activities / in our school. = あります / およそ20種類の部活動が / 私たちの学校には !「～種類の…」＝～ kinds of …。20種類なので kinds（複数形）
+The music club is / the [most] [popular] / of the culture clubs. = 音楽部は～です / いちばん人気がある / 文化部の中で !popular は長い語なので、「いちばん」は the most popular #c3
+We are all / [good] [friends]. = 私たちはみんな～です / よい友達 !「よい友達」＝good friends。みんな（2人以上）なので friends（複数形）
+Students work / for school events / [very] [hard]. = 生徒たちは取り組みます / 学校行事に / とても熱心に !「とても熱心に」＝very hard
+Many students in our school / are [active]. = 私たちの学校の多くの生徒が / 活動的です !active＝活動的な
+Many students / [enjoy] [talking] / with their friends / during break time. = 多くの生徒は / 話して楽しみます / 友達と / 休み時間に !enjoy ＋ 動詞の ing 形＝～して楽しむ。talk → talking
+We are [usually] calm, / but we [get] excited / at school events. = 私たちは普段は穏やかです / しかし興奮します / 学校行事では !「普段は」＝usually。「興奮する」＝get excited（are・become でもよい）
+The sports day is / the [most] [exciting] event. = 運動会は～です / いちばんわくわくさせる行事 !exciting は長い語なので、「いちばん」は the most exciting #c3
+[More] [than] 1,000 people / came / to the school festival / last month. = 1,000人より多くの人が / 来てくれました / 学校祭に / 先月 !more than ～＝～より多くの。文のはじめなので M は大文字
+I like / the chorus contest / [the] [best]. = 私は好きです / 合唱コンクールが / いちばん !「いちばん好き」＝like ～ the best #c4
+This year, / our school festival will be / [more] wonderful / [than] last year. = 今年は / 私たちの学校祭は～でしょう / もっとすばらしい / 昨年よりも !wonderful は長い語なので more wonderful。「～よりも」＝than #c3
+@22:52 言いかえ #nt b=880
+Many students are / [interested] [in] / the games of our soccer team. = 多くの生徒が～います / 興味をもって / サッカー部の試合に !「注目している」→「興味がある」と言いかえる。be interested in ～＝～に興味がある
+The members of the cooking club / are always [friendly] / to each other. = 料理部の部員は / いつも友好的です / おたがいに !「和気あいあいとしている」→「おたがいに友好的だ」と言いかえる。friendly＝友好的な、親しい（kind でもよい）
+We become serious / [when] it's [necessary]. = 私たちは真剣になります / 必要なときには !「やるときはやる」→「必要なときには真剣になる」と言いかえる。「～のとき」＝when、「必要な」＝necessary
+There are / [always] smiles / in our school. = あります / いつも笑顔が / 私たちの学校には !「笑顔の絶えない」→「いつも笑顔がある」と言いかえる。always＝いつも
+[It's] also fun / to [practice] / for the sports day. = ～も楽しいです / 練習することは / 運動会のために !主語は「運動会のために練習すること」。It's … to ～＝～することは…だ。to のあとは動詞のもとの形 practice
+The chorus contest is / [popular] / in Japanese schools. = 合唱コンクールは～です / 人気がある / 日本の学校で !「盛んだ」→「人気がある」と言いかえる。popular＝人気がある
+== 98|読解のコツ④ 資料と合わせて読む（ABC Sports Gym）|p.98|25-25|チラシ・表・地図を読む問題。[[見出し]]（Program・Campaign・Monthly Fee・Access）を手がかりに、聞かれていることが書いてある所をさがす。
+@25:140 読解 #read b=1055 L=(1),(2)①,(2)②,(2)③,(2)④,(2)⑤
+P The biggest sports gym / in Midori City / will open / on April 15. = いちばん大きなスポーツジムが / みどり市で / 開きます / 4月15日に
+P We will start / street dance lessons / in May. = 私たちは始めます / ストリートダンスのレッスンを / 5月に
+P If you join us / in April, / your admission fee is free. = もしあなたが入会するなら / 4月に / 入会金は無料です
+P You can get / a bag. = あなたはもらうことができます / かばんを
+P If you are a student, / please show / your student card. = もしあなたが学生なら / 見せてください / 学生証を
+>8,000（円） | 料金の表（Monthly Fee）を見る。ジョンは14歳なので under 18（18歳未満）の行、週末だけなので weekend only の列。重なる所は ¥8,000。If you are a student, please show your student card. とあるので、学生証も持っていく。
+ABC Sports Gym is / the [biggest] gym / in Midori City. = ABCスポーツジムは～です / いちばん大きなジム / みどり市で !チラシのいちばん上の文 The biggest sports gym in Midori City will open on April 15. から
+You can have / a street dance lesson / from [May]. = あなたは受けることができます / ストリートダンスのレッスンを / 5月から !Program の所の We will start street dance lessons in May. から。月の名前は大文字で始める
+If you join ABC Sports Gym / in April, / they will give you / a [bag]. = もしABCスポーツジムに入会するなら / 4月に / 彼らはあなたにくれます / かばんを !Campaign の所の If you join us in April, … You can get a bag. から
+Students have to [show] / their student card. = 学生は見せなければなりません / 学生証を !料金の表の下の If you are a student, please show your student card. から。have to のあとは動詞のもとの形
+ABC Sports Gym is / in front of / the [hotel]. = ABCスポーツジムは～にあります / 前に / ホテルの !Access の地図を見る。ABC Sports Gym は theater（劇場）と restaurant（レストラン）の間にあり、道をはさんだ向かいが hotel。in front of ～＝～の前に

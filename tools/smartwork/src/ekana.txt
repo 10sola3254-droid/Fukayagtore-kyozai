@@ -8,3 +8,7 @@ hi=ハイ games=ゲイムズ o'clock=オクロック math=マス fukaya=フカ�
 # 英語 学校ワーク 三尻中1年（em1。2026-12-25）
 11=イレヴン 15=フィフティーン asahiyama=アサヒヤマ ayaka=アヤカ kaito=カイト mami=マミ miki=ミキ rie=リエ takuya=タクヤ yui=ユイ yuka=ユカ yuto=ユウト asahi=アサヒ castle=キャッスル commentary=カメンタリィ cookies=クッキーズ corner=コーナー custom=カスタム drank=ドランク excited=イクサイティッド junior=ジュニア joe=ジョウ kitchen=キッチン lisa=リサ listening=リスニング lucky=ラッキィ makoto=マコト message=メッセッジ minami=ミナミ moe=モエ nagano=ナガノ powerful=パワフル shopping=ショッピング sorry=ソーリィ sumo=スモウ that's=ザッツ yuri=ユリ happy=ハッピィ running=ランニング sunny=サニィ cindy=シンディ tonight=トゥナイト nara=ナラ
 11:30=イレヴンサーティ welcome=ウェルカム sydney=スィドニー seven=セヴン
+# 英語の学校ワーク（中2 上柴中。2026-12-25）
+sorry=ソーリィ excited=イクサイティッド babies=ベイビーズ disabled=ディスエイブルド ayumi=アユミ goro=ゴロウ kumi=クミ rina=リナ joined=ジョインド changing=チェインジング professor=プロフェサー
+15=フィフティーン 20=トゥエンティ asuka=アスカ hayato=ハヤト hina=ヒナ megumi=メグミ sayuri=サユリ shinano=シナノ shingo=シンゴ shota=ショウタ taka=タカ takuya=タクヤ udon=ウドン yui=ユイ yuzo's=ユウゾウズ
+blossoms=ブラッサムズ especially=イスペシャリィ ichiro's=イチロウズ june=ジューン language=ラングウィッジ lessons=レスンズ longest=ロンゲスト minami=ミナミ murakami=ムラカミ noodles=ヌードルズ performances=パフォーマンスィズ pets=ペッツ seasons=スィーズンズ shiu=シウ humid=ヒューミッド that's=ザッツ welcome=ウェルカム yoshi=ヨシ tallest=トーレスト earlier=アーリアー cheaper=チーパー taller=トーラー letter=レター writers=ライターズ answers=アンサーズ necessary=ネセサリィ delivery=デリヴァリィ admission=アドミッション
