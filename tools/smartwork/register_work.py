@@ -3,7 +3,7 @@
    章をまとめたPDF（単元「数学（学校ワーク）」）は、そのまま残す。"""
 import json, os, glob, importlib, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ROOT = os.path.join(HERE, "../../public"); P = os.path.join(ROOT, "materials.json"); SUB = tuple(f"/{s}{k}" for s in ("数学", "理科", "国語", "地理", "歴史", "社会") for k in ("学校ワーク", "冬休み課題", "学力アップ問題集", "期末テスト")) + ("/英語スマートワーク",)
+ROOT = os.path.join(HERE, "../../public"); P = os.path.join(ROOT, "materials.json"); SUB = tuple(f"/{s}{k}" for s in ("数学", "理科", "国語", "地理", "歴史", "社会", "英語") for k in ("学校ワーク", "冬休み課題", "学力アップ問題集", "期末テスト")) + ("/英語スマートワーク",)
 # 問題だけをまとめて開くPDF：(学校, 単元, 細かい単元, ファイル)
 WHOLE = [("中2 川本中", "理科（冬休み課題）", "冬休み課題 問題をまとめて（p.108〜127）", "rika-fuyu-kawa2-2026.pdf")]
 # 国語2年 教科書本文（教育出版。先生が出版社・著者の許諾を確認ずみ 2026-12-23）。学校ごとに3学期期末の範囲だけ。PDFは src/kk_text.py
@@ -29,6 +29,9 @@ TX += [{"教科": "定期試験対策", "フォルダ": sc, "単元": "国語（
 assert all(os.path.exists(os.path.join(ROOT, x["URL"])) for x in YX + TX)
 d = [x for x in json.load(open(P, encoding="utf-8")) if not str(x.get("フォルダ", "")).endswith(SUB) and "/gkt2-2026-" not in x.get("URL", "") and "GKT 学力アップ" not in str(x.get("フォルダ", "")) and x.get("URL", "")[10:] not in {w[3] for w in WHOLE} and not any(q in x.get("URL", "") for q in ("/kokugo-kyokasho1-", "/kokugo-kyokasho2-", "/kokugo-yasashii1-", "/kokugo-yasashii2-"))]
 d += [{"教科": "定期試験対策", "フォルダ": a, "単元": b, "細かい単元": c, "URL": "materials/" + f} for a, b, c, f in WHOLE]
+# 藤沢中1年 冬休み課題 英語のチェッカー（src/mk_x3e_drill.py。2026-12-25）。［冬休み］→［英語　冬休み課題］の下に出る
+_F = {"教科": "定期試験対策", "フォルダ": "中1 藤沢中", "単元": "英語（冬休み課題）", "細かい単元": "単語・英文チェッカー（タブレットで1問ずつ）", "URL": "drill/eigo.html?set=fuji1fuyu"}
+d = [x for x in d if x.get("URL") != _F["URL"]] + [_F]
 # フォルダ名：KIND（社会の「地理」「歴史」）か SUBJ（教科）＋ BOOK（学校ワーク／冬休み課題／学力アップ問題集）
 name = lambda W: getattr(W, "KIND", getattr(W, "SUBJ", "数学")) + getattr(W, "BOOK", "学校ワーク")
 rows = {}

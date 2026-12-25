@@ -245,6 +245,11 @@
 - 作り方・新しい単元の足し方は `tools/smartwork/README.md` の「英語スマートワーク」。
 - **上柴中の［冬休み］タブ**（中1：数学 冬休み課題・2学期期末テスト・社会／中2：社会。先頭に出す）：app.js の `FUYU`・`isFuyu`。作り方は README の「上柴中の冬休み課題・期末テスト」。
 
+- **藤沢中1年の冬休み課題**（2026-12-25 先生の指示）：「中1 藤沢中」→［冬休み］→ 数学（10単元）・英語（6単元）・理科（6単元）。しくみは上柴中の冬休み課題と同じ（`isFuyu`・`fuyuGroup`）。
+  - `x3m`（数学。`x3.py`）・`x3r`（理科。`x3r.py`。番号＝冊子のページ、ふりがなつき `-r2`）・`x3e`（英語。`x3e.py`・原稿 `x3e_data.py`）。問題ページは写真を使わず `src/mk_x3.py x3m|x3r|x3e` で打ち直したもの。答えはプリントに解答がないため自分で解いたもの。
+  - 英語の1問ずつチェッカー：`drill/eigo.html?set=fuji1fuyu`。`python3 tools/smartwork/src/mk_x3e_drill.py`（要 `pip install cmudict`。データは手で直さない）。登録は register_work.py の `_F`。
+  - 作り直し：`mk_x3.py x3r` → `SMART_SET=x3r python3 src/build.py 出力`（`--easy` も）→ `make_work.py` → `public/materials/` へ → `register_work.py`。
+
 ## 三平方の定理の書き方・図の長さの示し方（2026-12-10 先生の指示）
 
 - **三平方の定理は「底辺² ＋ 高さ² ＝ 斜辺²」と書く。a・b・c は使わない**（Gトレ数学・公立入試対策・私立入試対策の数学の解説すべて）。図の辺の名前も「底辺・高さ・斜辺」。直方体の対角線は √(縦²＋横²＋高さ²)。

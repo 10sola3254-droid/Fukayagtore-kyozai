@@ -80,7 +80,7 @@ TITLES = dict(x.split(" ", 1) for x in """56 合同な図形
 92 四分位範囲
 93 箱ひげ図""".split("\n"))
 DNAME = {4: "Study", 5: "Check", 1: "STEP1", 2: "STEP2", 3: "Brush Up"}      # Study・Check は左ページ（2026-12-24）
-MARU = "①②③④⑤⑥"
+MARU = "①②③④⑤⑥⑦⑧"
 
 
 def page_no(sec):

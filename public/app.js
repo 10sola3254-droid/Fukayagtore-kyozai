@@ -638,7 +638,7 @@
       if (!/学校ワーク$/.test(kd)) { by[sj].splice(by[sj].indexOf(wk), 1); by[sj].unshift(wk); }   // 冬休み課題・学力アップ問題集は先頭（最初に開く）
     });
     var fuyu = works.filter(isFuyu);
-    if (fuyu.length) by[FUYU] = fuyu.map(function (w) { return { kind: fuyuName(w), smart: w }; }).sort(function (a, b) { function k(x) { return /期末/.test(x.kind) ? 1 : /^数学/.test(x.kind) ? 0 : 2; } return k(a) - k(b); });
+    if (fuyu.length) by[FUYU] = fuyu.map(function (w) { var k = (by[smartSubject(w)] || []).filter(function (x) { return x.smart === w; })[0]; return { kind: fuyuName(w), smart: w, item: k && workKind(w) === "冬休み課題" ? k.item : undefined }; }).sort(function (a, b) { function k(x) { return /期末/.test(x.kind) ? 1 : /^数学/.test(x.kind) ? 0 : 2; } return k(a) - k(b); });
     if (by["国語"]) by["国語"].sort(function (a, b) { return (b.smart ? 1 : 0) - (a.smart ? 1 : 0); });   // 国語は学校ワーク（番号ごとの解説・教科書つき）を先に
     var subs = Object.keys(by).sort(function (a, b) {
       if (a === FUYU || b === FUYU) return a === FUYU ? -1 : 1;
@@ -656,7 +656,7 @@
     var topics = [];
     if (sel.smart) html += smartListHTML(sel.smart);
     if (sel.item) {
-      if (sel.smart) html += '<h2 class="grade-label" style="margin-top:22px">' + (sel.kind === WORK_KIND ? "章を" : "") + 'まとめて開く（問題だけ）</h2>';
+      if (sel.smart) html += '<h2 class="grade-label" style="margin-top:22px">' + (/drill\//.test((sel.item.topics[0] || {}).url || "") ? "タブレットで1問ずつ（覚えるチェッカー）" : (sel.kind === WORK_KIND ? "章を" : "") + 'まとめて開く（問題だけ）') + '</h2>';
       topics = sel.item.topics.slice().sort(function (a, b) { return a.order - b.order; });
       var chap = function (t) { var m = norm(splitTopic(t.title).code || "").match(/^(\d+)章/); return m ? m[1] + "章" : ""; };
       var byChap = topics.every(chap) && topics.some(function (t) { return chap(t) !== chap(topics[0]); });
@@ -702,10 +702,11 @@
   function workKind(f) { var m = norm(f.name).match(WORK_RE); return m[2] === "学力アップ問題集" ? "GKT 冬休みの宿題" : (isShakaiWork(f) ? m[1] + "・" : "") + m[2]; }
   // 上柴中1年・2年の冬休み課題と期末テスト（先生の指示：2026-12-24）：学校の画面のいちばん先頭に［冬休み］タブを出す。教科のタブの中でも先頭
   var FUYU = "冬休み";
-  function isFuyu(f) { return isWorkFolder(f) && /上柴中$/.test(norm(f.parent.name)) && /^(数学|社会)(冬休み課題|期末テスト)$/.test(norm(f.name)); }
+  function isFuyu(f) { return isWorkFolder(f) && (/上柴中$/.test(norm(f.parent.name)) && /^(数学|社会)(冬休み課題|期末テスト)$/.test(norm(f.name)) || /^中\s*1\s*藤沢中$/.test(norm(f.parent.name)) && /^(数学|理科|英語)冬休み課題$/.test(norm(f.name))); }   // 藤沢中1年（数学・理科・英語）も（2026-12-25）
   function fuyuName(f) { return workKind(f) === "期末テスト" ? "数学　2学期期末テスト" : smartSubject(f) + "　冬休み課題"; }
   function fuyuGroup(f, no) {
     if (workKind(f) === "期末テスト") return "2学期 期末テスト（問題と解説）";
+    if (/藤沢中$/.test(norm(f.parent.name))) return { "数学": no < 5 ? "比例・反比例" : no < 8 ? "実力テスト過去問（R8.1.9 実施）" : "実力テスト過去問（R6.2.7 実施）", "理科": "理科の復習 ①〜⑥（身のまわりの物質）", "英語": no < 5 ? "単語・熟語（48問）" : "英文（18問）" }[smartSubject(f)];
     if (smartSubject(f) === "数学") return "冬休みの課題（4月〜12月の総復習）";
     return /^中\s*1/.test(norm(f.parent.name)) ? (no < 2 ? "地理" : "歴史マスターへの道") : (no < 4 ? "近代世界史編" : "近世編");
   }
