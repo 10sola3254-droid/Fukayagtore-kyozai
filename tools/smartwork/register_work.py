@@ -10,8 +10,8 @@ WHOLE = [("中2 川本中", "理科（冬休み課題）", "冬休み課題 問�
 _T = {"botchan": "p.148〜158 坊っちゃん", "tanka": "p.166〜171 短歌の味わい・短歌十首", "natsu": "p.176〜184 夏の葬列", "gaia": "p.198〜205 ガイアの知性", "manabu": "p.228〜233 学ぶ力", "buta": "p.246〜247 豚", "merosu": "p.250〜266 走れメロス",
       "bunpo2": "p.294〜299 文法2 活用のある自立語", "fuzokugo": "p.301〜305 文法3 付属語のいろいろ（p.303をのぞく）", "hagaki": "p.317〜319 字のない葉書"}
 _no = lambda *x: [k for k in _T if k not in ("bunpo2",) + x]
-TEXT = {"中2 上柴中": _no(), "中2 幡羅中": _no(), "中2 川本中": _no(), "中2 藤沢中": _no("natsu"), "中2 三尻中": _no("natsu"), "中2 明戸中": [k for k in _T if k not in ("natsu", "gaia", "manabu")],
-        "中2 南中": _no("fuzokugo"), "中2 江南中": _no("tanka", "natsu", "gaia")}
+TEXT = {"中2 上柴中": _no(), "中2 幡羅中": _no(), "中2 川本中": _no(), "中2 藤沢中": _no("natsu"), "中2 三尻中": _no("natsu"), "中2 明戸中": [k for k in _T if k not in ("natsu", "gaia")],
+        "中2 南中": _no("fuzokugo"), "中2 江南中": _no("tanka", "gaia")}
 # やさしい教科書（教科書に問いと答え・心情・場面マップを書きこんだもの。src/ya_book.py。2026-12-24）
 _Y = {"botchan": "坊っちゃん（p.148〜158）", "tanka": "短歌の味わい・短歌十首（p.166〜171）", "natsu": "夏の葬列（p.176〜184）", "gaia": "ガイアの知性（p.198〜205）", "manabu": "学ぶ力（p.228〜233）", "buta": "豚（p.246〜247）", "merosu": "走れメロス（p.250〜266）"}
 YX = [{"教科": "定期試験対策", "フォルダ": sc, "単元": "国語（やさしい教科書）", "細かい単元": _Y[k], "URL": f"materials/kokugo-yasashii2-{k}.pdf"} for sc, L in TEXT.items() for k in L if k in _Y]

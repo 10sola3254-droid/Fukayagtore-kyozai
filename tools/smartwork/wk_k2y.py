@@ -7,5 +7,5 @@ GRADE, SUBJ, EASY = "中2", "国語", False
 U = dk2y1.U + dk2y2.U + dk2y3.U; UNITS, ROWS = kk.units(U), kk.rows(U)
 ALL = [u[0] for u in U]; no = lambda *x: [k for k in ALL if k not in x]
 SCHOOLS = {"中2 上柴中": None, "中2 幡羅中": None, "中2 川本中": None,
-           "中2 藤沢中": no("94", "102"), "中2 三尻中": no("94"), "中2 明戸中": no("94", "106", "115"),
+           "中2 藤沢中": no("94", "102"), "中2 三尻中": no("94"), "中2 明戸中": no("94", "106"),
            "中2 南中": no("118")}          # 南中：2学期期末の国語は範囲が未発表。発表されたら見直す
