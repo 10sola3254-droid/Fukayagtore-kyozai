@@ -58,11 +58,19 @@ def numline(xs,names):
         s.append(f'<path d="M{X(p)} 54Q{(X(p)+X(q))/2} {2*h-54+16} {X(q)} 54" fill="none" stroke="{c}" stroke-width="2"/><text x="{(X(p)+X(q))/2}" y="{h+4}" font-size="16" font-weight="700" fill="{c}" text-anchor="middle" class="hl">{q-p}</text>')
     return ''.join(s)+'</svg>'
 def step(i,t,b): return f'<div class="sp"><div class="sh"><i class="k">{i}</i><b>{t}</b></div>{b}</div>'
+import crops
+MEMO={('2023年度 第2回','大問Ⅴ(ii)'):f'(i) の答え：a = {fr(1,4)}、b = 9',('2025年度 第1回','大問3(2)'):f'(1) の答え：a = {fr(1,4)}',('2026年度 第1回','大問3(2)'):'(1) の答え：直線 AB は y = −x + 6、A(3, 3)',('2026年度 第2回','大問3(2)'):f'(1) の答え：a = {fr(1,4)}、b = 4',('2024年度','大問5(2)'):f'(1) の答え：a = {fr(1,2)}',('2024年度 第2回','大問4(3)'):f'(2) の答え：正四角すいの体積は {fr("32√7",3)} cm<sup>3</sup>',('2025年度 第2回','大問3(3)'):f'(1) の答え：a = {fr(1,4)}',('2026年度 第1回','大問Ⅳ(iii)'):f'(i) の答え：a = {fr(1,2)}　　(ii) の答え：AB = 6√2',('2023年度 第1回','大問3(4)'):'(1) の答え：a = 1　　(3) の答え：D の x座標は −12',('2026年度 第1回','大問4(2)'):'(1) の答え：AC = 3',('2026年度 第1回','大問4(3)'):'(1) の答え：AC = 3',('2025年度 第2回','大問4(3)'):'(2) の答え：6√5（開いて一直線にした長さ。底辺 8 + 4 = 12、高さ 6）',('2023年度','大問5(3)'):'(2) の答え：C(9, 0)',
+('2024年度 第1回','大問Ⅴ(i)'):'※ 右はしが切れている所：「このとき、次の問いに答えなさい。」',('2024年度 第1回','大問Ⅴ(ii)'):'※ 右はしが切れている所：「このとき、次の問いに答えなさい。」',('2025年度 第1回','大問Ⅴ(ii)'):'※ 右はしが切れている所：「ただし、円周率を π とする。」',('2025年度 第1回','大問Ⅴ(iii)'):'※ 右はしが切れている所：「ただし」「最も短い糸の長さ」'}
+USED=set()
+def pq_(yr,no):
+    USED.add((yr,no));m=MEMO.get((yr,no));return '<div class="pw"><span class="pl">問題</span>'+crops.tag((yr,no))+(f'<div class="me">{m}</div>' if m else '')+'</div>'
+ANS={('2023年度 第2回','大問Ⅴ(i)'):f'a = {fr(1,4)}、b = 9、y = x + 3',('2025年度 第2回','大問Ⅳ(i)'):'A(−1, 1)、面積 3',('2026年度 第1回','大問Ⅳ(ii)'):f'(i) a = {fr(1,2)}　(ii) 6√2'}
 def Q(yr,no,t,fig,steps,a,nor,wide=False):
-    return f'<div class="uq"><div class="uh"><span class="yr">{yr}</span><b>{no}</b></div><div class="re">{t}</div><div class="ub"><div class="uf">{fig}</div><div class="us">{"".join(step(i+1,*s) for i,s in enumerate(steps))}</div></div><div class="fin"><span class="chip">答え</span> <b class="ans big">{a}</b><span class="sum">ふつうの求め方：{nor}</span></div></div>'
+    a=ANS.get((yr,no),a)
+    return f'<div class="uq"><div class="uh"><span class="yr">{yr}</span><b>{no}</b></div>{pq_(yr,no)}<div class="kl">裏技で解こう</div><div class="ub"><div class="uf">{fig}</div><div class="us">{"".join(step(i+1,*s) for i,s in enumerate(steps))}</div></div><div class="fin"><span class="chip">答え</span> <b class="ans big">{a}</b><span class="sum">ふつうの求め方：{nor}</span></div></div>'
 def card(t,body,when,ca): return f'<div class="cd1"><h3>裏技　{t}</h3>{body}<div class="wc"><div><b class="gr">こんなとき使う</b><br>{when}</div><div><b style="color:{RD}">気をつけよう</b><br>{ca}</div></div></div>'
 exec(open('uradata.py',encoding='utf8').read())
-css3=css2_=css+css_+'''.uq{border:1.5px solid #9DB4CB;border-radius:8px;padding:6px 10px 8px;margin-top:8px}.uh{display:flex;gap:10px;align-items:center;margin-bottom:3px}.yr{background:#1F4E79;color:#fff;border-radius:4px;padding:0 9px;font-weight:700;font-size:10.5pt}.uq .re{font-size:10.5pt;margin:2px 0 6px}.ub{display:flex;gap:12px;align-items:center}.uf{flex:none;width:272px}.uf svg{margin:0 auto;max-width:272px}.us{flex:1}.sp{border:1px solid #C9D6E3;border-radius:6px;padding:3px 9px 5px;margin-bottom:5px;line-height:1.55}.sh{display:flex;gap:7px;align-items:center}.sh .k{margin:0;padding:0 7px}
+css3=css2_=css+css_+'''.uq{border:1.5px solid #9DB4CB;border-radius:8px;padding:6px 10px 8px;margin-top:8px}.uh{display:flex;gap:10px;align-items:center;margin-bottom:3px}.yr{background:#1F4E79;color:#fff;border-radius:4px;padding:0 9px;font-weight:700;font-size:10.5pt}.fin .chip,.fin>.ans{white-space:nowrap;flex:none}.pw{border:1px solid #BBB;border-radius:6px;background:#fff;padding:6px 8px 5px;margin:3px 0 6px;position:relative}.pl{display:block;width:max-content;background:#555;color:#fff;border-radius:3px;padding:0 8px;font-size:9.5pt;font-weight:700;margin-bottom:4px}.pq{display:block;max-width:100%}.me{color:#2E7D32;font-weight:700;font-size:10pt;margin-top:4px}.kl{color:#C07000;font-weight:700;margin:2px 0 3px}.ub{display:flex;gap:12px;align-items:center}.uf{flex:none;width:272px}.uf svg{margin:0 auto;max-width:272px}.us{flex:1}.sp{border:1px solid #C9D6E3;border-radius:6px;padding:3px 9px 5px;margin-bottom:5px;line-height:1.55}.sh{display:flex;gap:7px;align-items:center}.sh .k{margin:0;padding:0 7px}
 .ch{display:inline-block;border:2px solid;border-radius:16px;min-width:30px;padding:0 7px;text-align:center;font-weight:700;background:#fff;line-height:1.5;margin:1px 2px}.ar{color:#C07000;font-weight:700;margin:0 5px}.ln{margin:2px 0}
 .cd1{border:2.5px solid #C07000;border-radius:9px;padding:6px 12px 8px;background:#FFFBF2}.cd1 h3{margin:0 0 4px;color:#C07000;font-size:14pt}.cr{display:flex;gap:14px;align-items:center;justify-content:space-around}.wc{display:flex;gap:10px;margin-top:5px;font-size:10.5pt}.wc>div{flex:1;background:#fff;border-radius:6px;padding:3px 9px;border:1px solid #E5D5B5}.fin .chip{flex:none;white-space:nowrap}.fin .ans{white-space:nowrap}.fm{font-size:12.5pt;font-weight:700;text-align:center;background:#fff;border:1.5px dashed #C07000;border-radius:7px;padding:4px 8px;margin:3px 0;line-height:1.7}'''
 from playwright.sync_api import sync_playwright
@@ -74,14 +82,16 @@ with sync_playwright() as p:
         bl=[it(CARD[trick])]+[it(x) for x in qs]
         open('ura.html','w').write(doc('<section class=pg style="height:auto;overflow:visible">'+''.join(f'<div class=bk style="flex:none">{x}</div>' for x in bl)+'</section>'))
         g_.goto('file:///home/claude/w/ura.html');g_.evaluate('document.fonts.ready')
-        H=g_.evaluate('''()=>[...document.querySelectorAll('.bk')].map(e=>[e.getBoundingClientRect().height+8,[...e.querySelectorAll('.us,.uf,.cr,.cd1,.sp')].filter(x=>x.scrollWidth>x.clientWidth+2).length])''')
+        H=g_.evaluate('''()=>[...document.querySelectorAll('.bk')].map(e=>[e.getBoundingClientRect().height+8,[...e.querySelectorAll('.us,.uf,.cr,.cd1,.sp,.fin,.pw')].filter(x=>x.scrollWidth>x.clientWidth+2).length])''')
         pgs=[[]];used=0
         for x,(h,o) in zip(bl,H):
             if used+h>985 and pgs[-1]: pgs.append([]);used=0
             pgs[-1].append(x);used+=h
-        s=''.join(f'<section class=pg>{it(head(sch+" 過去問で使える裏技",ttl))}{"".join(q)}<div class=no>{i+1}</div><div class=src>問題文は要点をまとめたものです</div></section>' for i,q in enumerate(pgs))
+        s=''.join(f'<section class=pg>{it(head(sch.replace(" 2021〜2023","")+" 過去問で使える裏技",ttl))}{"".join(q)}<div class=no>{i+1}</div><div class=src>問題：入試問題より</div></section>' for i,q in enumerate(pgs))
         open('ura.html','w').write(doc(s));g_.goto('file:///home/claude/w/ura.html');g_.evaluate('document.fonts.ready')
         fn=f'kakomon-urawaza-{key}-{trick}';g_.pdf(path='u_'+fn+'.pdf',prefer_css_page_size=True,print_background=True)
         rep.append((fn,len(qs),len(pgs),[round(h) for h,_ in H],sum(o for _,o in H)))
     b.close()
 for r_ in rep: print(*r_)
+
+print('使っていない切り抜き',[q for q in crops.CR if q not in USED])

@@ -57,6 +57,8 @@ def panels(k,w,row=False):
     m='4つ' if len(k['P'])==4 else '3つ'
     names=' → '.join(list(k['N'])+[k['N'][0]])
     return f'<div class="{"rw" if row else "big4"}">'+('' if row else box(GR,'1　座標を縦に書く',cr(k,'b',w)+f'<p>{names}<br><mark>最後に {k["N"][0]} をもう一度</mark></p>'))+box(NV,('1　' if row else '2　')+'↘ にかけて、たす',cr(k,'r',w)+f'<p>左上の数 × 右下の数を{m}</p>')+box(OR,('2　' if row else '3　')+'↙ にかけて、たす',cr(k,'l',w)+f'<p>右上の数 × 左下の数を{m}</p>')+box(RD,('3　' if row else '4　')+k.get('h4','ひいて、半分にする'),'<div class="last">'+'<br>'.join(k['c'])+'</div>'+('' if row else k.get('fig','')))+'</div>'
+import crops
+MEMO={('2023年度 第2回','大問Ⅴ(iii)'):'(ii) の答え：△OAB = 12','2x':0,('2024年度 第1回','大問Ⅴ(ii)'):'※ 右はしが切れている所：「このとき、次の問いに答えなさい。」',('2026年度 第2回','大問3(3)'):'(2) の答え：△OAB = 6'}
 def page(sch,k,w):
     parts=k.get('parts') or [k]
     for q in parts: auto(q)
@@ -68,9 +70,12 @@ def page(sch,k,w):
     else:
         for i,q in enumerate(parts): body+=f'<div class="pt"><b>{q["ttl"]}</b>　縦に書く順番：{" → ".join(list(q["N"])+[q["N"][0]])}</div>'+panels(q,w*.86,True)
     af=f'<div class="box gb">{k["after"]}</div>' if 'after' in k else ''
-    return it(head(sch+' 過去問を裏技で解く',k['yr2'])+f'''<div class="ex" style="margin-top:0"><b>{k["no"]}</b>　{k["t"]}</div>
-<div class="kr"><div>{g}</div><div><b class="gr">まず、座標を出そう</b>{quad}<div class="pre2">{"<br>".join(k["pre"])}</div></div></div>{body}{af}
-<div class="fin"><span class="chip">答え</span> <b class="ans big">{k["a"]}</b><span class="sum">ふつうの求め方：{k["nor"]}</span></div>''')
+    key=(k['yr2'],k['no']);m=MEMO.get(key)
+    A=f'''<div class="qh"><span>{k['yr2']}</span><b>{k["no"]}</b></div><div class="pw"><span class="pl">問題</span>{crops.tag(key)}{f'<div class="me">{m}</div>' if m else ''}</div>
+<div class="kr"><div>{g}</div><div><b class="gr">まず、座標を出そう</b>{quad}<div class="pre2">{"<br>".join(k["pre"])}</div></div></div>'''
+    B=f'''{body}{af}
+<div class="fin"><span class="chip">答え</span> <b class="ans big">{k["a"]}</b><span class="sum">ふつうの求め方：{k["nor"]}</span></div>'''
+    return it(A),it(B),it(f'<div class="qh"><span>{k["yr2"]}</span><b>{k["no"]}</b><em>（つづき）</em></div>')
 def graph_poly(pts,k):
     (x0,x1),(y0,y1)=k['xr'],k['yr'];W,H=300,225
     X=lambda x:20+(x-x0)/(x1-x0)*(W-40); Y=lambda y:H-14-(y-y0)/(y1-y0)*(H-32)
@@ -80,7 +85,7 @@ t2='t'+sq; T34=fr(3,4)+t2
 h2=fr(1,2);q4=fr(1,4);h3=fr(1,3)
 c43=F(4,3)
 exec(open('kdata.py',encoding='utf8').read())
-css2=css+'''.rt{margin-right:-.22em}.kr{display:flex;gap:14px;align-items:center;margin:2px 0 6px}.kr>div:last-child{flex:1}.pre2{background:#F1F8F1;border-radius:6px;padding:5px 10px;line-height:1.6;margin-top:3px}.gb{border-color:#2E7D32;line-height:1.7;margin-top:6px}.big4 .last,.rw .last{line-height:1.95;padding:4px 4px 6px}.rw .last{font-size:11.5pt;line-height:2}.hf svg{width:190px!important;margin:4px auto}.rw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.rw>div{border:1.5px solid #9DB4CB;border-radius:7px;overflow:hidden;text-align:center}.rw h4{margin:0;color:#fff;font-size:11pt;padding:2px}.rw svg{margin:4px auto 0}.rw p{font-size:10pt;margin:2px}.pt{margin:5px 0 3px;color:#1F4E79}.src{position:absolute;bottom:5mm;right:11mm;font-size:8pt;color:#666}.fin .sum{font-size:10.5pt;font-weight:400}.big4 p{font-size:10.5pt}'''
+css2=css+'''.rt{margin-right:-.22em}.fin{gap:8px}.fin .chip,.fin .ans{white-space:nowrap;flex:none}.fin .sum{flex:0 1 auto}.qh{display:flex;gap:10px;align-items:center;margin:4px 0}.qh span{background:#1F4E79;color:#fff;border-radius:4px;padding:0 9px;font-weight:700;font-size:10.5pt}.qh em{font-style:normal;color:#555}.pw{border:1px solid #BBB;border-radius:6px;padding:6px 8px 5px;margin:3px 0 6px}.pl{display:block;width:max-content;background:#555;color:#fff;border-radius:3px;padding:0 8px;font-size:9.5pt;font-weight:700;margin-bottom:4px}.pq{display:block;max-width:100%}.me{color:#2E7D32;font-weight:700;font-size:10pt;margin-top:4px}.kr{display:flex;gap:14px;align-items:center;margin:2px 0 6px}.kr>div:last-child{flex:1}.pre2{background:#F1F8F1;border-radius:6px;padding:5px 10px;line-height:1.6;margin-top:3px}.gb{border-color:#2E7D32;line-height:1.7;margin-top:6px}.big4 .last,.rw .last{line-height:1.95;padding:4px 4px 6px}.rw .last{font-size:11.5pt;line-height:2}.hf svg{width:190px!important;margin:4px auto}.rw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.rw>div{border:1.5px solid #9DB4CB;border-radius:7px;overflow:hidden;text-align:center}.rw h4{margin:0;color:#fff;font-size:11pt;padding:2px}.rw svg{margin:4px auto 0}.rw p{font-size:10pt;margin:2px}.pt{margin:5px 0 3px;color:#1F4E79}.src{position:absolute;bottom:5mm;right:11mm;font-size:8pt;color:#666}.fin .sum{font-size:10.5pt;font-weight:400}.big4 p{font-size:10.5pt}'''
 from playwright.sync_api import sync_playwright
 def ok(k):
     P=k.get('num')
@@ -90,18 +95,28 @@ def ok(k):
             A=q['P'];S=sum(heron(A[0],A[j],A[j+1]) for j in range(1,len(A)-1)); assert abs(S-float(q['S']))<1e-6,(k['no'],S,q['S'])
 def heron(a,b,c):
     d=lambda p,q:math.dist([float(v) for v in p],[float(v) for v in q]);x,y,z=d(a,b),d(b,c),d(c,a);t=(x+y+z)/2;return math.sqrt(max(0,t*(t-x)*(t-y)*(t-z)))
-JS='''()=>[...document.querySelectorAll('.pg')].map(s=>{const n=s.querySelector('.no').getBoundingClientRect().top;let m=0;s.querySelectorAll('.fin,.box').forEach(e=>{m=Math.max(m,e.getBoundingClientRect().bottom)});return [Math.round(n-m),[...s.querySelectorAll('.big4>div,.rw>div,.kr>div,.ex,.fin')].filter(e=>e.scrollWidth>e.clientWidth+2).length]})'''
+def htm(sch,secs): return '<!doctype html><html lang=ja><meta charset=utf-8><title>'+sch+' 過去問を裏技で解く（座標の三角形の面積）</title>'+''.join(f'<link rel=stylesheet href="node_modules/@fontsource/biz-udpgothic/{w}.css">' for w in(400,700))+f'<style>{css2}</style>'+secs
 with sync_playwright() as p:
     b=p.chromium.launch();g_=b.new_page()
+    def load(h): open('kako.html','w').write(h);g_.goto('file:///home/claude/w/kako.html');g_.evaluate('document.fonts.ready')
     for sch,fn,Q in BOOKS:
-        W=[250]*len(Q)
-        for r_ in range(12):
-            pg=[TECH]+[page(sch,k,W[i]) for i,k in enumerate(Q)]
-            html='<!doctype html><html lang=ja><meta charset=utf-8><title>'+sch+' 過去問を裏技で解く（座標の三角形の面積）</title>'+''.join(f'<link rel=stylesheet href="node_modules/@fontsource/biz-udpgothic/{w}.css">' for w in(400,700))+f'<style>{css2}</style>'+''.join(f'<section class=pg>{x}<div class=no>{i+1}</div>'+('<div class=src>問題文は要点をまとめたものです</div>' if i else '')+'</section>' for i,x in enumerate(pg))
-            open('kako.html','w').write(html);g_.goto('file:///home/claude/w/kako.html');g_.evaluate('document.fonts.ready');M=g_.evaluate(JS)
-            bad=[i for i in range(len(Q)) if M[i+1][0]<4]
-            if not bad: break
-            for i in bad: W[i]-=8
-        for k in Q: ok(k)
-        g_.pdf(path=fn+'.pdf',prefer_css_page_size=True,print_background=True);print(sch,M,W)
+        def meas(bl):
+            load(htm(sch,'<section class=pg style="height:auto;overflow:visible">'+''.join(f'<div class=bk style="flex:none;display:flow-root">{x}</div>' for x in bl)+'</section>'))
+            return g_.evaluate("()=>[...document.querySelectorAll('.bk')].map(e=>[e.getBoundingClientRect().height,[...e.querySelectorAll('.big4>div,.rw>div,.kr>div,.fin,.pw')].filter(x=>x.scrollWidth>x.clientWidth+2).length])")
+        hd=it(head(sch.replace(' 2021〜2023','')+' 過去問を裏技で解く','座標の三角形の面積'));LIM=985
+        pages=[TECH];ov=0
+        for i,k in enumerate(Q):
+            for W in (250,232,214):
+                q=dict(k);A,B,C=page(sch,q,W);(ha,o1),(hb,o2)=meas([A,B])
+                if ha+hb<=LIM: break
+            z=1
+            while ha+hb>LIM and z>.84:   # 1問1ページに入るように、少しだけ縮小する
+                z=round(z-.02,2);(ha,o1),(hb,o2)=meas([f'<div style="zoom:{z}">{x}</div>' for x in(A,B)])
+            W=z
+            if ha+hb<=LIM: pages.append(hd+f'<div style="zoom:{z}">{A}{B}</div>')
+            else:
+                A,B,C=page(sch,dict(k),250);(ha,o1),(hb,o2)=meas([A,B]);pages+=[hd+A,hd+C+B]
+            ov+=o1+o2;ok(k if 'S' in k else q);print(' ',k['yr2'],k['no'],round(ha),round(hb),W)
+        load(htm(sch,''.join(f'<section class=pg>{x}<div class=no>{i+1}</div>'+('<div class=src>問題：入試問題より</div>' if i else '')+'</section>' for i,x in enumerate(pages))))
+        g_.pdf(path=fn+'.pdf',prefer_css_page_size=True,print_background=True);print(sch,len(Q),'問',len(pages),'ページ はみ出し',ov)
     b.close()
