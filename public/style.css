@@ -753,6 +753,11 @@ body.has-sheet { overflow: hidden; }
 }
 .set-tabs button[aria-selected="true"] { background: var(--c); color: #fff; box-shadow: 0 1px 3px rgba(20,30,60,.2); }
 .set-tabs button.qa-tablet { color: #d9480f; }
+/* 切りかえが6つ（農大三 英語）のとき、スマホでは3つずつ2段にする */
+@media (max-width: 640px) {
+  .set-tabs.qa-many { flex-wrap: wrap; }
+  .set-tabs.qa-many button { flex: 1 0 30%; min-height: 36px; }
+}
 .set-tabs button.qa-tablet[aria-selected="true"] { background: linear-gradient(90deg, #f76707, #f59f00); color: #fff; }
 .dl-btn {
   flex: none; margin-left: auto; min-height: 44px; padding: 0 12px; border-radius: 12px;

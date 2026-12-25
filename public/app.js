@@ -1692,6 +1692,7 @@
   }
   function qaKind(title) {
     var t = String(title).trim();
+    if (/解説解答/.test(t)) return null;   // 農大三の原本は［原本の解答］ボタン（isGenpon）
     // 「（教科名）とてもていねいな解説…」は［やさしい解説］ボタン（先生の指示：2026-12-09 農三 数学）
     var e = !/問題/.test(t) && t.match(/^(.*?)\s*(とてもていねいな|やさしい)解説/);
     if (e) return { kind: "e", key: norm(e[1]) };
@@ -1733,7 +1734,15 @@
     var same = es.filter(function (t) { return qaKind(t.title).key === key; });
     return same.length ? same[0] : es.length === 1 ? es[0] : null;
   }
+  // 農大三の「解説解答（原本の解答・解説）」：［…｜原本の解答］のボタンで開く（先生の指示：2026-12-25）
+  function isGenpon(t) { return !!(t && t.url && /解説解答/.test(t.title)); }
   function qaPair(r) {
+    if (r.unit && isGenpon(r.topic) && qaOK(r)) {   // 原本の画面：同じ単元の問題・解説とつなぐ
+      var gq = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === "q"; })[0];
+      var gp = gq && qaPair({ subject: r.subject, unit: r.unit, topic: gq });
+      if (gp) gp.now = "k";
+      return gp || null;
+    }
     if (isBook(r.topic) && isSmart(r)) {   // 教科書の画面：同じ単元の問題・解説とつなぐ
       var bq = smartTopic(r.unit, "q"), bp = bq && qaPair({ subject: r.subject, unit: r.unit, topic: bq });
       if (bp) bp.now = "b";
@@ -1741,6 +1750,8 @@
     }
     var pp = qaPair0(r), bk = pp && isSmart(r) && smartTopic(r.unit, "b");
     if (bk) { pp.b = bk; pp.bUnit = r.unit; }
+    var gk = pp && r.unit.topics.filter(isGenpon);
+    if (gk && gk.length === 1) { pp.k = gk[0]; pp.kUnit = r.unit; }
     return pp;
   }
   function qaPair0(r) {
@@ -1862,9 +1873,9 @@
   function qaSwitchHTML(r) {
     var p = qaPair(r);
     if (!p) return "";
-    var list = [["q", "問題"], ["a", "解説"], ["e", "やさしい解説"], ["b", "教科書"], ["l", "リスニング"], ["t", "1問ずつ"]].filter(function (x) { return p[x[0]]; });
+    var list = [["q", "問題"], ["a", "解説"], ["e", "やさしい解説"], ["b", "教科書"], ["l", "リスニング"], ["t", "1問ずつ"], ["k", "原本の解答"]].filter(function (x) { return p[x[0]]; });
     if (list.length < 2) return "";
-    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニング・1問ずつ学習の切りかえ">' +
+    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs' + (list.length > 5 ? " qa-many" : "") + '" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニング・1問ずつ学習・原本の解答の切りかえ">' +
       list.map(function (x) {
         return '<button type="button" role="tab" data-qa="' + x[0] + '"' + (x[0] === "t" ? ' class="qa-tablet"' : "") + ' aria-selected="' + (p.now === x[0]) + '">' + x[1] + "</button>";
       }).join("") + "</div></div>";
@@ -1874,7 +1885,7 @@
     if (!tabs) return;
     var p = qaPair(r);
     var me = p.now === "l" || p.now === "t" ? null : p[p.now];
-    if (me) { ["q", "a", "e", "b"].forEach(function (k) { if (p[k]) loadDaimon(p[k].url); }); }
+    if (me) { ["q", "a", "e", "b", "k"].forEach(function (k) { if (p[k]) loadDaimon(p[k].url); }); }
     var busy = false;
     tabs.addEventListener("click", function (e) {
       var b = e.target.closest("[data-qa]");
