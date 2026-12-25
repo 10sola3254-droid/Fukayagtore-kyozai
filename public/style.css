@@ -1142,3 +1142,14 @@ body.has-listen .pdf-pages { padding-bottom: calc(80px + env(safe-area-inset-bot
 .hon-item .topic-code { min-width: 58px; text-align: center; }
 .hon-item .item-title small { display: block; font-size: 13px; font-weight: 500; opacity: .75; }
 .hon-all { background: rgba(127, 127, 127, .08); }
+
+/* 古文チェッカーの入口（公立入試対策・私立入試対策の各高校。2026-12-25） */
+.kobun-top { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, #23406e, #35609f); color: #fff; text-decoration: none; box-shadow: 0 4px 0 #1a3157; }
+.kobun-top:active { transform: translateY(2px); box-shadow: 0 2px 0 #1a3157; }
+.kobun-top .kobun-ic { font-size: 30px; line-height: 1; }
+.kobun-top .kobun-main { flex: 1; min-width: 0; }
+.kobun-top .kobun-t { display: block; font-size: 18px; font-weight: 800; }
+.kobun-top .kobun-s { display: block; font-size: 12.5px; opacity: .92; line-height: 1.45; }
+.kobun-top .chev { font-size: 22px; font-weight: 800; }
+.quick-btn.drill.kobun { border-color: #23406e; background: linear-gradient(135deg, #35609f, #2f7d6b); }
+.quick-btn.drill.kobun:active, .quick-btn.drill.kobun:hover { background: #23406e; }

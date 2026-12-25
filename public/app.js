@@ -1285,6 +1285,8 @@
       folders.forEach(function (f, fi) { if (isTop(f)) html += folderItem(f, fi); });
       html += "</ul>";
     }
+    // 古文チェッカーの入口（表の上。公立は 2023〜2021 もここから。先生の指示：2026-12-25）
+    html += kobunTop(r);
     var grid = quickGridHTML(r, folders);
     // 表がある画面（公立入試対策・私立入試対策の各高校）には、表の下のフォルダ一覧を出さない（先生の指示：2026-12-25）
     if (grid) html += grid;
@@ -1353,6 +1355,22 @@
   // 理科・社会 タブレット演習（drill/rika.html・shakai.html。過去問1問ずつ＋覚えるチェッカー）がある年度（先生の指示：2026-12-25。2021〜2023 もGトレに置く）
   var DRILL_KS = { "理科": "drill/rika.html", "社会": "drill/shakai.html" };
   var DRILL_KS_YEARS = ["2026", "2025", "2024", "2023", "2022", "2021"];
+  // 古文チェッカー（先生の指示：2026-12-25。1文ずつ現代語訳・かなづかい・主語・文法・過去問を1問ずつ）。drill/kobun.html
+  //   公立＝2026〜2021（2023〜2021 は表に行がないので、表の上のボタンから開く）。私立＝高校のフォルダ名 → 年度 → [セット, ボタンの字]
+  var KOBUN_KORITSU = { "2026": "k2026", "2025": "k2025", "2024": "k2024", "2023": "k2023", "2022": "k2022", "2021": "k2021" };
+  var KOBUN_SHIRITSU = {
+    "正智深谷高校": { g: "seichi", sets: { "2026": [["s2026_1", "第1回"], ["s2026_2", "第2回"]], "2025": [["s2025_1", "第1回"], ["s2025_2", "第2回"]], "2024": [["s2024_1", "第1回"], ["s2024_2", "第2回"]], "2023": [["s2023_1", "第1回"], ["s2023_2", "第2回"]] } },
+    "東京農業大学第三高校": { g: "nousan", sets: { "2026": [["n2026_1", "第1回"], ["n2026_2", "第2回"]], "2025": [["n2025_1", "第1回"], ["n2025_2", "第2回"]], "2024": [["n2024_1", "第1回"], ["n2024_2", "第2回"]], "2023": [["n2023_1", "第1回"]] } },
+    "東京成徳深谷高校": { g: "seitoku", sets: { "2026": [["t2026", ""]], "2025": [["t2025", ""]], "2024": [["t2024", ""]], "2023": [["t2023", ""]], "2022": [["t2022", ""]] } }
+  };
+  function kobunTop(r) {
+    var url = "", sub = "";
+    if (r.subject === "公立入試対策" && !r.folder) { url = "drill/kobun.html?g=koritsu"; sub = "公立入試 2026〜2021（国語 大問4）"; }
+    else if (r.subject === "私立入試対策" && r.folder && !r.folder.parent && KOBUN_SHIRITSU[r.folder.name]) { url = "drill/kobun.html?g=" + KOBUN_SHIRITSU[r.folder.name].g; sub = r.folder.name + "の古文（全年度）"; }
+    if (!url) return "";
+    return '<a class="kobun-top" href="' + url + '"><span class="kobun-ic" aria-hidden="true">📜</span><span class="kobun-main"><span class="kobun-t">古文チェッカー</span>' +
+      '<span class="kobun-s">' + esc(sub) + "｜1文ずつ現代語訳・かなづかい・主語・文法・過去問を1問ずつ</span></span><span class=\"chev\" aria-hidden=\"true\">›</span></a>";
+  }
   function quickGrid(r, folders) {
     if (r.subject === "公立入試対策") { if (r.folder) return null; }
     else if (r.subject === "私立入試対策") { if (!r.folder || r.folder.parent) return null; }
@@ -1410,6 +1428,17 @@
       if (r.subject === "公立入試対策" && DRILL_EIGO[row.year] && row.cells["英語"]) {
         row.cells["英語"] = row.cells["英語"].concat([{ url: DRILL_EIGO[row.year], label: "演習", isDrill: true }]);
       }
+      // 国語のマスに「📱古文」（古文チェッカー。先生の指示：2026-12-25）
+      if (row.cells["国語"]) {
+        if (r.subject === "公立入試対策" && KOBUN_KORITSU[row.year]) {
+          row.cells["国語"] = row.cells["国語"].concat([{ url: "drill/kobun.html?g=koritsu&set=" + KOBUN_KORITSU[row.year], label: "古文", isDrill: true, isKobun: true }]);
+        } else if (r.subject === "私立入試対策" && r.folder && KOBUN_SHIRITSU[r.folder.name]) {
+          var ks = KOBUN_SHIRITSU[r.folder.name];
+          (ks.sets[row.year] || []).forEach(function (st) {
+            row.cells["国語"] = row.cells["国語"].concat([{ url: "drill/kobun.html?g=" + ks.g + "&set=" + st[0], label: "古文" + (st[1] ? st[1].replace("第", "").replace("回", "") : ""), isDrill: true, isKobun: true, kai: st[1] }]);
+          });
+        }
+      }
       // 英語の「1問ずつ学習」（タブレット用・暗記チェッカー）も表から開けるように（先生の指示：2026-12-17）
       if (r.subject === "私立入試対策" && row.cells["英語"]) {
         var add = [];
@@ -1434,13 +1463,23 @@
         });
       });
     }
+    // 古文チェッカー：年度のフォルダがない 2023〜2021 の行にも、国語のマスに「📱古文」を出す
+    if (r.subject === "公立入試対策") {
+      Object.keys(KOBUN_KORITSU).forEach(function (y) {
+        var row = rows.filter(function (x) { return x.year === y; })[0];
+        if (!row) { row = { year: y, label: y + "入試", cells: {} }; rows.push(row); }
+        if ((row.cells["国語"] || []).some(function (x) { return x.isKobun; })) return;
+        row.cells["国語"] = (row.cells["国語"] || []).concat([{ url: "drill/kobun.html?g=koritsu&set=" + KOBUN_KORITSU[y], label: "古文", isDrill: true, isKobun: true }]);
+        cols["国語"] = true;
+      });
+    }
     if (!rows.length) return null;
     var nQ = 0, nA = 0;
     var nR = 0;
-    var nS = 0;
-    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isStudy) nS++; if (x.isDrill || x.isStudy) return; if (x.isRui) nR++; else if (x.isQ) nQ++; else nA++; }); }); });
+    var nS = 0, nK = 0;
+    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isStudy) nS++; if (x.isKobun) nK++; if (x.isDrill || x.isStudy) return; if (x.isRui) nR++; else if (x.isQ) nQ++; else nA++; }); }); });
     rows.sort(function (a, b) { return b.year - a.year; });
-    return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA, nR: nR, nS: nS };
+    return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA, nR: nR, nS: nS, nK: nK };
   }
   function quickGridHTML(r, folders) {
     var g = quickGrid(r, folders);
@@ -1453,7 +1492,8 @@
         : "マスを押すと問題が開きます（問題がないものは解説）。解説は、開いたあと上の［問題｜解説］で切りかえ。") +
         (g.nR ? "「類題」は大問別の類題プリントの一覧が開きます。" : "") +
         (r.subject === "公立入試対策" && Object.keys(DRILL_EIGO).length ? "英語・理科・社会の「演習」は、タブレットで過去問を1問ずつ解く練習と、覚えるチェッカーです。" : "") +
-        (g.nS ? "英語の「📱」は、タブレットで1問ずつ解く練習と暗記チェッカーです。" : "") + "</p>" +
+        (g.nS ? "英語の「📱」は、タブレットで1問ずつ解く練習と暗記チェッカーです。" : "") +
+        (g.nK ? "国語の「📱古文」は、古文チェッカー（1文ずつ現代語訳・かなづかい・主語・文法・過去問）です。" : "") + "</p>" +
       '<table class="quick-table"><thead><tr><th scope="col">年度</th>';
     g.cols.forEach(function (k) { html += '<th scope="col">' + esc(k) + "</th>"; });
     html += "</tr></thead><tbody>";
@@ -1465,6 +1505,10 @@
         if (!links.length) html += '<span class="quick-none">－</span>';
         links.forEach(function (x) {
           gridTargets.push(x);
+          if (x.isKobun) {
+            html += '<button type="button" class="quick-btn drill kobun" data-g="' + (gridTargets.length - 1) + '" aria-label="' + esc(row.year + " 国語 " + (x.kai || "") + " 古文チェッカー") + '"><span aria-hidden="true">📱</span>' + esc(x.label) + "</button>";
+            return;
+          }
           if (x.isDrill) {
             html += '<button type="button" class="quick-btn drill" data-g="' + (gridTargets.length - 1) + '" aria-label="' + esc(row.year + " " + (x.kyoka || "英語") + " タブレット演習・覚えるチェッカー") + '"><span aria-hidden="true">📱</span>演習</button>';
             return;
