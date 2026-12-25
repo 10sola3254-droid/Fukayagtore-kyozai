@@ -22,10 +22,11 @@
 | 2024 推薦第1回 | h2024_1.py | ✅（大問5 は問題用紙がぼやけている。条件 AE＝2・AB＝CE＝4 は出版社の解説の式で確かめた） |
 | 2024 推薦第2回 | h2024_2.py | ✅ |
 | 2023 推薦第1回 | h2023_1.py | ✅ |
-| 2023 推薦第2回 | — | まだ |
+| 2023 推薦第2回 | h2023_2.py | ✅（24ページ。答えは自分で解いて python で検算。出版社の解答とはまだ照合していない） |
 
-- 答えは全問、自分で解いて出版社の解答と照合し、python で検算した。
+- 答えは（2023 推薦第2回をのぞいて）全問、自分で解いて出版社の解答と照合し、python で検算した。
 - 作る流れ：問題用紙の画像を読む → `hYYYY_K.py` を書く → `./mk.sh hYYYY_K out.pdf`（`over=0`・`KATEX_ERR:[]`・`WIDE:[]`）→ 一覧画像と図の拡大で確かめる → `public/materials/honjo-YYYY-K-sugaku-kaisetsu.pdf` に置いて compress_pdfs.py → `daimon.py` の `MONDAI['YYYY-K']` に問題用紙の番号の位置を書いて `python3 tools/honjo_sugaku/daimon.py YYYY-K` → `python3 tools/make_nav_map.py --check 問題PDF out.png` で線の位置を目で確かめる → `python3 tools/honjo_mondai/register.py` → push。
 - 式（KaTeX）の中に `<` を書かない（`100<n<144` は HTML のタグと読まれて消える）。`\lt` を使う。
 - 図を縮めて置くときは `f.svg(0.7)`。はじめから点が紙の外に出る図（のばした頂点など）は、Fig の高さを足す。
 - 1 ページに入りきらず 2 段組みになった問題は `problem([...], nocol=True)` にして、図の大きさ・行数を減らす。
+- 寸法線 `sunpo(p, q, …, off)`：左→右に引くとき、off が＋だと上、−だと下に出る。`Plane` は原点の O を自動で書く（自分で足さない）。
