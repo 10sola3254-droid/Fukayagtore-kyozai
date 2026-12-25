@@ -316,6 +316,12 @@ body[data-screen="home"] .back-btn { display: none; }
   letter-spacing: .02em;
 }
 .topic .item-title { font-size: 19px; }
+/* 数学の裏技：入っている過去問の年度・回・大問 */
+.from-years { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.4; }
+.from-row { display: flex; align-items: flex-start; gap: 8px; }
+.from-row b { flex: none; padding: 1px 8px; border-radius: 6px; background: var(--c-soft); color: var(--c); font-weight: 800; }
+.from-row > span { display: flex; flex-wrap: wrap; gap: 2px 12px; padding-top: 1px; color: var(--ink-soft); }
+.from-row i { font-style: normal; }
 .open-pill {
   display: inline-flex; align-items: center; gap: 2px;
   padding: 6px 12px 6px 14px;

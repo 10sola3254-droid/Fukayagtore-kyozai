@@ -149,7 +149,7 @@
         if (norm(units[j].name) === norm(unitName)) { unit = units[j]; break; }
       }
       if (!unit) { unit = { name: unitName, topics: [], order: i, folder: folder }; units.push(unit); }
-      unit.topics.push({ title: title, url: url, order: i });
+      unit.topics.push({ title: title, url: url, order: i, from: Array.isArray(row["出題"]) ? row["出題"] : null });
     });
 
     Object.keys(bySubject).forEach(function (s) {
@@ -1484,6 +1484,14 @@
     });
   }
 
+  // 「数学の裏技」：その教材に入っている過去問の年度・回・大問（materials.json の「出題」。先生の指示：2026-12-25）
+  function shutsudaiHTML(t) {
+    if (!t.from || !t.from.length) return "";
+    return '<span class="from-years">' + t.from.map(function (y) {
+      return '<span class="from-row"><b>' + esc(y[0]) + "</b><span>" + y[1].map(function (x) { return "<i>" + esc(x) + "</i>"; }).join("") + "</span></span>";
+    }).join("") + "</span>";
+  }
+
   function renderTopics(r, notice, title) {
     var html = notice + '<h1 class="screen-title">' + esc(title || r.unit.name) + '</h1><p class="screen-sub">開きたい' + (title ? "単元" : "教材") + 'をえらぼう</p><ul class="list">';
     r.unit.topics.forEach(function (t, i) {
@@ -1491,7 +1499,7 @@
       var ok = !!resolveMaterial(t.url);
       html += '<li><button type="button" class="item-btn topic' + (ok ? "" : " is-soon") + '" data-i="' + i + '"' + (ok ? "" : ' aria-disabled="true"') + ">" +
         '<span class="item-main">' + (sp.code ? '<span class="topic-code">' + esc(sp.code) + "</span>" : "") +
-        '<span class="item-title">' + esc(sp.text) + "</span></span>" +
+        '<span class="item-title">' + esc(sp.text) + "</span>" + shutsudaiHTML(t) + "</span>" +
         '<span class="item-right">' + (ok ? '<span class="open-pill">開く<span aria-hidden="true">›</span></span>' : '<span class="chip">準備中</span>') + "</span>" +
         "</button></li>";
     });
