@@ -392,8 +392,8 @@
 
 - フォルダ「本庄東高校/2026年度/過去問/英語」（農大三と同じ形）、単元「2026年度 第1回」「2024年度 推薦第1回」（2023・2024 は推薦第1回・第2回）。2023〜2026 の24本（英数国）。
 - 問題用紙は `honjo-年-回-教科-mondai.pdf`（スキャンを整えたもの。作り方は `tools/honjo_mondai/README.md`）。**materials.json は手で書かず `python3 tools/honjo_mondai/register.py`**（`public/materials/` にある 問題・くわしい解説 `-kaisetsu`・とてもていねいな解説 `-teinei`・原本 `-kaitou`、`study/honjo-年-回-eigo.html` を見て登録する）。
-- **数学 くわしい解説**：`tools/honjo_sugaku`（README。農大三のツールの部品を使う。`./mk.sh h2026_1 out.pdf` → compress → `daimon.py 2026-1` → `register.py`）。本庄東の数学には make_daimon_map.py・make_shomon_map.py・make_nav_map.py を使わない（`keep`）。✅ 2026 第1回・第2回、2025 第1回・第2回、2024 推薦第1回・第2回、2023 推薦第1回・第2回（8本。全部、出版社の解答と照合ずみ）。問題用紙での番号の位置は `tools/honjo_sugaku/daimon.py` の `MONDAI` に手で書く（`/home/claude/work/tools/leftnum.py` のように左はしの番号を OCR して確かめる）。式の中の「<」は `\\lt` と書く（HTML のタグと読まれて消える）。**まだ：英語の残り6本、国語の8本、やさしい解説、類題、1問ずつ学習、古文チェッカー、数学の裏技、講師アプリの過去問採点**。2024 推薦第1回 大問5 は問題用紙の写真がぼやけているので、出版社の解説の式から条件（AE＝2、AB＝CE＝4）を確かめて書いてある（撮り直しが来たら問題文を照合する）。
-- **英語 くわしい解説**：`tools/honjo_eigo`（README。農大三の英語ツールの部品を使う。`python3 build.py 2026_1 out.pdf` → compress → `daimon.py 2026_1` → `register.py`）。✅ 2026 第1回・第2回（どちらも出版社の解答と照合ずみ。第2回は -r2）。
+- **数学 くわしい解説**：`tools/honjo_sugaku`（README。農大三のツールの部品を使う。`./mk.sh h2026_1 out.pdf` → compress → `daimon.py 2026-1` → `register.py`）。本庄東の数学には make_daimon_map.py・make_shomon_map.py・make_nav_map.py を使わない（`keep`）。✅ 2026 第1回・第2回、2025 第1回・第2回、2024 推薦第1回・第2回、2023 推薦第1回・第2回（8本。全部、出版社の解答と照合ずみ）。問題用紙での番号の位置は `tools/honjo_sugaku/daimon.py` の `MONDAI` に手で書く（`/home/claude/work/tools/leftnum.py` のように左はしの番号を OCR して確かめる）。式の中の「<」は `\\lt` と書く（HTML のタグと読まれて消える）。**まだ：英語の残り5本、国語の8本、やさしい解説、類題、1問ずつ学習、古文チェッカー、数学の裏技、講師アプリの過去問採点**。2024 推薦第1回 大問5 は問題用紙の写真がぼやけているので、出版社の解説の式から条件（AE＝2、AB＝CE＝4）を確かめて書いてある（撮り直しが来たら問題文を照合する）。
+- **英語 くわしい解説**：`tools/honjo_eigo`（README。農大三の英語ツールの部品を使う。`python3 build.py 2026_1 out.pdf` → compress → `daimon.py 2026_1` → `register.py`）。✅ 2026 第1回・第2回（第2回は -r2）、2025 第1回（3本とも出版社の解答と照合ずみ）。まだ：2025 第2回、2024・2023 の各2回。
 - **出版社の解説解答（原本）は載せない**（2026-12-26 先生の指示）。`honjo-*-kaitou.pdf` は作っても `public/` に入れない。
 - 解説は確認なしでどんどん作り、できるごとにGトレに反映する（2026-12-26 先生の指示）。
 - 写真がぼけて読めないページがある（README の一覧。撮り直しを先生にお願いしている）。
