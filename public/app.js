@@ -334,12 +334,12 @@
   }
 
   // 次の画面へ（スマホの「戻る」操作でも1つ前にもどれる）
-  function go(subject, unit, topic, folder) {
+  function go(subject, unit, topic, folder, extra) {
     var cur = routeFromURL();
     var d = depthOf(subject, unit, topic, folder);
     var up = parentOf({ subject: subject, unit: unit, topic: topic, folder: folder || (unit && unit.folder) || null });
     var fromParent = !!subject && urlFor(up[0], up[1], up[2], up[3]) === urlFor(cur.subject, cur.unit, cur.topic, cur.folder);   // 1つ下の画面へ進んだとき
-    history.pushState({ app: true, depth: d, fromParent: fromParent }, "", urlFor(subject, unit, topic, folder));
+    history.pushState({ app: true, depth: d, fromParent: fromParent }, "", urlFor(subject, unit, topic, folder) + (extra || ""));
     render(true);
   }
   function depthOf(s, u, t, f) {
@@ -733,8 +733,11 @@
       if (!isApp(t) || !no(t)) return;
       topics.forEach(function (x, j) { if (!isApp(x) && no(x) === no(t) && app[j] === undefined && !used[i]) { app[j] = i; used[i] = true; } });
     });
+    var canMatome = teikiBundleKind(sel.kind);
     function rows(list) {
-      return '<ul class="pick-list">' + list.map(function (i) {
+      var pdfs = canMatome ? list.filter(function (i) { return isPdfTopic(topics[i]) && !isApp(topics[i]); }) : [];
+      return (pdfs.length >= 2 ? matomeRowHTML('data-mt-t="' + pdfs[0] + '"', [["q", "ひらく", "is-a"]], pdfs.length + "冊を1画面で") : "") +
+        '<ul class="pick-list">' + list.map(function (i) {
         var sp = splitTopic(topics[i].title), ok = !!resolveMaterial(topics[i].url);
         return "<li>" + btn(i, "item-btn topic", '<span class="item-main">' + (sp.code ? '<span class="topic-code">' + esc(sp.code) + "</span>" : "") +
           '<span class="item-title">' + esc(sp.text) + '</span></span><span class="item-right">' + (ok ? '<span class="chev" aria-hidden="true">›</span>' : '<span class="chip">準備中</span>') + "</span>") +
@@ -801,6 +804,9 @@
       b.addEventListener("click", function () {
         if (!b.classList.contains("is-soon")) go(r.subject, sel.item, topics[Number(b.getAttribute("data-t"))]);
       });
+    });
+    view.querySelectorAll(".mt-open[data-mt-t]").forEach(function (b) {
+      b.addEventListener("click", function () { go(r.subject, sel.item, topics[Number(b.getAttribute("data-mt-t"))], null, "&matome=1"); });
     });
   }
 
@@ -936,8 +942,13 @@
         (smartTopic(u, "b") ? '<button type="button" class="sw-open is-b" data-i="' + i + '" data-k="b">教科書</button>' : "") + "</span></li>";
     }
     var few = us.length <= 4;   // 単元が少ないときは、はじめからすべて開いておく
+    // 見出し（章）ごとに「まとめて見る」：その見出しの単元を1画面に続けて表示（先生の指示：2026-12-25）
+    function matome(x, n) {
+      var ks = MATOME_KINDS.filter(function (k) { return x.items.some(function (i) { return isPdfTopic(smartTopic(us[i], k[0])); }); });
+      return x.items.length >= 2 && ks.length ? matomeRowHTML('data-mt="' + n + '"', ks, x.items.length + (isGKT(f) ? "問" : "単元") + "を1画面で") : "";
+    }
     return html + accListHTML(f.path, secs.map(function (x, n) {
-      return { label: x.label, count: x.label === "まるごと開く" ? "1冊" : x.items.length + (isGKT(f) ? "問" : "単元"), html: '<ul class="list sw-list">' + x.items.map(row).join("") + "</ul>",
+      return { label: x.label, count: x.label === "まるごと開く" ? "1冊" : x.items.length + (isGKT(f) ? "問" : "単元"), html: matome(x, n) + '<ul class="list sw-list">' + x.items.map(row).join("") + "</ul>",
         first: few || n === 0 || (n === 1 && secs[0].items.length === 1 && x.items.length <= 8) };
     }));
   }
@@ -947,6 +958,14 @@
       b.addEventListener("click", function () {
         var u = us[Number(b.getAttribute("data-i"))], t = smartTopic(u, b.getAttribute("data-k"));
         if (t) go(r.subject, u, t);
+      });
+    });
+    var secs = smartSections(f);
+    view.querySelectorAll(".mt-open[data-mt]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-k"), sec = secs[Number(b.getAttribute("data-mt"))];
+        var u = sec && sec.items.map(function (i) { return us[i]; }).filter(function (x) { return isPdfTopic(smartTopic(x, k)); })[0];
+        if (u) go(r.subject, u, smartTopic(u, k), null, "&matome=1");
       });
     });
   }
@@ -1635,6 +1654,9 @@
       sizeDriveFrame();
       return;
     }
+    // 章（見出し）ごとに「まとめて見る」（&matome=1）
+    var bd = matomeOf(r);
+    if (bd) { renderMatome(r, bd); return; }
     // (a) materials フォルダのPDF → アプリの中でページを表示
     view.innerHTML =
       '<div class="viewer-tools">' +
@@ -1722,6 +1744,366 @@
         if (currentPdfTask) currentPdfTask.saveName = dlName(topic.title, (set ? set.name + "・" : "") + "書きこみ");
       }
     });
+  }
+
+  /* ---------------- 章（見出し）ごとに「まとめて見る」（先生の指示：2026-12-25 定期試験対策） ----------------
+     一覧の見出し（章・Unit・分野）の「まとめて見る」→ その見出しの教材を1画面に続けて表示する（PDFは作らず、画面の上でつなぐ）。
+       ・スマートワーク／学校ワーク／冬休み課題／GKT：［問題｜解説｜やさしい解説｜教科書］は、見ていた単元・番号と同じ所へ切りかわる
+       ・Gトレ教材（数学・英語・理科）：1冊の中の［問題｜解説］（.qa.json）が、つないだ画面でもそのまま使える
+     URL は、その見出しの教材のどれか ＋ &matome=1（＋ 切りかえ先 mi＝単元の番号・md＝大問・ms＝小問）。
+     印刷・書きこみ付きPDFの保存は出さない（1冊ずつの画面で）。書きこみは、まとめの画面ごとにこの機種に残る。 */
+  var MATOME_KINDS = [["q", "問題", ""], ["a", "解説", "is-a"], ["e", "やさしい", "is-e"], ["b", "教科書", "is-b"]];
+  function isPdfTopic(t) { var m = t && t.url ? resolveMaterial(t.url) : null; return !!m && m.type === "pdf"; }
+  function matomeRowHTML(attrs, kinds, note) {
+    return '<div class="mt-row"><span class="mt-t"><strong>まとめて見る</strong><small>' + esc(note) + '</small></span><span class="sw-btns">' + kinds.map(function (k) {
+      return '<button type="button" class="sw-open mt-open' + (k[2] ? " " + k[2] : "") + '" ' + attrs + ' data-k="' + k[0] + '">' + k[1] + "</button>";
+    }).join("") + "</span></div>";
+  }
+  // Gトレ教材（と復習）の単元だけ。教科書本文・やさしい教科書・章をまとめたワークのPDFには出さない
+  function teikiBundleKind(kind) { return kind === "Gトレ教材" || /^復習/.test(kind); }
+  // 単元の中の教材を、一覧と同じ見出し（章）に分ける：[{ label, topics }]
+  function teikiSecs(unit) {
+    var ts = unit.topics.slice().sort(function (a, b) { return a.order - b.order; });
+    var chap = function (t) { var m = norm(splitTopic(t.title).code || "").match(/^(\d+)章/); return m ? m[1] + "章" : ""; };
+    if (!ts.length || !chap(ts[0]) || !ts.some(function (t) { return chap(t) && chap(t) !== chap(ts[0]); })) return [{ label: "", topics: ts }];
+    var secs = [], by = {}, c = "";
+    ts.forEach(function (t) { c = chap(t) || c; if (!by[c]) secs.push(by[c] = { label: c, topics: [] }); by[c].topics.push(t); });
+    return secs;
+  }
+  function matomeOf(r) {
+    if (!r || !r.topic || !r.unit || new URLSearchParams(location.search).get("matome") !== "1") return null;
+    var parts = [];
+    if (isSmart(r)) {
+      var f = r.unit.folder, us = smartUnits(f), ui = us.indexOf(r.unit), kk = isBook(r.topic) ? { kind: "b" } : qaKind(r.topic.title);
+      var sec = smartSections(f).filter(function (x) { return x.items.indexOf(ui) >= 0; })[0];
+      if (!sec || !kk) return null;
+      sec.items.forEach(function (i) {
+        var t = smartTopic(us[i], kk.kind), s = smartSec(us[i]);
+        if (isPdfTopic(t)) parts.push({ ui: i, unit: us[i], topic: t, code: (isGKT(f) && !s.no ? "全部" : (isRikaWork(f) ? "p." : isGKT(f) ? "大問" : "") + s.code), text: s.title });
+      });
+      // 教科書のように、その見出しで1単元にしかない種類も、切りかえで開けるようにする
+      return parts.length && sec.items.length >= 2 ? { smart: true, folder: f, sec: sec, kind: kk.kind, title: sec.label, top: f.parent.name + "｜" + (norm(f.name) === norm(SMART_NAME) ? "数学スマートワーク" : f.name), parts: parts } : null;
+    }
+    if (r.subject !== TEIKI || !teikiBundleKind(teikiKind(r.unit.name))) return null;
+    var hit = teikiSecs(r.unit).filter(function (x) { return x.topics.indexOf(r.topic) >= 0; })[0];
+    if (!hit) return null;
+    hit.topics.forEach(function (t, i) {
+      var sp = splitTopic(t.title);
+      if (isPdfTopic(t) && !/（アプリ）/.test(t.title)) parts.push({ ui: i, unit: r.unit, topic: t, code: sp.code || "", text: sp.text });
+    });
+    return parts.length >= 2 ? { smart: false, kind: "", title: hit.label || r.unit.name, top: (r.unit.folder ? r.unit.folder.name + "｜" : "") + r.unit.name, parts: parts } : null;
+  }
+  function partOfPage(bd, num) {
+    var hit = bd.parts[0];
+    bd.parts.forEach(function (p) { if (num > p.off) hit = p; });
+    return hit;
+  }
+  function renderMatome(r, bd) {
+    var kindName = { q: "問題", a: "解説", e: "やさしい解説", b: "教科書" }[bd.kind] || "";
+    var label = esc(bd.title + "　まとめ" + (kindName ? "（" + kindName + "）" : ""));
+    var tabs = "";
+    if (bd.smart) {
+      var us = smartUnits(bd.folder);
+      var ks = MATOME_KINDS.filter(function (k) { return bd.sec.items.some(function (i) { return isPdfTopic(smartTopic(us[i], k[0])); }); });
+      if (ks.length >= 2) tabs = '<div class="set-row qa-row"><div class="set-tabs qa-tabs" id="mtTabs" role="tablist" aria-label="問題・解説・やさしい解説・教科書の切りかえ">' + ks.map(function (k) {
+        return '<button type="button" role="tab" data-k="' + k[0] + '" aria-selected="' + (k[0] === bd.kind) + '">' + { q: "問題", a: "解説", e: "やさしい解説", b: "教科書" }[k[0]] + "</button>";
+      }).join("") + "</div></div>";
+    }
+    view.innerHTML =
+      '<div class="viewer-tools">' +
+      '<button type="button" class="tool-btn vback-btn" id="vBackBtn" aria-label="もどる">' + BACK_ICON + "<span>もどる</span></button>" +
+      '<span class="viewer-title"><span class="vt-top">' + esc(bd.top) + '</span><span class="vt-sub"><span class="vt-name">' + label + '</span><span class="vt-pg" id="pgInfo"></span></span></span>' +
+      '<button type="button" class="tool-btn" id="zoomOut" aria-label="小さくする">－</button>' +
+      '<button type="button" class="tool-btn" id="zoomIn" aria-label="大きくする">＋</button>' +
+      '<button type="button" class="tool-btn ink-btn" id="inkBtn" aria-pressed="false" aria-label="ペンで書きこむ">' + PEN_ICON_SVG + "<span>書く</span></button>" +
+      inkBarHTML() + tabs +
+      '<div class="set-row sq-row" id="sqRow" hidden></div>' +
+      '<div class="set-row jump-row mt-nav">' +
+      '<button type="button" class="tool-btn jump-step" id="mtPrev" aria-label="前の単元へ">‹</button>' +
+      '<select class="unit-jump" id="mtJump" aria-label="この見出しの中の単元へ動く">' + bd.parts.map(function (p, i) {
+        return '<option value="' + i + '">' + esc((p.code ? p.code + "　" : "") + p.text) + "</option>";
+      }).join("") + "</select>" +
+      '<button type="button" class="tool-btn jump-step" id="mtNext" aria-label="次の単元へ">›</button></div>' +
+      "</div>" +
+      '<div class="pdf-pages" id="pdfPages"><div class="viewer-msg" id="pdfMsg"><div class="spinner"></div>読みこみ中…</div><div class="pdf-stack" id="pdfStack"></div></div>';
+    bindViewerHead();
+    bindInkBar();
+    var sv = document.getElementById("inkSave");
+    if (sv) sv.remove();   // 書きこみ付きPDFの保存は、1冊ずつの画面で
+    bd.parts.forEach(function (p) { p.src = resolveMaterial(p.topic.url).src; });
+    openPdf({ type: "pdf", src: "matome:" + bd.kind + ":" + bd.parts.map(function (p) { return p.src; }).join("+"), open: bd.parts[0].src, noPrint: true, bundle: bd }, label, r);
+  }
+  // つなぐPDFを、1冊のように見せる（ページ番号は通し番号）。
+  // ページ数と大きさは materials/pagesizes.json（tools/make_page_sizes.py）から先に決め、PDFは見ている所の近くだけ読みこむ。
+  // 一覧にないPDFは、はじめに読みこんで大きさを調べる。
+  var pageSizesP = null;
+  function loadPageSizes() {
+    if (!pageSizesP) pageSizesP = fetch("materials/pagesizes.json").then(function (res) { return res.ok ? res.json() : {}; }).catch(function () { return {}; });
+    return pageSizesP;
+  }
+  function loadBundleDoc(task, bd, msg) {
+    var opened = [];
+    function open(p) {
+      if (!p.docP) p.docP = fetch(p.src).then(function (res) {
+        if (!res.ok) throw new Error("PDFが読みこめませんでした（" + (p.code ? p.code + " " : "") + p.text + "）");
+        return res.arrayBuffer();
+      }).then(function (buf) {
+        return pdfjsLib.getDocument({ data: buf, cMapUrl: "vendor/pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: "vendor/pdfjs/standard_fonts/" }).promise;
+      }).then(function (doc) {
+        if (task.cancelled) { doc.destroy(); throw new Error("cancelled"); }
+        opened.push(doc);
+        return doc;
+      });
+      p.docP.catch(function () { p.docP = null; });   // 読みこめなかったら、次に見たときにもう一度
+      return p.docP;
+    }
+    function lazyPage(p, local, size) {
+      return {
+        getViewport: function (o) { var sc = (o && o.scale) || 1; return { width: size[0] * sc, height: size[1] * sc, scale: sc }; },
+        render: function (o) {
+          return { promise: open(p).then(function (doc) { return doc.getPage(local); }).then(function (pg) {
+            var vp = pg.getViewport({ scale: o.viewport.scale }), c = o.canvasContext.canvas;
+            if (Math.abs(c.width - vp.width) > 2 || Math.abs(c.height - vp.height) > 2) { c.width = Math.round(vp.width); c.height = Math.round(vp.height); }
+            return pg.render({ canvasContext: o.canvasContext, viewport: vp }).promise;
+          }) };
+        }
+      };
+    }
+    return loadPageSizes().then(function (sizes) {
+      return Promise.all(bd.parts.map(function (p) {
+        var sz = sizes[decodeURI(p.src).replace(/^.*\//, "")];
+        if (sz) { p.sizes = typeof sz[0] === "number" ? null : sz; p.n = p.sizes ? sz.length : sz[0]; p.size = p.sizes ? null : [sz[1], sz[2]]; return null; }
+        return open(p).then(function (doc) { p.n = doc.numPages; p.real = doc; });
+      }));
+    }).then(function () {
+      function destroy() { opened.forEach(function (d) { d.destroy(); }); }
+      if (task.cancelled) { destroy(); return null; }
+      var off = 0;
+      bd.parts.forEach(function (p) { p.off = off; off += p.n; });
+      return { numPages: off, destroy: destroy, getPage: function (num) {
+        var p = partOfPage(bd, num), local = num - p.off;
+        return p.real ? p.real.getPage(local) : Promise.resolve(lazyPage(p, local, p.sizes ? p.sizes[local - 1] : p.size));
+      } };
+    });
+  }
+  function setupMatome(task, r, bd) {
+    var q = new URLSearchParams(location.search);
+    var want = q.has("mi") ? { ui: Number(q.get("mi")), d: Number(q.get("md")) || 0, s: Number(q.get("ms")) || 0 } : null;
+    if (want) {
+      q.delete("mi"); q.delete("md"); q.delete("ms");
+      history.replaceState(history.state, "", location.pathname + "?" + q.toString());
+    }
+    // 単元ごとの見出しを、その単元の1ページ目の前に入れる
+    bd.parts.forEach(function (p, i) {
+      var first = task.pages.filter(function (x) { return x.num === p.off + 1; })[0];
+      if (!first) return;
+      var h = document.createElement("div");
+      h.className = "mt-head";
+      h.innerHTML = (p.code ? '<span class="topic-code">' + esc(p.code) + "</span>" : "") + '<span class="mt-head-t">' + esc(p.text) + '</span><span class="mt-head-n">' + (i + 1) + " / " + bd.parts.length + "</span>";
+      first.box.parentNode.insertBefore(h, first.box);
+      p.head = h;
+    });
+    function toolsBottom() { var t = document.querySelector(".viewer-tools"); return t ? t.getBoundingClientRect().bottom : 0; }
+    function linePos() {   // いま見ている所（上の帯の少し下の線）：{ page, y }
+      var top = toolsBottom(), line = top + (window.innerHeight - top) * 0.22, pos = null;
+      task.pages.forEach(function (p) {
+        var rc = p.box.getBoundingClientRect();
+        if (rc.height && rc.top <= line) pos = { page: p.num, y: Math.min(1, (line - rc.top) / rc.height) };
+      });
+      return pos || { page: 1, y: 0 };
+    }
+    function goPage(num, y) {
+      var p = task.pages.filter(function (x) { return x.num === num; })[0];
+      if (!p) return null;
+      var rc = p.box.getBoundingClientRect();
+      window.scrollTo(0, Math.max(0, Math.round(rc.top + rc.height * y + window.scrollY - toolsBottom() - 8)));
+      return p;
+    }
+    function goPart(i) {
+      var p = bd.parts[i];
+      if (!p || !p.head) return;
+      window.scrollTo(0, Math.max(0, Math.round(p.head.getBoundingClientRect().top + window.scrollY - toolsBottom() - 6)));
+    }
+    function flash(p, y, end) {
+      var e = document.createElement("div");
+      e.className = "sw-flash"; e.style.top = y * 100 + "%"; e.style.height = Math.max(0.03, Math.min(end - y, 0.3)) * 100 + "%";
+      p.box.appendChild(e); setTimeout(function () { e.remove(); }, 1600);
+    }
+    var sel = document.getElementById("mtJump"), prev = document.getElementById("mtPrev"), next = document.getElementById("mtNext");
+    function curIndex() { return bd.parts.indexOf(partOfPage(bd, linePos().page)); }
+    function show() {
+      var i = curIndex();
+      if (sel && document.activeElement !== sel) sel.value = String(i);
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= bd.parts.length - 1;
+    }
+    if (sel) sel.addEventListener("change", function () { goPart(Number(sel.value)); sel.blur(); });
+    if (prev) prev.addEventListener("click", function () { goPart(curIndex() - 1); });
+    if (next) next.addEventListener("click", function () { goPart(curIndex() + 1); });
+    var raf = 0;
+    function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; if (!task.cancelled) show(); }); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    task.observers.push({ disconnect: function () { window.removeEventListener("scroll", onScroll); } });
+    show();
+
+    if (!bd.smart) {
+      // Gトレ教材：1冊ずつの .qa.json を通し番号につなぎ直して、［問題｜解説］を出す
+      return Promise.all(bd.parts.map(function (p) { return loadQa(p.src); })).then(function (maps) {
+        if (task.cancelled) return;
+        var all = { names: [], pages: [], marks: [] };
+        bd.parts.forEach(function (p, i) {
+          var mp = maps[i], g0 = all.names.length, k;
+          for (k = 0; k < p.n; k++) {
+            var pk = mp && mp.pages[k] ? mp.pages[k] : "";
+            all.pages.push(pk ? pk.charAt(0) + (g0 + Number(pk.slice(1))) : "");
+          }
+          if (!mp) return;
+          mp.names.forEach(function (n) { all.names.push(n); });
+          mp.marks.forEach(function (m) { all.marks.push([m[0] + p.off, m[1], m[2], g0 + m[3], m[4], m[5]]); });
+        });
+        if (all.names.length) setupInQa(task, all);
+      });
+    }
+    // スマートワーク・学校ワークなど：単元ごとの .daimon.json で、見ている番号を決める
+    return Promise.all(bd.parts.map(function (p) { return loadDaimon(p.topic.url); })).then(function (maps) {
+      if (task.cancelled) return;
+      function where() {
+        var pos = linePos(), p = partOfPage(bd, pos.page), mp = maps[bd.parts.indexOf(p)], hit = null, lp = pos.page - p.off;
+        if (mp && mp.marks) mp.marks.forEach(function (m) { if (m[0] < lp || (m[0] === lp && m[1] <= pos.y)) hit = m; });
+        return { ui: p.ui, d: hit ? hit[2] : 0, s: hit ? hit[3] : 0 };
+      }
+      var tabs = document.getElementById("mtTabs"), us = smartUnits(bd.folder);
+      if (tabs) tabs.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-k]");
+        if (!b || b.getAttribute("data-k") === bd.kind) return;
+        var k = b.getAttribute("data-k"), w = where();
+        var u = bd.sec.items.map(function (i) { return us[i]; }).filter(function (x) { return isPdfTopic(smartTopic(x, k)); })[0];
+        if (!u) return;
+        // 履歴を積まずに入れかえる（「もどる」は一覧へ）
+        history.replaceState(history.state, "", urlFor(r.subject, u, smartTopic(u, k)) + "&matome=1&mi=" + w.ui + "&md=" + w.d + "&ms=" + w.s);
+        window.scrollTo(0, 0);
+        render(true);
+      });
+      task.matomeLand = function () {
+        if (!want) return;
+        var i = -1;
+        bd.parts.forEach(function (p, k) { if (i < 0 && p.ui >= want.ui) i = k; });
+        if (i < 0) i = bd.parts.length - 1;
+        var p = bd.parts[i], mp = maps[i], at = p.ui === want.ui && want.d && mp ? placeOf(mp, { d: want.d, s: want.s }) : null;
+        if (!at) { goPart(i); show(); return; }
+        var pg = goPage(p.off + at.page, at.y), end = 1;
+        (mp.marks || []).forEach(function (m) { if (m[0] === at.page && m[1] > at.y + 0.012 && m[1] < end) end = m[1]; });
+        if (pg) flash(pg, at.y, end);
+        show();
+      };
+    });
+  }
+
+  /* ---------------- 1冊の中の 問題 ⇔ 解説（Gトレ教材。先生の指示：2026-12-25） ----------------
+     PDFと同じ名前の .qa.json（tools/make_qa_map.py）があると、教材画面に［問題｜解説］が出る。
+       ［解説］＝見ていた問題（確認問題②・問3・大問2…）の解答・解説へ ／［問題］＝見ていた解答の、もとの問題へ
+     解説（まとめ）のページを見ているときは、すぐ先にある確認問題／その解答へ。
+     問題と解説が別のPDFになっている教材（入試・スマートワークなど）は、今までの切りかえを使うので出さない。 */
+  var qaCache = {};
+  function loadQa(src) {
+    var j = src.replace(/\.pdf$/i, ".qa.json");
+    if (j === src) return Promise.resolve(null);
+    if (!qaCache[j]) {
+      qaCache[j] = fetch(j, { cache: "no-cache" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (d) { return d && d.pages && d.marks && d.names && d.names.length ? d : null; })
+        .catch(function () { return null; });
+    }
+    return qaCache[j];
+  }
+  function setupInQaFor(task, m) {
+    var row = document.getElementById("sqRow");
+    if (!row || !row.hidden || document.getElementById("qaTabs")) return;   // ほかの切りかえがある教材には出さない
+    return loadQa(m.src).then(function (mp) { if (mp && !task.cancelled && currentPdfTask === task) setupInQa(task, mp); });
+  }
+  function setupInQa(task, mp) {
+    var row = document.getElementById("sqRow");
+    if (!row) return;
+    row.hidden = false;
+    row.innerHTML = '<div class="set-tabs sq-tabs iq-tabs" role="group" aria-label="問題と解説の切りかえ">' +
+      '<button type="button" data-iq="q" aria-pressed="false">問題</button><button type="button" data-iq="a" aria-pressed="false">解説</button></div>' +
+      '<span class="iq-now" id="iqNow" aria-live="polite"></span>';
+    var now = row.querySelector("#iqNow"), hold = null;
+    function toolsBottom() { var t = document.querySelector(".viewer-tools"); return t ? t.getBoundingClientRect().bottom : 0; }
+    function where() {
+      if (hold && Math.abs(window.scrollY - hold.y) < 40) return hold.w;
+      hold = null;
+      var top = toolsBottom(), line = top + (window.innerHeight - top) * 0.22, pos = { page: 1, y: 0 };
+      task.pages.forEach(function (p) {
+        var rc = p.box.getBoundingClientRect();
+        if (rc.height && rc.top <= line) pos = { page: p.num, y: Math.min(1, (line - rc.top) / rc.height) };
+      });
+      var k = mp.pages[pos.page - 1] || "";
+      if (!k) return { side: "", page: pos.page };
+      var side = k.charAt(0), g = Number(k.slice(1)), n = 0;
+      mp.marks.forEach(function (m) {
+        if (m[2] === side && m[3] === g && (m[0] < pos.page || (m[0] === pos.page && m[1] <= pos.y))) n = m[4];
+      });
+      return { side: side, g: g, n: n, page: pos.page };
+    }
+    function markOf(side, g, n) {
+      var hit = null, start = null;
+      mp.marks.forEach(function (m) {
+        if (m[2] !== side || m[3] !== g) return;
+        if (n && m[4] === n && !hit) hit = m;
+        if (!m[4] && !start) start = m;
+      });
+      return hit || start;
+    }
+    function label(w) {
+      if (!w || !w.side) return "";
+      var m = w.n ? markOf(w.side, w.g, w.n) : null;
+      return (mp.names[w.g - 1] || "") + (m && m[5] ? " " + m[5] : "") + (w.side === "a" ? " の解説" : "");
+    }
+    function show() {
+      var w = where();
+      row.querySelectorAll("[data-iq]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-iq") === w.side)); });
+      now.textContent = w.side ? "いま：" + label(w) : "";
+    }
+    function land(side, g, n) {
+      var m = markOf(side, g, n), p = m && task.pages.filter(function (x) { return x.num === m[0]; })[0];
+      if (!p) return;
+      var rc = p.box.getBoundingClientRect();
+      window.scrollTo(0, Math.max(0, Math.round(rc.top + rc.height * m[1] + window.scrollY - toolsBottom() - 8)));
+      hold = { w: { side: side, g: g, n: m[4], page: m[0] }, y: window.scrollY };   // ページの終わりで動けないときも、選んだ番号を覚える
+      if (m[4]) {
+        var end = 1;
+        mp.marks.forEach(function (x) { if (x[0] === m[0] && x[2] === side && x[1] > m[1] + 0.012 && x[1] < end) end = x[1]; });
+        p.box.querySelectorAll(".sw-flash").forEach(function (x) { x.remove(); });
+        var f = document.createElement("div");
+        f.className = "sw-flash"; f.style.top = m[1] * 100 + "%"; f.style.height = Math.min(end - m[1], 0.3) * 100 + "%";
+        p.box.appendChild(f); setTimeout(function () { f.remove(); }, 1600);
+      }
+      show();
+    }
+    // 解説（まとめ）のページから：すぐ先にある組。なければ最後の組
+    function nearGroup(side, page) {
+      var g = 0, last = 0;
+      mp.marks.forEach(function (m) {
+        if (m[2] !== side || m[4]) return;
+        last = m[3];
+        if (!g && m[0] >= page) g = m[3];
+      });
+      return g || last;
+    }
+    row.querySelector(".iq-tabs").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-iq]");
+      if (!b) return;
+      var side = b.getAttribute("data-iq"), w = where();
+      if (w.side === side) return;
+      if (w.side) land(side, w.g, w.n); else land(side, nearGroup(side, w.page), 0);
+    });
+    var raf = 0;
+    function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; if (!task.cancelled) show(); }); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    task.observers.push({ disconnect: function () { window.removeEventListener("scroll", onScroll); } });
+    show();
+    updateBarHeight();
   }
 
   /* ---------------- 理科：教材画面からほかの単元へ（先生の指示：2026-12-08） ---------------- */
@@ -1816,7 +2198,23 @@
   }
   // 農大三の「解説解答（原本の解答・解説）」：［…｜原本の解答］のボタンで開く（先生の指示：2026-12-25）
   function isGenpon(t) { return !!(t && t.url && /解説解答/.test(t.title)); }
+  // 定期試験対策の「○○（学校ワーク）」：「ワーク p.86〜103 …」⇔「解答 p.86〜105 …」「答え（書きこみ済みのワーク）… p.26〜51」（先生の指示：2026-12-25）
+  //   はじめのページ番号が同じものどうしを［問題｜解答］でつなぐ。切りかえると、冊子の中の同じ割合の所へ
+  function workbookPair(r) {
+    if (!r || r.subject !== TEIKI || !r.unit || !r.topic || !/学校ワーク/.test(r.unit.name) || isSmart(r)) return null;
+    function kind(t) { var x = String(t.title).trim(); return /^ワーク/.test(x) ? "q" : /^(解答|答え)/.test(x) ? "a" : ""; }
+    function key(t) { return (norm(t.title).match(/p\.\s*(\d+)/) || [])[1] || ""; }
+    var me = kind(r.topic), k = key(r.topic);
+    if (!me || !k || !isPdfTopic(r.topic)) return null;
+    var other = r.unit.topics.filter(function (t) { return t !== r.topic && isPdfTopic(t) && kind(t) && kind(t) !== me && key(t) === k; })[0];
+    if (!other) return null;
+    var p = { qUnit: r.unit, aUnit: r.unit, now: me, aLabel: "解答" };
+    p[me] = r.topic; p[me === "q" ? "a" : "q"] = other;
+    return p;
+  }
   function qaPair(r) {
+    var wb = workbookPair(r);
+    if (wb) return wb;
     if (r.unit && isGenpon(r.topic) && qaOK(r)) {   // 原本の画面：同じ単元の問題・解説とつなぐ
       var gq = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === "q"; })[0];
       var gp = gq && qaPair({ subject: r.subject, unit: r.unit, topic: gq });
@@ -1957,7 +2355,7 @@
     if (list.length < 2) return "";
     return '<div class="set-row qa-row"><div class="set-tabs qa-tabs' + (list.length > 5 ? " qa-many" : "") + '" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニング・1問ずつ学習・原本の解答の切りかえ">' +
       list.map(function (x) {
-        return '<button type="button" role="tab" data-qa="' + x[0] + '"' + (x[0] === "t" ? ' class="qa-tablet"' : "") + ' aria-selected="' + (p.now === x[0]) + '">' + x[1] + "</button>";
+        return '<button type="button" role="tab" data-qa="' + x[0] + '"' + (x[0] === "t" ? ' class="qa-tablet"' : "") + ' aria-selected="' + (p.now === x[0]) + '">' + (x[0] === "a" && p.aLabel ? p.aLabel : x[1]) + "</button>";
       }).join("") + "</div></div>";
   }
   function bindQaSwitch(r) {
@@ -1981,6 +2379,16 @@
       }
       busy = true;
       jumpTarget(me, pos, to, p.now === "l" ? 1 : p.now === "t" ? 3 : 0).then(function (at) {
+        // 学校ワークの章まとめPDF ⇔ 解答PDF：位置データがないので、冊子の中の同じ割合の所へ（ページ数は pagesizes.json）
+        if (at || !p.aLabel || !pos || !currentPdfTask || !currentPdfTask.pages.length) return at;
+        var nFrom = currentPdfTask.pages.length, tm = resolveMaterial(to.url);
+        return loadPageSizes().then(function (sz) {
+          var e = tm && sz[decodeURI(tm.src).replace(/^.*\//, "")], nTo = e ? (typeof e[0] === "number" ? e[0] : e.length) : 0;
+          if (!nTo) return null;
+          var f = Math.min(nTo - 0.001, (pos.page - 1 + pos.y) / nFrom * nTo);
+          return { page: Math.floor(f) + 1, y: f - Math.floor(f) };
+        });
+      }).then(function (at) {
         busy = false;
         // 履歴を積まずに入れかえる（「もどる」で一覧にもどれるように）
         var st = history.state || {};
@@ -2504,7 +2912,7 @@
     if (!window.pdfjsLib) { fail("PDFを表示する部品が読みこめませんでした。"); return; }
     pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
 
-    fetch(m.src).then(function (res) {
+    (m.bundle ? loadBundleDoc(task, m.bundle, msg) : fetch(m.src).then(function (res) {
       // 開いたままの画面で、教材が差しかえられて古いPDFが消えていたら、一覧を読みなおすため1回だけ画面を再読みこみ（2026-12-05）
       if (res.status === 404) {
         var key = "gtore-reload-" + m.src;
@@ -2523,7 +2931,7 @@
         cMapPacked: true,
         standardFontDataUrl: "vendor/pdfjs/standard_fonts/"
       }).promise;
-    }).then(function (doc) {
+    })).then(function (doc) {
       if (!doc || task.cancelled) { if (doc) doc.destroy(); return; }
       task.doc = doc;
       msg.remove();
@@ -2531,9 +2939,15 @@
       if (pb) pb.disabled = !!m.noPrint;
       return setupPages(task, doc, stack, info, label).then(function () {
         setupInk(task);
+        if (m.bundle) return setupMatome(task, r, m.bundle);
         return isSmart(r) ? setupSmart(task, r) : setupNavJump(task, r);
       }).then(function () {
         if (task.cancelled) return;
+        if (m.bundle) {   // まとめて見る：切りかえ先の単元・番号へ
+          if (task.matomeLand) requestAnimationFrame(function () { requestAnimationFrame(function () { if (!task.cancelled) task.matomeLand(); }); });
+          return;
+        }
+        setupInQaFor(task, m);   // 1冊の中の［問題｜解説］（.qa.json があるGトレ教材）
         jumpToPageParam(task);
         if (task.setQaReady) task.setQaReady();
         if (task.smartLand) requestAnimationFrame(function () { requestAnimationFrame(task.smartLand); });
