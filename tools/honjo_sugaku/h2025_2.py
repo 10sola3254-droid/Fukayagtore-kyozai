@@ -106,7 +106,7 @@ def p18():
     return problem([h, s + miss(['× b＝27 → ○ 27＋b＝0 なので b は −27'])])
 
 
-def _zig(explain=False):
+def _zig(explain=False, sc=0.7):
     k = 1.9 if explain else 1.0
     W, H = 262 * k, 196 * k
     f = Fig(W, H)
@@ -141,7 +141,7 @@ def _zig(explain=False):
         f.add(angmark(V2, V1, V3, 30, '#111', 1.3, label='x', lsize=13, ldist=46))
         f.add(angmark(V3, V2, T, 26, '#111', 1.3, label='42°', lsize=12, ldist=44))
         f.add(angmark(T, V3, (W, yb), 28, '#111', 1.3, label='28°', lsize=12, ldist=46))
-    return f.svg(0.7 if explain else 1.0)
+    return f.svg(sc if explain else 1.0)
 
 
 def p19():
@@ -168,19 +168,19 @@ def _cone(net=False):
         f.add(sunpo(ap, (c[0] + rx, c[1]), '3', 14, BLU, 13))
         f.line(c[0], c[1], c[0] + rx, c[1], RED, 1.8); f.text(c[0] + rx / 2, c[1] - 6, '1', 13, RED)
         return f.svg()
-    f = Fig(250, 200)
+    f = Fig(304, 204)
     cx, cy, R = 118, 150, 120
     a1, a2 = 30, 150
     p1 = (cx + R * math.cos(rad(a1)), cy - R * math.sin(rad(a1))); p2 = (cx + R * math.cos(rad(a2)), cy - R * math.sin(rad(a2)))
     f.path('M%.1f,%.1f L%.1f,%.1f A%d,%d 0 0 0 %.1f,%.1f Z' % (cx, cy, p1[0], p1[1], R, R, p2[0], p2[1]), '#111', 2, '#fff6b3')
     f.path('M%.1f,%.1f A%d,%d 0 0 0 %.1f,%.1f' % (p1[0], p1[1], R, R, p2[0], p2[1]), RED, 3)
     r = R / 3
-    f.circle(210, 150, r, '#111', 2, '#d6ecff'); f.path('M%.1f,%.1f A%.1f,%.1f 0 1 0 %.1f,%.1f A%.1f,%.1f 0 1 0 %.1f,%.1f' % (210 - r, 150, r, r, 210 + r, 150, r, r, 210 - r, 150), RED, 3)
-    f.dot(210, 150, 2.5); f.line(210, 150, 210 + r, 150, '#111', 1.4); f.text(210 + r / 2, 144, '1', 12)
+    f.circle(256, 140, r, '#111', 2, '#d6ecff'); f.path('M%.1f,%.1f A%.1f,%.1f 0 1 0 %.1f,%.1f A%.1f,%.1f 0 1 0 %.1f,%.1f' % (256 - r, 140, r, r, 256 + r, 140, r, r, 256 - r, 140), RED, 3)
+    f.dot(256, 140, 2.5); f.line(256, 140, 256 + r, 140, '#111', 1.4); f.text(256 + r / 2, 132, '1', 12)
     f.add(sunpo((cx, cy), p1, '3', -12, BLU, 13))
     f.add(angmark((cx, cy), p1, p2, 24, '#333', 1.3, label='120°', lsize=11, ldist=40))
     f.text(cx, 22, '弧の長さ＝底面の円周 2π', 12, RED, bold=True)
-    f.text(cx, cy + 22, '側面（おうぎ形）', 12); f.text(210, 150 + r + 16, '底面', 12)
+    f.text(cx, cy + 22, '側面（おうぎ形）', 12); f.text(256, 140 + r + 14, '底面', 12)
     return f.svg()
 
 
@@ -364,7 +364,7 @@ def _t5(mode=0):
         s += line(g(D), g(F), RED, 2.2)
         s += sunpo(g(F), g(A), '③', 14, BLU, 12) + sunpo(g(Gp), g(F), '①', 14, BLU, 12)
     if mode == 2:
-        s += sunpo(g(D), g(A), '3', 16, BLU, 12) + sunpo(g(H), g(D), '1', 16, RED, 12) + sunpo(g(B), g(H), '2', 16, RED, 12)
+        s += sunpo(g(D), g(A), '3', 27, BLU, 12) + sunpo(g(H), g(D), '1', 27, RED, 12) + sunpo(g(B), g(H), '2', 27, RED, 12)
     if mode == 3:
         s += sunpo(g(B), g(Gp), '②', -14, BLU, 12) + sunpo(g(Gp), g(C), '①', -14, BLU, 12)
         s += sunpo(g(F), g(A), '③', 14, BLU, 12) + sunpo(g(Gp), g(F), '①', 14, BLU, 12)
