@@ -180,7 +180,7 @@ def _solid():
         f.poly([Pt(xa, y), Pt(xb, y), Pt(xb, y, True), Pt(xa, y, True)], '#111', 1.8, '#fff6b3')
     f.poly([Pt(6, 0), Pt(6, 0, True), Pt(6, 5, True), Pt(6, 5)], '#111', 1.8, '#ffd6d6')
     f.text(*Pt(3, 1.2), '前', 13, BLU, bold=True); f.text(Pt(5, 5)[0] + 13, Pt(5, 5)[1] - 6, '上', 12, '#c07000', bold=True); f.text(Pt(6, 2.5)[0] + 13, Pt(6, 2.5)[1] - 8, '右', 12, RED, bold=True)
-    f.add(sunpo(Pt(6, 0), Pt(0, 0), '6', 12, '#333', 12)); f.add(sunpo(Pt(6, 0, True), Pt(6, 0), '3', -12, '#333', 12)); f.add(sunpo(Pt(6, 5, True), Pt(6, 0, True), '5', -12, '#333', 12))
+    f.add(sunpo(Pt(6, 0), Pt(0, 0), '6', 12, '#333', 12)); f.add(sunpo(Pt(6, 0, True), Pt(6, 0), '3', 13, '#333', 12)); f.add(sunpo(Pt(6, 5, True), Pt(6, 0, True), '5', 13, '#333', 12))
     return f.svg()
 
 
@@ -282,7 +282,7 @@ Q4 = (r'右の図のように、関数 \(y=ax^{2}\)（\(a>0\)）のグラフ上�
 
 def _g4(mode=0):
     a = 1.2 if mode == 3 else 1
-    top = 33 if mode == 3 else 30
+    top = 33 if mode == 3 else (36 if mode == 2 else 30)
     pl = Plane(215, 245, -4.6, 6.4, -6.5 if mode == 2 else -2.5, top, pad=12, ticks=False)
     A, B, C = (1, a), (5, 25 * a), (-3, 9 * a)
     if mode == 2:
@@ -295,7 +295,7 @@ def _g4(mode=0):
             pl.seg((xv, 0), (xv, a * xv * xv), '#777', 1, '3 3'); pl.lab((xv, 0), str(xv).replace('-', '−'), dy=13, size=12)
     if mode == 2:
         pl.seg((0.6, -1.4), (5.3, 26.8), RED, 2.2)
-        pl.seg((-3.4, 6.6), (0.5, 30), RED, 2.2, '6 3')
+        pl.seg((-3.4, 6.6), (0.7, 31.2), RED, 2.2, '6 3')
         pl.seg(A, C, '#111', 1.4); pl.seg(B, C, '#111', 1.4); pl.seg(A, (0, 27), '#111', 1.4); pl.seg(B, (0, 27), '#111', 1.4)
         pl.pt((0, 27), 'P(0, 27)', dx=32, dy=-7, c=RED, size=12)
         pl.lab((3.1, 9.5), '傾き 6', dx=14, size=11, c=RED); pl.lab((-2.2, 18), '平行', dx=-12, size=11, c=RED)
@@ -384,8 +384,8 @@ def _c5(mode=0):
         s += angmark(g(A), g(B), g(E), 16, RED, 1.5, label='60°', lsize=11, lcolor=RED, ldist=30)
     if mode == 3:
         s += rightmark(g(D), g(C), g(B), 7, RED) + sunpo(g(D), g(B), '1', -13, BLU, 12)
-        s += angmark(g(B), g(E), g(A), 26, RED, 1.5, label='30°', lsize=11, lcolor=RED, ldist=42)
-    for p, n, dx, dy in ((A, 'A', -3, -9), (B, 'B', -10, 6), (C, 'C', 10, 6), (D, 'D', -12, 0), (E, 'E', 9, -7), (F, 'F', 9, 12)):
+        s += angmark(g(B), g(E), g(A), 26, RED, 1.5, label='30°', lsize=11, lcolor=RED, at=g((-0.45, 2.7)))
+    for p, n, dx, dy in ((A, 'A', -3, -9), (B, 'B', -10, 6), (C, 'C', 10, 6), (D, 'D', 9 if mode == 3 else -12, -9 if mode == 3 else 0), (E, 'E', 9, -7), (F, 'F', 9, 12)):
         s += text((g(p)[0] + dx, g(p)[1] + dy), n, 13)
     return g.svg(s)
 
@@ -477,7 +477,7 @@ def _unfold():
     s = poly([g(A), g(B), g(C)], '#d6ecff', '#000', 1.8) + poly([g(A), g(C), g(D)], '#fff6b3', '#000', 1.8)
     s += line(g(C), g(H), '#2e7d32', 1.6, '5 3') + line(g(M), g(H), '#2e7d32', 1.6, '5 3') + rightmark(g(H), g(M), g(B), 7, '#2e7d32')
     s += line(g(B), g(M), RED, 2.6) + dot(g(M), 3.2, RED)
-    s += sunpo(g(B), g(C), '4', -14, BLU, 12) + sunpo(g(C), g(H), '1', -14, '#2e7d32', 12) + sunpo(g(M), g(C), '2', -12, BLU, 12)
+    s += sunpo(g(B), g(C), '4', 16, BLU, 12) + sunpo(g(C), g(H), '1', 16, '#2e7d32', 12) + sunpo(g(M), g(C), '2', -16, BLU, 12)
     s += text(((g(M)[0] + g(H)[0]) / 2 + 2, (g(M)[1] + g(H)[1]) / 2 + 13), '√3', 12, '#2e7d32')
     for p, n, dx, dy in ((A, 'A', -10, 0), (B, 'B', 0, -9), (C, 'C', -12, -6), (D, 'D', 0, 14), (M, 'M', -11, 6), (H, 'H', 11, 4)):
         s += text((g(p)[0] + dx, g(p)[1] + dy), n, 13, '#2e7d32' if n == 'H' else ('#c00000' if n == 'M' else '#000'))

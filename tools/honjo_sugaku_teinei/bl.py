@@ -163,7 +163,7 @@ def slope(p, q, right, up, W=250, H=170, line_lab='', names=('', ''), rng=None):
     c = (q[0], p[1])
     pl.seg(p, c, BLU, 2.4); pl.seg(c, q, ORG, 2.4)
     dn = q[1] < p[1]
-    pl.lab(((p[0] + q[0]) / 2, p[1]), right, dy=-12 if dn else 13, size=14, c=BLU, bold=True)
+    pl.lab(((p[0] + q[0]) / 2, p[1]), right, dx=24 if p[1] == 0 else 0, dy=-12 if dn or p[1] == 0 else 13, size=14, c=BLU, bold=True)
     pl.lab((q[0], (p[1] + q[1]) / 2), up, dx=8, size=14, c=ORG, anchor='start', bold=True)
     pl.pt(p, names[0], dx=-6, dy=-14 if not dn else -14, size=13); pl.pt(q, names[1], dx=0, dy=15 if dn else -13, size=13)
     return pl.svg()
