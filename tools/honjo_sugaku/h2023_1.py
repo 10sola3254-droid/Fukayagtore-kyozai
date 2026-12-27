@@ -112,7 +112,7 @@ def _t9(explain=0):
         s += poly([g(A), g(E), g(D)], '#fff6b3', 'none', 0)
     s += poly([g(A), g(B), g(C)], 'none', '#000', 1.8) + line(g(A), g(D), '#000', 1.4) + line(g(C), g(Gp), '#000', 1.4) + line(g(D), g(E), '#000', 1.4)
     if explain == 0:
-        s += sunpo(g(F), g(A), '3cm', -16, '#333', 11) + sunpo(g(D), g(F), '2cm', -16, '#333', 11) + sunpo(g(D), g(E), '5cm', 12, '#333', 11) + sunpo(g(F), g(C), 'x cm', -13, '#333', 11)
+        s += sunpo(g(F), g(A), '3cm', -16, '#333', 11) + sunpo(g(D), g(F), '2cm', -16, '#333', 11) + sunpo(g(D), g(E), '5cm', 12, '#333', 11) + sunpo(g(F), g(C), 'x cm', 13, '#333', 11)
     if explain == 1:
         s += line(g(D), g(E), RED, 2.4) + line(g(C), g(Gp), RED, 2.4) + sunpo(g(D), g(E), '5', 12, RED, 12) + sunpo(g(Gp), g(C), '10', -13, RED, 12)
     if explain == 2:
@@ -135,7 +135,7 @@ def p19():
 
 
 def _cube10(mode=0):
-    f = Fig(215, 200)
+    f = Fig(215, 216)
     a, dx, dy = 108, 50, -40
     x0, y0 = 28, 186
     B, A, E, Fp = (x0, y0), (x0 + a, y0), (x0 + a, y0 - a), (x0, y0 - a)
@@ -151,7 +151,7 @@ def _cube10(mode=0):
         f.line(*p, *q, '#777', 1.2, '4 3')
     if mode == 1:
         f.line(*E, *B, RED, 2.4); f.line(*E, *D, RED, 2.4); f.line(*B, *D, RED, 2.4, '6 3')
-        f.add(sunpo(A, B, '6', 12, BLU, 12) + sunpo(D, A, '6', 13, BLU, 12) + sunpo(E, A, '6', -34, BLU, 12))
+        f.add(sunpo(A, B, '6', 23, BLU, 12) + sunpo(D, A, '6', 22, BLU, 12) + sunpo(E, A, '6', -14, BLU, 12))
     if mode == 2:
         f.add(sunpo(A, (A[0], A[1] - hh), '1', -16, RED, 13))
     for p, n, ddx, ddy in ((B, 'B', -9, 8), (A, 'A', 2, 13), (E, 'E', -9, -6), (Fp, 'F', -10, -2), (C, 'C', 9, 10), (D, 'D', 11, 4), (H, 'H', 10, -4), (Gp, 'G', -4, -9)):
@@ -282,7 +282,6 @@ def _g4(mode=0):
         pl.add(sunpo((pl.X(0), pl.Y(9.5)), (pl.X(3), pl.Y(9.5)), '3', 9, RED, 12))
         pl.lab((0, 7.5), '3', dx=-9, size=12, c=RED); pl.lab((0, 3), '6', dx=-9, size=12, c='#111')
     pl.pt(A, 'A', dx=-11, dy=-4, size=13); pl.pt(B, 'B', dx=12, dy=4, size=13); pl.pt(D, 'D', dx=-10 if mode != 3 else 10, dy=-9 if mode != 3 else 8, size=13)
-    pl.lab((0, 0), 'O', dx=-9, dy=12, size=12)
     return pl.svg()
 
 
@@ -323,7 +322,7 @@ Q5 = '右の図のように、直角三角形 ABC に内接する円 O がある
 
 
 def _t5(mode=0):
-    g = G(-2.6, 10.6, -1.6, 13.0, 190, pad=6)
+    g = G(-2.9, 10.6, -2.8, 13.0, 190, pad=6)
     A, B, C, O, D, E = (0, 12), (0, 0), (9, 0), (3, 3), (0, 7), (5.25, 0)
     u = g((1, 0))[0] - g((0, 0))[0]
     s = ''
@@ -336,16 +335,16 @@ def _t5(mode=0):
     s += '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="none" stroke="#000" stroke-width="1.6"/>' % (g(O)[0], g(O)[1], 3 * u)
     s += line(g(D), g(E), '#000', 1.5) + dot(g(O), 3)
     if mode in (0, 1):
-        s += sunpo(g(B), g(A), '12', 16, '#333', 12) + sunpo(g(A), g(C), '15', 14, '#333', 12)
+        s += sunpo(g(B), g(A), '12', 27, '#333', 12) + sunpo(g(A), g(C), '15', 14, '#333', 12)
     if mode == 1:
-        s += sunpo(g(C), g(B), '9', 15, RED, 12)
+        s += sunpo(g(C), g(B), '9', 27, RED, 12)
     if mode == 2:
         for q in ((0, 3), (3, 0), (3 + 2.4, 3 + 1.8)):
             s += line(g(O), g(q), RED, 2) + text(((g(O)[0] + g(q)[0]) / 2 + 4, (g(O)[1] + g(q)[1]) / 2 - 5), 'r', 12, RED, weight='bold')
     if mode == 3:
         S = (0, 3)
         s += line(g(O), g(S), RED, 2) + rightmark(g(S), g(O), g(A), 6, RED) + text((g(S)[0] - 9, g(S)[1] + 4), 'S', 12, RED)
-        s += sunpo(g(S), g(D), '4', 12, RED, 12) + sunpo(g(B), g(S), '3', 12, BLU, 12)
+        s += sunpo(g(S), g(D), '4', 24, RED, 12) + sunpo(g(B), g(S), '3', 24, BLU, 12)
         s += text(((g(O)[0] + g(S)[0]) / 2, g(S)[1] + 12), '3', 12, RED)
     for p, n, dx, dy in ((A, 'A', 0, -8), (B, 'B', -8, 10), (C, 'C', 9, 8), (O, 'O', 10, -6), (D, 'D', -10 if mode != 3 else 10, -4 if mode != 3 else -8), (E, 'E', 0, 13)):
         s += text((g(p)[0] + dx, g(p)[1] + dy), n, 13)
@@ -409,7 +408,7 @@ def _cube6(mode=0):
     f.line(*Pm, *E, '#111' if mode == 0 else RED, 2.2); f.line(*Qm, *Gp, '#111' if mode == 0 else RED, 2.2); f.line(*Pm, *Qm, '#111' if mode == 0 else RED, 2.2)
     f.line(*E, *Gp, '#777' if mode == 0 else RED, 1.4, '5 3')
     if mode == 1:
-        f.add(sunpo(Pm, B, '3', 10, BLU, 12)); f.text(Qm[0] + 14, Qm[1] + 16, '3', 12, BLU)
+        f.add(sunpo(Pm, B, '3', -12, BLU, 12)); f.text(Qm[0] + 14, Qm[1] + 16, '3', 12, BLU)
     if mode == 3:
         Ot = (B[0], B[1] - a)
         f.line(*B, *Ot, BLU, 1.6, '5 3'); f.line(*Pm, *Ot, BLU, 1.6, '5 3'); f.line(*Qm, *Ot, BLU, 1.6, '5 3')
