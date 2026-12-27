@@ -184,8 +184,8 @@ def _c10(explain=False):
     f.line(*O, *B, '#111', 1.8); f.line(*O, *C, '#111', 1.8)
     if explain:
         f.line(*O, *A, RED, 2.2, '5 3')
-        f.add(angmark(A, B, O, 22, RED, 1.6, label='30°', lsize=12, lcolor=RED, ldist=46))
-        f.add(angmark(A, O, C, 30, RED, 1.6, label='20°', lsize=12, lcolor=RED, ldist=50))
+        f.add(angmark(A, B, O, 22, RED, 1.6, label='30°', lsize=12, lcolor=RED, at=(A[0] - 52, A[1] + 16)))
+        f.add(angmark(A, O, C, 30, RED, 1.6, label='20°', lsize=12, lcolor=RED, at=(A[0] + 60, A[1] + 22)))
         f.add(angmark(C, O, B, 20, BLU, 1.8, label='x°', lsize=12, lcolor=BLU, ldist=32))
     f.add(angmark(B, O, A, 24, '#111', 1.3, label='30°', lsize=12, ldist=38))
     f.add(angmark(C, A, O, 24, '#111', 1.3, label='20°', lsize=12, ldist=38))

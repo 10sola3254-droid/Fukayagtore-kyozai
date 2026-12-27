@@ -197,3 +197,29 @@ def problem(parts):
     if parts[-1].startswith('<div class="matome"'):
         parts[-2:] = [parts[-2] + parts[-1]]
     return '<div class="prob">%s</div>' % ''.join('<div class="chunk">%s</div>' % x for x in parts)
+
+
+def d_zero():
+    """かけて 0 → どちらかが 0"""
+    return dougu('かけて 0 になるとき', center('<span style="font-size:17pt;font-weight:bold"><span class="blk" style="border-color:#1f6fb5">□</span>×<span class="blk" style="border-color:#d9822b">△</span>＝ 0</span>')
+                 + p('2 つをかけて 0 なら、<b class="r">□ か △ のどちらかが 0</b>。だから「かけ算の形」に直せば解ける。'))
+
+
+def zero2(l1, op1, r1, l2, op2, r2):
+    """青の ( ) が 0 のとき・オレンジの ( ) が 0 のとき"""
+    return row('<b class="b">青が 0 のとき</b>' + eq([(l1, '0', op1), ('x', r'\hl{%s}' % r1)]),
+               '<b class="o">オレンジが 0 のとき</b>' + eq([(l2, '0', op2), ('x', r'\hl{%s}' % r2)]))
+
+
+def d_kakuritsu(extra=''):
+    return dougu('確率', center('<span style="font-size:15pt">' + m(r'\text{確率}=\dfrac{\text{あてはまる場合の数}}{\text{全部の場合の数}}') + '</span>') + extra)
+
+
+def d_hi():
+    return dougu('比の式の解き方', center('<span style="font-size:17pt;font-weight:bold"><span class="r">A</span>：<span class="b">B</span>＝<span class="b">C</span>：<span class="r">D</span></span>')
+                 + p('<b class="r">外どうし</b>をかけた数と、<b class="b">内どうし</b>をかけた数は同じ：<b>A×D＝B×C</b>'))
+
+
+def d_kaishiki(a, b, c):
+    return dougu('解の公式', center('<span style="font-size:15pt">' + m(r'\bc{a}x^2+\oc{b}x+\gc{c}=0\ \to\ x=\dfrac{-\oc{b}\pm\sqrt{\oc{b}^2-4\bc{a}\gc{c}}}{2\bc{a}}') + '</span>') + p('かけ算の形に直せないときに使う。')
+                 + tbl(['', m(r'\bc{a}'), m(r'\oc{b}'), m(r'\gc{c}')], [['この問題', a, b, c]], 13))
