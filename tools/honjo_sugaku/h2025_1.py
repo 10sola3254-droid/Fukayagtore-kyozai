@@ -478,7 +478,7 @@ def _cfq():
     s = poly([g(F), g(Qm), g(C)], '#fff6b3', '#000', 1.8)
     s += line(g(F), g(Hh), RED, 2.4) + rightmark(g(Hh), g(F), g(C), 8, RED) + rightmark(g(F), g(Qm), g(C), 8)
     s += sunpo(g(Qm), g(F), '2', 18, BLU, 12) + sunpo(g(F), g(C), '2', 18, BLU, 12) + sunpo(g(C), g(Qm), '2√2', 18, BLU, 12)
-    for p, n, dx, dy in ((F, 'F', -9, 9), (Qm, 'Q', 10, 8), (C, 'C', -9, -6), (Hh, 'H', 10, -6)):
+    for p, n, dx, dy in ((F, 'F', -9, 9), (Qm, 'Q', 10, 8), (C, 'C', -9, -6), (Hh, 'H', 3, 15)):
         s += text((g(p)[0] + dx, g(p)[1] + dy), n, 13)
     return g.svg(s)
 
