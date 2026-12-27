@@ -248,7 +248,6 @@ def _g4(mode=0):
     if mode == 3:
         pl.seg((0.72, -0.96), (1.75, 6.25), RED, 2.4); pl.pt(Mm, 'M', dx=-13, dy=-4, c=RED, size=13)
     pl.pt(A, 'A', dx=12, dy=5, size=13); pl.pt(B, 'B', dx=12, dy=2, size=13)
-    pl.lab((0, 0), 'O', dx=-9, dy=-6, size=12)
     return pl.svg()
 
 
@@ -315,7 +314,7 @@ def _c5(mode=0):
     if mode == 2:
         s += line(g(A), g(B), RED, 2.4) + line(g(O), g(Mab), BLU, 1.8, '4 3') + rightmark(g(Mab), g(O), g(B), 7, BLU)
         s += angmark(g(O), g(A), g(Mab), 16, RED, 1.4, label='60°', lsize=10, lcolor=RED, ldist=31)
-        s += sunpo(g(O), g(A), '2', -13, BLU, 12) + sunpo(g(A), g(Mab), '√3', 13, RED, 12) + text((g(Mab)[0] + 3, g(Mab)[1] + 13), 'M', 12, BLU)
+        s += sunpo(g(O), g(A), '2', -13, BLU, 12) + sunpo(g(A), g(Mab), '√3', -13, RED, 12) + text((g(Mab)[0] + 13, g(Mab)[1] + 12), 'M', 12, BLU)
     if mode == 3:
         s += line(g(A), g(B), '#000', 1.5) + line(g(A), g(C), '#000', 1.5) + line(g(O), g(C), '#000', 1.2, '4 3')
         for p, n, dx, dy in ((P_, 'P', -6, -9), (Q_, 'Q', 6, -9), (R_, 'R', 10, 0)):
@@ -389,11 +388,11 @@ def _cone(mode=0):
         s += text((g(O1)[0] - 12, g(O1)[1] + 4), 'O₁', 12, RED) + text((g(tp)[0] + 9, g(tp)[1] - 6), 'K', 12, RED)
         s += text(((g(O1)[0] + g(tp)[0]) / 2 + 2, (g(O1)[1] + g(tp)[1]) / 2 + 14), 'r', 13, RED, weight='bold')
         s += line(g(O1), g(H0), RED, 2.2) + text((g(H0)[0] - 9, g((0, 0.75))[1] + 4), 'r', 13, RED, weight='bold')
-        s += sunpo(g(R), g(H0), '3', 13, BLU, 12) + sunpo(g(T), g(R), '5', 13, BLU, 12)
+        s += sunpo(g(R), g(H0), '3', 13, BLU, 12) + sunpo(g(T), g(R), '5', 26, BLU, 12)
     if mode == 3:
         s += line(g((-0.75, 3)), g((0.75, 3)), RED, 2, '5 3') + sunpo(g((2.6, 3)), g((2.6, 4)), '1', -8, RED, 12) + sunpo(g((2.6, 0)), g((2.6, 3)), '3', -8, BLU, 12)
         s += line(g((0.75, 3)), g((2.6, 3)), '#999', 1, '3 3')
-    for p, n, dx, dy in ((T, 'A', 0, -8), (L, 'B', -9, 6), (R, 'C', 9, 6), (H0, 'H', 0, 13)):
+    for p, n, dx, dy in ((T, 'A', 0, -8), (L, 'B', -9, 6), (R, 'C', 9, 6), (H0, 'H', -10, 13)):
         s += text((g(p)[0] + dx, g(p)[1] + dy), n, 13)
     return g.svg(s)
 

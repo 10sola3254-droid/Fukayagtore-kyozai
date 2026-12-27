@@ -153,7 +153,7 @@ def nline(pts, lo, hi, W=440, tick=1, seg=None, labf=str):
     return svg(W, 108 if seg else 84, s)
 
 
-def slope(p, q, right, up, W=250, H=170, line_lab='', names=('', ''), rng=None):
+def slope(p, q, right, up, W=250, H=170, line_lab='', names=('', ''), rng=None, rdx=None):
     """傾きの階段：p から右へ・上（下）へ"""
     x0, x1, y0, y1 = rng or (min(p[0], q[0], 0) - 1, max(p[0], q[0], 0) + 1.5, min(p[1], q[1], 0) - 1, max(p[1], q[1], 0) + 1.5)
     pl = Plane(W, H, x0, x1, y0, y1, pad=14)
@@ -163,7 +163,7 @@ def slope(p, q, right, up, W=250, H=170, line_lab='', names=('', ''), rng=None):
     c = (q[0], p[1])
     pl.seg(p, c, BLU, 2.4); pl.seg(c, q, ORG, 2.4)
     dn = q[1] < p[1]
-    pl.lab(((p[0] + q[0]) / 2, p[1]), right, dx=24 if p[1] == 0 else 0, dy=-12 if dn or p[1] == 0 else 13, size=14, c=BLU, bold=True)
+    pl.lab(((p[0] + q[0]) / 2, p[1]), right, dx=rdx if rdx is not None else (24 if p[1] == 0 else 0), dy=-12 if dn or p[1] == 0 else 13, size=14, c=BLU, bold=True)
     pl.lab((q[0], (p[1] + q[1]) / 2), up, dx=8, size=14, c=ORG, anchor='start', bold=True)
     pl.pt(p, names[0], dx=-6, dy=-14 if not dn else -14, size=13); pl.pt(q, names[1], dx=0, dy=15 if dn else -13, size=13)
     return pl.svg()
