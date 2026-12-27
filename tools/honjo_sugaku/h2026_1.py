@@ -191,9 +191,9 @@ def _fold9(explain=False):
     s += line(g(S), g(T), '#000', 1.3, '5 4')
     s += pline([g(R), g(R2), g(T2), g(T), g(R)], '#000', 1.8)
     if explain:
-        s += angmark(g(T), g(S), g(R), 16, RED, 1.8, label='70°', lsize=12, lcolor=RED, ldist=28)
+        s += angmark(g(T), g(S), g(R), 14, RED, 1.8, label='70°', lsize=12, lcolor=RED, at=g((7.75, 3.2)))
         s += angmark(g(R), g(T), g((8.3, 0)), 14, '#888', 1.4, label='70°', lsize=11, lcolor='#666', ldist=27)
-        s += angmark(g(R), g(S), g(T), 20, RED, 1.8, label='70°', lsize=12, lcolor=RED, ldist=33)
+        s += angmark(g(R), g(S), g(T), 18, RED, 1.8, label='70°', lsize=12, lcolor=RED, at=g((4.0, 0.55)))
         s += angmark(g(S), g(O1), g(R), 12, BLU, 2, label='x°', lsize=13, lcolor=BLU, ldist=24)
         s += text((g(S)[0] - 2, g(S)[1] - 10), 'P', 14) + text((g(T)[0] + 10, g(T)[1] - 4), 'Q', 14) + text((g(R)[0], g(R)[1] + 11), 'R', 14)
         s += numbadge((g(T)[0] - 16, g(T)[1] - 16), 1) if False else ''
