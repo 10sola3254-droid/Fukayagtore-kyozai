@@ -149,7 +149,7 @@
         if (norm(units[j].name) === norm(unitName)) { unit = units[j]; break; }
       }
       if (!unit) { unit = { name: unitName, topics: [], order: i, folder: folder }; units.push(unit); }
-      unit.topics.push({ title: title, url: url, order: i, head: String(row["見出し"] || ""), from: Array.isArray(row["出題"]) ? row["出題"] : null });
+      unit.topics.push({ title: title, url: url, order: i, head: String(row["見出し"] || ""), level: String(row["むずかしさ"] || ""), from: Array.isArray(row["出題"]) ? row["出題"] : null });
     });
 
     Object.keys(bySubject).forEach(function (s) {
@@ -1582,11 +1582,22 @@
     }).join("") + "</span>";
   }
 
+  // 裏技は、やり方・覚え方のむずかしさで3つに分けて出す（materials.json の「むずかしさ」。先生の指示：2026-12-28）
+  var URA_LEVELS = { "超簡単": [1, "1つ覚えれば、すぐ使える"], "普通": [2, "公式や決まりを覚えて、数を入れる"], "難しい": [3, "手順が多い。図や割合も使う"] };
+  function levelHeadHTML(level, n) {
+    var L = URA_LEVELS[level] || [2, ""];
+    return '<h3 class="ura-level lv' + L[0] + '"><b>' + esc(level) + "</b><span>" + esc(L[1]) + "</span><small>" + n + "こ</small></h3>";
+  }
+
   function renderTopics(r, notice, title) {
-    var html = notice + '<h1 class="screen-title">' + esc(title || r.unit.name) + '</h1><p class="screen-sub">開きたい' + (title ? "単元" : "教材") + 'をえらぼう</p><ul class="list">', head = "";
+    var html = notice + '<h1 class="screen-title">' + esc(title || r.unit.name) + '</h1><p class="screen-sub">開きたい' + (title ? "単元" : "教材") + 'をえらぼう</p><ul class="list">', head = "", level = "";
     r.unit.topics.forEach(function (t, i) {
       // materials.json の「見出し」が変わる所で、見出しをはさむ（裏技集：数学の裏技／理科の裏技。2026-12-25）
-      if (t.head && t.head !== head) { html += "</ul>" + '<h2 class="topic-head">' + esc(t.head) + '</h2><ul class="list">'; head = t.head; }
+      if (t.head && t.head !== head) { html += "</ul>" + '<h2 class="topic-head">' + esc(t.head) + '</h2><ul class="list">'; head = t.head; level = ""; }
+      if (t.level && t.level !== level) {
+        level = t.level;
+        html += "</ul>" + levelHeadHTML(level, r.unit.topics.filter(function (x) { return x.level === level && x.head === t.head; }).length) + '<ul class="list">';
+      }
       var sp = splitTopic(t.title);
       var ok = !!resolveMaterial(t.url);
       html += '<li><button type="button" class="item-btn topic' + (ok ? "" : " is-soon") + '" data-i="' + i + '"' + (ok ? "" : ' aria-disabled="true"') + ">" +
@@ -1596,6 +1607,7 @@
         "</button></li>";
     });
     html += "</ul>";
+    html = html.replace(/<ul class="list"><\/ul>/g, "");
     view.innerHTML = html;
     view.querySelectorAll(".item-btn").forEach(function (b) {
       b.addEventListener("click", function () {

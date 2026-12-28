@@ -318,6 +318,14 @@ body[data-screen="home"] .back-btn { display: none; }
 .topic .item-title { font-size: 19px; }
 /* 数学の裏技：入っている過去問の年度・回・大問 */
 .topic-head { margin: 22px 0 10px; font-size: 20px; line-height: 1.4; }
+/* 裏技のむずかしさ（超簡単／普通／難しい。2026-12-28） */
+.ura-level { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 20px 0 10px; padding: 9px 14px; border-radius: 12px; font-size: 15px; line-height: 1.4; }
+.ura-level b { font-size: 20px; font-weight: 800; }
+.ura-level span { flex: 1 1 170px; font-weight: 700; }
+.ura-level small { font-size: 14px; font-weight: 800; }
+.ura-level.lv1 { background: #E3F3E4; color: #1B5E20; }
+.ura-level.lv2 { background: #E1ECF8; color: #1F4E79; }
+.ura-level.lv3 { background: #FBE6E4; color: #A31515; }
 .list:empty { display: none; }
 .from-years { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.4; }
 .from-row { display: flex; align-items: flex-start; gap: 8px; }
