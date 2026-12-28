@@ -101,7 +101,7 @@ def sheet(T, U, sub, ks, bsec, stem=None):
 def fig_cone_net(l, r, ask=True):
     """円錐の展開図（おうぎ形の中心角は 360×r/l）"""
     deg = 360 * r / l
-    g = G(-1.25, 1.25, -2.05, 1.2, 190, pad=4)
+    g = G(-1.25, 1.25, -1.05 - 2 * r / l, 1.2, 190, pad=4)
     a0 = 270 - deg / 2
     pt = lambda t, k=1: (k * math.cos(math.radians(t)), k * math.sin(math.radians(t)))
     c, p, q = g((0, 0)), g(pt(a0)), g(pt(a0 + deg))
@@ -209,6 +209,7 @@ def fig_foldrect(ab, qd, mode=0, unit='cm', bc=None):
         s += rightmark(g(A), g(Pp), g(Q_), 8, RED) + sunpo(g(A), g(Q_), '%g' % aq, 16, BLU, 12) + sunpo(g(Pp), g(A), '%g−x' % ab, 20, BLU, 12)
         s += line(g(Pp), g(Q_), RED, 3) + line(g(Pp), g(B), RED, 2.2, '5 4') + sunpo(g(Pp), g(B), 'x', -14, RED, 13)
     if mode == 3:
+        s += sunpo(g(Pp), g(Q_), '%g' % x, 11, BLU, 12) + sunpo(g(Q_), g(C), '%g' % w, 11, BLU, 12)
         t = ((Q_[0] - Pp[0]) * (C[0] - Pp[0]) + (Q_[1] - Pp[1]) * (C[1] - Pp[1])) / ((C[0] - Pp[0]) ** 2 + (C[1] - Pp[1]) ** 2)
         Hh = (Pp[0] + t * (C[0] - Pp[0]), Pp[1] + t * (C[1] - Pp[1]))
         s += line(g(Q_), g(Hh), RED, 2.6) + rightmark(g(Hh), g(Q_), g(C), 8, RED) + rightmark(g(Q_), g(Pp), g(C), 8, BLU) + text((g(Hh)[0] - 4, g(Hh)[1] + 11), 'H', 13, RED)
