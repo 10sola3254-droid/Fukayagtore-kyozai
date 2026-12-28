@@ -45,12 +45,13 @@ def rows():
                 if s == 'eigo' and os.path.exists(os.path.join(PUB, 'study', f'honjo-{y}-{k}-eigo.html')):
                     add('英語 1問ずつ学習（タブレット用・なんとなくチェック・図解・スラッシュ和訳・覚えるチェッカー）', f'study/honjo-{y}-{k}-eigo.html')
                 add(f'{sj} 解説解答（原本の解答・解説）', latest(f'honjo-{y}-{k}-{s}-kaitou'))
-    rp = os.path.join(ROOT, 'tools', 'honjo_ruidai', 'titles.json')      # 類題プリント（大問別）：mk.py が題名を書く
-    for key, ts in sorted(json.load(open(rp, encoding='utf-8')).items(), key=lambda z: (-int(z[0][:4]), z[0])) if os.path.exists(rp) else []:
-        y, k = key[:4], int(key[5])
-        for n, t in sorted(ts.items(), key=lambda z: int(z[0])):
-            url = latest(f'honjo-{y}-{k}-sugaku-ruidai-{n}')
-            if url: out.append({'教科': '私立入試対策', 'フォルダ': f'{SCHOOL}/{y}年度/類題プリント（大問別）/数学', '単元': f'{y}年度 {KAI[int(y) if int(y) in KAI else y][k - 1]}', '細かい単元': f'大問{n} {t}', 'URL': url})
+    for s, sj, tj in (('sugaku', '数学', 'titles.json'), ('eigo', '英語', 'titles_eigo.json')):      # 類題プリント（大問別）：mk.py・mke.py が題名を書く
+        rp = os.path.join(ROOT, 'tools', 'honjo_ruidai', tj)
+        for key, ts in sorted(json.load(open(rp, encoding='utf-8')).items(), key=lambda z: (-int(z[0][:4]), z[0])) if os.path.exists(rp) else []:
+            y, k = key[:4], int(key[5])
+            for n, t in sorted(ts.items(), key=lambda z: int(z[0])):
+                url = latest(f'honjo-{y}-{k}-{s}-ruidai-{n}')
+                if url: out.append({'教科': '私立入試対策', 'フォルダ': f'{SCHOOL}/{y}年度/類題プリント（大問別）/{sj}', '単元': f'{y}年度 {KAI[y][k - 1]}', '細かい単元': f'大問{n} {t}', 'URL': url})
     return out
 
 def main():
