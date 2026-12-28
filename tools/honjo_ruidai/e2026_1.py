@@ -22,8 +22,6 @@ P1 = [
     ('"I\'m glad we got up early," I said. My grandfather smiled and answered, "Good things are waiting for people who open the door." His words made me want to try new things. That cold morning became one of my best memories.',
      '「早起きしてよかった」と私は言った。祖父はほほえんで、「いいことは、ドアを開ける人を待っているんだよ」と答えた。祖父の言葉で、私は新しいことをやってみたくなった。あの寒い朝は、いちばんの思い出の1つになった。'),
 ]
-strip = lambda s: re.sub(r'\{[^}]*\}', '', s)
-mark = lambda s: re.sub(r'\{q\d?\}', '<span style="background:#FFF6B3">', s).replace('{/}', '</span>')
 N1 = [('port town', '港町'), ('shout', 'さけぶ'), ('customer', '客')]
 
 D1 = SHEET('本番 大問1（長文読解 9問）と同じ型', '大問1 全9問。時間のめやす 18分',
@@ -176,10 +174,6 @@ D2 = SHEET('本番 大問2（説明文を読んで、文の続きをえらぶ 4�
     ])
 
 # ============================ 大問3 ============================
-def W(a, b, ans, body, en, ja, ttl='', **k):
-    return X('%s<br>%s' % (a, b), ans, body, en=en, ja=ja, ttl=ttl, h=2, **k)
-
-
 D3 = SHEET('本番 大問3（ほぼ同じ意味の文にする 4問）と同じ型', '大問3 全4問。時間のめやす 4分',
     title='書きかえ（nothing to ～・動詞→人を表す名詞・疑問詞の文→名詞・数える）',
     A=[
