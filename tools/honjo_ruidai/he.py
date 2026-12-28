@@ -71,7 +71,7 @@ class X:
             s.colsB = cols or (4 if L <= 16 else 2 if L <= 44 else 1)
             s.opts = [txt[i] for i in ix]
             good = sorted(ix.index(j) for j in range(k))
-            a = '・'.join('%s %s' % (KANA[g], s.opts[g]) if k == 1 and len(s.opts[g]) < 60 else KANA[g] for g in good)
+            a = '・'.join('%s %s' % (KANA[g], s.opts[g]) if k == 1 and len(s.opts[g]) < 76 else KANA[g] for g in good)
             s.letters = ''.join(KANA[g] for g in good)
             if any(isinstance(o, tuple) for o in opts):
                 rows = [['', '選択肢の意味', '○×', '本文のどこ・理由']]
@@ -143,6 +143,17 @@ def TK(lines, ja=None):
     return ['<p><b>対話文と訳</b></p><div class="box pa">%s</div>' % ''.join('<div class="tk"><b>%s</b><span><span class="en">%s</span><br><span class="ja">%s</span></span></div>' % (a, kr(e), j) for a, e, j in lines)]
 
 
+strip = lambda s: re.sub(r'\{[^}]*\}', '', s)                       # 問題ページ用：{q} … {/} の印を消す
+mark = lambda s: re.sub(r'\{q\d?\}', '<span style="background:#FFF6B3">', s).replace('{/}', '</span>')
+SP = lambda P: [(strip(e), j) for e, j in P]
+MP = lambda P: [(mark(e), j) for e, j in P]
+
+
+def W(a, b, ans, body, en, ja, ttl='', **k):
+    """大問3 書きかえの1問"""
+    return X('%s<br>%s' % (a, b), ans, body, en=en, ja=ja, ttl=ttl, h=2, **k)
+
+
 def GBOX(G):
     """対話文の選択肢（8つ）と答えらん（問題ページ）"""
     return ['<div class="box">%s</div><p style="text-align:center;margin:3mm 0">%s</p>' % (grid(G, 2), '　　'.join('( %d )〔　　　　〕' % i for i in range(1, 5)))]
@@ -150,13 +161,13 @@ def GBOX(G):
 
 def GTAB(G, J):
     h = len(G) // 2
-    return ['<div class="oxt g">%s</div>' % tbl([['', '選択肢', '意味', '', '選択肢', '意味']] + [[KANA[i], kr(G[i]), J[i], '<b>%s</b>' % KANA[i + h], kr(G[i + h]), J[i + h]] for i in range(h)])]
+    return ['<div class="oxt">%s</div>' % tbl([['', '選択肢', '意味', '', '選択肢', '意味']] + [[KANA[i], kr(G[i]), J[i], '<b>%s</b>' % KANA[i + h], kr(G[i + h]), J[i + h]] for i in range(h)])]
 
 
-def PICK(L, G, J, n, right, ttl, steps, miss=()):
+def PICK(L, G, J, n, right, ttl, steps, miss=(), p='.'):
     """対話文の空所 n。前後の発言を自動で再掲する"""
     i = G.index(right); k = next(m for m, l in enumerate(L) if '( %d )' % n in l[1])
-    x = X(''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, e) for a, e, j in L[max(0, k - 1):k + 1]), '%s %s' % (KANA[i], right), '', ttl=ttl, steps=steps, miss=miss, h=0, en=right + ('' if right[-1] in '.?!' else '.'), ja=J[i])
+    x = X(''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, e) for a, e, j in L[max(0, k - 1):k + 1]), '%s %s' % (KANA[i], right), '', ttl=ttl, steps=steps, miss=miss, h=0, en=right + p, ja=J[i])
     x.letters = KANA[i]; x.hide = 1
     return x
 
@@ -182,6 +193,7 @@ ruby{ruby-align:center} rt{font-size:5.6pt;color:#1E6FD9;line-height:1.05;font-w
 .ro .b small{display:block;font-size:7.5pt;color:#1F4E79;line-height:1.1} .ro .b.on{border-color:#C00000;background:#FDECEC} .ro .b.on small{color:#C00000}
 .ess td:nth-child(3){white-space:normal!important} .ess td:nth-child(2){white-space:nowrap}
 .al{white-space:nowrap} .ac .ans .av{font-size:12pt!important;line-height:1.45} .ac .chk{position:static!important;float:right;margin:0 0 0.5mm 1.5mm} .ac .rq{padding-right:2mm!important}
+.ac p{line-height:1.45;margin:0.3mm 0} .ac{padding:1mm 2.5mm!important;margin-bottom:1.5mm!important;font-size:11pt}
 .anl{text-align:right;font-size:10.5pt;margin-top:0.8mm} .q i,.rq i,.mondai i{font-style:normal}
 .px{border-left:1.2px solid #777;border-right:1.2px solid #777;padding:0.3mm 3mm;font-size:12pt;line-height:1.7;text-indent:1.2em} .px.f{border-top:1.2px solid #777;padding-top:1.5mm;border-radius:2mm 2mm 0 0} .px.l{border-bottom:1.2px solid #777;padding-bottom:1.5mm;border-radius:0 0 2mm 2mm;margin-bottom:2.5mm}
 .ro .t{font-size:11.2pt;padding-bottom:0.6mm} .ln{border-bottom:0.6pt solid #888;height:9mm}
