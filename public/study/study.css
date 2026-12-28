@@ -109,7 +109,7 @@ h1 { font-size:22px; color:var(--blue); margin:10px 0 2px; }
 .tapj .ck .j.show { background:none; color:#555; }
 .note { font-size:13px; color:#555; border-top:1px dotted #aaa; margin-top:8px; padding-top:4px; }
 .m { border-radius:4px; transition:background .3s; }
-.hl1 .m1, .hl2 .m2, .hl3 .m3, .hl4 .m4, .hl5 .m5, .hl6 .m6, .hl7 .m7, .hl8 .m8 { background:#FFF176; box-shadow:0 0 0 2px #FFD54F; }
+.hl1 .m1, .hl2 .m2, .hl3 .m3, .hl4 .m4, .hl5 .m5, .hl6 .m6, .hl7 .m7, .hl8 .m8, .hl9 .m9 { background:#FFF176; box-shadow:0 0 0 2px #FFD54F; }
 b.ans { color:#D32F2F; }
 .wtbl { width:100%; border-collapse:collapse; font-size:16px; margin:6px 0; }
 .wtbl td { border-bottom:1px solid #e3e8ef; padding:6px 6px; vertical-align:top; }
@@ -228,3 +228,23 @@ b.ans { color:#D32F2F; }
 .memo .w ruby.kr rt { font-size: 13px; }
 .memo .ex { line-height: 2.3; }
 .memo .w, .memo .mean { line-height: 1.9; }
+
+/* ===== 本庄東で足した形：並べかえ・英作文（tools/honjo_study） ===== */
+.sl .spk { display:inline-block; background:#1F4E79; color:#fff; font-size:12px; font-weight:bold; border-radius:6px; padding:1px 7px; margin:3px 8px 0 0; vertical-align:top; }
+.ordcap { font-size:14px; color:#555; margin-bottom:6px; }
+.tray, .pool { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.tray { border:2.5px dashed #8fc1ff; background:#f5faff; border-radius:16px; padding:12px; min-height:84px; margin-bottom:12px; }
+.pool { min-height:64px; }
+.chip { position:relative; display:inline-flex; flex-direction:column; align-items:center; border:2.5px solid var(--blue2); background:#fff; border-radius:12px; padding:8px 14px 4px; min-width:52px; line-height:1.25; }
+.chip b { font-size:19px; } .chip small { font-size:12px; color:#555; }
+.chip i { position:absolute; top:-11px; left:-7px; font-style:normal; font-size:12px; font-weight:bold; background:var(--blue2); color:#fff; border-radius:999px; min-width:21px; height:21px; line-height:21px; text-align:center; }
+.fixw { font-size:19px; color:#555; padding:0 2px; } .slotw { border:2px dashed #b8c4d3; color:#8493a6; border-radius:12px; padding:10px 12px; font-size:14px; }
+.ansr { border:2.5px solid var(--green); background:#eaf7ea; margin:10px 0 4px; } .ansr .chip { border-color:#9ccc9c; } .ansr .chip i { background:var(--green); }
+.ansr .chip.pick { border-color:var(--red); background:#fdecec; } .ansr .chip.pick b { color:var(--red); } .ansr .chip.pick i { background:var(--red); }
+.ordk { font-size:17px; margin:0 0 8px; } .ordk b { color:var(--red); font-size:21px; }
+.ess p, .selfm p { font-size:15px; color:#444; margin:0 0 8px; }
+.ess textarea { width:100%; font:inherit; font-size:18px; border:2.5px solid var(--line); border-radius:14px; padding:10px 12px; }
+.essn { font-size:15px; font-weight:bold; color:var(--blue); }
+.selfm { border:2.5px solid #ffd54f; background:#fff8e1; border-radius:16px; padding:12px 14px; margin:14px 0; }
+
+@media (max-width: 480px) { .wtbl td { overflow-wrap:anywhere; } .wtbl td.k { white-space:normal; } }
