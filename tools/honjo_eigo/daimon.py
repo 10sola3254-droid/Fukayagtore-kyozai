@@ -78,6 +78,25 @@ def kaisetsu(pdf, heads):
     return marks, len(doc)
 
 
+def teinei(pdf):
+    """とてもていねいな解説：大きな見出し「大問N　…」「大問N 問M／(M)／英作文」を上から順に読む"""
+    doc = fitz.open(pdf); marks = []; cnt = {}
+    pat = re.compile(r'^大問 ?([1-9])(?: ?(問|[(]|英作文))?')
+    for pn, pg in enumerate(doc):
+        hs = []
+        for b in pg.get_text('dict')['blocks']:
+            for l in b.get('lines', []):
+                sp = [x for x in l['spans'] if x['text'].strip()]
+                if not sp or max(x['size'] for x in sp) < 12.5: continue
+                m = pat.match(''.join(x['text'] for x in sp).strip())
+                if m: hs.append((l['bbox'][1], int(m[1]), bool(m[2])))
+        for y, n, sub in sorted(hs):
+            k = cnt[n] = cnt.get(n, -1) + 1
+            assert (k > 0) == sub, (pn + 1, n, k)
+            marks.append((pn + 1, round(max(y - 6, 0) / pg.rect.height, 4), n, k))
+    return marks, len(doc)
+
+
 def main(key):
     y, k = key.split('_')
     heads = json.load(open(os.path.join(BASE, 'y' + key, 'heads.json')))
@@ -87,6 +106,9 @@ def main(key):
         pdf = latest('honjo-%s-%s-eigo-%s' % (y, k, kind))
         if pdf:
             m, n = kaisetsu(pdf, heads); out.append((pdf, pack(m, labels, n)))
+    pdf = latest('honjo-%s-%s-eigo-teinei' % (y, k))
+    if pdf:
+        m, n = teinei(pdf); out.append((pdf, pack(m, labels, n)))
     q = os.path.join(MAT, 'honjo-%s-%s-eigo-mondai.pdf' % (y, k))
     out.append((q, pack(MONDAI[key], labels, len(fitz.open(q)))))
     keys = [sorted((m[2], m[3]) for m in d['marks']) for _, d in out]
