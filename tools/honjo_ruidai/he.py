@@ -30,15 +30,21 @@ def yomi(w):
     return r or ''
 
 
+ORD = {'1st': 'ファースト', '2nd': 'セカンド', '3rd': 'サード', '4th': 'フォース', '5th': 'フィフス', '8th': 'エイス', '10th': 'テンス', '12th': 'トゥエルフス', '15th': 'フィフティーンス', '20th': 'トゥエンティイス', '25th': 'トゥエンティフィフス', '30th': 'サーティイス'}   # 足りないときは KeyError → ここに足す
+
+
 def kr(en):
     """英文の1語ずつの上に発音カタカナ"""
     out = []
     for p in re.split(r'(<[^>]+>)', en.replace('’', "'")):
         if p.startswith('<'): out.append(p); continue
         o = ''
+        p = re.sub(r'\b(\d+(?:st|nd|rd|th))\b', lambda m: '\0%s\0' % m.group(1), p)      # 序数（10th など）
+        p, ords = re.sub('\0(.*?)\0', '\1', p), re.findall('\0(.*?)\0', p)
+        ords0 = list(ords)
         for t in re.split(r'([(（]\s*[A-Z0-9]\s*[)）])', p):
             if re.fullmatch(r'[(（]\s*[A-Z0-9]\s*[)）]', t): o += t; continue
-            o += re.sub('(%s)(?:~([ァ-ヶー]+))?' % ekana.WORD, lambda m: '<ruby>%s<rt>%s</rt></ruby>' % (m.group(1), m.group(2) or yomi(m.group(1))), t)
+            o += re.sub('(\1|%s)(?:~([ァ-ヶー]+))?' % ekana.WORD, lambda m: '<ruby>%s<rt>%s</rt></ruby>' % (ords.pop(0), ORD[ords0.pop(0)]) if m.group(1) == '\1' else '<ruby>%s<rt>%s</rt></ruby>' % (m.group(1), m.group(2) or yomi(m.group(1))), t)
         out.append(o)
     return '<span class="kr">%s</span>' % ''.join(out)
 
@@ -99,7 +105,7 @@ def RO(ja, right, tail, why='', nth=4, seed=0, head='', alt=(), **kw):
     ix = _mix(ws, right + str(seed))
     if ix == list(range(len(ws))): ix = ix[1:] + ix[:1]
     low = lambda w: w if head or re.match(r"I\b|I'|[A-Z]\w+ [A-Z]", w) or w in PROPER else w[0].lower() + w[1:]
-    lab = [low(nk(ws[i])) for i in ix]
+    lab = [low(nk(ws[i])) if i == 0 else nk(ws[i]) for i in ix]
     q = '%s<br>%s<b>（</b> %s <b>）</b> %s' % (ja, head + ' ' if head else '', '　'.join('<span style="white-space:nowrap">%s. %s</span>' % (KANA[n], w) for n, w in enumerate(lab)), nk(tail))
     g = ix.index(nth - 1)
     fig = '<div class="ro">%s' % (('<div class="t">%s</div>' % kr(head)) if head else '')
@@ -111,7 +117,7 @@ def RO(ja, right, tail, why='', nth=4, seed=0, head='', alt=(), **kw):
     return x
 
 
-PROPER = {'Kyoto', 'Ken', 'Japan', 'English', 'Mr.', 'Ms.', 'Emi', 'Yuki', 'Tokyo'}
+PROPER = {'July', 'Hokkaido', 'Okinawa', 'Kyoto', 'Ken', 'Japan', 'English', 'Mr.', 'Ms.', 'Emi', 'Yuki', 'Tokyo'}
 
 
 def TY(name, key, *xs):
@@ -139,7 +145,7 @@ def TK(lines, ja=None):
     if ja: lines = [(a, e, j) for a, e, j in lines]
     """対話文 [(人, 英語, 訳)]"""
     if not ja:
-        return ['<div class="box" style="font-size:12pt">%s</div>' % ''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, e) for a, e, j in lines)]
+        return ['<div class="box" style="font-size:12pt">%s</div>' % ''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, nk(e)) for a, e, j in lines)]
     return ['<p><b>対話文と訳</b></p><div class="box pa">%s</div>' % ''.join('<div class="tk"><b>%s</b><span><span class="en">%s</span><br><span class="ja">%s</span></span></div>' % (a, kr(e), j) for a, e, j in lines)]
 
 
@@ -167,7 +173,7 @@ def GTAB(G, J):
 def PICK(L, G, J, n, right, ttl, steps, miss=(), p='.'):
     """対話文の空所 n。前後の発言を自動で再掲する"""
     i = G.index(right); k = next(m for m, l in enumerate(L) if '( %d )' % n in l[1])
-    x = X(''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, e) for a, e, j in L[max(0, k - 1):k + 1]), '%s %s' % (KANA[i], right), '', ttl=ttl, steps=steps, miss=miss, h=0, en=right + p, ja=J[i])
+    x = X(''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, nk(e)) for a, e, j in L[max(0, k - 1):k + 1]), '%s %s' % (KANA[i], right), '', ttl=ttl, steps=steps, miss=miss, h=0, en=right + p, ja=J[i])
     x.letters = KANA[i]; x.hide = 1
     return x
 
