@@ -145,7 +145,7 @@ def TK(lines, ja=None):
     if ja: lines = [(a, e, j) for a, e, j in lines]
     """対話文 [(人, 英語, 訳)]"""
     if not ja:
-        return ['<div class="box" style="font-size:12pt">%s</div>' % ''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, e) for a, e, j in lines)]
+        return ['<div class="box" style="font-size:12pt">%s</div>' % ''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, nk(e)) for a, e, j in lines)]
     return ['<p><b>対話文と訳</b></p><div class="box pa">%s</div>' % ''.join('<div class="tk"><b>%s</b><span><span class="en">%s</span><br><span class="ja">%s</span></span></div>' % (a, kr(e), j) for a, e, j in lines)]
 
 
@@ -173,7 +173,7 @@ def GTAB(G, J):
 def PICK(L, G, J, n, right, ttl, steps, miss=(), p='.'):
     """対話文の空所 n。前後の発言を自動で再掲する"""
     i = G.index(right); k = next(m for m, l in enumerate(L) if '( %d )' % n in l[1])
-    x = X(''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, e) for a, e, j in L[max(0, k - 1):k + 1]), '%s %s' % (KANA[i], right), '', ttl=ttl, steps=steps, miss=miss, h=0, en=right + p, ja=J[i])
+    x = X(''.join('<div class="tk"><b>%s</b><span>%s</span></div>' % (a, nk(e)) for a, e, j in L[max(0, k - 1):k + 1]), '%s %s' % (KANA[i], right), '', ttl=ttl, steps=steps, miss=miss, h=0, en=right + p, ja=J[i])
     x.letters = KANA[i]; x.hide = 1
     return x
 
