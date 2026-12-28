@@ -177,16 +177,17 @@ def NP(*cards):
     return '<div class="np"></div>' + ''.join(cards)
 
 
-def essay(s, theme, naze, R, easy, ex1, ex2, machi_, easyhead=('書きたいこと', 'かんたんな英語'), yes='Yes', fixed=(0, 1, 2)):
+def essay(s, theme, naze, R, easy, ex1, ex2, machi_, easyhead=('書きたいこと', 'かんたんな英語'), yes='Yes', fixed=(0, 1, 2), kata='意見 → 理由2つ → 自分の例 → まとめ',
+          s1='ほかの題でも使えるので、まるごと覚える。', s2=('理由は「かんたんな文」でよい', '1つ選んで First、もう1つ選んで Second のあとに書く。')):
     """大問6 英作文（9文の型）。R: [(役わり, 英語, 意味)]×9、easy: 理由の言いかえ表、ex1: くわしい文（wg の引数＋説明）、ex2: 自分の例（同じ）"""
     h = head(s, '英作文（8〜10文で書く）', f'「<b>{theme}</b>」に、自分の考えを8〜10文で書く。長く見えるが、<b>型に入れれば{len(R)}文</b>になる。1文は短くてよい。',
-             [('英作文', '意見 → 理由2つ → 自分の例 → まとめ', 2)])
+             [('英作文', kata, 2)])
     nw = lambda t: f'<span style="white-space:nowrap">{t}</span>'
     tb = dt(['', '役わり', '英語', '意味'], [[str(i), nw(a), b, c] for i, (a, b, c) in enumerate(R, 1)])
     q = (qhead('大問6 英作文', f'型に入れて{len(R)}文書く', '', first=True) + mondai(s.prob(1)) + yaru(f'{yes} に決めて、<b>{len(R)}つの文</b>を上から順にうめる。') +
          dougu(f'{len(R)}文の型（太い字は、いつも同じ）', tb) + first(f'まず <b>{yes}</b> に決める。', naze) +
-         step(1, f'いつも同じ{len(fixed) + 1}つの文を書く', flow(*[re.sub('<[^>]+>', '', x) for x in [R[i][1] for i in fixed]], '（最後）' + re.sub('<[^>]+>', '', R[-1][1])) + f'<p>これだけで<b>{len(fixed) + 1}文</b>。ほかの題でも使えるので、まるごと覚える。</p>') +
-         step(2, '理由は「かんたんな文」でよい', dt(list(easyhead), easy) + '<p>1つ選んで First、もう1つ選んで Second のあとに書く。</p>') +
+         step(1, f'いつも同じ{len(fixed) + 1}つの文を書く', flow(*[re.sub('<[^>]+>', '', x) for x in [R[i][1] for i in fixed]], '（最後）' + re.sub('<[^>]+>', '', R[-1][1])) + f'<p>これだけで<b>{len(fixed) + 1}文</b>。{s1}</p>') +
+         step(2, s2[0], dt(list(easyhead), easy) + f'<p>{s2[1]}</p>') +
          step(3, '1つずつ「くわしく」を足す', wg(*ex1[:3]) + ex1[3]) +
          step(4, '自分の例を書いて、文の数を数える', wg(*ex2[:3]) + ex2[3] + '<p>最後に<b>ピリオドの数</b>を数える。8〜10ならOK。</p>') +
          kotae(f'答えの例（{len(R)}文）', [' '.join(re.sub(r'<[^>]+>', '', b) for a, b, c in R)]) + machi(machi_))
