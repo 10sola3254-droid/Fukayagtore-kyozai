@@ -30,15 +30,21 @@ def yomi(w):
     return r or ''
 
 
+ORD = {'1st': 'ファースト', '2nd': 'セカンド', '3rd': 'サード', '4th': 'フォース', '5th': 'フィフス', '8th': 'エイス', '10th': 'テンス', '12th': 'トゥエルフス', '15th': 'フィフティーンス', '20th': 'トゥエンティイス', '25th': 'トゥエンティフィフス', '30th': 'サーティイス'}   # 足りないときは KeyError → ここに足す
+
+
 def kr(en):
     """英文の1語ずつの上に発音カタカナ"""
     out = []
     for p in re.split(r'(<[^>]+>)', en.replace('’', "'")):
         if p.startswith('<'): out.append(p); continue
         o = ''
+        p = re.sub(r'\b(\d+(?:st|nd|rd|th))\b', lambda m: '\0%s\0' % m.group(1), p)      # 序数（10th など）
+        p, ords = re.sub('\0(.*?)\0', '\1', p), re.findall('\0(.*?)\0', p)
+        ords0 = list(ords)
         for t in re.split(r'([(（]\s*[A-Z0-9]\s*[)）])', p):
             if re.fullmatch(r'[(（]\s*[A-Z0-9]\s*[)）]', t): o += t; continue
-            o += re.sub('(%s)(?:~([ァ-ヶー]+))?' % ekana.WORD, lambda m: '<ruby>%s<rt>%s</rt></ruby>' % (m.group(1), m.group(2) or yomi(m.group(1))), t)
+            o += re.sub('(\1|%s)(?:~([ァ-ヶー]+))?' % ekana.WORD, lambda m: '<ruby>%s<rt>%s</rt></ruby>' % (ords.pop(0), ORD[ords0.pop(0)]) if m.group(1) == '\1' else '<ruby>%s<rt>%s</rt></ruby>' % (m.group(1), m.group(2) or yomi(m.group(1))), t)
         out.append(o)
     return '<span class="kr">%s</span>' % ''.join(out)
 
