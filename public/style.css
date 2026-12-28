@@ -718,7 +718,7 @@ body.has-sheet { overflow: hidden; }
 
 .print-btn { gap: 4px; font-size: 14px; padding: 0 10px; }
 .print-btn:disabled { opacity: .45; cursor: default; }
-.print-btn[hidden] { display: none; }   /* 理科のB問題は印刷しない */
+.print-btn[hidden] { display: none; }
 @media (max-width: 380px) { .print-btn span { display: none; } }
 
 /* ===== 印刷するときは、えらんだ教材のページだけを出す ===== */
@@ -737,6 +737,18 @@ body.has-sheet { overflow: hidden; }
   .print-page:last-child { break-after: auto; page-break-after: auto; }
   .print-page img { display: block; max-width: 100%; max-height: 100%; }
 }
+
+/* まとめて見る・リスニング台本・英検の印刷でえらぶボタン（2026-12-28） */
+.pg-chip[hidden] { display: none; }
+.pg-parts { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; max-height: 38vh; overflow-y: auto; padding: 2px; }
+.pg-chip.pg-name { width: auto; min-width: 0; height: auto; min-height: 44px; padding: 8px 14px; font-size: 14px; line-height: 1.4; }
+.pg-parts .pg-name { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; text-align: left; }
+.pg-parts .pg-name small { flex: none; font-size: 12px; opacity: .8; }
+.pg-chip[aria-pressed="mixed"] { box-shadow: inset 0 0 0 2px var(--navy); }
+.pp-list { display: flex; flex-direction: column; gap: 10px; }
+.pp-item { display: block; width: 100%; padding: 14px 16px; border: 2px solid var(--navy); border-radius: 14px; background: #fff; color: var(--navy); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.pp-item b { display: block; font-size: 16px; }
+.pp-item small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
 
 /* 2in1 の案内 */
 .guide-nup {

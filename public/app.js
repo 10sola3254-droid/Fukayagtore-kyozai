@@ -1682,13 +1682,19 @@
     }
     if (m.type === "page") {
       // 音声つきの教材（リスニング台本など）。入試の英語は［問題｜解説｜リスニング］で切りかえ（2026-12-08）
+      var pk = pagePrintKind(m);
       view.innerHTML =
-        '<div class="viewer-tools">' + viewerHeadHTML(r, label, false) + qaSwitchHTML(r) + "</div>" +
+        '<div class="viewer-tools">' + viewerHeadHTML(r, label, false) +
+        (pk ? '<button type="button" class="tool-btn print-btn" id="printBtn" aria-label="印刷">' + PRINT_ICON_SVG + "<span>印刷</span></button>" : "") +
+        qaSwitchHTML(r) + "</div>" +
         '<div class="drive-wrap"><iframe class="drive-frame" src="' + esc(m.src) + '" title="' + label +
         '" allow="autoplay" loading="eager"></iframe></div>';
       bindViewerHead();
       bindQaSwitch(r);
       sizeDriveFrame();
+      if (pk) document.getElementById("printBtn").addEventListener("click", function () {
+        if (pk === "eiken") openEikenPrint(m, r); else openPagePrint(m.src);
+      });
       return;
     }
     // 章（見出し）ごとに「まとめて見る」（&matome=1）
@@ -1713,7 +1719,7 @@
       unitJumpHTML(r) +
       "</div>" +
       '<div class="pdf-pages" id="pdfPages"></div>';
-    document.getElementById("printBtn").addEventListener("click", openPrintSheet);
+    document.getElementById("printBtn").addEventListener("click", function () { openPrintSheet(); });
     bindViewerHead();
     bindInkBar();
     bindQaSwitch(r);
@@ -1771,7 +1777,7 @@
         });
         var pbtn = document.getElementById("printBtn");
         pbtn.disabled = true;
-        pbtn.hidden = !!mm.noPrint;   // B問題は印刷しない（まとめ・A問題だけ印刷できる）
+        pbtn.hidden = !!mm.noPrint;   // .sets.json に "print": false と書いたセットだけ、印刷ボタンを出さない
         document.getElementById("pgInfo").textContent = "";
         document.getElementById("pdfPages").innerHTML =
           '<div class="viewer-msg" id="pdfMsg"><div class="spinner"></div>読みこみ中…</div><div class="pdf-stack" id="pdfStack"></div>';
@@ -1788,7 +1794,7 @@
        ・スマートワーク／学校ワーク／冬休み課題／GKT：［問題｜解説｜やさしい解説｜教科書］は、見ていた単元・番号と同じ所へ切りかわる
        ・Gトレ教材（数学・英語・理科）：1冊の中の［問題｜解説］（.qa.json）が、つないだ画面でもそのまま使える
      URL は、その見出しの教材のどれか ＋ &matome=1（＋ 切りかえ先 mi＝単元の番号・md＝大問・ms＝小問）。
-     印刷・書きこみ付きPDFの保存は出さない（1冊ずつの画面で）。書きこみは、まとめの画面ごとにこの機種に残る。 */
+     印刷もできる（はじめは見ている単元だけ。単元をえらんで足せる：先生の指示 2026-12-28）。書きこみ付きPDFの保存は出さない（1冊ずつの画面で）。書きこみは、まとめの画面ごとにこの機種に残る。 */
   var MATOME_KINDS = [["q", "問題", ""], ["a", "解説", "is-a"], ["e", "やさしい", "is-e"], ["b", "教科書", "is-b"]];
   function isPdfTopic(t) { var m = t && t.url ? resolveMaterial(t.url) : null; return !!m && m.type === "pdf"; }
   function matomeRowHTML(attrs, kinds, note) {
@@ -1853,6 +1859,7 @@
       '<button type="button" class="tool-btn" id="zoomOut" aria-label="小さくする">－</button>' +
       '<button type="button" class="tool-btn" id="zoomIn" aria-label="大きくする">＋</button>' +
       '<button type="button" class="tool-btn ink-btn" id="inkBtn" aria-pressed="false" aria-label="ペンで書きこむ">' + PEN_ICON_SVG + "<span>書く</span></button>" +
+      '<button type="button" class="tool-btn print-btn" id="printBtn" aria-label="印刷" disabled>' + PRINT_ICON_SVG + "<span>印刷</span></button>" +
       inkBarHTML() + tabs +
       '<div class="set-row sq-row" id="sqRow" hidden></div>' +
       '<div class="set-row jump-row mt-nav">' +
@@ -1863,12 +1870,13 @@
       '<button type="button" class="tool-btn jump-step" id="mtNext" aria-label="次の単元へ">›</button></div>' +
       "</div>" +
       '<div class="pdf-pages" id="pdfPages"><div class="viewer-msg" id="pdfMsg"><div class="spinner"></div>読みこみ中…</div><div class="pdf-stack" id="pdfStack"></div></div>';
+    document.getElementById("printBtn").addEventListener("click", function () { openPrintSheet(); });
     bindViewerHead();
     bindInkBar();
     var sv = document.getElementById("inkSave");
     if (sv) sv.remove();   // 書きこみ付きPDFの保存は、1冊ずつの画面で
     bd.parts.forEach(function (p) { p.src = resolveMaterial(p.topic.url).src; });
-    openPdf({ type: "pdf", src: "matome:" + bd.kind + ":" + bd.parts.map(function (p) { return p.src; }).join("+"), open: bd.parts[0].src, noPrint: true, bundle: bd }, label, r);
+    openPdf({ type: "pdf", src: "matome:" + bd.kind + ":" + bd.parts.map(function (p) { return p.src; }).join("+"), open: bd.parts[0].src, bundle: bd }, label, r);
   }
   // つなぐPDFを、1冊のように見せる（ページ番号は通し番号）。
   // ページ数と大きさは materials/pagesizes.json（tools/make_page_sizes.py）から先に決め、PDFは見ている所の近くだけ読みこむ。
@@ -1968,6 +1976,7 @@
     }
     var sel = document.getElementById("mtJump"), prev = document.getElementById("mtPrev"), next = document.getElementById("mtNext");
     function curIndex() { return bd.parts.indexOf(partOfPage(bd, linePos().page)); }
+    task.curPart = curIndex;   // 印刷：はじめにえらぶ単元
     function show() {
       var i = curIndex();
       if (sel && document.activeElement !== sel) sel.value = String(i);
@@ -2868,7 +2877,7 @@
 
   /* ---------------- 理科：まとめ／A問題／B問題 の切りかえとダウンロード ---------------- */
   // PDFと同じ名前の .sets.json があるときだけ「まとめ／A問題／B問題」のボタンが出ます（tools/split_rika.py で作成）
-  // "print": false のセット（B問題）は印刷ボタンを出しません
+  // "print": false のセットは印刷ボタンを出しません（B問題・C問題も印刷できるようにした：先生の指示 2026-12-28。今は使っていない）
   function loadSets(m) {
     var url = m.src.replace(/\.pdf$/i, ".sets.json");
     if (url === m.src) return Promise.resolve(null);
@@ -4348,8 +4357,174 @@
   function clearPrintArea() {
     printUrls.forEach(function (u) { URL.revokeObjectURL(u); });
     printUrls = [];
-    var a = document.getElementById("printArea");
-    if (a) a.remove();
+    ["printArea", "printPageCss"].forEach(function (id) { var a = document.getElementById(id); if (a) a.remove(); });
+  }
+
+  // 印刷の画面の、共通の案内（Wi-Fiの確認・印刷画面での操作・困ったとき）
+  function printHelp(cfg, d, openUrl) {
+    var pname = cfg.printer ? "「" + esc(cfg.printer) + "」" : "教室のプリンター";
+    var ios = stepsHTML([
+      "<b>「印刷する」</b>をおす",
+      "<b>「プリンタ」</b>をおして、<b class=\"pname\">" + pname + "</b>をえらぶ",
+      "部数などを確かめて、右上の<b>「プリント」</b>をおす"
+    ]);
+    var android = stepsHTML([
+      "<b>「印刷する」</b>をおす",
+      "上の<b>「プリンタを選択」</b>（またはプリンタ名）をおし、<b>「すべてのプリンタ」</b>から<b class=\"pname\">" + pname + "</b>をえらぶ",
+      "<span class=\"key\">プリンタの絵</span>のボタンをおす<br><span class=\"guide-small\">はじめての時は「印刷サービスを使いますか」と出たら「OK」</span>"
+    ]);
+    return {
+      top: '<div class="guide-check">' +
+        "<b>印刷の前に</b>" +
+        (cfg.wifi ? "教室のWi-Fi<b class=\"pname\">「" + esc(cfg.wifi) + "」</b>につながっているか確かめよう。"
+                  : "教室のWi-Fiにつながっているか確かめよう。") +
+        "<span class=\"guide-small\">ほかのWi-Fiやモバイル通信では、教室のプリンターは出てきません。</span></div>" +
+        (cfg.note ? '<p class="guide-note">' + esc(cfg.note) + "</p>" : ""),
+      bottom: '<h3 class="guide-h">印刷画面での操作</h3>' +
+        tabsHTML(d.kind === "android" ? "android" : "ios", { ios: ios, android: android }) +
+        '<details class="guide-more"><summary>プリンターが出てこないとき</summary>' +
+        stepsHTML([
+          "Wi-Fiが教室のものか、もう一度確かめる",
+          "プリンターの電源が入っているか、先生に聞く",
+          "Androidは「設定」→「接続済みのデバイス」（または「接続」）→「印刷」→<b>「デフォルトの印刷サービス」をオン</b>にする",
+          '印刷画面が出ないときは <a href="' + esc(openUrl || "#") + '" target="_blank" rel="noopener">教材を別の画面で開いて</a>、共有ボタン（iPhone）か「︙」（Android）から「プリント／印刷」をえらぶ'
+        ]) + "</details>"
+    };
+  }
+
+  /* ---------- 音声つきの教材（リスニング台本）・英検の問題ページの印刷（先生の指示：2026-12-28） ----------
+     リスニング台本（listen/・eiken/listen/）：もとのページを読みなおし、［問題だけ｜問題と解説・台本］とNo.をえらんで印刷する。
+       iPad は iframe の中だけを印刷できないので、中身を #printArea（Shadow DOM）に写して、アプリの画面から印刷する。
+     英検の問題（eiken/mondai/）：くわしい解説・やさしい解説・リスニング解説をここから印刷。問題は英検協会のPDFを開いて印刷。
+     1問ずつ解くアプリ（drill/・study/・eiken/study/）と、面接の本番練習には出さない（先生の選択：アプリの印刷はいらない）。 */
+  function pagePrintKind(m) {
+    if (/^eiken\/mondai\//.test(m.src)) return "eiken";
+    if (/^(eiken\/)?listen\//.test(m.src) && !/niji|nyushi-2025-eigo-renshu\.html/.test(m.src)) return "page";   // 後ろの1つは音声だけのページ
+    return "";
+  }
+  var PAGE_PRINT_CSS =
+    ":host{all:initial;display:block}" +
+    ".pbody{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:.8}" +
+    ".wrap{max-width:none!important;padding:0 3px!important}" +
+    ".howto,.settings,.player,.checkrow,.score,.btn,audio,.lk-note,summary,.sub a{display:none!important}" +
+    ".prob,.card{margin:10px 0!important}" +
+    ".turn,.qq,.expl,.pre,.chmean,table,img,svg,.sent,.bub{break-inside:avoid;page-break-inside:avoid}" +
+    ".chs.p1{display:grid!important}" +
+    "h1,h2,h3,.inst,.inst-en,.pre{break-after:avoid;page-break-after:avoid}" +
+    ".sec,.part{break-inside:avoid;break-after:avoid;page-break-after:avoid}" +
+    ".en{line-height:2!important}" +
+    ".q-only .expl,.q-only details,.q-only .hint{display:none!important}" +
+    ".q-only .prob,.q-only .card{break-inside:avoid;page-break-inside:avoid}";
+  function pageProbs(doc) { return Array.from(doc.querySelectorAll(".prob, .card")); }
+  function buildPagePrint(doc, base, picked, qOnly) {
+    clearPrintArea();
+    var probs = pageProbs(doc), keep = {};
+    picked.forEach(function (i) { keep[i] = true; });
+    // えらばなかった問題と、その前だけにあった見出しを外す
+    var heads = Array.from(doc.querySelectorAll(".sec, .part, .prob, .card")), pend = [];
+    heads.forEach(function (e) {
+      var i = probs.indexOf(e);
+      if (i < 0) { if (!e.querySelector(".prob, .card")) pend.push({ e: e, used: false }); return; }
+      if (keep[i]) { if (pend.length) pend[pend.length - 1].used = true; } else e.remove();
+    });
+    pend.forEach(function (h) { if (!h.used) h.e.remove(); });
+    doc.querySelectorAll("script, audio").forEach(function (e) { e.remove(); });
+    if (!qOnly) {
+      doc.querySelectorAll("details").forEach(function (e) { e.open = true; });
+      doc.querySelectorAll("[hidden]").forEach(function (e) { e.removeAttribute("hidden"); });
+    }
+    doc.querySelectorAll(".note").forEach(function (e) {   // 紙では使わない言葉
+      if (e.lastChild && e.lastChild.nodeType === 3) e.lastChild.textContent = e.lastChild.textContent.replace(/行をタップ.*$/, "");
+    });
+    doc.querySelectorAll("img[src]").forEach(function (e) { e.src = new URL(e.getAttribute("src"), base).href; });
+    var css = Array.from(doc.querySelectorAll("style")).map(function (x) { return x.textContent; }).join("\n")
+      .replace(/:root(?=\s*\{)/g, ":host").replace(/html\s*,\s*body(?=\s*\{)/g, ".pbody").replace(/(^|[}\s])body(?=\s*\{)/g, "$1.pbody");
+    var area = document.createElement("div");
+    area.id = "printArea";
+    area.className = "is-page";
+    area.setAttribute("aria-hidden", "true");
+    var root = area.attachShadow({ mode: "open" });
+    root.innerHTML = "<style>" + css + "\n[hidden]{display:none!important}\n" + PAGE_PRINT_CSS + '</style><div class="pbody' + (qOnly ? " q-only" : "") + '">' + doc.body.innerHTML + "</div>";
+    document.body.appendChild(area);
+    // 紙のふち（PDFの教材はふちなし）と、下のページ番号
+    var st = document.createElement("style");
+    st.id = "printPageCss";
+    st.textContent = '@page { size: A4; margin: 12mm 12mm 14mm; @bottom-center { content: counter(page) " / " counter(pages); font: 9pt sans-serif; } }';
+    document.head.appendChild(st);
+    return Promise.all(Array.from(root.querySelectorAll("img")).map(function (g) {
+      return g.complete ? null : new Promise(function (ok) { g.onload = g.onerror = ok; });
+    }));
+  }
+  function openPagePrint(src) {
+    var here = location.href, base = new URL(src, document.baseURI).href;
+    var html = fetch(src).then(function (res) { if (!res.ok) throw new Error(String(res.status)); return res.text(); });
+    Promise.all([loadPrintCfg(), html]).then(function (x) {
+      if (location.href !== here) return;
+      var parse = function () { return new DOMParser().parseFromString(x[1], "text/html"); };
+      var names = pageProbs(parse()).map(function (e, i) {
+        var h = e.querySelector("h3, h2");
+        return h ? h.textContent.replace(/（トラック.*$/, "").trim() : String(i + 1);
+      });
+      var help = printHelp(x[0], deviceInfo(), src), n = names.length, qOnly = false;
+      var s = openGuideSheet("printSheet", "教室のプリンターで印刷", help.top +
+        '<div class="pset"><b class="pset-title">印刷するもの</b><div class="pset-row"><div class="pset-seg" id="ppKind">' +
+        '<button type="button" data-v="all">問題と解説・台本</button><button type="button" data-v="q">問題だけ</button></div></div></div>' +
+        '<div class="pg-pick"><div class="pg-pick-head"><b>印刷する問題</b><button type="button" class="pg-all" id="pgAll">すべて外す</button></div>' +
+        '<div class="pg-chips" id="pgChips">' + names.map(function (t, i) {
+          return '<button type="button" class="pg-chip pg-name" data-pg="' + i + '" aria-pressed="true">' + esc(t) + "</button>";
+        }).join("") + '</div><p class="guide-small" id="pgCount"></p></div>' +
+        '<button type="button" class="qr-copy big" id="printGo">印刷する</button>' + help.bottom);
+      wireTabs(s.el);
+      var chips = Array.from(s.el.querySelectorAll(".pg-chip")), go = s.el.querySelector("#printGo"), all = s.el.querySelector("#pgAll"), kind = s.el.querySelector("#ppKind");
+      function picked() { return chips.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; }).map(function (c) { return Number(c.getAttribute("data-pg")); }); }
+      function paint() {
+        var k = picked().length;
+        s.el.querySelector("#pgCount").textContent = k === n ? "全部で " + n + " 問" : k + " 問えらんでいます（全部で " + n + " 問）";
+        all.textContent = k === n ? "すべて外す" : "すべてえらぶ";
+        go.disabled = !k;
+        kind.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-v") === "q") === qOnly)); });
+      }
+      chips.forEach(function (c) { c.addEventListener("click", function () { c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")); paint(); }); });
+      all.addEventListener("click", function () { var on = picked().length !== n; chips.forEach(function (c) { c.setAttribute("aria-pressed", String(on)); }); paint(); });
+      kind.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { qOnly = b.getAttribute("data-v") === "q"; paint(); } });
+      go.addEventListener("click", function () {
+        go.disabled = true; go.textContent = "じゅんび中…";
+        buildPagePrint(parse(), base, picked(), qOnly).then(function () {
+          s.close();
+          setTimeout(function () { window.print(); }, 60);
+        });
+      });
+      paint();
+    }).catch(function () { alert("印刷のじゅんびができませんでした。Wi-Fiを確かめて、もう一度おしてください。"); });
+  }
+  // 英検の問題ページ：何を印刷するかをえらぶ
+  function openEikenPrint(m, r) {
+    var f = view.querySelector(".drive-frame"), w = f && f.contentWindow;
+    var to = function (u) { return new URL(u, new URL(m.src, document.baseURI)).href; };
+    if (!w || !w.PQ) return;   // まだ読みこみ中
+    var s = openGuideSheet("printSheet", "何を印刷する？",
+      '<div class="pp-list">' +
+      '<a class="pp-item" href="' + esc(w.PQ) + '" target="_blank" rel="noopener"><b>問題</b><small>英検協会のPDFがひらきます。ひらいた画面の印刷ボタン（iPad・iPhoneは共有ボタン →「プリント」）から印刷しよう</small></a>' +
+      [["PK", "くわしい解説（筆記）"], ["PY", "やさしい解説（筆記・図つき）"], ["PL", "リスニング解説（台本つき）"]].filter(function (x) { return w[x[0]]; }).map(function (x) {
+        return '<button type="button" class="pp-item" data-k="' + x[0] + '"><b>' + x[1] + "</b></button>";
+      }).join("") + "</div>");
+    s.el.querySelectorAll("[data-k]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-k"), u = to(w[k]);
+        if (k === "PL") { s.close(); openPagePrint(u); return; }
+        b.disabled = true; b.querySelector("b").textContent = "読みこみ中…";
+        openPdfPrint(u).then(s.close, function () { s.close(); alert("読みこめませんでした。Wi-Fiを確かめて、もう一度おしてください。"); });
+      });
+    });
+  }
+  // 画面に出していないPDFを、印刷の画面で開く
+  function openPdfPrint(u) {
+    var here = location.href;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
+    return pdfjsLib.getDocument({ url: u, cMapUrl: "vendor/pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: "vendor/pdfjs/standard_fonts/" }).promise.then(function (doc) {
+      if (location.href !== here) { doc.destroy(); return; }
+      setTimeout(function () { openPrintSheet({ doc: doc, material: { open: u } }); }, 0);
+    });
   }
 
   // えらんだページを、印刷用のきれいな画像にする
@@ -4458,40 +4633,29 @@
     return chain.then(function () { return sheets.length; });
   }
 
-  function openPrintSheet() {
-    var task = currentPdfTask;
+  // given：画面に出していないPDF（英検の解説）を印刷するとき { doc, material }
+  function openPrintSheet(given) {
+    var task = given || currentPdfTask;
     if (!task || !task.doc) return;
-    if (task.material && task.material.noPrint) return;   // B問題は印刷しない
+    if (task.material && task.material.noPrint) return;
     var doc = task.doc;
     var n = doc.numPages;
     var d = deviceInfo();
 
+    // まとめて見る：単元ごとにえらぶ。はじめは、いま見ている単元だけ（全部だと枚数が多いため）
+    var parts = task.material && task.material.bundle ? task.material.bundle.parts : null;
+    var first = parts ? parts[Math.max(0, task.curPart ? task.curPart() : 0)] : null;
+    function inPart(p, num) { return num > p.off && num <= p.off + p.n; }
+
     loadPrintCfg().then(function (cfg) {
-      if (currentPdfTask !== task) return;
-      var pname = cfg.printer ? "「" + esc(cfg.printer) + "」" : "教室のプリンター";
+      if (!given && currentPdfTask !== task) return;
+      var help = printHelp(cfg, d, first ? first.src : task.material && task.material.open);
       var chips = "";
       for (var i = 1; i <= n; i++) {
-        chips += '<button type="button" class="pg-chip" data-pg="' + i + '" aria-pressed="true">' + i + "</button>";
+        chips += '<button type="button" class="pg-chip" data-pg="' + i + '" aria-pressed="' + (!first || inPart(first, i)) + '">' + i + "</button>";
       }
 
-      var ios = stepsHTML([
-        "下の<b>「印刷する」</b>をおす",
-        "<b>「プリンタ」</b>をおして、<b class=\"pname\">" + pname + "</b>をえらぶ",
-        "部数などを確かめて、右上の<b>「プリント」</b>をおす"
-      ]);
-      var android = stepsHTML([
-        "下の<b>「印刷する」</b>をおす",
-        "上の<b>「プリンタを選択」</b>（またはプリンタ名）をおし、<b>「すべてのプリンタ」</b>から<b class=\"pname\">" + pname + "</b>をえらぶ",
-        "<span class=\"key\">プリンタの絵</span>のボタンをおす<br><span class=\"guide-small\">はじめての時は「印刷サービスを使いますか」と出たら「OK」</span>"
-      ]);
-
-      var s = openGuideSheet("printSheet", "教室のプリンターで印刷",
-        '<div class="guide-check">' +
-        "<b>印刷の前に</b>" +
-        (cfg.wifi ? "教室のWi-Fi<b class=\"pname\">「" + esc(cfg.wifi) + "」</b>につながっているか確かめよう。"
-                  : "教室のWi-Fiにつながっているか確かめよう。") +
-        "<span class=\"guide-small\">ほかのWi-Fiやモバイル通信では、教室のプリンターは出てきません。</span></div>" +
-        (cfg.note ? '<p class="guide-note">' + esc(cfg.note) + "</p>" : "") +
+      var s = openGuideSheet("printSheet", "教室のプリンターで印刷", help.top +
         '<div class="pset"><b class="pset-title">印刷の設定</b>' +
         '<div class="pset-row"><span class="pset-label">色</span><div class="pset-seg" data-key="color">' +
           '<button type="button" data-v="color">カラー</button>' +
@@ -4508,20 +4672,15 @@
         '<p class="guide-small" id="psetHint"></p></div>' +
         '<div class="pg-pick"><div class="pg-pick-head"><b>印刷するページ</b>' +
         '<button type="button" class="pg-all" id="pgAll">すべて外す</button></div>' +
+        (parts ? '<p class="guide-small">単元をおすと、えらぶ／外すを切りかえます。</p><div class="pg-parts" id="pgParts">' + parts.map(function (p, i) {
+          return '<button type="button" class="pg-chip pg-name" data-part="' + i + '">' + esc((p.code ? p.code + "　" : "") + p.text) + "<small>" + p.n + "ページ</small></button>";
+        }).join("") + "</div>" : "") +
         '<div class="pg-range"><input type="text" id="pgRange" inputmode="numeric" autocomplete="off" placeholder="例：1-3,5">' +
         '<button type="button" class="pg-range-go" id="pgRangeGo">この範囲にする</button></div>' +
         '<div class="pg-chips" id="pgChips">' + chips + "</div>" +
         '<p class="guide-small" id="pgCount"></p></div>' +
         '<button type="button" class="qr-copy big" id="printGo">印刷する</button>' +
-        '<h3 class="guide-h">印刷画面での操作</h3>' +
-        tabsHTML(d.kind === "android" ? "android" : "ios", { ios: ios, android: android }) +
-        '<details class="guide-more"><summary>プリンターが出てこないとき</summary>' +
-        stepsHTML([
-          "Wi-Fiが教室のものか、もう一度確かめる",
-          "プリンターの電源が入っているか、先生に聞く",
-          "Androidは「設定」→「接続済みのデバイス」（または「接続」）→「印刷」→<b>「デフォルトの印刷サービス」をオン</b>にする",
-          '印刷画面が出ないときは <a href="' + esc(task.material ? task.material.open : "#") + '" target="_blank" rel="noopener">PDFを開いて</a>、共有ボタン（iPhone）か「︙」（Android）から「プリント／印刷」をえらぶ'
-        ]) + "</details>");
+        help.bottom);
       wireTabs(s.el);
 
       var chipBox = document.getElementById("pgChips");
@@ -4575,6 +4734,14 @@
       document.getElementById("pgRangeGo").addEventListener("click", applyRange);
       rangeIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); applyRange(); } });
       paintSeg();
+      var partBox = document.getElementById("pgParts");
+      if (partBox) partBox.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-part]");
+        if (!b) return;
+        var pt = parts[Number(b.getAttribute("data-part"))], on = b.getAttribute("aria-pressed") !== "true";
+        for (var x = pt.off + 1; x <= pt.off + pt.n; x++) chipBox.children[x - 1].setAttribute("aria-pressed", String(on));
+        refresh();
+      });
       function picked() {
         return Array.from(chipBox.querySelectorAll(".pg-chip")).filter(function (b) {
           return b.getAttribute("aria-pressed") === "true";
@@ -4587,6 +4754,14 @@
           " → " + (opt.mono ? "白黒" : "カラー") + "・" + (opt.nup === 2 ? "2in1で " : "") + "A4用紙 " + paper + " 枚";
         allBtn.textContent = p.length === n ? "すべて外す" : "すべてえらぶ";
         go.disabled = p.length === 0;
+        if (!parts) return;
+        if (paper > 40) count.textContent += "。枚数が多いので、単元をへらすのがおすすめです。";
+        // えらんでいる単元のページだけ、番号を出す
+        parts.forEach(function (pt, i) {
+          var k = p.filter(function (x) { return inPart(pt, x); }).length;
+          partBox.querySelector('[data-part="' + i + '"]').setAttribute("aria-pressed", k === pt.n ? "true" : k ? "mixed" : "false");
+          for (var x = pt.off + 1; x <= pt.off + pt.n; x++) chipBox.children[x - 1].hidden = !k;
+        });
       }
       chipBox.addEventListener("click", function (e) {
         var b = e.target.closest(".pg-chip");

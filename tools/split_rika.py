@@ -10,7 +10,7 @@
     xxx-A.pdf        … A問題 ＋ A問題の解答
     xxx-B.pdf        … B問題 ＋ B問題の解説
     xxx.sets.json    … アプリが「まとめ／A問題／B問題」の切りかえ・ダウンロード・印刷に使う
-                        （印刷できるのは まとめ と A問題 だけ。B問題は "print": false）
+                        （まとめ・A・B・C すべて印刷できる。先生の指示 2026-12-28）
 
 ページの見分け方: 各ページ上の帯の文字
     「A 問題」「A 問題 解答」→ A ／ 「B 問題」「B 問題 解説」→ B ／ それ以外 → まとめ（補強・計算ページもふくむ）
@@ -67,8 +67,8 @@ def split(path):
     for key, qs, name, desc, can_print in (
         ("M", summary, "まとめ", "解説まとめページ", True),
         ("A", a, "A問題", "A問題 ＋ 解答", True),
-        ("B", b, "B問題", "B問題 ＋ 解説", False),
-        ("C", c, "C問題", "入試問題に挑戦 ＋ 解説", False),
+        ("B", b, "B問題", "B問題 ＋ 解説", True),
+        ("C", c, "C問題", "入試問題に挑戦 ＋ 解説", True),
     ):
         if not qs:
             continue
