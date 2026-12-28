@@ -264,6 +264,19 @@
     return us.length === 1 && !(FOLDERS[subject] || []).length ? us[0] : null;
   }
 
+  // 中身が1つだけのフォルダは、開いたらすぐその中（単元なら教材の一覧）を出す（先生の指示：2026-12-28）
+  //   例：裏技集 →（過去問で使える裏技）→ 裏技の一覧。「もどる」もその画面を飛ばす
+  function onlyChild(f) {
+    if (!f || f.folders.length + f.units.length !== 1) return null;
+    return f.folders[0] || f.units[0];
+  }
+  function onlyUnit(f) { return f && !f.folders.length && f.units.length === 1 ? f.units[0] : null; }
+  function skipsOnly(subject) { return !!subject && subject !== TEIKI && !isPick(subject); }
+  function upFolder(subject, f) {
+    if (skipsOnly(subject)) while (f && onlyChild(f)) f = f.parent;
+    return f || null;
+  }
+
   function routeFromURL() {
     var q = new URLSearchParams(location.search);
     var r = { subject: null, folder: null, unit: null, topic: null, missing: "" };
@@ -353,8 +366,8 @@
     if (r.topic && r.subject === TEIKI) return [r.subject, null, null, isSmartFolder(r.folder) ? r.folder.parent : r.folder];
     if (isPick(r.subject)) return r.topic && !pickDirect(r.subject, r.unit) ? [r.subject, r.unit, null, null] : r.unit ? [r.subject, null, null, null] : [null, null, null, null];
     if (r.topic) return soloUnit(r.subject) === r.unit ? [r.subject, null, null, null] : [r.subject, r.unit, null, null];
-    if (r.unit) return [r.subject, null, null, r.folder];
-    if (r.folder) return [r.subject, null, null, r.folder.parent || null];
+    if (r.unit) return [r.subject, null, null, upFolder(r.subject, r.folder)];
+    if (r.folder) return [r.subject, null, null, upFolder(r.subject, r.folder.parent)];
     return [null, null, null, null];
   }
 
@@ -382,12 +395,13 @@
         : '<li aria-current="page">' + esc(r.subject) + "</li>");
     }
     var chain = folderChain(r.folder);
+    var hideUnit = skipsOnly(r.subject) && !!r.unit && onlyUnit(r.folder) === r.unit;   // フォルダの中の単元が1つだけなら、単元の名前は出さない
     chain.forEach(function (f, ci) {
-      items.push(r.unit || ci < chain.length - 1
+      items.push((r.unit && !(hideUnit && !r.topic)) || ci < chain.length - 1
         ? '<li><a href="' + esc(urlFor(r.subject, null, null, f)) + '" data-go="folder" data-fi="' + ci + '">' + esc(f.name) + "</a></li>"
         : '<li aria-current="page">' + esc(f.name) + "</li>");
     });
-    if (r.unit && r.unit !== soloUnit(r.subject)) {
+    if (r.unit && r.unit !== soloUnit(r.subject) && !hideUnit) {
       items.push(r.topic
         ? '<li><a href="' + esc(urlFor(r.subject, r.unit)) + '" data-go="unit">' + esc(r.unit.name) + "</a></li>"
         : '<li aria-current="page">' + esc(r.unit.name) + "</li>");
@@ -421,6 +435,14 @@
     // 5教科のフォルダのURLは、教科の画面のタブにする（前のURL・QRコードも同じ）
     if (isPick(r.subject) && r.folder && !r.unit && !r.missing) {
       history.replaceState({ app: true, depth: 1 }, "", urlFor(r.subject));
+      r = routeFromURL();
+    }
+    // 中身が1つだけのフォルダは、その中まで進む
+    if (skipsOnly(r.subject) && r.folder && !r.unit && !r.missing && onlyChild(r.folder)) {
+      var df = r.folder, du = null;
+      while (df && onlyChild(df)) { du = onlyUnit(df); if (du) break; df = df.folders[0]; }
+      var hs = history.state || {};
+      history.replaceState({ app: true, depth: depthOf(r.subject, du, null, df), fromParent: hs.fromParent }, "", urlFor(r.subject, du, null, df));
       r = routeFromURL();
     }
     document.body.setAttribute("data-subject", r.subject || "");
@@ -1300,6 +1322,7 @@
     var folderItem = function (f, fi) {
       var n = f.units.length, sub = f.folders.length;
       var note = sub ? sub + "フォルダ" + (n ? "・教材 " + n + "セット" : "") : (n ? "教材 " + n + "セット" : "これから入ります");
+      if (onlyUnit(f)) note = (isTop(f) ? "裏技 " : "教材 ") + f.units[0].topics.length + (isTop(f) ? "こ" : "つ");
       return '<li><button type="button" class="item-btn folder-btn' + (n || sub ? "" : " is-soon") + '" data-f="' + fi + '">' +
         '<span class="item-main"><span class="item-title"><span class="folder-icon" aria-hidden="true">📁</span>' + esc(f.name) + "</span>" +
         '<span class="item-note">' + note + "</span></span>" +
@@ -1590,7 +1613,8 @@
   }
 
   function renderTopics(r, notice, title) {
-    var html = notice + '<h1 class="screen-title">' + esc(title || r.unit.name) + '</h1><p class="screen-sub">開きたい' + (title ? "単元" : "教材") + 'をえらぼう</p><ul class="list">', head = "", level = "";
+    var isUra = r.unit.name === "過去問で使える裏技" && !!r.folder;
+    var html = notice + '<h1 class="screen-title">' + esc(title || (isUra ? r.folder.name : r.unit.name)) + '</h1><p class="screen-sub">開きたい' + (title ? "単元" : isUra ? "裏技" : "教材") + 'をえらぼう</p><ul class="list">', head = "", level = "";
     r.unit.topics.forEach(function (t, i) {
       // materials.json の「見出し」が変わる所で、見出しをはさむ（裏技集：数学の裏技／理科の裏技。2026-12-25）
       if (t.head && t.head !== head) { html += "</ul>" + '<h2 class="topic-head">' + esc(t.head) + '</h2><ul class="list">'; head = t.head; level = ""; }
