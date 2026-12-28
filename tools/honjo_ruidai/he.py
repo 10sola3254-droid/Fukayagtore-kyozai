@@ -105,7 +105,7 @@ def RO(ja, right, tail, why='', nth=4, seed=0, head='', alt=(), **kw):
     ix = _mix(ws, right + str(seed))
     if ix == list(range(len(ws))): ix = ix[1:] + ix[:1]
     low = lambda w: w if head or re.match(r"I\b|I'|[A-Z]\w+ [A-Z]", w) or w in PROPER else w[0].lower() + w[1:]
-    lab = [low(nk(ws[i])) for i in ix]
+    lab = [low(nk(ws[i])) if i == 0 else nk(ws[i]) for i in ix]
     q = '%s<br>%s<b>（</b> %s <b>）</b> %s' % (ja, head + ' ' if head else '', '　'.join('<span style="white-space:nowrap">%s. %s</span>' % (KANA[n], w) for n, w in enumerate(lab)), nk(tail))
     g = ix.index(nth - 1)
     fig = '<div class="ro">%s' % (('<div class="t">%s</div>' % kr(head)) if head else '')
@@ -117,7 +117,7 @@ def RO(ja, right, tail, why='', nth=4, seed=0, head='', alt=(), **kw):
     return x
 
 
-PROPER = {'Kyoto', 'Ken', 'Japan', 'English', 'Mr.', 'Ms.', 'Emi', 'Yuki', 'Tokyo'}
+PROPER = {'July', 'Hokkaido', 'Okinawa', 'Kyoto', 'Ken', 'Japan', 'English', 'Mr.', 'Ms.', 'Emi', 'Yuki', 'Tokyo'}
 
 
 def TY(name, key, *xs):
