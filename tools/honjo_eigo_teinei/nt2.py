@@ -36,10 +36,14 @@ tk.CSS += r"""
 """
 
 
+ORD = {'1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth', '5th': 'fifth', '10th': 'tenth', '15th': 'fifteenth', '20th': 'twentieth', '25th': 'twenty-fifth', '19th': 'nineteenth', '18th': 'eighteenth'}
+
+
 def kana(t):
     t = re.sub(r'<[^>]+>', ' ', t).replace('’', "'")
     t = re.sub(r'[(（〔]\s*[(（]?\s*[A-Z0-9]?\s*[)）]?\s*[)）〕]', ' ', t)      # (A)・〔 〕 は読まない
     t = re.sub(r'[¥￥]([\d,]+)', r'\1 yen', t)
+    t = re.sub(r'\b(\d+(?:st|nd|rd|th))\b', lambda m: ORD[m.group(1)], t)      # 序数（足りないときは ORD に足す）
     out = []
     for w in re.findall(ekana.WORD, t):
         if w.lower() in KFIX: out.append(KFIX[w.lower()]); continue
