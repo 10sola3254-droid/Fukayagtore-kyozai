@@ -131,12 +131,14 @@ R_(2026,'大問2 問2',[[.8,(4,12,57.2,90,83.2)]],[[(4,12,83.3,90,92.6)]])
 R_(2026,'大問3 問4',[[.6,(8,12.2,54.4,90,93)]],[[(9,12,9.4,90,36.4)]])
 R_(2026,'大問5 問4',[[.78,(14,12,47.5,90,82.8)]],[[(14,12,83,90,92.2)]])
 R_(2026,'大問5 問5',[[.58,(15,12,11.6,90,85)]],[[(15,12,85.1,90,90)]])
+exec(open('crops3.py',encoding='utf8').read())
 _c={}
 def pg(k,p,z=2.6):
     if (k,p) not in _c:
         q=pymupdf.open(f'src/{k}.pdf')[p-1];m=pymupdf.Matrix(1580/q.rect.width,1580/q.rect.width);x=q.get_pixmap(matrix=m,colorspace=pymupdf.csGRAY)
         a=np.frombuffer(x.samples,np.uint8).reshape(x.height,x.stride)[:,:x.width].astype(float)
         a=(np.clip((a-20)/(222-20),0,1)**(2.2 if k[0]=='n' else 1.5))*255 if k[0] not in 'kr' else np.clip((a-20)/(250-20),0,1)**1.8*255
+        for w_ in WHITE.get((k,p),[]): a[int(w_[1]/100*a.shape[0]):int(w_[3]/100*a.shape[0]),int(w_[0]/100*a.shape[1]):int(w_[2]/100*a.shape[1])]=255
         _c[(k,p)]=Image.fromarray(a.astype(np.uint8))
     return _c[(k,p)]
 def snap(P,y,x0,x1,W):
@@ -165,7 +167,7 @@ def img(key):
             z=1
             for bx in col:
                 if isinstance(bx,float): z=bx;continue
-                p,x0,y0,x1,y1=bx;P=pg(k,p);X0,X1=int(P.width*x0/100),int(P.width*x1/100)
+                p,x0,y0,x1,y1=bx;P=pg(k,p) if isinstance(p,int) else pg(*p);X0,X1=int(P.width*x0/100),int(P.width*x1/100)
                 b=P.crop((X0,snap(P,y0,X0,X1,.75),X1,snap(P,y1,X0,X1,.75)))
                 B.append(b if z==1 else b.resize((int(b.width*z),int(b.height*z)),Image.LANCZOS))
             w=max(b.width for b in B);c=Image.new('L',(w,sum(b.height for b in B)+10*(len(B)-1)),255);yy=0

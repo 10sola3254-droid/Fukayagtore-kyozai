@@ -59,7 +59,7 @@ def numline(xs,names):
     return ''.join(s)+'</svg>'
 def step(i,t,b): return f'<div class="sp"><div class="sh"><i class="k">{i}</i><b>{t}</b></div>{b}</div>'
 import crops
-MEMO={('2023年度 第2回','大問Ⅴ(ii)'):f'(i) の答え：a = {fr(1,4)}、b = 9',('2025年度 第1回','大問3(2)'):f'(1) の答え：a = {fr(1,4)}',('2026年度 第1回','大問3(2)'):'(1) の答え：直線 AB は y = −x + 6、A(3, 3)',('2026年度 第2回','大問3(2)'):f'(1) の答え：a = {fr(1,4)}、b = 4',('2024年度','大問5(2)'):f'(1) の答え：a = {fr(1,2)}',('2024年度 第2回','大問4(3)'):f'(2) の答え：正四角すいの体積は {fr("32√7",3)} cm<sup>3</sup>',('2025年度 第2回','大問3(3)'):f'(1) の答え：a = {fr(1,4)}',('2026年度 第1回','大問Ⅳ(iii)'):f'(i) の答え：a = {fr(1,2)}　　(ii) の答え：AB = 6√2',('2023年度 第1回','大問3(4)'):'(1) の答え：a = 1　　(3) の答え：D の x座標は −12',('2026年度 第1回','大問4(2)'):'(1) の答え：AC = 3',('2026年度 第1回','大問4(3)'):'(1) の答え：AC = 3',('2025年度 第2回','大問4(3)'):'(2) の答え：6√5（開いて一直線にした長さ。底辺 8 + 4 = 12、高さ 6）',('2023年度','大問5(3)'):'(2) の答え：C(9, 0)',
+MEMO={('2024年度 第1回','大問4(3)'):'(1) の答え：∠PDJ = 30°　　(2) の答え：PD = 8√3',('2026年度 第1回','大問Ⅴ(iii)'):'(i) の答え：AF = √41',('2023年度 第2回','大問Ⅴ(ii)'):f'(i) の答え：a = {fr(1,4)}、b = 9',('2025年度 第1回','大問3(2)'):f'(1) の答え：a = {fr(1,4)}',('2026年度 第1回','大問3(2)'):'(1) の答え：直線 AB は y = −x + 6、A(3, 3)',('2026年度 第2回','大問3(2)'):f'(1) の答え：a = {fr(1,4)}、b = 4',('2024年度','大問5(2)'):f'(1) の答え：a = {fr(1,2)}',('2024年度 第2回','大問4(3)'):f'(2) の答え：正四角すいの体積は {fr("32√7",3)} cm<sup>3</sup>',('2025年度 第2回','大問3(3)'):f'(1) の答え：a = {fr(1,4)}',('2026年度 第1回','大問Ⅳ(iii)'):f'(i) の答え：a = {fr(1,2)}　　(ii) の答え：AB = 6√2',('2023年度 第1回','大問3(4)'):'(1) の答え：a = 1　　(3) の答え：D の x座標は −12',('2026年度 第1回','大問4(2)'):'(1) の答え：AC = 3',('2026年度 第1回','大問4(3)'):'(1) の答え：AC = 3',('2025年度 第2回','大問4(3)'):'(2) の答え：6√5（開いて一直線にした長さ。底辺 8 + 4 = 12、高さ 6）',('2023年度','大問5(3)'):'(2) の答え：C(9, 0)',
 ('2024年度 第1回','大問Ⅴ(i)'):'※ 右はしが切れている所：「このとき、次の問いに答えなさい。」',('2024年度 第1回','大問Ⅴ(ii)'):'※ 右はしが切れている所：「このとき、次の問いに答えなさい。」',('2025年度 第1回','大問Ⅴ(ii)'):'※ 右はしが切れている所：「ただし、円周率を π とする。」',('2025年度 第1回','大問Ⅴ(iii)'):'※ 右はしが切れている所：「ただし」「最も短い糸の長さ」'}
 USED=set()
 def pq_(yr,no):
@@ -69,6 +69,8 @@ def Q(yr,no,t,fig,steps,a,nor,wide=False):
     a=ANS.get((yr,no),a)
     return f'<div class="uq"><div class="uh"><span class="yr">{yr}</span><b>{no}</b></div>{pq_(yr,no)}<div class="kl">裏技で解こう</div><div class="ub"><div class="uf">{fig}</div><div class="us">{"".join(step(i+1,*s) for i,s in enumerate(steps))}</div></div><div class="fin"><span class="chip">答え</span> <b class="ans big">{a}</b><span class="sum">ふつうの求め方：{nor}</span></div></div>'
 def card(t,body,when,ca): return f'<div class="cd1"><h3>裏技　{t}</h3>{body}<div class="wc"><div><b class="gr">こんなとき使う</b><br>{when}</div><div><b style="color:{RD}">気をつけよう</b><br>{ca}</div></div></div>'
+ONLY=lambda B:[(k,v) for k,v in B.items() if not ONLY_ or k[2] in ONLY_ or k[1]=='honjo']
+ONLY_=[a for a in sys.argv[1:] if a!='rika']   # 例 python3 ura.py yuurika jigu（作り直す裏技だけ）
 RIKA='rika' in sys.argv   # python3 ura.py rika → 理科（rdata.py）
 if RIKA:
     it=lambda t:t
@@ -83,14 +85,14 @@ def doc(sections): return '<!doctype html><html lang=ja><meta charset=utf-8><tit
 rep=[]
 with sync_playwright() as p:
     b=p.chromium.launch();g_=b.new_page(viewport={'width':1000,'height':1400})
-    for (sch,key,trick,ttl),qs in BOOKS2.items():
+    for (sch,key,trick,ttl),qs in ONLY(BOOKS2):
         bl=[it(CARD[trick])]+[it(x) for x in qs]
         open('ura.html','w').write(doc('<section class=pg style="height:auto;overflow:visible">'+''.join(f'<div class=bk style="flex:none">{x}</div>' for x in bl)+'</section>'))
         g_.goto('file:///home/claude/w/ura.html');g_.evaluate('document.fonts.ready')
         H=g_.evaluate('''()=>[...document.querySelectorAll('.bk')].map(e=>[e.getBoundingClientRect().height+8,[...e.querySelectorAll('.us,.uf,.cr,.cd1,.sp,.fin,.pw')].filter(x=>x.scrollWidth>x.clientWidth+2).length])''')
         for j,(h,o) in enumerate(H):   # 1ページに入らない問題は、少しだけ縮小する
             if h>985: z=max(.79,975/h);bl[j]=f'<div style="zoom:{z:.3f}">{bl[j]}</div>';H[j]=[h*z,o]
-        if RIKA and 985<H[0][0]+H[1][0]<=1260:   # カードだけのページを作らない
+        if (RIKA or trick in 'yuurika guusuu jigu kaikei kari touben hyoumen kaiten mannaka hachimen himo'.split()) and 985<H[0][0]+H[1][0]<=1260:   # カードだけのページを作らない
             z=975/(H[0][0]+H[1][0])
             for j in(0,1): bl[j]=f'<div style="zoom:{z:.3f}">{bl[j]}</div>';H[j]=[H[j][0]*z,H[j][1]]
         pgs=[[]];used=0
@@ -103,7 +105,7 @@ with sync_playwright() as p:
         rep.append((fn,len(qs),len(pgs),[round(h) for h,_ in H],sum(o for _,o in H)))
     # 解説・やさしい解説にはさむ「裏技のページ」（1問1ページ）
     import json
-    for (sch,key,trick,ttl),qs in BOOKS2.items():
+    for (sch,key,trick,ttl),qs in ONLY(BOOKS2):
         c_=it(CARD[trick])
         for x in qs:
             yr=re.search(r'<span class="yr">(.*?)</span><b>(.*?)</b>',x);x=it(x)

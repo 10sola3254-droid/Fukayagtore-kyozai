@@ -14,12 +14,12 @@ def num(no):
     if m: return d,ord(m[0])-ord('⑴')+1,{'②':2}.get(t[-1],0)
     return d,0,0
 INS=[]
-ORD='seisu ensui chokusen heikou taiseki seihoukei houbutsu tasuki tenbin seisankaku kaku'.split()
+ORD='yuurika guusuu jigu kaikei kari touben hyoumen kaiten hachimen himo mannaka seisu ensui chokusen heikou taiseki seihoukei houbutsu tasuki tenbin seisankaku kaku'.split()
 for f in glob.glob('ins/*.pdf'):
     k,y,n,t=os.path.basename(f)[:-4].split('|');INS.append((k,y,n,t,f))
 def key(k,y):
     Y=y[:4]
-    if k in('seichi','nousan'): r=re.search(r'第(\d)回',y)[1];return [f'{k}-{Y}-{r}-sugaku']
+    if k in('seichi','nousan','honjo'): r=re.search(r'第(\d)回',y)[1];return [f'{k}-{Y}-{r}-sugaku']
     if k=='tokyoseitoku': return [f'{k}-{Y}-sugaku']
     if k.startswith('rika'): return [f'K{Y}-rika']
     o=[]
