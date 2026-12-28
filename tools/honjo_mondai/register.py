@@ -50,7 +50,7 @@ def rows():
 def main():
     path = os.path.join(PUB, 'materials.json')
     lines = open(path, encoding='utf-8').read().split('\n')
-    keep = [l for l in lines if f'"フォルダ": "{SCHOOL}/' not in l]
+    keep = [l for l in lines if not re.search(rf'"フォルダ": "{SCHOOL}/20\d\d年度/', l)]   # 「数学の裏技」など、年度でないフォルダは残す
     last = max(i for i, l in enumerate(keep) if '"教科": "私立入試対策"' in l)
     if not keep[last].rstrip().endswith(','): keep[last] = keep[last].rstrip() + ','
     new = ['  ' + json.dumps(r, ensure_ascii=False) + ',' for r in rows()]
