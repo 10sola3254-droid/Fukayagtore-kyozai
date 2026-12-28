@@ -1178,3 +1178,16 @@ body.has-listen .pdf-pages { padding-bottom: calc(80px + env(safe-area-inset-bot
 .iq-now { flex: 1 1 0; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--c); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .sq-row .iq-tabs { flex: 0 1 200px; }
 @media print { .mt-row, .mt-head { display: none !important; } }
+
+/* 解説・やさしい解説の［⚡裏技］（2026-12-28） */
+.ura-open{flex:none;min-height:36px;padding:0 12px;display:flex;align-items:center;gap:4px;border:1.5px solid #C07000;border-radius:12px;background:#FFF6B3;color:#6B3F00;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.ura-open[hidden]{display:none}
+.ura-open small{min-width:20px;padding:0 5px;border-radius:999px;background:#6B3F00;color:#fff;font-size:12px;text-align:center}
+.ura-lead{margin:2px 4px 0;font-size:14px;font-weight:800;color:var(--ink-soft)}
+#uraPanel .ura-level{margin:8px 0 4px;padding:5px 12px}
+#uraPanel .ura-level b{font-size:16px}#uraPanel .ura-level span{font-size:13px}
+.ura-item{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 12px;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;line-height:1.4;text-align:left;cursor:pointer}
+.ura-item b{flex:none;min-width:88px;font-weight:800}.ura-item span{flex:1;font-weight:700}.ura-item i{flex:none;font-style:normal;font-size:20px;color:var(--ink-soft)}
+.ura-item:active{background:var(--c-soft)}
+.ura-all{display:block;width:100%;margin-top:10px;padding:11px;border:1.5px solid var(--c);border-radius:12px;background:#fff;color:var(--c);font:inherit;font-size:15px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+@media (max-width: 480px) { .nav-row:has(.ura-open:not([hidden])) .nav-open-t i { display: none; } }

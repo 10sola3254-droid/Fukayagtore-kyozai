@@ -2670,9 +2670,42 @@
     if (!r || NAV_SUBJECTS.indexOf(r.subject) < 0) return "";
     return '<div class="set-row nav-row" id="navRow" hidden>' +
       '<button type="button" class="nav-open" id="navOpen" aria-expanded="false" aria-controls="navPanel">' +
-      '<span class="nav-open-t">大問・番号へジャンプ</span><span class="nav-now" id="navNow"></span>' +
-      '<span class="nav-caret" aria-hidden="true">▾</span></button></div>' +
-      '<div class="nav-panel" id="navPanel" hidden></div>';
+      '<span class="nav-open-t">大問・番号<i style="font-style:normal">へジャンプ</i></span><span class="nav-now" id="navNow"></span>' +
+      '<span class="nav-caret" aria-hidden="true">▾</span></button>' +
+      '<button type="button" class="ura-open" id="uraOpen" aria-expanded="false" aria-controls="uraPanel" hidden></button></div>' +
+      '<div class="nav-panel" id="navPanel" hidden></div><div class="nav-panel" id="uraPanel" hidden></div>';
+  }
+  /* 解説・やさしい解説の［⚡裏技］（先生の指示：2026-12-28）：その年度の解説に入っている裏技の一覧（むずかしさ順）。選ぶとその裏技のページへ。
+     nav の裏技の行（小問 900〜）の [.., 名前, むずかしさ] を使う（tools/urawaza/ura_label.py）。いちばん下から、その学校の裏技集も開ける */
+  function uraFolderURL(r) {
+    var top = String((r.unit && r.unit.folder && r.unit.folder.path) || "").split("/")[0];
+    var fo = r.subject === "公立入試対策" ? "裏技集" : top + "/数学の裏技";
+    return "?subject=" + encodeURIComponent(r.subject) + "&folder=" + encodeURIComponent(fo) + "&unit=" + encodeURIComponent("過去問で使える裏技");
+  }
+  function setupUra(mp, r, groups, jumpTo) {
+    var btn = document.getElementById("uraOpen"), panel = document.getElementById("uraPanel");
+    if (!btn || !panel) return null;
+    var list = ((mp && mp.nav) || []).filter(function (m) { return m[3] >= 900 && m[5]; });
+    if (!list.length) return null;
+    var names = Object.keys(URA_LEVELS), html = '<p class="ura-lead">この解説に入っている裏技</p>';
+    names.forEach(function (nm) {
+      var lv = URA_LEVELS[nm][0], a = list.filter(function (m) { return m[6] === lv; });
+      if (!a.length) return;
+      html += '<h3 class="ura-level lv' + lv + '"><b>' + esc(nm) + "</b><span>" + esc(URA_LEVELS[nm][1]) + "</span></h3>" + a.map(function (m) {
+        return '<button type="button" class="ura-item" data-u="' + list.indexOf(m) + '"><b>' + esc((groups.filter(function (g) { return g.d === m[2]; })[0] || { label: "大問" + m[2] }).label) + " " + esc(String(m[4]).replace(/^⚡|の裏技$/g, "")) + "</b><span>" + esc(m[5]) + '</span><i aria-hidden="true">›</i></button>';
+      }).join("");
+    });
+    panel.innerHTML = html + '<a class="ura-all" href="' + esc(uraFolderURL(r)) + '">裏技集をひらく（全部の年度）</a>';
+    btn.innerHTML = '<span aria-hidden="true">⚡</span>裏技<small>' + list.length + "</small>";
+    btn.setAttribute("aria-label", "この解説に入っている裏技 " + list.length + "こ");
+    btn.hidden = false;
+    function setOpen(on) { panel.hidden = !on; btn.setAttribute("aria-expanded", String(on)); }
+    btn.addEventListener("click", function () { setOpen(panel.hidden); });
+    panel.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-u]");
+      if (b) { setOpen(false); jumpTo(list[Number(b.getAttribute("data-u"))]); }
+    });
+    return { close: function () { setOpen(false); }, has: function (t) { return panel.contains(t) || btn.contains(t); } };
   }
   // 大問ごとにまとめる：[{d, label, page, y, items:[{s, label, page, y}]}]
   function navModel(mp) {
@@ -2779,15 +2812,19 @@
         hold = { gi: gi, si: si, y: window.scrollY };
         show();
       }
-      openBtn.addEventListener("click", function () { setOpen(panel.hidden); });
+      var ura = setupUra(mp, r, groups, function (m) {
+        groups.forEach(function (g, gi) { if (g.d === m[2]) g.items.forEach(function (it, si) { if (it.s === m[3]) jump(gi, si); }); });
+      });
+      openBtn.addEventListener("click", function () { if (ura) ura.close(); setOpen(panel.hidden); });
       panel.addEventListener("click", function (e) {
         var b = e.target.closest("[data-g]");
         if (b) jump(Number(b.getAttribute("data-g")), Number(b.getAttribute("data-s")));
       });
       function outside(e) {
         if (!panel.hidden && !panel.contains(e.target) && !openBtn.contains(e.target)) setOpen(false);
+        if (ura && !ura.has(e.target)) ura.close();
       }
-      function esc2(e) { if (e.key === "Escape") setOpen(false); }
+      function esc2(e) { if (e.key === "Escape") { setOpen(false); if (ura) ura.close(); } }
       var raf = 0;
       function onScroll() {
         if (raf) return;
