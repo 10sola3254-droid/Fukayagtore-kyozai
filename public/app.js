@@ -872,7 +872,7 @@
     "中1 藤沢中 英語": [[76, "Unit 7　現在進行形・感嘆文"], [84, "Real Life English 3　道案内"], [86, "Unit 8　want to ～・look"], [94, "Real Life English 4・Stage Activity 2"], [98, "Unit 9　過去形"], [106, "Real Life English 5　絵はがき"], [108, "Unit 10　was・were・There is ～"], [116, "Real Life English 6・Stage Activity 3"]],
     "中1 幡羅中 英語": [[47, "Unit 8　want to ～・look"], [51, "Unit 9　過去形"], [57, "Unit 10　was・were・There is ～"], [63, "Real Life English 6・文法チェック"]],
     "中1 上柴中 英語": [[105, "Unit 8　want to ～・look"], [117, "Real Life English 4・長文（My Life in Japan 5・Active Reading 3）"], [120, "Unit 9　過去形"], [132, "Real Life English 5・文法のまとめ7・長文（My Life in Japan 6・Active Reading 4）"], [136, "Unit 10　was・were・There is ～"], [148, "Real Life English 6・文法のまとめ8・長文・Let's Read"]],
-    "中2 上柴中 英語": [[70, "Unit 5　be動詞＋形容詞＋that・think that"], [78, "Unit 6　比較（-er・-est・more・most・better・best・as ～ as）"], [92, "Real Life English 6・Stage Activity 2・読解のコツ"]], "中2 藤沢中 英語": [[78, "Unit 6　比較（-er・-est・more・most・better・best・as ～ as）"], [92, "Real Life English 6・Stage Activity 2・読解のコツ"]],   // 英語の学校ワーク（2026-12-25）
+    "中2 上柴中 英語": [[70, "Unit 5　be動詞＋形容詞＋that・think that"], [78, "Unit 6　比較（-er・-est・more・most・better・best・as ～ as）"], [92, "Real Life English 6・Stage Activity 2・Let's Read 2・読解のコツ"]], "中2 藤沢中 英語": [[78, "Unit 6　比較（-er・-est・more・most・better・best・as ～ as）"], [92, "Real Life English 6・Stage Activity 2・読解のコツ"]],   // 英語の学校ワーク（2026-12-25）
     "中2 上柴中": [[86, "天気"], [106, "電気"]], "中2 江南中": [[86, "天気"], [106, "電気"]],
     "中2 川本中": [[71, "天気"], [92, "電気"]], "中2 三尻中": [[71, "天気"], [92, "電気"]],
     "中2 藤沢中": [[76, "天気"], [98, "電気"]], "中2 明戸中": [[52, "天気"], [60, "電気"]],
@@ -891,7 +891,7 @@
     "中2 南中 国語": KOKU_K2Y,
     "中2 江南中 国語": [[83, "坊っちゃん"], [96, "夏の葬列"], [114, "学ぶ力"], [118, "話し合い・文法"], [123, "漢字"], [124, "豚・走れメロス"]],
     // 英語の学校ワーク：「学校 英語」（Here We Go! 準拠。2026-12-25 先生の指示：解説を作成・発音をのせる）
-    "中1 三尻中 英語": [[70, "Daily Life 3　時刻"], [72, "Daily Life 4　道案内・How long"], [80, "Unit 7　過去形・感嘆文・was／were"], [94, "Unit 8　現在進行形・過去進行形"]],
+    "中1 三尻中 英語": [[70, "Daily Life 3　時刻"], [72, "Daily Life 4　道案内・How long・疑問詞・他者紹介"], [80, "Unit 7　過去形・感嘆文・was／were"], [92, "Daily Life 5　イベントの案内"], [94, "Unit 8　現在進行形・過去進行形"], [103, "現在と過去の文・Let's Read 2"], [107, "You Can Do It! 3　学校の紹介"]],
     // 社会：「学校 地理／歴史」
     "中2 上柴中 歴史": [[26, "5章 開国と近代日本の歩み"], [52, "6章 二度の世界大戦と日本"]],
     "中2 三尻中 歴史": [[2, "4章 近世の日本"], [26, "5章 開国と近代日本の歩み"]],

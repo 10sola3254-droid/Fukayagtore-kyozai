@@ -5,5 +5,5 @@ GRADE, SUBJ, BOOK = "中2", "英語", "学校ワーク"
 import rk; rk.U.clear()      # 学校ワークごとに単元表を分ける
 import w_e2k as _w
 UNITS, ROWS = rk.units(), rk.rows()
-# 学校ごとに入れる単元。None＝全部。藤沢中は Unit 6（p.78〜98）だけ同じワーク。Let's Read 2（p.96〜97）は教科書の本文が手元に来てから作る
+# 学校ごとに入れる単元。None＝全部。藤沢中は Unit 6（p.78〜98）だけ同じワーク。Let's Read 2（p.96〜97）は2026-12-28に追加（教科書の本文がないと決まらない所は、さがし方をのせた）
 SCHOOLS = {"中2 上柴中": None, "中2 藤沢中": [u[0] for u in UNITS if int(u[0]) >= 78]}

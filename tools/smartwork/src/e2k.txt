@@ -356,6 +356,67 @@ We become serious / [when] it's [necessary]. = 私たちは真剣になります
 There are / [always] smiles / in our school. = あります / いつも笑顔が / 私たちの学校には !「笑顔の絶えない」→「いつも笑顔がある」と言いかえる。always＝いつも
 [It's] also fun / to [practice] / for the sports day. = ～も楽しいです / 練習することは / 運動会のために !主語は「運動会のために練習すること」。It's … to ～＝～することは…だ。to のあとは動詞のもとの形 practice
 The chorus contest is / [popular] / in Japanese schools. = 合唱コンクールは～です / 人気がある / 日本の学校で !「盛んだ」→「人気がある」と言いかえる。popular＝人気がある
+== 96|Let's Read 2 A Glass of Milk|p.96〜97|23-24|貧しい少年にコップ1杯の牛乳をあげた女性が、年をとって病気になり、医師になった少年に助けられる話。\n[[a glass of ～]]＝コップ1杯の～、[[be about to ～]]＝今にも～しようとしている、[[be afraid to ～]]＝～するのがこわい。
+@23:222 語句 #voc L=(1),(2),(3),(4),(5),(6),(7),(8),(9),(10) b=363 | 59,258 181,258 302,258 426,258 551,258 59,320 181,320 302,320 426,320 551,320
+coin = [コイン、硬貨] #ej
+earn = [（お金を）かせぐ] #ej
+knock = [ノックする、たたく] #ej
+well-off = [裕福な] #ej
+door-to-door = [家から家へ、一軒一軒] #ej
+[sell] = …を売る !sell＝売る。過去形・過去分詞は sold
+[poor] = 貧しい !poor＝貧しい
+[few] = 少しの !a few ～＝「少しの～」（数えられるもの）
+[once] = かつて、昔 !once＝かつて、昔。「1度」という意味もある
+[herself] = 彼女自身 !herself＝彼女自身
+@23:380 表現A #nt | 44,407 44,461 44,514
+There were / [a] [few] students / in the classroom. = いました / 少数の生徒が / 教室に !a few ＋ 複数形＝「少しの～」
+I drink / a [glass] [of] orange juice / every day. = 私は飲みます / コップ1杯のオレンジジュースを / 毎日 !a glass of ～＝「コップ1杯の～」
+Tom was / [about] [to] open the door / then. = トムは～していました / 今にもドアを開けようと / そのとき !be about to ＋ もとの形＝「今にも～しようとしている」
+@23:568 本文A #nt b=632 | 44,594 44,618
+>（例）学校に通うお金をかせぐ（ために）・キャンディー（を売っていた） | 少年は貧しく、学校に通うお金のために、家から家へキャンディーを売り歩いていた。言葉は教科書 p.84 の本文で確かめよう。
+>（例）裕福（ではなかったが）・コップ1杯の牛乳（を持ってきた） | well-off＝裕福な。女性も裕福ではなかったが、おなかをすかせた少年に a glass of milk を持ってきた。
+@23:711 語句 #voc L=(1),(2),(3),(4),(5),(6),(7),(8),(9),(10) b=853 | 59,747 181,747 302,747 426,747 551,747 59,808 181,808 302,808 426,808 551,808
+kindness = [親切] #ej
+reply = [返事をする、答える] #ej
+[pocket] = ポケット
+[money] = 金、通貨
+[pay] = （代金などを）払う !pay＝払う。過去形・過去分詞は paid
+[wonder] = 思いをめぐらす、～だろうかと思う
+[hope] = …を望む !hope＝望む、願う
+[left] = leave の過去形 !leave（去る、出発する）→ left
+[strong] = 強い、じょうぶな
+[before] = …する前に
+@23:869 表現B #nt | 44,896 44,949
+Ken gave the cats milk / [with] a [smile]. = 健はネコたちにミルクをやりました / ほほえみながら !with a smile＝「ほほえみながら、にっこり笑って」
+Are you / [doing] [well]? = あなたは～ですか / 順調にやって !do well＝「順調にやっている、うまくいく」。Are があるので ing 形
+@23:976 本文B #nt | 44,1004 44,1031
+You don't / [have] to [pay]. = あなたは～ない / 払う必要が !don't have to ～＝「～する必要はない」。女性の「親切にお金はいらない」という気持ち
+When the boy [left] / the woman's house, / he felt [strong]. = 少年が出たとき / 女性の家を / 彼は強くなったと感じました !（例）leave の過去形は left、feel の過去形は felt。felt のうしろの言葉は、教科書 p.85 の本文で確かめよう
+@24:182 語句 #voc L=(1),(2),(3),(4),(5),(6),(7),(8),(9),(10) b=319 | 54,217 182,217 305,217 431,217 554,217 54,277 182,277 305,277 431,277 554,277
+operation = [手術] #ej
+envelope = [封筒] #ej
+ill = [病気の、ぐあいが悪い] #ej
+alive = [生きて（いる）] #ej
+paid = [支払い済みの] #ej
+[note] = メモ、覚え書き
+[send] = （～に）…をおくる !send＝送る。過去形・過去分詞は sent
+[wake] = 目が覚める !wake（up）＝目が覚める。過去形は woke
+[afraid] = こわがって
+[inside] = 内側に、内部に
+@24:353 表現C #nt | 38,380 38,438 38,494 38,551 38,609
+I / [woke] [up] / at five / this morning. = 私は / 目が覚めました / 5時に / 今朝 !wake up＝「目が覚める」。過去形は woke up
+Five years / [went] [by]. = 5年が / 過ぎました !go by＝「（時が）過ぎる」。過去形は went by。passed by でもよい
+I'll pay / [in] [full] today. = 私が払います / 今日は全部 !pay in full＝「全額を払う」。教科書の Paid in full と同じ言い方
+I'm / [afraid] [to] touch dogs. = 私は～です / イヌをさわるのがこわい !be afraid to ～＝「～するのがこわい」
+Let's meet / [in] [front] of the station / at ten. = 会いましょう / 駅の前で / 10時に !in front of ～＝「～の前で」
+@24:685 本文C #nt b=752 | 38,711 38,740
+>（例）大きな病院（の医者たちは）・手術（しなければならなかった） | 倒れた女性は、市の大きな病院（a big hospital）に送られ、すぐに手術（operation）を受けた。言葉は教科書 p.86 の本文で確かめよう。
+>（例）封筒（の中には）・メモ（が入っていた） | 医師は女性に封筒（envelope）を渡した。中には「コップ1杯の牛乳で、全部支払い済み」と書いたメモ（note）が入っていた。
+@24:789 本文D #nt b=1045 | 38,815 38,876 38,935 38,995
+>教科書 p.86 から、場所を書く | 「女性はどこで倒れましたか」。教科書 p.86 で fell down（fall down の過去形）のある文をさがし、[[She fell down ＋ 場所.]] の形で答える。
+>教科書 p.86 から、人を書く | 「だれが女性を市の大きな病院に送りましたか」。教科書 p.86 で sent（send の過去形）の[[前にある言葉]]（主語）をさがし、[[～ did.]] の形で答える。
+>（例）Because she had no money to pay. | 「なぜ女性は封筒を開けるのがこわかったのですか」。手術のお金を払えないと思ったから。Why には Because ～ で答える。
+>（例）He was the boy. | 「医師が女性の部屋に来ました。その医師はだれでしたか」。昔、女性に牛乳をもらった、あの少年だった。
 == 98|読解のコツ④ 資料と合わせて読む（ABC Sports Gym）|p.98|25-25|チラシ・表・地図を読む問題。[[見出し]]（Program・Campaign・Monthly Fee・Access）を手がかりに、聞かれていることが書いてある所をさがす。
 @25:140 読解 #read b=1055 L=(1),(2)①,(2)②,(2)③,(2)④,(2)⑤
 P The biggest sports gym / in Midori City / will open / on April 15. = いちばん大きなスポーツジムが / みどり市で / 開きます / 4月15日に
