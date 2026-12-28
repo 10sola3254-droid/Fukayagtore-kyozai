@@ -56,7 +56,7 @@ def t6(a, b):
 def t7(a, p, q):
     y1, y2 = a * p * p, a * q * q; v = Fr(y2 - y1, q - p); ck(v == a * (p + q))
     return X(r'関数 \(y=%sx^{2}\) で，\(x\) の値が %d から %d まで増加するときの変化の割合を求めなさい。' % ('-' if a == -1 else a, p, q), str(v).replace('-', '−'), [
-        S('増加量を求めてわる', [(r'x=%d\to y=%d' % (p, y1), ''), (r'x=%d\to y=%d' % (q, y2), ''), (r'\dfrac{%d-%s}{%d-%d}=\dfrac{%d}{%d}=%d' % (y2, '(%d)' % y1 if y1 < 0 else y1, q, p, y2 - y1, q - p, v), 'y の増加量 ÷ x の増加量'.replace('÷', '／') if False else '分子が y の増加量')], '<p>速い方法：a(p＋q)＝%s×(%d＋%d)＝%s</p>' % (ja(a), p, q, ja(int(v))))], 26)
+        S('増加量を求めてわる', [(r'x=%d\to y=%d' % (p, y1), ''), (r'x=%d\to y=%d' % (q, y2), ''), (r'\dfrac{%d-%s}{%d-%d}=\dfrac{%d}{%d}=%d' % (y2, '(%d)' % y1 if y1 < 0 else y1, q, p, y2 - y1, q - p, v), '分子が y の増加量')], '<p>速い方法：a(p＋q)＝%s×(%d＋%d)＝%s</p>' % (ja(a), p, q, ja(int(v))))], 26)
 
 
 def t8(N, p, k):
@@ -309,7 +309,7 @@ def z2(h, R_, full=True):
 def z3(h, R_, full=True):
     l, r, h2, r2 = cone(h, R_); t = h2 / h
     return X((Q6(h, R_) if full else '') + ('大球の半径は %s cm です。' % m(F(r)) if full else '') + '小球の半径を求めなさい。', m(F(r2)) + ' cm', [
-        S('上に残る小さい円すい', [(r'%d-%s\times2=%s' % (h, F(r), F(h2)), '残りの高さ'), (r'%s:%d=%d:%d' % (F(h2), h, t.numerator, t.denominator), 'もとの円すいとの相似比')] if True else [], '<p>大球の上の円すい（黄色）は、もとの円すいと相似。</p>', fig_co(h, R_, 3), 44),
+        S('上に残る小さい円すい', [(r'%d-%s\times2=%s' % (h, F(r), F(h2)), '残りの高さ'), (r'%s:%d=%d:%d' % (F(h2), h, t.numerator, t.denominator), 'もとの円すいとの相似比')], '<p>大球の上の円すい（黄色）は、もとの円すいと相似。</p>', fig_co(h, R_, 3), 44),
         S('球の半径も同じ比', [(r'%s\times%s=%s' % (F(r), F(t), F(r2)), '大球の半径の %d分の%d' % (t.denominator, t.numerator))])], 36, fig_co(h, R_) if full else '', 36)
 
 
