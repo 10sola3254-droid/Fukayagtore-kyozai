@@ -303,6 +303,8 @@ def build(school, key, out):
                      body=("#", b0, b1), keep=keep, cards=meta["cards"], legend=meta["legend"], conj=meta.get("conj", []),
                      allring=meta.get("allring", []), fade=meta.get("fade", True), ctx=meta.get("ctx", 1),
                      memo=memo, memo_cols=2, memo_wide=True, memo_size=7.8, bottom=22 + 46 * rows if memo else 8)
+            if sum(1 for m in mk if m[2] == pi and m[1] == "hl") < getattr(d, "MINHL", 1):   # 根拠の印がない（少ない）ページ：うすくしない（「読まなくてよい」とまちがえる）
+                c["fade"] = False
             if wide:
                 c.update(memo_cols=3 if len(memo) > 3 else None, memo_wide=False, bottom=(30 + 44 * (-(-len(memo) // 3)) if len(memo) > 3 else 100) if memo else 10)
                 if not c["memo_cols"]:
