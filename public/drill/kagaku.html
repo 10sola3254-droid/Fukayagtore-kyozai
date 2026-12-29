@@ -40,6 +40,8 @@ button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .side.hl{border-color:#ffd84a}
 .side h3{flex:none;margin:0 0 3px;text-align:center;color:#dfe7f6;font-size:14px;line-height:1.3}
 .box{flex:1;min-height:0;display:flex;flex-wrap:wrap;gap:5px;align-content:stretch}
+.sides:not(.col):not(.wr) .box{flex-flow:column nowrap}
+.pl{flex:none;align-self:center;color:#ffd84a;font-weight:800;font-size:24px;line-height:.8}
 .mol{flex:1 1 auto;background:#fff;border-radius:10px;padding:3px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;max-width:100%}
 .mol .nm{font-size:14px;font-weight:700;color:var(--mut);line-height:1.25;text-align:center}
 .mol .nm b{font-size:20px;color:var(--pu);margin-right:4px}
@@ -118,10 +120,11 @@ dialog::backdrop{background:#0b1430a8}
   .txt{padding:7px 11px}.txt h2{font-size:17px}.txt h2 small{display:none}.txt p{font-size:15.5px;line-height:1.45}.txt .key{font-size:14px;line-height:1.4;margin-top:4px;padding:3px 8px}
   .fig{padding:5px;gap:3px}.sides{gap:3px}.side{padding:3px}.side h3{font-size:12px;margin:0 0 1px}.ar{font-size:20px}
   .mol{padding:2px 3px;gap:1px}.mol .nm{font-size:12px}.mol .nm b{font-size:17px;margin-right:3px}
+  .pl{font-size:16px}
   .cnt{gap:4px}.cnt .st{font-size:13px;padding:0 6px}.at{flex-basis:30%;font-size:12px;gap:5px;padding:0 3px;border-width:1.5px}.cnt.four .at{flex-basis:40%}.at svg{width:24px;height:24px}.at b{font-size:18px}.at .mk{font-size:15px}
   .dots{display:none}.txt .no{display:inline}.nav{padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.nav button{min-height:50px}.nav .sub{font-size:14px}
 }
-@media (max-width:699px) and (orientation:portrait) and (max-height:640px){.txt .key,.four .st{display:none}.nav button{min-height:46px}.pick button,.tabs button{min-height:36px}}
+@media (max-width:699px) and (orientation:portrait) and (max-height:640px){.work.four{grid-template-rows:auto auto minmax(275px,1fr) auto}.mol .nm{font-size:11px;line-height:1.1}.mol .nm b{font-size:15px}.txt .key,.cnt.four .st{display:none}.nav button{min-height:46px}.pick button,.tabs button{min-height:36px}}
 /* 横向き：左に説明と原子の数、右にモデル図 */
 @media (orientation:landscape) and (min-width:600px){
   .work{grid-template-columns:minmax(250px,35%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pick fig" "txt fig" "cnt fig"}
@@ -133,7 +136,7 @@ dialog::backdrop{background:#0b1430a8}
   .txt{padding:6px 10px}.txt h2{font-size:16px}.txt p{font-size:15px}.txt .key{font-size:14px;margin-top:3px}
   .cnt{gap:4px}.cnt .st{font-size:13px;padding:0 6px}.at{font-size:12px;gap:4px;padding:1px 4px}.at svg{width:24px;height:24px}.at b{font-size:17px}
   .nav{padding:4px 10px calc(4px + env(safe-area-inset-bottom))}.nav button,.dots button{min-height:42px}
-  .eq{font-size:18px}.fig{padding:5px;gap:3px}.mol .nm{font-size:13px}.mol .nm b{font-size:17px}.step{padding-top:4px}.step button{width:42px;height:40px}
+  .eq{font-size:18px}.fig{padding:5px;gap:3px}.mol .nm{font-size:13px}.mol .nm b{font-size:17px}.mol{padding:1px 4px;gap:0}.pl{font-size:15px}.side h3{font-size:12px;margin:0}.side{padding:3px}.box{gap:3px}.step{padding-top:4px}.step button{width:42px;height:40px}
 }
 @media (orientation:landscape) and (max-height:680px){.txt h2{font-size:18px}.txt h2 small{display:none}.txt p{font-size:17px;line-height:1.45}.txt .key{font-size:15px}}
 @media (orientation:landscape) and (max-height:480px){.txt .key{display:none}.txt h2{font-size:15px}.txt p{font-size:14px}.pick .pt{padding:2px 6px}}
@@ -194,7 +197,7 @@ const RX=[
  ["完成！","","化学反応式が完成しました！マグネシウム原子2個と酸素分子1個から酸化マグネシウム2個ができます。","完成式: 2Mg ＋ O₂ ➔ 2MgO",{Mg:2,O2:1},{MgO:2},"","LR"]]},
 {n:"酸化銀の熱分解",e:"2Ag₂O ➔ 4Ag ＋ O₂",c:"分解",b:"テスト超頻出",d:"黒色の酸化銀(Ag₂O)を試験管で加熱すると、白・銀色の銀(Ag)と酸素(O₂)に分解します。",
  co:["黒色の酸化銀 (Ag₂O)","白・銀色の銀 (Ag)","生成した銀(Ag)はこすると金属光沢が出て、電流を通す！"],
- ex:["【色の変化】元々: 酸化銀（黒色） ➔ 加熱後: 銀（白・銀色）","【実験注意①】試験管の口を底より少し下げる（生じた液体が加熱部に流れて試験管が割れるのを防ぐため）。","【実験注意②】火を消す前にガラス管を水から抜き取る（水が逆流して試験管が割れるのを防ぐため）。"],
+ ex:["【色の変化】元々: 酸化銀（黒色） ➔ 加熱後: 銀（白・銀色）","【実験注意】火を消す前にガラス管を水から抜き取る（水が逆流して試験管が割れるのを防ぐため）。"],
  s:[["式を並べる","酸化銀 ➔ 銀 ＋ 酸素","酸化銀を加熱すると分解して銀と酸素ができます。まず1つずつ並べます。","左: Ag₂O ➔ 右: Ag ＋ O₂",{Ag2O:1},{Ag:1,O2:1},"",""],
  ["数をかぞえる","左右の原子数を比較","AgとOの数を数えます。右の O は2個ですが、左の O は1個しかありません！","左: Ag=2, O=1 ／ 右: Ag=1, O=2 （左の O が1個不足）",{Ag2O:1},{Ag:1,O2:1},"O","L"],
  ["O（酸素）を追加する","左に O 原子を1個足してみる","O の数を合わせるため、まず左に O 原子を1個追加してみます！","左: Oが2個になった！ ※酸化銀として増やす必要があります",{Ag2O:1,O_single:1},{Ag:1,O2:1},"O","L"],
@@ -212,7 +215,7 @@ const RX=[
  ["完成！","","左右の Na=2, H=2, C=2, O=6 がすべて完璧に一致しました！これで化学反応式の完成です。","完成式: 2NaHCO₃ ➔ Na₂CO₃ ＋ CO₂ ＋ H₂O",{NaHCO3:2},{Na2CO3:1,CO2:1,H2O:1},"","LR"]]},
 {n:"酸化銅の還元（炭素）",e:"2CuO ＋ C ➔ 2Cu ＋ CO₂",c:"還元",b:"標準実験",d:"黒色の酸化銅(CuO)と炭素粉末(C)を混ぜて加熱すると、酸素が奪われて赤褐色の銅(Cu)と二酸化炭素(CO₂)ができます。",
  co:["黒色の酸化銅 (CuO) ＋ 黒色の炭素 (C)","せきかっ色（赤褐色）の銅 (Cu)","発生した二酸化炭素(CO₂)により石灰水が白く濁る！"],
- ex:["【色の変化】元々: 酸化銅（黒色） ➔ 反応後: 銅（せきかっ色 / 赤褐色）","【還元と酸化】酸化銅(CuO)は「還元」されて銅(Cu)に、炭素(C)は「酸化」されて二酸化炭素(CO₂)になる。","【実験注意①】ガラス管を試験管の底よりも下げる（発生した液体が加熱部に流れて試験管が割れるのを防ぐため）。","【実験注意②】火を消す前にガラス管を石灰水から抜き取る（石灰水が逆流して試験管が割れるのを防ぐため）。"],
+ ex:["【色の変化】元々: 酸化銅（黒色） ➔ 反応後: 銅（せきかっ色 / 赤褐色）","【還元と酸化】酸化銅(CuO)は「還元」されて銅(Cu)に、炭素(C)は「酸化」されて二酸化炭素(CO₂)になる。","【実験注意】火を消す前にガラス管を石灰水から抜き取る（石灰水が逆流して試験管が割れるのを防ぐため）。"],
  s:[["式を並べる","酸化銅 ＋ 炭素 ➔ 銅 ＋ 二酸化炭素","酸化銅を炭素で還元して銅と二酸化炭素を作ります。まず1つずつ並べます。","左: CuO ＋ C ➔ 右: Cu ＋ CO₂",{CuO:1,C:1},{Cu:1,CO2:1},"",""],
  ["数をかぞえる","左右の原子数を比較","原子の数を数えます。右の O は2個ですが、左の O は1個しかありません！","左: Cu=1, C=1, O=1 ／ 右: Cu=1, C=1, O=2 （左の O が1個不足）",{CuO:1,C:1},{Cu:1,CO2:1},"O","L"],
  ["O（酸素）を追加する","左に O 原子を1個足してみる","O の数を合わせるため、まず左に O 原子を1個追加してみます！","左: Oが2個になった！ ※酸化銅として増やす必要があります",{CuO:1,C:1,O_single:1},{Cu:1,CO2:1},"O","L"],
@@ -243,16 +246,18 @@ const EX=[
 const $=id=>document.getElementById(id), TABS=[["step","💡 ステップ"],["ex","🧪 練習10"],["gal","🎨 図鑑"],["tip","🔬 暗記"]];
 const S={tab:"step",r:0,i:0,free:false,q:0,L:{},R:{}};
 const MARU="①②③④⑤⑥", atoms=k=>MOL[k][2].split(" ");
-function atomG(a,x,f){const t=ATOM[a];return `<g transform="translate(${x},0)"><circle r="${t[4]}" fill="${t[1]}" stroke="${f?"#F59E0B":t[3]}" stroke-width="${f?5:2}"/><text y="5" text-anchor="middle" font-size="15" font-weight="800" font-family="sans-serif" fill="${t[2]}">${a}</text></g>`}
-function molSVG(k,f,cls,pop){const as=atoms(k);let x=0,g="";as.forEach((a,i)=>{if(i)x+=as.length>3?33:35;const c=atomG(a,x,a===f);g+=pop&&a!=="O"?c.replace(/^(<g [^>]*>)(.*)<\/g>$/,'$1<g class="join">$2</g></g>'):c});const w=x+46;return `<svg class="${cls||""}" style="--w:${w};--h:46" viewBox="-23 -23 ${w} 46" role="img" aria-label="${MOL[k][1]}のモデル">${g}</svg>`}
+function atomG(a,x,f,sq){const t=ATOM[a];return `<g transform="translate(${x},0)"><circle r="${t[4]}" fill="${t[1]}" stroke="${f?"#F59E0B":t[3]}" stroke-width="${f?5:2}"/>${sq?'<rect x="-11" y="-11" width="22" height="22" rx="2" fill="none" stroke="#fff" stroke-width="2.5"/>':""}<text y="5" text-anchor="middle" font-size="15" font-weight="800" font-family="sans-serif" fill="${t[2]}">${a}</text></g>`}
+// add＝足した O の部屋（O に□の印）。pop＝ほかの原子がくっつく動きを出す
+function molSVG(k,f,cls,pop,add){const as=atoms(k);let x=0,g="";as.forEach((a,i)=>{if(i)x+=ATOM[as[i-1]][4]+ATOM[a][4]+2;const c=atomG(a,x,a===f,add&&a==="O");g+=pop&&a!=="O"?c.replace(/^(<g [^>]*>)(.*)<\/g>$/,'$1<g class="join">$2</g></g>'):c});const w=x+46;return `<svg class="${cls||""}" style="--w:${w};--h:46" viewBox="-23 -23 ${w} 46" role="img" aria-label="${MOL[k][1]}のモデル">${g}</svg>`}
 const fmt=o=>Object.keys(o).map(k=>(o[k]>1?`<em>${o[k]}</em>`:"")+MOL[k][0]).join(" ＋ ");
 function count(o){const c={};for(const k in o)atoms(k).forEach(a=>c[a]=(c[a]||0)+o[k]);return c}
 const room=(k,n,svgs)=>`<div class="mol"><div class="nm"><b>${n>1?n:""}${MOL[k][0]}</b>${MOL[k][1]}</div><div class="ms">${svgs}</div></div>`;
-// sp（部屋を分けたまま見せる）＝{k:分子, pop:くっつく動きを出すか, on:この段で注目するか}：ふえた1個を、③で O を置いた部屋にそのまま入れる
-function sideHTML(o,f,prev,sp){return Object.keys(o).map(k=>{const n=o[k]-(sp&&sp.k===k?1:0);return room(k,n,Array.from({length:n},(_,j)=>molSVG(k,sp&&sp.on?"":f,!sp&&prev&&j>=(prev[k]||0)?"new":"")).join(""))}).join("")+(sp?room(sp.k,1,molSVG(sp.k,f,"",sp.pop)):"")}
-// ③「O を1個足す」の次の2つの段（分子にする → もう片方を合わせる）は、部屋を分けたままにする。完成で1つにまとめる
-function split(r,i){const st=RX[r].s,a=st.findIndex(x=>x[4].O_single||x[5].O_single);if(a<0||i<=a||i>a+2)return null;
-  const d=st[a][4].O_single?4:5,k=Object.keys(st[a+1][d]).find(x=>st[a+1][d][x]>(st[a][d][x]||0));return {side:d===4?"L":"R",k,on:i===a+1}}
+// 部屋のならび：ちがう物質の間に「＋」。sp＝{k:分子, one:まだ O だけ(③), pop, on}：足した O の部屋を、もとの分子の部屋のすぐ下に置く
+function sideHTML(o,f,prev,sp){return Object.keys(o).filter(k=>k!=="O_single").map(k=>{const mine=sp&&sp.k===k,n=o[k]-(mine&&!sp.one?1:0);
+  return room(k,n,Array.from({length:n},(_,j)=>molSVG(k,sp&&sp.on?"":f,!sp&&prev&&j>=(prev[k]||0)?"new":"")).join(""))+(mine?room(sp.one?"O_single":k,1,molSVG(sp.one?"O_single":k,f,sp.one&&prev&&!prev.O_single?"new":"",sp.pop,true)):"")}).join('<div class="pl" aria-hidden="true">＋</div>')}
+// ③「O を1個足す」と次の2つの段（分子にする → もう片方を合わせる）は、部屋を分けたままにする。完成で1つにまとめる
+function split(r,i){const st=RX[r].s,a=st.findIndex(x=>x[4].O_single||x[5].O_single);if(a<0||i<a||i>a+2)return null;
+  const d=st[a][4].O_single?4:5,k=Object.keys(st[a+1][d]).find(x=>st[a+1][d][x]>(st[a][d][x]||0));return {side:d===4?"L":"R",k,one:i===a,on:i===a+1}}
 function figHTML(L,R,f,hl,pL,pR,sp){const sL=sp&&sp.side==="L"?sp:null,sR=sp&&sp.side==="R"?sp:null;return `<div class="eq">${fmt(L)} ➔ ${fmt(R)}</div><div class="sides"><div class="side${/L/.test(hl)?" hl":""}"><h3>左（反応前）</h3><div class="box">${sideHTML(L,f,pL,sL)}</div></div><div class="ar" aria-hidden="true">➔</div><div class="side${/R/.test(hl)?" hl":""}"><h3>右（反応後）</h3><div class="box">${sideHTML(R,f,pR,sR)}</div></div></div>`}
 function cntHTML(L,R){const a=count(L),b=count(R),ks=[...new Set([...Object.keys(a),...Object.keys(b)])];let all=true;const solo=L.O_single||R.O_single;
   const h=ks.map(k=>{const l=a[k]||0,r=b[k]||0,ok=l===r;if(!ok)all=false;return `<div class="at ${ok?"ok":"ng"}"><svg viewBox="-23 -23 46 46" role="img" aria-label="${ATOM[k][0]}">${atomG(k,0)}</svg><span>左<b class="${l<r?"few":""}">${l}</b></span><span>右<b class="${r<l?"few":""}">${r}</b></span><span class="mk" aria-label="${ok?"同じ":"ちがう"}">${ok?"✓":"✕"}</span></div>`}).join("");
@@ -265,17 +270,18 @@ const fits=()=>{const fig=$("fig"),bs=fig.querySelectorAll(".box,.ms"),r=fig.get
   for(const b of fig.querySelectorAll(".box")){if(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)return false;const q=b.getBoundingClientRect();if(q.bottom>r.bottom)return false;
     for(const m of b.children)for(const v of m.querySelectorAll("svg")){const s=v.getBoundingClientRect(),c=m.getBoundingClientRect();if(s.right>c.right+1||s.left<c.left-1||s.bottom>c.bottom+1)return false}}return true};
 function best(col,states){const fig=$("fig");let lo=.3,hi=2.6;
-  const ok=u=>{fig.style.setProperty("--u",u);return states.every(st=>{fig.innerHTML=figHTML(st[0],st[1],"","",0,0,st[2]);fig.querySelector(".sides").classList.toggle("col",col);return fits()})};
+  const ok=u=>{fig.style.setProperty("--u",u);return states.every(st=>{fig.innerHTML=figHTML(st[0],st[1],"","",0,0,st[2]);fig.querySelector(".sides").className="sides "+col;return fits()})};
   if(!ok(lo))return 0;for(let n=0;n<6;n++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}return lo}
-let F={u:1,col:false,key:""};
+let F={u:1,col:"",key:""};
 function measure(){
   const step=S.tab==="step"&&!S.free,key=[S.tab,S.r,S.q,S.free,innerWidth,innerHeight,step?"":JSON.stringify([S.L,S.R])].join();
   if(F.key===key)return;
   const t=$("txt");t.style.minHeight="";
   if(step&&getComputedStyle($("work")).gridTemplateColumns.split(" ").length<2){let h=0;RX[S.r].s.forEach((s,i)=>{t.innerHTML=txtHTML(s,i);h=Math.max(h,Math.ceil(t.getBoundingClientRect().height))});t.style.minHeight=h+"px"}
   const st=step?RX[S.r].s.map((s,i)=>[s[4],s[5],split(S.r,i)]):[[S.L,S.R]];
-  $("cnt").innerHTML=cntHTML(st[0][0],st[0][1]);$("cnt").classList.toggle("four",$("cnt").children.length>4);
-  const a=best(false,st),b=best(true,st);F={u:Math.max(a,b,.3),col:b>a*1.05,key}
+  $("cnt").innerHTML=cntHTML(st[0][0],st[0][1]);for(const x of ["cnt","work"])$(x).classList.toggle("four",$("cnt").children.length>4);
+  // 上下2部屋がきほん。小さくなりすぎる画面だけ、たてならび（col）・折り返し（wr）のうち大きく見えるほうにする
+  let u=best("",st),m="";if(u<.6)for(const c of ["col","wr"]){const v=best(c,st);if(v>u*1.05){u=v;m=c}}F={u:Math.max(u,.3),col:m,key}
 }
 function draw(prev){
   const app=S.tab==="step"||S.tab==="ex";
@@ -295,7 +301,7 @@ function draw(prev){
   $("txt").scrollTop=0;
   $("fig").style.setProperty("--u",F.u);
   $("fig").innerHTML=figHTML(L,R,f,step&&!S.free?s[7]:"",prev&&prev[0],prev&&prev[1],sp);
-  $("fig").querySelector(".sides").classList.toggle("col",F.col);
+  $("fig").querySelector(".sides").className="sides "+F.col;
   $("cnt").innerHTML=cntHTML(L,R);$("work").scrollTop=0;
 }
 const now=()=>S.tab==="step"&&!S.free?[RX[S.r].s[S.i][4],RX[S.r].s[S.i][5]]:[{...S.L},{...S.R}];
@@ -321,7 +327,7 @@ $("dX").onclick=()=>$("dlg").close();
 $("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
 $("ptB").onclick=()=>{if(S.tab==="ex"){const q=EX[S.q];return open(q[0],`<div class="card"><p>${q[3]}</p></div><div class="card"><h3>📝 テストに出る！覚えるポイント</h3><p>${q[4]}</p></div>`)}
   const r=RX[S.r];open(r.n,`<div class="card"><p class="big">${r.e}</p><p>${r.d}</p></div>${r.m?`<div class="card"><h3>✨ 覚え方テクニック</h3><p>${r.m}</p></div>`:""}<div class="card"><h3>🎨 色の変化と指示薬の反応</h3><p><span class="q">反応前：</span>${r.co[0]}</p><p><span class="q">反応後：</span>${r.co[1]}</p><p class="red">${r.co[2]}</p></div><div class="card"><h3>🧪 実験の注意点・テスト重要記述</h3><ul>${r.ex.map(x=>`<li>${x}</li>`).join("")}</ul></div>`)};
-function galHTML(){const g=t=>{const ks=Object.keys(MOL).filter(k=>t?MOL[k][3]===1:!MOL[k][3]);return `<div class="gal">${ks.map(k=>`<div class="c">${MOL[k][1]}<b>${MOL[k][0]}</b><div class="ms" style="--u:${atoms(k).length>3?.66:1}">${molSVG(k)}</div></div>`).join("")}</div>`};
+function galHTML(){const g=t=>{const ks=Object.keys(MOL).filter(k=>t?MOL[k][3]===1:!MOL[k][3]);return `<div class="gal">${ks.map(k=>`<div class="c">${MOL[k][1]}<b>${MOL[k][0]}</b><div class="ms" style="--u:${atoms(k).length>3?.6:1}">${molSVG(k)}</div></div>`).join("")}</div>`};
   return `<div class="in"><h2>【単体】1種類の原子だけでできている物質</h2>${g(1)}<div class="card">💡 <b>ポイント：</b>金属（銅 Cu、鉄 Fe、銀 Ag など）や炭素 C、硫黄 S は、たくさんの原子が集まっているため、化学式は記号そのまま（Cu, Fe, Ag, S）でOK！</div><h2>【化合物】2種類以上の原子でできている物質</h2>${g(0)}</div>`}
 function tipHTML(){const c=(a,x,m,b,y)=>`<div class="chg"><div><b>${a}</b><span>【${x}】</span></div><span>➔ ${m} ➔</span><div><b>${b}</b><span>【${y}】</span></div></div>`;
   return `<div class="in"><h2>化学変化・実験・色の変化 まとめ</h2>
