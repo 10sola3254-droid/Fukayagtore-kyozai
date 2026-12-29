@@ -18,6 +18,8 @@ def data(key, dai):
 
 
 def label(key):
+    if "-" not in key:
+        return "%s年度" % key
     y, k = key.split("-")
     return "%s年度 第%s回" % (y, k)
 

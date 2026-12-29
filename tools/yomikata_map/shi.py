@@ -99,7 +99,7 @@ def read_data(path):
     return EA.parse(t)
 
 
-def align(src, pis, sents, dai):
+def align(src, pis, sents, dai, free=False, minr=0.6):
     """文 → (ページ, 文字 i0, i1)。順番にさがす。"""
     tk = {pi: tokens(src, pi) for pi in pis}
     found = {pi: [] for pi in pis}
@@ -113,6 +113,8 @@ def align(src, pis, sents, dai):
             continue
         sm.set_seq2(V)
         best = None
+        if free:                                                   # 案内文・表：順番どおりでない → 毎回はじめからさがす
+            k, cur = 0, 0
         for kk, win in [(k, 70), (k, 260)] + [(x, 400) for x in range(k + 1, len(pis))]:
             T = [x[0] for x in tk[pis[kk]]]
             s0 = cur if kk == k else 0
@@ -130,7 +132,7 @@ def align(src, pis, sents, dai):
                         best = (r, kk, p, p + len(W))
             if best and best[0] >= 0.72:
                 break
-        if (not best or best[0] < (0.6 if len(V) > 3 else 0.8)) and k + 1 < len(pis):
+        if (not best or best[0] < (minr if len(V) > 3 else 0.8)) and k + 1 < len(pis) and not free:
             # ページをまたぐ文：前半＝いまのページの終わり、後半＝次のページのはじめ
             T0, T1 = tk[pis[k]], tk[pis[k + 1]]
             done = False
@@ -157,12 +159,12 @@ def align(src, pis, sents, dai):
                     break
             if done:
                 continue
-        if not best or best[0] < (0.6 if len(V) > 3 else 0.8):
+        if not best or best[0] < (minr if len(V) > 3 else 0.8):
             print("  %s 大問%s：見つからない文 %s%s" % ("⚠" if qs else "△", dai, text[:60], " ← 根拠の文！問%s（その場所は、うすくしない）" % sorted(qs) if qs else ""))
             lost = lost or bool(qs)
             continue
         r, kk, p0, p1 = best
-        if lost and kk == k and p0 > cur:
+        if lost and kk == k and p0 > cur and not free:
             found[pis[kk]].append((tk[pis[kk]][cur][1], tk[pis[kk]][p0 - 1][2], set(), True))
         lost = False
         if r < 0.8:
@@ -299,6 +301,9 @@ def seq_labels(src, pis, ymins, nask, dai, manual=None, style="mon", ymaxs=None)
     got = [s[0] for s in seq]
     if got != list(range(1, nask + 1)):
         print("  ⚠ 大問%s：設問の番号 %s（解説のデータは 問1〜%d）→ 色わくを確かめる" % (dai, got, nask))
+    if got != list(range(1, nask + 1)) and style == "paren":       # (1)(2)…は本文の中にも出る → そろわないときは色わくを出さない
+        print("    → この大問は、設問の番号の色わくなし")
+        return out
     guess = [s[0] for s in seq if not s[2]]
     if guess:
         print("  ・大問%s：行の形から決めた番号 問%s" % (dai, guess))
@@ -326,9 +331,16 @@ def make_pages(src, d, key):
     dj = json.load(open(d.src(key).replace(".pdf", ".daimon.json"), encoding="utf-8"))
     pages = []
     for dai, meta in d.DAI.items():
-        ask, sents = read_data(d.data(key, dai))
+        ask, sents = d.read(key, dai) if hasattr(d, "read") else read_data(d.data(key, dai))
+        if hasattr(d, "meta"):                                     # 年度ごとに大問の種類がちがう学校
+            meta = d.meta(key, dai)
         pis = d.pages(key, dai) if hasattr(d, "pages") else [i for i, x in enumerate(dj["pages"]) if x == dai]
-        found = align(src, pis, sents, dai)
+        free = meta.get("free", False) or getattr(d, "FREE", {}).get((key, dai), False)
+        found = align(src, pis, sents, dai, free=free, minr=getattr(d, "MINR", 0.6))
+        nfound = sum(len(v) for v in found.values())
+        if not free and nfound < 0.75 * len([s for s in sents if len(norm(s[0])) > 8]):
+            print("  ・大問%s：本文と合った文が少ない（%d／%d）→ うすくしない" % (dai, nfound, len(sents)))
+            free = True
         part = 0
         ymins = {}
         for pi in pis:
@@ -361,6 +373,9 @@ def make_pages(src, d, key):
                 c["read"] = [(tuple(sorted(f[2])), "#", f[0], f[1]) for f in fs if f[2]]
                 c["keep"] = [("#", f[0], f[1]) for f in fs if f[3] and not f[2]]
                 c["keep_t"] = meta.get("keep_t", "段落のはじめの文（話の流れ）")
+                if free:                                           # 案内文・表：うすくしない（黄色＝設問で使う所だけ示す）
+                    c["keep"] = [("#", b0, b1)]
+                    c["keep_t"] = "ほかの所（設問で聞かれたら見る）"
             labs = labmap[pi]
             c["qlab"] = labs
             qnums = [x[0] for x in labs]
