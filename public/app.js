@@ -1502,6 +1502,17 @@
         });
         if (add.length) row.cells["英語"] = row.cells["英語"].concat(add);
       }
+      // 長文の「読み方マップ」も表から開けるように（先生の指示：2026-12-29）
+      Object.keys(row.cells).forEach(function (k) {
+        var addY = [];
+        row.cells[k].forEach(function (x) {
+          if (x.isRui || x.isDrill || x.isStudy || !x.unit) return;
+          x.unit.topics.filter(isYomi).forEach(function (t) {
+            if (resolveMaterial(t.url)) addY.push({ unit: x.unit, topic: t, label: /学校選択/.test(x.unit.name) ? "読み方(選択)" : "読み方", isYomi: true });
+          });
+        });
+        if (addY.length) row.cells[k] = row.cells[k].concat(addY);
+      });
       if (Object.keys(row.cells).length) rows.push(row);
     });
     // 理科・社会のタブレット演習（年度のフォルダがない 2021〜2023 は、行を足す）
@@ -1528,10 +1539,10 @@
     if (!rows.length) return null;
     var nQ = 0, nA = 0;
     var nR = 0;
-    var nS = 0, nK = 0;
-    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isStudy) nS++; if (x.isKobun) nK++; if (x.isDrill || x.isStudy) return; if (x.isRui) nR++; else if (x.isQ) nQ++; else nA++; }); }); });
+    var nS = 0, nK = 0, nY = 0;
+    rows.forEach(function (row) { Object.keys(row.cells).forEach(function (k) { row.cells[k].forEach(function (x) { if (x.isStudy) nS++; if (x.isKobun) nK++; if (x.isYomi) nY++; if (x.isDrill || x.isStudy || x.isYomi) return; if (x.isRui) nR++; else if (x.isQ) nQ++; else nA++; }); }); });
     rows.sort(function (a, b) { return b.year - a.year; });
-    return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA, nR: nR, nS: nS, nK: nK };
+    return { rows: rows, cols: GRID_KYOKA.filter(function (k) { return cols[k]; }), nQ: nQ, nA: nA, nR: nR, nS: nS, nK: nK, nY: nY };
   }
   function quickGridHTML(r, folders) {
     var g = quickGrid(r, folders);
@@ -1545,7 +1556,8 @@
         (g.nR ? "「類題」は大問別の類題プリントの一覧が開きます。" : "") +
         (r.subject === "公立入試対策" && Object.keys(DRILL_EIGO).length ? "英語・理科・社会の「演習」は、タブレットで過去問を1問ずつ解く練習と、覚えるチェッカーです。" : "") +
         (g.nS ? "英語の「📱」は、タブレットで1問ずつ解く練習と暗記チェッカーです。" : "") +
-        (g.nK ? "国語の「📱古文」は、古文チェッカー（1文ずつ現代語訳・かなづかい・主語・文法・過去問）です。" : "") + "</p>" +
+        (g.nK ? "国語の「📱古文」は、古文チェッカー（1文ずつ現代語訳・かなづかい・主語・文法・過去問）です。" : "") +
+        (g.nY ? "英語・国語の「⏱読み方」は、長文を時間内に読むための読み方マップ（設問が先・読む所に色）です。" : "") + "</p>" +
       '<table class="quick-table"><thead><tr><th scope="col">年度</th>';
     g.cols.forEach(function (k) { html += '<th scope="col">' + esc(k) + "</th>"; });
     html += "</tr></thead><tbody>";
@@ -1563,6 +1575,10 @@
           }
           if (x.isDrill) {
             html += '<button type="button" class="quick-btn drill" data-g="' + (gridTargets.length - 1) + '" aria-label="' + esc(row.year + " " + (x.kyoka || "英語") + " タブレット演習・覚えるチェッカー") + '"><span aria-hidden="true">📱</span>演習</button>';
+            return;
+          }
+          if (x.isYomi) {
+            html += '<button type="button" class="quick-btn yomi" data-g="' + (gridTargets.length - 1) + '" aria-label="' + esc(row.year + " " + k + " " + x.unit.name + " 長文の読み方マップ") + '"><span aria-hidden="true">⏱</span>' + esc(x.label) + "</button>";
             return;
           }
           if (x.isStudy) {
@@ -2244,6 +2260,8 @@
   }
   // 農大三の「解説解答（原本の解答・解説）」：［…｜原本の解答］のボタンで開く（先生の指示：2026-12-25）
   function isGenpon(t) { return !!(t && t.url && /解説解答/.test(t.title)); }
+  // 「読み方マップ」（長文は設問が先：読む順番・読む所を問題用紙に色でかいたPDF）：［…｜読み方］のボタンで開く（先生の指示：2026-12-29）
+  function isYomi(t) { return !!(t && t.url && /^読み方マップ/.test(String(t.title).trim())); }
   // 定期試験対策の「○○（学校ワーク）」：「ワーク p.86〜103 …」⇔「解答 p.86〜105 …」「答え（書きこみ済みのワーク）… p.26〜51」（先生の指示：2026-12-25）
   //   はじめのページ番号が同じものどうしを［問題｜解答］でつなぐ。切りかえると、冊子の中の同じ割合の所へ
   function workbookPair(r) {
@@ -2267,6 +2285,12 @@
       if (gp) gp.now = "k";
       return gp || null;
     }
+    if (r.unit && isYomi(r.topic) && qaOK(r)) {   // 読み方マップの画面：同じ単元の問題・解説とつなぐ
+      var yq = r.unit.topics.filter(function (t) { var k = t.url && qaKind(t.title); return k && k.kind === "q"; })[0];
+      var yp = yq && qaPair({ subject: r.subject, unit: r.unit, topic: yq });
+      if (yp) yp.now = "y";
+      return yp || null;
+    }
     if (isBook(r.topic) && isSmart(r)) {   // 教科書の画面：同じ単元の問題・解説とつなぐ
       var bq = smartTopic(r.unit, "q"), bp = bq && qaPair({ subject: r.subject, unit: r.unit, topic: bq });
       if (bp) bp.now = "b";
@@ -2276,6 +2300,8 @@
     if (bk) { pp.b = bk; pp.bUnit = r.unit; }
     var gk = pp && r.unit.topics.filter(isGenpon);
     if (gk && gk.length === 1) { pp.k = gk[0]; pp.kUnit = r.unit; }
+    var yk = pp && r.unit.topics.filter(isYomi);
+    if (yk && yk.length === 1) { pp.y = yk[0]; pp.yUnit = r.unit; }
     return pp;
   }
   function qaPair0(r) {
@@ -2397,11 +2423,11 @@
   function qaSwitchHTML(r) {
     var p = qaPair(r);
     if (!p) return "";
-    var list = [["q", "問題"], ["a", "解説"], ["e", "やさしい解説"], ["b", "教科書"], ["l", "リスニング"], ["t", "1問ずつ"], ["k", "原本の解答"]].filter(function (x) { return p[x[0]]; });
+    var list = [["q", "問題"], ["a", "解説"], ["e", "やさしい解説"], ["b", "教科書"], ["l", "リスニング"], ["t", "1問ずつ"], ["y", "読み方"], ["k", "原本の解答"]].filter(function (x) { return p[x[0]]; });
     if (list.length < 2) return "";
-    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs' + (list.length > 5 ? " qa-many" : "") + '" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニング・1問ずつ学習・原本の解答の切りかえ">' +
+    return '<div class="set-row qa-row"><div class="set-tabs qa-tabs' + (list.length > 5 || (list.length === 5 && p.y) ? " qa-many" : "") + '" id="qaTabs" role="tablist" aria-label="問題・解説・やさしい解説・リスニング・1問ずつ学習・読み方マップ・原本の解答の切りかえ">' +
       list.map(function (x) {
-        return '<button type="button" role="tab" data-qa="' + x[0] + '"' + (x[0] === "t" ? ' class="qa-tablet"' : "") + ' aria-selected="' + (p.now === x[0]) + '">' + (x[0] === "a" && p.aLabel ? p.aLabel : x[1]) + "</button>";
+        return '<button type="button" role="tab" data-qa="' + x[0] + '"' + (x[0] === "t" ? ' class="qa-tablet"' : x[0] === "y" ? ' class="qa-yomi"' : "") + ' aria-selected="' + (p.now === x[0]) + '">' + (x[0] === "a" && p.aLabel ? p.aLabel : x[1]) + "</button>";
       }).join("") + "</div></div>";
   }
   function bindQaSwitch(r) {
@@ -2409,7 +2435,7 @@
     if (!tabs) return;
     var p = qaPair(r);
     var me = p.now === "l" || p.now === "t" ? null : p[p.now];
-    if (me) { ["q", "a", "e", "b", "k"].forEach(function (k) { if (p[k]) loadDaimon(p[k].url); }); }
+    if (me) { ["q", "a", "e", "b", "k", "y"].forEach(function (k) { if (p[k]) loadDaimon(p[k].url); }); }
     var busy = false;
     tabs.addEventListener("click", function (e) {
       var b = e.target.closest("[data-qa]");
@@ -2473,7 +2499,7 @@
   var listenAudio = null;
   function setupListenBar(task, r) {
     var p = qaPair(r);
-    if (!p || !p.l || r.topic === p.l) return;
+    if (!p || !p.l || r.topic === p.l || isYomi(r.topic)) return;   // 読み方マップの画面には音声ボタンを出さない
     var lm = resolveMaterial(p.l.url);
     if (!lm || lm.type !== "page") return;
     var base = lm.src.replace(/[^/]+$/, "");

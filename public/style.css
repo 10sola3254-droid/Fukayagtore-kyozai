@@ -937,6 +937,11 @@ body[data-screen="viewer"] .set-tabs { padding: 3px; }
 .quick-btn.rui { border-style: dashed; background: var(--c-soft); }
 .quick-btn.drill { border-color: #5b3cc4; background: linear-gradient(135deg, #7c5cf0, #ff5c8a); color: #fff; }
 .quick-btn.drill:active, .quick-btn.drill:hover { background: #5b3cc4; color: #fff; }
+/* 長文の読み方マップ（2026-12-29） */
+.quick-btn.yomi { border-color: #c07000; background: #fff6b3; color: #7a4b00; }
+.quick-btn.yomi:active, .quick-btn.yomi:hover { background: #c07000; color: #fff; }
+.set-tabs button.qa-yomi { color: #a05a00; }
+.set-tabs button.qa-yomi[aria-selected="true"] { background: #ffd93b; color: #5a3d00; }
 
 /* 英語：リスニングの音声（解説・問題の画面の下） */
 .listen-bar {
