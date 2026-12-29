@@ -251,19 +251,20 @@ def wm(hl='', box=None, pins='', arr='', sub='', W=None, note='', label=True, z=
         if on: top += p
         else: o += p
     o += top + '</g>'; lb = ''; used = []
-    def put(x, y, t, c=RED, size=12, a='middle'):
+    def put(x, y, t, c=RED, size=12, a='middle', skip=False):      # skip＝入りきらない国名は書かない（色だけ）
         yo = YOMI.get(t); w = max(len(t) * size, len(yo or '') * 6.5); l = x - w / 2 if a == 'middle' else x if a == 'start' else x - w
         l = min(max(l, 2), W - w - 2); y = min(max(y, 14 if yo else 8), Hh - 8)
         for _ in range(5):
             u = next((u for u in used if l < u[2] + 2 and l + w > u[0] - 2 and abs(y - u[1]) < size + (8 if yo else 2)), None)
             if not u: break
             y = u[1] + (size + 9 if y >= u[1] else -size - 9)
+        if skip and (y > Hh - 5 or y < 5 or any(l < v[2] and l + w > v[0] and abs(y - v[1]) < size for v in used)): return ''
         used.append((l, y, l + w)); cx = l + w / 2
         return (tx(cx, y - size * .5 - 4, yo, 7, '#444') if yo else '') + f'<text x="{cx:.1f}" y="{y:.1f}" font-size="{size}" fill="{c}" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">{t}</text>'
     for t in pins:
         lo, la, d = WP[t]; m = X(lo, la); o += dt(m, RED, 4) + f'<circle cx="{m[0]:.1f}" cy="{m[1]:.1f}" r="7" fill="none" stroke="{RED}" stroke-width="1.4"/>'; dx, dy, a = dict(n=(0, -13, 'middle'), s=(0, 14, 'middle'), e=(9, 0, 'start'), w=(-9, 0, 'end'))[d]; lb += put(m[0] + dx, m[1] + dy, t, RED, 12, a)
     if label:      # 国の名前は、場所の名前のあとに置く（重なったら国の名前のほうをずらす。場所があるときは少し小さく）
-        for t in hl: lb += put(*X(*_pt(t)), t, RED, (12.5 if not world else 11) if not pins else 10.5)
+        for t in hl: lb += put(*X(*_pt(t)), t, RED, (12.5 if not world else 11) if not pins else 10.5, skip=len(hl) > 1)
         for t in sub: lb += put(*X(*_pt(t)), t, '#7a5a00', 11 if not pins else 10)
     for f, t, s_ in A:
         p, q = X(*_pt(f)), X(*_pt(t)); mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2; L = math.hypot(q[0] - p[0], q[1] - p[1]) or 1; nx, ny = -(q[1] - p[1]) / L, (q[0] - p[0]) / L; c = (mx + nx * L * .18, my + ny * L * .18)
