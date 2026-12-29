@@ -59,7 +59,10 @@ def kokugo_page(S, src, c, mk, pageno):
     M = Map(S, src, pi, clip, px0, py0, s, vertical=True)
     M.mask = c.get("mask", [])
 
-    b0, b1 = src.span(pi, *c["body"]) if c.get("body") else (0, 0)
+    if c.get("body") and c["body"][0] == "#":                 # 私立（shk.py）：文字の番号そのまま
+        b0, b1 = c["body"][1], c["body"][2]
+    else:
+        b0, b1 = src.span(pi, *c["body"]) if c.get("body") else (0, 0)
     # 列の番号
     col, cols = [], []
     for r in rs:
@@ -88,7 +91,7 @@ def kokugo_page(S, src, c, mk, pageno):
             for d in range(-ctx, ctx + 1):
                 keepc.add(col[i] + d)
     for ph in c.get("keep", []):
-        i0, i1 = src.span(pi, *(ph if isinstance(ph, tuple) else (ph,)))
+        i0, i1 = (ph[1], ph[2]) if isinstance(ph, tuple) and ph[0] == "#" else src.span(pi, *(ph if isinstance(ph, tuple) else (ph,)))
         for i in range(i0, i1):
             keepc.add(col[i])
     for w in c.get("conj", []):                            # 接続語のある列と次の列は、うすくしない
@@ -225,22 +228,28 @@ def kokugo_page(S, src, c, mk, pageno):
     if memo:
         S.t(bx0, by + 10, c.get("memo_t", "設問メモ（このページで解く問題）"), 8.6, STEP)
         by += 14
-        n = len(memo)
-        gw = 5
-        cw = (bx1 - bx0 - gw * (n - 1)) / n
-        hmax = 0
-        for k, (q, h) in enumerate(memo):
-            cx = bx0 + k * (cw + gw)
-            lab = "問%d" % q if isinstance(q, int) else q
-            colr = qc(q) if isinstance(q, int) else STEP
-            wd = S.chip(cx + 4, by + 4, lab, colr, size=7.6, padx=3)
-            hh = S.para(cx + 4, by + 17, cw - 8, h, 8, lh=1.3)
-            hmax = max(hmax, hh + 21)
-        for k, (q, h) in enumerate(memo):
-            cx = bx0 + k * (cw + gw)
-            colr = qc(q) if isinstance(q, int) else STEP
-            S.rect((cx, by, cx + cw, by + hmax), fill=WHITE, color=colr, width=1, radius=0.08, under=True)
-        by += hmax + 4
+        per = c.get("memo_cols") or len(memo)                    # 1行にならべる数（私立の縦長ページは3つまで）
+        if c.get("memo_wide"):
+            bx1 = S.W - 8
+        for r0 in range(0, len(memo), per):
+            row = memo[r0:r0 + per]
+            n = len(row) if not c.get("memo_cols") else per
+            gw = 5
+            cw = (bx1 - bx0 - gw * (n - 1)) / n
+            hmax = 0
+            for k, (q, h) in enumerate(row):
+                cx = bx0 + k * (cw + gw)
+                lab = "問%d" % q if isinstance(q, int) else q
+                colr = qc(q) if isinstance(q, int) else STEP
+                wd = S.chip(cx + 4, by + 4, lab, colr, size=7.6, padx=3)
+                hh = S.para(cx + 4 + wd + 4, by + 2.5, cw - 12 - wd, h, c.get("memo_size", 8), lh=1.3) if c.get("memo_cols") else \
+                    S.para(cx + 4, by + 17, cw - 8, h, 8, lh=1.3)
+                hmax = max(hmax, hh + (7 if c.get("memo_cols") else 21))
+            for k, (q, h) in enumerate(row):
+                cx = bx0 + k * (cw + gw)
+                colr = qc(q) if isinstance(q, int) else STEP
+                S.rect((cx, by, cx + cw, by + hmax), fill=WHITE, color=colr, width=1, radius=0.08, under=True)
+            by += hmax + 4
     if by > S.H - 19:
         print("  ⚠ 下のメモがはみ出し p%d (%.0f)" % (pageno, by))
     S.footer(pageno)

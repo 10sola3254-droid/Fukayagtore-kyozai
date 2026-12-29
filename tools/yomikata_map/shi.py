@@ -35,7 +35,7 @@ class WSrc(Src):
     def chars(self, pi):
         if pi in self._c:
             return self._c[pi]
-        d = json.load(open(ocr_page(self.path, pi, self.lang, self.psm), encoding="utf-8"))
+        d = json.load(open(ocr_page(self.path, pi, self.lang, self.psm, mode=getattr(self, "mode", {}).get(pi, "b")), encoding="utf-8"))
         H = d["h"]
         st, rs, ws = [], [], []
         low = [w for w in d["words"] if w[1] > H * 0.87]

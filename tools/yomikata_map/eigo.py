@@ -290,6 +290,10 @@ def cover(S, c, pageno):
             wd = FR.text_length(sample, 10)
             S.t(bx, y + 18, sample, 10, INK, bold=False)
             S.pg.draw_oval((bx - 3, y + 7, bx + wd + 3, y + 22), color=RED, width=1)
+        elif kind == "f":
+            wd = FR.text_length(sample, 10)
+            S.t(bx, y + 18, sample, 10, INK, bold=False)
+            S.rect((bx - 3, y + 7, bx + wd + 3, y + 22), color=RED, width=1.2, radius=0.15)
         elif kind == "c":
             wd = S.chip(bx, y + 9, sample, qc(1), size=8)
             S.chip(bx + wd + 3, y + 9, "問2", qc(2), size=8)
