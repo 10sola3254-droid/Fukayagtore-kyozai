@@ -134,7 +134,7 @@ def passage_pages(src, pis, qre, qword=None):
         st, _ = src.chars(pi)
         skip = 0
         if n == 0:
-            skip = max((m.end() for m in re.finditer(r"なさい[。.]?|答えよ[。.]?", st[:260])), default=0) + 30
+            skip = head_end(st) + 30
         q = qstart(src, pi, qre, skip, qword)
         if q is None:
             out.append(pi)
@@ -185,6 +185,16 @@ def find_marks(src, qs, pis, lim=None):
 QWORD = re.compile(r"解答番号|マークしなさい|次から選|次の中から|記号で答え|答えなさい|抜き出し|書きなさい")
 
 
+def head_end(st):
+    """大問の最初のページで、本文が始まる文字の番号。前の大問の設問がページのはじめに残っているときは、
+    ページの途中にある「次の文章を読んで、…答えなさい。」のあと。"""
+    k = max((m.end() for m in re.finditer(r"なさい[。.]?|答えよ[。.]?", st[:260])), default=0)
+    hs = [m for m in re.finditer(r"(文章|古文|漢文|文)を?読(んで|み)[、,]?[^。]{0,30}(なさい|答えよ)[。.]?", st) if m.start() > 260]
+    if hs and not re.search(r"(文章|古文|漢文|文)を?読(んで|み)", st[:260]):
+        k = hs[0].end()
+    return k
+
+
 def qstart(src, pi, qre, skip=0, qword=None):
     """このページで設問が始まる文字の番号（なければ None）。①列の上にある「問一」 ②設問の決まり文句（解答番号・次から選び…）のある列。"""
     st, rs = src.chars(pi)
@@ -220,8 +230,7 @@ def body_range(src, pi, first, mk, qre, qword=None):
     top = min(r.y0 for r in rs)
     b0, b1 = 0, len(st)
     if first:
-        k = max((m.end() for m in re.finditer(r"なさい[。.]?|答えよ[。.]?", st[:260])), default=0)
-        b0 = k
+        b0 = head_end(st)
     q = qstart(src, pi, qre, b0 + 30, qword)
     if q is not None:
         b1 = q
