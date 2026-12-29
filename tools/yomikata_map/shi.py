@@ -80,11 +80,13 @@ def norm(w):
     return re.sub(r"[^a-z0-9]", "", w.lower())
 
 
-def tokens(src, pi):
-    """英数字のある語だけ（1けたの数字だけの語は並べかえの番号なので入れない）。→ [(語, 文字のはじめ, 終わり)]"""
+def tokens(src, pi, yr=None):
+    """英数字のある語だけ（1けたの数字だけの語は並べかえの番号なので入れない）。→ [(語, 文字のはじめ, 終わり)]。yr＝(上, 下)：その高さの中だけ"""
     src.chars(pi)
     out = []
     for c0, c1, t, _r in src.words[pi]:
+        if yr and not (yr[0] <= (_r.y0 + _r.y1) / 2 <= yr[1]):
+            continue
         n = norm(t)
         if n and not (len(n) == 1 and n.isdigit()):
             out.append((n, c0, c1))
@@ -99,9 +101,9 @@ def read_data(path):
     return EA.parse(t)
 
 
-def align(src, pis, sents, dai, free=False, minr=0.6):
+def align(src, pis, sents, dai, free=False, minr=0.6, yrs=None):
     """文 → (ページ, 文字 i0, i1)。順番にさがす。"""
-    tk = {pi: tokens(src, pi) for pi in pis}
+    tk = {pi: tokens(src, pi, (yrs or {}).get(pi)) for pi in pis}
     found = {pi: [] for pi in pis}
     k, cur = 0, 0
     lost = False                                                   # 根拠の文が読めなかった → 次に見つかる文までの間は、うすくしない
@@ -330,13 +332,15 @@ def hint(a, sc):
 def make_pages(src, d, key):
     dj = json.load(open(d.src(key).replace(".pdf", ".daimon.json"), encoding="utf-8"))
     pages = []
-    for dai, meta in d.DAI.items():
+    for dai, meta in (d.dais(key) if hasattr(d, "dais") else d.DAI).items():
         ask, sents = d.read(key, dai) if hasattr(d, "read") else read_data(d.data(key, dai))
         if hasattr(d, "meta"):                                     # 年度ごとに大問の種類がちがう学校
             meta = d.meta(key, dai)
         pis = d.pages(key, dai) if hasattr(d, "pages") else [i for i, x in enumerate(dj["pages"]) if x == dai]
+        yrs = {p[0]: (p[1], p[2]) for p in pis if isinstance(p, tuple)}       # ページの一部だけがこの大問（正智）：(ページ, 上, 下)
+        pis = [p[0] if isinstance(p, tuple) else p for p in pis]
         free = meta.get("free", False) or getattr(d, "FREE", {}).get((key, dai), False)
-        found = align(src, pis, sents, dai, free=free, minr=getattr(d, "MINR", 0.6))
+        found = align(src, pis, sents, dai, free=free, minr=getattr(d, "MINR", 0.6), yrs=yrs)
         nfound = sum(len(v) for v in found.values())
         if not free and nfound < 0.75 * len([s for s in sents if len(norm(s[0])) > 8]):
             print("  ・大問%s：本文と合った文が少ない（%d／%d）→ うすくしない" % (dai, nfound, len(sents)))
@@ -345,13 +349,17 @@ def make_pages(src, d, key):
         ymins = {}
         for pi in pis:
             _st, _rs = src.chars(pi)
-            ymins[pi] = (_rs[max(f[1] for f in found[pi]) - 1].y1 + 3) if found[pi] else 0
-        labmap = seq_labels(src, pis, ymins, len(ask), dai, getattr(d, "LAB", {}).get(key), meta.get("lab", "mon"))
+            ymins[pi] = (_rs[max(f[1] for f in found[pi]) - 1].y1 + 3) if found[pi] else (yrs[pi][0] if pi in yrs else 0)
+        labmap = seq_labels(src, pis, ymins, len(ask), dai, getattr(d, "LAB", {}).get(key), meta.get("lab", "mon"),
+                            ymaxs={pi: yrs[pi][1] for pi in yrs})
         for pi in pis:
             st, rs = src.chars(pi)
             H, Wd = src.doc[pi].rect.height, src.doc[pi].rect.width
             fs = sorted(found[pi])
-            good = [w for w in src.words[pi] if (norm(w[2]) or CJK.search(w[2])) and len(w[2]) > 1]
+            good = [w for w in src.words[pi] if (norm(w[2]) or CJK.search(w[2])) and len(w[2]) > 1
+                    and (pi not in yrs or yrs[pi][0] <= (w[3].y0 + w[3].y1) / 2 <= yrs[pi][1])]
+            if not good:
+                continue
             xs = sorted(w[3].x0 for w in good)
             left = xs[max(0, len(xs) // 20)] if xs else 40
             right = max((w[3].x1 for w in good), default=Wd - 30)
@@ -364,7 +372,7 @@ def make_pages(src, d, key):
             c = dict(pno=pi, dai=dai, time=meta["time"], sub=meta.get("sub"), mx=left, qfmt=meta.get("qfmt", "問%d"),
                      clip=(max(0, left - 40), max(0, top - 10), min(Wd, right + 12), min(H, bot + 9)))
             part += 1
-            c["title"] = "読み方マップ　大問%s %s" % (dai, meta["name"]) + (" %s" % "①②③④⑤"[part - 1] if len(pis) > 1 else "")
+            c["title"] = "読み方マップ　大問%s %s" % (meta.get("label", dai), meta["name"]) + (" %s" % "①②③④⑤"[part - 1] if len(pis) > 1 else "")
             order = []
             b0 = b1 = 0
             if fs:
@@ -383,6 +391,8 @@ def make_pages(src, d, key):
             # 本文の下の語注（日本語がある）
             if fs:
                 n1 = next((i for i in range(b1, len(st)) if rs[i].y0 >= labs[0][1].y0 - 4), len(st)) if labs else len(st)
+                if pi in yrs:                                      # この大問の高さの中だけ
+                    n1 = min(n1, next((i for i in range(b1, len(st)) if rs[i].y0 > yrs[pi][1]), len(st)))
                 if len(CJK.findall(st[b1:n1])) >= 2 and n1 - b1 > 4:
                     j = b1
                     while j < n1 and rs[j].y0 < rs[b1 - 1].y1 - 2:      # 本文の最後の行の続きは入れない

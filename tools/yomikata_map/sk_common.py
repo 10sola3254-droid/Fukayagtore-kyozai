@@ -63,8 +63,26 @@ def cover(name, label, total, times, sub, kobun=True):
 KAN = {c: i for i, c in enumerate("一二三四五六七八九十", 1)}
 
 
-def load_api(moddir, name, src):
-    """農大三・本庄東の解説データ（api.py の Dai・Q・B・E で書いたもの）を読む → shk.py の形。"""
+class _Dm(str):
+    """解説ツールの部品のかわり（中身はいらないので、何を聞かれても空の文字を返す）。"""
+    def __getattr__(self, k):
+        if k.startswith("__"):
+            raise AttributeError(k)
+        return _Dm("")
+
+    def __getitem__(self, k):
+        return _Dm("")
+
+    def __call__(self, *a, **k):
+        return _Dm("")
+
+    def __iter__(self):
+        return iter(())
+
+
+def load_api(moddir, name, src, apidir=None, mock=("kobun",)):
+    """農大三・本庄東・正智の解説データ（api.py の Dai・Q・B・E で書いたもの）を読む → shk.py の形。
+    apidir＝api.py のある所（なければ農大三のもの）。mock＝中身のいらない部品（kobun・r4load など）は空のものに置きかえる。"""
     import importlib
     import json
     import os
@@ -72,16 +90,21 @@ def load_api(moddir, name, src):
     import sys
     import types
     here = os.path.dirname(os.path.abspath(__file__))
-    for p in (os.path.join(here, "..", "nousan_kokugo"), moddir):
-        if p not in sys.path:
-            sys.path.insert(0, p)
-    kb = types.ModuleType("kobun")
-    kb.kobun_pages = lambda *a, **k: None
-    sys.modules["kobun"] = kb
+    apidir = apidir or os.path.join(here, "..", "nousan_kokugo")
+    for p in (apidir, moddir):
+        p = os.path.abspath(p)
+        if p in sys.path:
+            sys.path.remove(p)
+        sys.path.insert(0, p)
+    for m in ("api", name) + tuple(mock):
+        sys.modules.pop(m, None)
+    for m in mock:
+        mod = types.ModuleType(m)
+        mod.__getattr__ = lambda k: _Dm("")
+        sys.modules[m] = mod
     import api
     api.DAI.clear()
     api.QS.clear()
-    sys.modules.pop(name, None)
     importlib.import_module(name)
     out = []
     for did, D in api.DAI.items():
@@ -90,10 +113,10 @@ def load_api(moddir, name, src):
         for q in api.QS:
             if q["dai"] != did:
                 continue
-            m = re.match(r"問([一二三四五六七八九十])", q["no"])
+            m = re.match(r"問([一二三四五六七八九十]|\d+)", q["no"])
             if not m:
                 continue
-            qn = KAN[m.group(1)]
+            qn = KAN.get(m.group(1)) or int(m.group(1))
             for x in q["m"]:
                 qs.append((qn, "bs" if x["k"] == "bou" else "hl", x["t"], None))
             t = "<b>%s</b>" % (q.get("theme") or re.sub(r"<[^>]+>", "", q["ask"]))

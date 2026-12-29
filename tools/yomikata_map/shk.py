@@ -251,6 +251,11 @@ def build(school, key, out):
             print("  ⚠ 大問%d：印が1つもない" % D["n"])
             continue
         meta = d.KIND[D["kind"]]
+        nhl = sum(1 for m in mk if m[1] == "hl")
+        if nhl < max(3, 0.6 * len(D["memo"])) and meta.get("fade", True):
+            # 解説データの根拠が少ない大問：うすくすると「読まなくてよい」とまちがえる → 印だけ出す
+            print("  ・大問%d：根拠の印が少ない（%d）→ うすくしない" % (D["n"], nhl))
+            meta = dict(meta, fade=False, legend=[x for x in meta["legend"] if x[0] != "s"])
         home = {}
         for q, kind, p, i0, i1 in mk:                             # 設問メモを出すページ：傍線のページ、なければ最後の根拠
             if kind == "bs" and q not in home:

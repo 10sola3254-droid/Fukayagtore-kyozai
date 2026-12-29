@@ -1507,9 +1507,13 @@
         var addY = [];
         row.cells[k].forEach(function (x) {
           if (x.isRui || x.isDrill || x.isStudy || !x.unit) return;
-          x.unit.topics.filter(isYomi).forEach(function (t) {
-            var kai = (String(x.label).match(/^第([0-9０-９]+)回$/) || [])[1];   // 私立：第1回・第2回 →「読み方1」「読み方2」（古文チェッカーと同じ形）
-            if (resolveMaterial(t.url)) addY.push({ unit: x.unit, topic: t, label: /学校選択/.test(x.unit.name) ? "読み方(選択)" : "読み方" + (kai || ""), isYomi: true });
+          var us = [x.unit], pq = x.topic && qaPair({ subject: r.subject, unit: x.unit, topic: x.topic });
+          if (pq && pq.qUnit && pq.qUnit !== x.unit) us.push(pq.qUnit);   // 正智深谷：表は「くわしい解説」の単元、読み方マップは「問題」の単元にある
+          us.forEach(function (u) {
+            u.topics.filter(isYomi).forEach(function (t) {
+              var kai = (String(x.label).match(/^第([0-9０-９]+)回$/) || [])[1];   // 私立：第1回・第2回 →「読み方1」「読み方2」（古文チェッカーと同じ形）
+              if (resolveMaterial(t.url)) addY.push({ unit: u, topic: t, label: /学校選択/.test(x.unit.name) ? "読み方(選択)" : "読み方" + (kai || ""), isYomi: true });
+            });
           });
         });
         if (addY.length) row.cells[k] = row.cells[k].concat(addY);
