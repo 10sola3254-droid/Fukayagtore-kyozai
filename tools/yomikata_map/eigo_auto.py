@@ -14,7 +14,11 @@ R6 = os.path.join(HERE, "..", "nyushi_eigo_r6")
 
 def read_r6(key, n):
     """→ (ASK のリスト, [(文（{{ }} はそのまま）, {問}, 段落のはじめか)])"""
-    t = open(os.path.join(R6, key, "d%d.py" % n), encoding="utf-8").read()
+    return parse(open(os.path.join(R6, key, "d%d.py" % n), encoding="utf-8").read())
+
+
+def parse(t):
+    """解説データの文字列 → (ASK, 文のリスト)。私立（shi.py）からも使う。"""
     m = re.search(r"ASK\w*\s*=\s*asklist\(\[(.*?)\]\)", t, re.S)
     ask = ast.literal_eval("[" + m.group(1) + "]") if m else []
     sents = []

@@ -33,6 +33,10 @@ def eigo_page(S, src, c, pageno):
     cy0 = min(r.y0 for r in body) - 9
     cy1 = min(max(r.y1 for r in body) + 7, 803)
     clip = pymupdf.Rect(25, cy0, 531, cy1)
+    if c.get("clip"):                                         # スキャンの問題用紙（私立）：貼る範囲をデータで決める
+        clip = pymupdf.Rect(c["clip"])
+        cy1, pnr = clip.y1, []
+        body = [r for r in rs if r.y1 <= clip.y1 + 2] or body
     px0, py0 = 8 + SIDE + GAP, 40
     s = min((S.W - px0 - 6) / clip.width, (S.H - py0 - 22) / clip.height)
     M = Map(S, src, pi, clip, px0, py0, s)
@@ -93,7 +97,10 @@ def eigo_page(S, src, c, pageno):
             S.pg.draw_polyline([(r.x0 - 1.4, r.y0 - 3.4), (r.x0 + 3.0, r.y0 - 3.4), (r.x0 + 0.8, r.y0 + 0.3), (r.x0 - 1.4, r.y0 - 3.4)],
                                color=qc(qs[0]), fill=qc(qs[0]), width=0.3)
             for q in reversed(qs):                              # 札は、その行の左の余白にならべる
-                w = S.chip(M.X(75) - 3 - used.get(key, 0), r.y0 + 1.0, "問%d" % q, qc(q), size=6.4, padx=2.3, anchor="r")
+                if (key, q) in used:
+                    continue
+                used[(key, q)] = 1
+                w = S.chip(M.X(c.get("mx", 75)) - 3 - used.get(key, 0), r.y0 + 1.0, "問%d" % q, qc(q), size=6.4, padx=2.3, anchor="r")
                 used[key] = used.get(key, 0) + w + 1.2
         M.over.append(draw)
 
@@ -105,12 +112,18 @@ def eigo_page(S, src, c, pageno):
     import re as _re
     qpos = {}
     qmid = []
-    for m in _re.finditer(r"問([1-9１-９])", st):
-        r = rs[m.start()]
-        mid = b1 and m.start() < b1 and state[m.start()] == 3
-        if r.x0 < 84 and (mid or r.y0 > (rs[b1 - 1].y1 if b1 else 0)) and not (c.get("lead") and m.start() < sp(c["lead"])[1]):
-            q = int(m.group(1).translate(str.maketrans("１２３４５６７８９", "123456789")))
-            rr = M.R(r | rs[m.start() + 1], 2)
+    labs = []
+    if c.get("qlab") is not None:                             # [(問, i0, i1)]：データで決めた設問の番号
+        labs = [(x[0], x[1], False) if len(x) == 2 else (x[0], rs[x[1]] | rs[x[2] - 1], False) for x in c["qlab"]]
+    else:
+        for m in _re.finditer(r"問([1-9１-９])", st):
+            r = rs[m.start()]
+            mid = b1 and m.start() < b1 and state[m.start()] == 3
+            if r.x0 < 84 and (mid or r.y0 > (rs[b1 - 1].y1 if b1 else 0)) and not (c.get("lead") and m.start() < sp(c["lead"])[1]):
+                labs.append((int(m.group(1).translate(str.maketrans("１２３４５６７８９", "123456789"))), r | rs[m.start() + 1], mid))
+    for q, r, mid in labs:
+        if True:
+            rr = M.R(r, 2)
             qpos[q] = rr
             if mid:
                 qmid.append(rr)
@@ -145,7 +158,7 @@ def eigo_page(S, src, c, pageno):
     # ---- 左：手順カード ----
     x, y, w = 8, 40, SIDE
     cards = {"lead": (c.get("lead_title", "まず 日本語の説明"), c.get("lead_t", "")),
-             "notes": ("〔注〕の日本語", c.get("notes_t", "")),
+             "notes": (c.get("notes_title", "〔注〕の日本語"), c.get("notes_t", "")),
              "qs": (c.get("qs_title", "設問を先に見る"), c.get("qs_t", "")),
              "body": ("本文は色の所だけ", c.get("body_t", ""))}
     for n, k in enumerate(order, 1):

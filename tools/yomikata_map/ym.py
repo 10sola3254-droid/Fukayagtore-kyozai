@@ -257,6 +257,7 @@ class Map:
     def lines(self, i0, i1):
         """行ごとの四角（貼った範囲の外にある文字＝OCRのごみ などは入れない）。"""
         out = [self.R(r) for r in self.src.lines(self.pi, i0, i1, self.v)]
+        out = [r for r in out if r.width > 1.5 or r.height > 1.5] or out          # OCR の点のごみは入れない
         return [r for r in out if self.area.contains(pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))] or out[:1]
 
     def paste(self):

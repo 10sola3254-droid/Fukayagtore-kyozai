@@ -1508,7 +1508,8 @@
         row.cells[k].forEach(function (x) {
           if (x.isRui || x.isDrill || x.isStudy || !x.unit) return;
           x.unit.topics.filter(isYomi).forEach(function (t) {
-            if (resolveMaterial(t.url)) addY.push({ unit: x.unit, topic: t, label: /学校選択/.test(x.unit.name) ? "読み方(選択)" : "読み方", isYomi: true });
+            var kai = (String(x.label).match(/^第([0-9０-９]+)回$/) || [])[1];   // 私立：第1回・第2回 →「読み方1」「読み方2」（古文チェッカーと同じ形）
+            if (resolveMaterial(t.url)) addY.push({ unit: x.unit, topic: t, label: /学校選択/.test(x.unit.name) ? "読み方(選択)" : "読み方" + (kai || ""), isYomi: true });
           });
         });
         if (addY.length) row.cells[k] = row.cells[k].concat(addY);
@@ -2300,8 +2301,9 @@
     if (bk) { pp.b = bk; pp.bUnit = r.unit; }
     var gk = pp && r.unit.topics.filter(isGenpon);
     if (gk && gk.length === 1) { pp.k = gk[0]; pp.kUnit = r.unit; }
-    var yk = pp && r.unit.topics.filter(isYomi);
-    if (yk && yk.length === 1) { pp.y = yk[0]; pp.yUnit = r.unit; }
+    var yk = pp && r.unit.topics.filter(isYomi), yu = r.unit;
+    if (yk && !yk.length && pp.qUnit && pp.qUnit !== r.unit) { yu = pp.qUnit; yk = yu.topics.filter(isYomi); }   // 問題が別フォルダ（正智深谷）：読み方マップは問題と同じ単元に置く
+    if (yk && yk.length === 1) { pp.y = yk[0]; pp.yUnit = yu; }
     return pp;
   }
   function qaPair0(r) {
