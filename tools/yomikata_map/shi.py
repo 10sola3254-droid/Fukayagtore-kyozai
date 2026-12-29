@@ -330,7 +330,8 @@ def hint(a, sc):
 
 
 def make_pages(src, d, key):
-    dj = json.load(open(d.src(key).replace(".pdf", ".daimon.json"), encoding="utf-8"))
+    djf = d.src(key).replace(".pdf", ".daimon.json")
+    dj = json.load(open(djf, encoding="utf-8")) if os.path.exists(djf) else {"pages": []}      # 講師アプリの過去問は pages() で決める
     pages = []
     for dai, meta in (d.dais(key) if hasattr(d, "dais") else d.DAI).items():
         ask, sents = d.read(key, dai) if hasattr(d, "read") else read_data(d.data(key, dai))
@@ -350,6 +351,8 @@ def make_pages(src, d, key):
         for pi in pis:
             _st, _rs = src.chars(pi)
             ymins[pi] = (_rs[max(f[1] for f in found[pi]) - 1].y1 + 3) if found[pi] else (yrs[pi][0] if pi in yrs else 0)
+            if meta.get("mid") and found[pi]:                      # 場面ごとに設問がはさまる会話文（公立）：本文の中の設問もさがす
+                ymins[pi] = _rs[min(f[0] for f in found[pi])].y0 + 20
         labmap = seq_labels(src, pis, ymins, len(ask), dai, getattr(d, "LAB", {}).get(key), meta.get("lab", "mon"),
                             ymaxs={pi: yrs[pi][1] for pi in yrs})
         for pi in pis:
@@ -369,8 +372,12 @@ def make_pages(src, d, key):
                 bx = sorted(r.x0 for r in src.lines(pi, min(f[0] for f in fs), max(f[1] for f in fs)) if r.width > 60)
                 if bx:
                     left = min(left, bx[min(2, len(bx) - 1)])
+            lx = [x[1].x0 for x in labmap.get(pi, []) if hasattr(x[1], "x0") and x[1].x0 > left - 60]
+            if lx:                                                 # 「問N」が本文より左に出ているページ（設問だけのページ）
+                left = min(left, min(lx) - 1)
             c = dict(pno=pi, dai=dai, time=meta["time"], sub=meta.get("sub"), mx=left, qfmt=meta.get("qfmt", "問%d"),
-                     clip=(max(0, left - 40), max(0, top - 10), min(Wd, right + 12), min(H, bot + 9)))
+                     clip=(max(0, min([left - 40] + [x - 8 for x in xs if x > left - 95])), max(0, top - 10),
+                           min(Wd, right + 12), min(H, bot + 9)))   # 左に出た「問N」の札が切れないように
             part += 1
             c["title"] = "読み方マップ　大問%s %s" % (meta.get("label", dai), meta["name"]) + (" %s" % "①②③④⑤"[part - 1] if len(pis) > 1 else "")
             order = []
@@ -385,6 +392,17 @@ def make_pages(src, d, key):
                     c["keep"] = [("#", b0, b1)]
                     c["keep_t"] = "ほかの所（設問で聞かれたら見る）"
             labs = labmap[pi]
+            if meta.get("mid") and fs:
+                # 文のないすき間（場面の間）に設問・〔注〕があれば、そこは うすくしない
+                def inside(i):
+                    return any(a <= i < b for a, b, _q, _f in fs)
+                labs = [x for x in labs if not any(rs[a].y0 - 2 <= (x[1].y0 + x[1].y1) / 2 <= rs[b - 1].y1 + 2 and abs(rs[a].y0 - rs[b - 1].y0) < 3 for a, b, _q, _f in fs)]
+                nof = []
+                for (a0, a1, _q, _f), (n0_, _n1, _q2, _f2) in zip(fs, fs[1:]):
+                    if n0_ - a1 > 12 and (any(rs[a1 - 1].y1 - 2 <= x[1].y0 <= rs[n0_].y0 + 2 for x in labs) or "注〕" in st[a1:n0_] or "(注)" in st[a1:n0_]):
+                        nof.append(("#", a1, n0_))
+                if nof:
+                    c["nofade"] = nof
             c["qlab"] = labs
             qnums = [x[0] for x in labs]
             c["qnums"] = qnums
@@ -399,7 +417,7 @@ def make_pages(src, d, key):
                         j += 1
                     if n1 - j > 3:
                         c["notes"] = ("#", j, n1)
-                        c["notes_title"] = "下の語注（日本語）"
+                        c["notes_title"] = meta.get("notes_title", "下の語注（日本語）")
                         c["notes_t"] = "<b>日本語だけ</b>見る。話の中身が見えてくる。"
             ev = sorted(set(q for f in fs for q in f[2]))
             show = sorted(set(qnums) | set(ev)) or [a[0] for a in ask]

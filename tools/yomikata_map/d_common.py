@@ -7,6 +7,7 @@ M = "../../public/materials/"
 
 def cover(year, kind):
     c = dict(_g.COVER)
+    c["lead"] = c["lead"].replace("2026入試", "%d入試" % year)     # 年度を合わせる（2026-12-29 直し）
     if kind == "g":
         c["cover_title"] = "長文 読み方マップ　%d入試（学力検査）" % year
         return c
