@@ -246,15 +246,15 @@ const EX=[
 const $=id=>document.getElementById(id), TABS=[["step","💡 ステップ"],["ex","🧪 練習10"],["gal","🎨 図鑑"],["tip","🔬 暗記"]];
 const S={tab:"step",r:0,i:0,free:false,q:0,L:{},R:{}};
 const MARU="①②③④⑤⑥", atoms=k=>MOL[k][2].split(" ");
-function atomG(a,x,f,sq){const t=ATOM[a];return `<g transform="translate(${x},0)"><circle r="${t[4]}" fill="${t[1]}" stroke="${f?"#F59E0B":t[3]}" stroke-width="${f?5:2}"/>${sq?'<rect x="-11" y="-11" width="22" height="22" rx="2" fill="none" stroke="#fff" stroke-width="2.5"/>':""}<text y="5" text-anchor="middle" font-size="15" font-weight="800" font-family="sans-serif" fill="${t[2]}">${a}</text></g>`}
-// add＝足した O の部屋（O に□の印）。pop＝ほかの原子がくっつく動きを出す
-function molSVG(k,f,cls,pop,add){const as=atoms(k);let x=0,g="";as.forEach((a,i)=>{if(i)x+=ATOM[as[i-1]][4]+ATOM[a][4]+2;const c=atomG(a,x,a===f,add&&a==="O");g+=pop&&a!=="O"?c.replace(/^(<g [^>]*>)(.*)<\/g>$/,'$1<g class="join">$2</g></g>'):c});const w=x+46;return `<svg class="${cls||""}" style="--w:${w};--h:46" viewBox="-23 -23 ${w} 46" role="img" aria-label="${MOL[k][1]}のモデル">${g}</svg>`}
+function atomG(a,x,f){const t=ATOM[a];return `<g transform="translate(${x},0)"><circle r="${t[4]}" fill="${t[1]}" stroke="${f?"#F59E0B":t[3]}" stroke-width="${f?5:2}"/><text y="5" text-anchor="middle" font-size="15" font-weight="800" font-family="sans-serif" fill="${t[2]}">${a}</text></g>`}
+// pop＝ほかの原子がくっつく動きを出す
+function molSVG(k,f,cls,pop){const as=atoms(k);let x=0,g="";as.forEach((a,i)=>{if(i)x+=ATOM[as[i-1]][4]+ATOM[a][4]+2;const c=atomG(a,x,a===f);g+=pop&&a!=="O"?c.replace(/^(<g [^>]*>)(.*)<\/g>$/,'$1<g class="join">$2</g></g>'):c});const w=x+46;return `<svg class="${cls||""}" style="--w:${w};--h:46" viewBox="-23 -23 ${w} 46" role="img" aria-label="${MOL[k][1]}のモデル">${g}</svg>`}
 const fmt=o=>Object.keys(o).map(k=>(o[k]>1?`<em>${o[k]}</em>`:"")+MOL[k][0]).join(" ＋ ");
 function count(o){const c={};for(const k in o)atoms(k).forEach(a=>c[a]=(c[a]||0)+o[k]);return c}
 const room=(k,n,svgs)=>`<div class="mol"><div class="nm"><b>${n>1?n:""}${MOL[k][0]}</b>${MOL[k][1]}</div><div class="ms">${svgs}</div></div>`;
 // 部屋のならび：ちがう物質の間に「＋」。sp＝{k:分子, one:まだ O だけ(③), pop, on}：足した O の部屋を、もとの分子の部屋のすぐ下に置く
 function sideHTML(o,f,prev,sp){return Object.keys(o).filter(k=>k!=="O_single").map(k=>{const mine=sp&&sp.k===k,n=o[k]-(mine&&!sp.one?1:0);
-  return room(k,n,Array.from({length:n},(_,j)=>molSVG(k,sp&&sp.on?"":f,!sp&&prev&&j>=(prev[k]||0)?"new":"")).join(""))+(mine?room(sp.one?"O_single":k,1,molSVG(sp.one?"O_single":k,f,sp.one&&prev&&!prev.O_single?"new":"",sp.pop,true)):"")}).join('<div class="pl" aria-hidden="true">＋</div>')}
+  return room(k,n,Array.from({length:n},(_,j)=>molSVG(k,sp&&sp.on?"":f,!sp&&prev&&j>=(prev[k]||0)?"new":"")).join(""))+(mine?room(sp.one?"O_single":k,1,molSVG(sp.one?"O_single":k,f,sp.one&&prev&&!prev.O_single?"new":"",sp.pop)):"")}).join('<div class="pl" aria-hidden="true">＋</div>')}
 // ③「O を1個足す」と次の2つの段（分子にする → もう片方を合わせる）は、部屋を分けたままにする。完成で1つにまとめる
 function split(r,i){const st=RX[r].s,a=st.findIndex(x=>x[4].O_single||x[5].O_single);if(a<0||i<a||i>a+2)return null;
   const d=st[a][4].O_single?4:5,k=Object.keys(st[a+1][d]).find(x=>st[a+1][d][x]>(st[a][d][x]||0));return {side:d===4?"L":"R",k,one:i===a,on:i===a+1}}
