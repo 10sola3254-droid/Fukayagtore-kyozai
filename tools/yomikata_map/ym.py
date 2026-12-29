@@ -34,14 +34,18 @@ def qc(q):
     return rgb(QCOL.get(q, "444444"))
 
 
+TR = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "／": "/"})
+
+
 def nz(s):
-    return re.sub(r"[\s*＊]", "", s)
+    return re.sub(r"[\s*＊]", "", s).translate(TR)
 
 
 class Src:
     """問題用紙PDF。文字の位置から言葉をさがす（回転ページは回転をなくしてから）。"""
 
-    def __init__(self, path, minsize=8):
+    def __init__(self, path, minsize=8, sort_h=False):
+        self.sort_h = sort_h          # 横書き：文字を「上の行から・左から」の順にならべ直す
         self.doc = pymupdf.open(path)
         for p in self.doc:
             if p.rotation:
@@ -59,8 +63,19 @@ class Src:
                             continue
                         for c in sp["chars"]:
                             if c["c"].strip() and c["c"] not in "*＊" and ord(c["c"][0]) >= 32:
-                                s.append(c["c"][0])
+                                s.append(c["c"][0].translate(TR))
                                 rs.append(pymupdf.Rect(c["bbox"]))
+            if self.sort_h and rs:
+                order = sorted(range(len(rs)), key=lambda i: (rs[i].y0 + rs[i].y1) / 2)
+                lines = []
+                for i in order:
+                    yc = (rs[i].y0 + rs[i].y1) / 2
+                    if lines and abs(yc - lines[-1][0]) < 4.5:
+                        lines[-1][1].append(i)
+                    else:
+                        lines.append([yc, [i]])
+                seq = [i for _, ln in lines for i in sorted(ln, key=lambda i: rs[i].x0)]
+                s, rs = [s[i] for i in seq], [rs[i] for i in seq]
             self._c[pi] = ("".join(s), rs)
         return self._c[pi]
 
@@ -225,6 +240,7 @@ class Map:
         self.S, self.src, self.pi, self.v = S, src, pi, vertical
         self.clip, self.x0, self.y0, self.s = pymupdf.Rect(clip), x0, y0, scale
         self.area = pymupdf.Rect(x0, y0, x0 + self.clip.width * scale, y0 + self.clip.height * scale)
+        self.top = getattr(src, "image_only", False)   # 画像のページは、黄色を上から薄くぬる
         self.under = []      # 先にぬる黄色
         self.over = []       # 貼ったあとにかく物（関数）
         self.nread = 0
@@ -239,13 +255,21 @@ class Map:
         return pymupdf.Rect(self.X(r.x0) - pad, self.Y(r.y0) - pad, self.X(r.x1) + pad, self.Y(r.y1) + pad)
 
     def lines(self, i0, i1):
-        return [self.R(r) for r in self.src.lines(self.pi, i0, i1, self.v)]
+        """行ごとの四角（貼った範囲の外にある文字＝OCRのごみ などは入れない）。"""
+        out = [self.R(r) for r in self.src.lines(self.pi, i0, i1, self.v)]
+        return [r for r in out if self.area.contains(pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))] or out[:1]
 
     def paste(self):
         S = self.S
-        for r in self.under:
-            S.rect(r, fill=YEL, op=0.30)
+        if not self.top:
+            for r in self.under:
+                S.rect(r, fill=YEL, op=0.30)
         S.pg.show_pdf_page(self.area, self.src.doc, self.pi, clip=self.clip)
+        if self.top:
+            for r in self.under:
+                S.rect(r, fill=YEL, op=0.26)
+        for m in getattr(self, "mask", []):                     # 問題用紙のスタンプなどをかくす
+            S.rect(self.R(pymupdf.Rect(m)) & self.area, fill=WHITE)
         for f in self.over:
             f()
         S.rect(self.area, color=rgb("B8C4D0"), width=0.6)
@@ -275,3 +299,125 @@ class Map:
         for r in self.lines(i0, i1):
             rr = r + (-1.3, -1.3, 1.3, 1.3)
             self.over.append(lambda rr=rr: S.rect(rr, color=col, width=width, radius=0.15))
+
+
+class OcrSrc(Src):
+    """画像だけの問題用紙：tesseract の hOCR（300dpi）から文字の位置を取る。言葉はあいまい一致（0.6以上）でもさがす。"""
+    image_only = True
+
+    def __init__(self, path, hocr_dir, dpi=300):
+        self.doc = pymupdf.open(path)
+        self.dir, self.k = hocr_dir, 72 / dpi
+        self._c = {}
+
+    def chars(self, pi):
+        if pi in self._c:
+            return self._c[pi]
+        from html.parser import HTMLParser
+        fn = "%s/p%d.hocr" % (self.dir, pi)
+        words = []
+
+        class P(HTMLParser):
+            cur, inc = None, False
+
+            def handle_starttag(s, tag, a):
+                a = dict(a)
+                c = a.get("class", "")
+                if c == "ocrx_word":
+                    m = re.search(r"bbox (\d+) (\d+) (\d+) (\d+)", a.get("title", ""))
+                    s.cur = [tuple(map(int, m.groups())), []]
+                    words.append(s.cur)
+                elif c == "ocrx_cinfo":
+                    s.inc = True
+
+            def handle_endtag(s, tag):
+                s.inc = False
+
+            def handle_data(s, d):
+                if s.inc and s.cur is not None and d.strip():
+                    s.cur[1].append(d.strip())
+        if os.path.exists(fn):
+            P().feed(open(fn, encoding="utf-8").read())
+        st, rs = [], []
+        for (x0, y0, x1, y1), cs in words:
+            cs = list("".join(cs))
+            n = len(cs)
+            if not n:
+                continue
+            vert = (y1 - y0) >= (x1 - x0) * 0.9
+            for i, c in enumerate(cs):
+                r = pymupdf.Rect(x0, y0 + (y1 - y0) * i / n, x1, y0 + (y1 - y0) * (i + 1) / n) if vert else \
+                    pymupdf.Rect(x0 + (x1 - x0) * i / n, y0, x0 + (x1 - x0) * (i + 1) / n, y1)
+                st.append(c)
+                rs.append(r * self.k)
+        self._c[pi] = ("".join(st), rs)
+        return self._c[pi]
+
+    def fuzzy(self, pi, phrase, start=0):
+        """いちばん似ている所 (一致率, i0, i1)。"""
+        import difflib
+        s, _ = self.chars(pi)
+        ph = nz(phrase)
+        best = None
+        n = len(ph)
+        sm = difflib.SequenceMatcher(None, autojunk=False)
+        sm.set_seq2(ph)
+        for k in range(start, max(start + 1, len(s) - n + 1)):
+            if not (set(s[k:k + n]) & set(ph)):
+                continue
+            for dn in (0, -1, 1, -2, 2):
+                w = s[k:k + n + dn]
+                if not w:
+                    continue
+                sm.set_seq1(w)
+                r = sm.ratio()
+                if best is None or r > best[0]:
+                    best = (r, k, k + n + dn)
+        return best
+
+    def find(self, pi, phrase, nth=0, start=0):
+        s, _ = self.chars(pi)
+        ph = nz(phrase)
+        k, hits = start - 1, []
+        while True:
+            k = s.find(ph, k + 1)
+            if k < 0:
+                break
+            hits.append(k)
+        if len(hits) > nth:
+            return hits[nth], hits[nth] + len(ph)
+        best = self.fuzzy(pi, phrase, start)
+        if best and best[0] >= 0.6:
+            if best[0] < 0.8:
+                print("  △ あいまい一致 %.2f p%d「%s」→「%s」" % (best[0], pi + 1, phrase[:16], s[best[1]:best[2]][:16]))
+            return best[1], best[2]
+        raise SystemExit("× 見つからない: p%d「%s」" % (pi + 1, phrase))
+
+
+def write_daimon(out, pages):
+    """読み方マップの .daimon.json（問題⇔解説⇔読み方で同じ大問・小問のページへ飛ぶ用）。
+    pages=[(大問, [そのページに出る問…], [設問の番号があるページなら その問…])]（表紙のあとから）。設問の番号があるページを先に使う。"""
+    import json
+    pages = [(p[0], list(p[1]), list(p[2]) if len(p) > 2 and p[2] else []) for p in pages]
+    home = {}
+    for n, (dai, qs, lab) in enumerate(pages, 2):
+        for q in lab:
+            home.setdefault((dai, q), n)
+    for n, (dai, qs, lab) in enumerate(pages, 2):
+        for q in qs:
+            home.setdefault((dai, q), n)
+    pg, marks, nav, first = [0], [], [], set()
+    for n, (dai, qs, lab) in enumerate(pages, 2):
+        pg.append(dai)
+        if dai not in first:
+            first.add(dai)
+            marks.append([n, 0, dai, 0])
+            nav.append([n, 0, dai, 0, ""])
+        new = sorted(q for (d2, q), h in home.items() if d2 == dai and h == n)
+        for q in new:
+            marks.append([n, 0, dai, q])
+        if new:
+            lab = "問%d" % new[0] if len(new) == 1 else ("問%d・%d" % tuple(new) if len(new) == 2 else "問%d〜%d" % (new[0], new[-1]))
+            nav.append([n, 0, dai, new[0], lab])
+    json.dump({"keep": True, "pages": pg, "marks": marks, "nav": nav},
+              open(out.replace(".pdf", ".daimon.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

@@ -30,6 +30,17 @@ def marks(src, Q, dai):
                         break
                     hits.append((pi, k, k + len(ph)))
             if len(hits) <= nth:
+                best = None
+                if getattr(src, "image_only", False):            # OCR：いちばん似ている所
+                    for pi in pages:
+                        r = src.fuzzy(pi, phrase)
+                        if r and (best is None or r[0] > best[0]):
+                            best = (r[0], pi, r[1], r[2])
+                if best and best[0] >= 0.6:
+                    if best[0] < 0.8:
+                        print("  △ あいまい一致 %.2f %s「%s」" % (best[0], key, phrase[:18]))
+                    out.append((q, kind) + best[1:])
+                    continue
                 print("  ⚠ 見つからない:", key, phrase)
                 continue
             out.append((q, kind) + hits[nth])
@@ -46,6 +57,7 @@ def kokugo_page(S, src, c, mk, pageno):
     bottom = c.get("bottom", 92)
     s = min((S.W - SIDE - 22) / clip.width, (S.H - py0 - bottom - 22) / clip.height)
     M = Map(S, src, pi, clip, px0, py0, s, vertical=True)
+    M.mask = c.get("mask", [])
 
     b0, b1 = src.span(pi, *c["body"]) if c.get("body") else (0, 0)
     # 列の番号
@@ -144,7 +156,7 @@ def kokugo_page(S, src, c, mk, pageno):
 
         def draw(x=x, lab=lab):
             S.line((x, M.area.y0 + 16), (x, M.area.y1 - 6), color=SCENE, width=1.2, dashes="[3 2] 0")
-            S.chip(x + 2, M.area.y0 + 3, lab, SCENE, size=7.2, padx=3, anchor="r")
+            S.chip(x - 10, M.area.y0 + 3, lab, SCENE, size=7.2, padx=3, anchor="r")
         M.over.append(draw)
     # 読む順番の番号
     for n, ph in c.get("steps_at", []):
@@ -238,7 +250,7 @@ def kokugo_page(S, src, c, mk, pageno):
 def build(key, out):
     import importlib
     d = importlib.import_module("k_" + key)
-    src = Src(d.SRC)
+    src = OcrSrc(d.SRC, d.OCR) if hasattr(d, "OCR") else Src(d.SRC)
     S = Sheet(land=True)
     S2 = Sheet()                                   # 表紙も横向きにする
     cover_land(S, d.COVER, 1)
@@ -247,8 +259,19 @@ def build(key, out):
         dai = c["dai"]
         if dai not in mk:
             mk[dai] = marks(src, d.Q, dai)
+        if "memo" not in c and hasattr(d, "QD"):               # 設問メモ：解説データの「題・解き方」から
+            memo = []
+            for q in sorted({m[0] for m in mk[dai]}):
+                ms = [m for m in mk[dai] if m[0] == q]
+                bs = [m for m in ms if m[1] == "bs"]
+                home = bs[0][2] if bs else max(m[2] for m in ms)
+                if home == c["pno"]:
+                    info = d.QD["%d-問%d" % (dai, q)]
+                    memo.append((q, "<b>%s</b><br>%s" % (info["title"], info["toki"])))
+            c["memo"] = memo + list(c.get("memo_add", []))
         kokugo_page(S, src, c, mk[dai], n)
     S.save(out)
+    write_daimon(out, [(c["dai"], [q for q, _h in c.get("memo", []) if isinstance(q, int)]) for c in d.PAGES])
 
 
 def cover_land(S, c, pageno):

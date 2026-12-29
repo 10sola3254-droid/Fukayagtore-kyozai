@@ -6,17 +6,36 @@
 
 | ファイル | 中身 |
 |---|---|
-| `ym.py` | 部品（問題用紙の文字の位置から言葉をさがす／黄色・うすくする・丸・札・手順カード） |
-| `eigo.py` ＋ `d_2026g.py` | 英語（縦向き）。2026 学力検査 大問3・4・5 → `nyushi-2026-eigo-yomikata.pdf` |
-| `kokugo.py` ＋ `k_2026.py` | 国語（横向き）。2026 大問1・3・4 → `nyushi-2026-kokugo-yomikata.pdf` |
+| `ym.py` | 部品（問題用紙の文字の位置から言葉をさがす／黄色・うすくする・丸・札・手順カード／`.daimon.json` を書く／OCR用 `OcrSrc`） |
+| `eigo.py` | 英語（縦向き）の1ページを組む。`python3 eigo.py <セット> out.pdf` |
+| `d_2026g.py` | 2026 学力検査（手で書いたページ設定。ヒント・赤い丸つき） |
+| `eigo_auto.py` ＋ `d_common.py` ＋ `d_2025g.py` `d_2024g.py` `d_2026s.py` `d_2025s.py` `d_2024s.py` | くわしい解説 r6 のデータ（`tools/nyushi_eigo_r6/yXXXX`）から自動で組む。g＝学力検査 大問3・4・5、s＝学校選択 大問2・3 |
+| `kokugo.py` | 国語（横向き）。`python3 kokugo.py <年> out.pdf` |
+| `k_2026.py` `k_2025.py` `k_2024.py` | 国語 大問1・3・4。2024 は問題用紙が画像だけなので OCR（`../nyushi_kokugo_2024_2025_r4/ocr24`）の位置を使う |
+
+できるPDF（`public/materials/`）：`nyushi-2026-eigo-yomikata-r2`・`nyushi-2025-eigo-yomikata`・`nyushi-2024-eigo-yomikata`・
+`nyushi-202X-eigo-sentaku-yomikata`（2026・2025・2024）・`nyushi-202X-kokugo-yomikata`（2026・2025・2024）。同じ名前の `.daimon.json` も一緒にできる。
 
 ```
 pip install pymupdf fonttools        # フォントは BIZ UDPゴシック（FONTDIR=/home/claude/fonts）
 cd tools/yomikata_map
-python3 eigo.py 2026g out_e.pdf      # 出力の ⚠（文字が入らない・はみ出し）・×（言葉が見つからない）を 0 に
-python3 kokugo.py 2026 out_k.pdf
-python3 ../compress_pdfs.py out_e.pdf out_k.pdf   # → public/materials/ へ（差しかえは -r2 の名前で）
+python3 eigo.py 2025g out.pdf        # 2026g 2025g 2024g 2026s 2025s 2024s。⚠（根拠の文が見つからない・はみ出し）・× を 0 に
+python3 eigo_auto.py 2025g           # 確かめ用：ページごとのヒントと、黄色になる文
+python3 kokugo.py 2025 out.pdf       # 2026 2025 2024
+python3 ../compress_pdfs.py out.pdf  # → public/materials/ へ（差しかえは -r2 の名前で。out.daimon.json も一緒に置く）
 ```
+
+## 英語の自動組み立て（eigo_auto.py）
+- r6 の本文（`sl`・`S` の英文）を1文ずつ、問題用紙の文字と英数字だけでてらし合わせる。根拠 `[[問:…]]` のある文＝黄色、
+  段落・場面のはじめの文＝ふつうの字、ほか＝うすい字。問題用紙の文字は「上の行から・左から」の順にならべ直して使う（`Src(sort_h=True)`）。
+- ヒントは r6 の `ASK`（見る所）。**並べかえ・英作文・語数指定の問題は、答えの形を書かずに「どこを読むか」だけ**（`hint_for`）。
+- 1ページに場面が2つあるとき（2024 学校選択）は、間の〔注〕・設問をうすくしない（`nofade`）。
+- 手直しは `d_XXXX.py` の `OV = {ページ番号(0はじまり): {"tip": …, "hint": {問: 文}, "+keep": [...], "ring": [...]}}`。
+
+## 国語
+- 2025・2024 は くわしい解説 r4 のデータ（`d25.py`・`d24.py` の marks・題・解き方）を使う。設問メモは「題＋解き方」から自動。
+- ページごとに書くもの：本文のはじめ・終わりの言葉、場面の切れ目、指定語（赤い丸）、古文の「話の流れ」。
+- 2024 の問題用紙の左下にある出版社のスタンプ（年度と県名）は、貼る範囲から外す（`CS`）。
 
 ## きまり
 - **黄色＝答えの根拠**。英語は `read=[(問, はじめの言葉, おわりの言葉)]`、国語は くわしい解説 r7 と同じ
@@ -25,7 +44,7 @@ python3 ../compress_pdfs.py out_e.pdf out_k.pdf   # → public/materials/ へ（
   国語は、根拠のある列と、その前後1列・接続語の列・場面のはじめの列を残して、ほかをうすくする（`ctx`）。
 - うすくした所に、答えの根拠が入らないこと（英語は r6 解説の `[[n:…]]` と照合する）。
 - マーカーは薄い黄色だけ。問の区別は札・丸の数字・下線の色（`ym.QCOL`）。
-- 答えそのものは書かない（答え合わせは［解説］）。ヒントは「どこを見るか」まで。
+- 答えそのものは書かない（答え合わせは［解説］）。ヒントは「どこを見るか」まで（並べかえ・英作文は答えの形も書かない）。
 - 時間の目安は `COVER["times"]`。国語は 2027入試から作文が出ないので、作文の時間を入れていない。
 - 各ページ下にページ番号。問題用紙の著作権の行も入れる（`ym.NOTE`）。
 
@@ -35,7 +54,8 @@ python3 ../compress_pdfs.py out_e.pdf out_k.pdf   # → public/materials/ へ（
 - PDFと同じ名前の `.daimon.json`（`keep: true`。ページごとの大問・小問）を手で書く → 問題・解説から、同じ大問のページへ飛ぶ。
   make_daimon_map.py・make_shomon_map.py・make_nav_map.py はかけない。
 
-## ほかの年度・学校選択を足すとき
-1. `d_2026g.py`（英語）か `k_2026.py`（国語）を写して、ページ番号（0はじまり）・言葉を書きかえる。
-2. 国語は、その年度の解説の spec（根拠の言葉）が要る。ないときは `Q` を同じ形で書く。
-3. 画像にして全ページを目で確かめる（札の重なり・うすくなりすぎ）。
+## ほかの年度を足すとき
+1. 英語：r6 の解説データ（`tools/nyushi_eigo_r6/yXXXX`）があれば、`d_2025g.py` を写して年度を変えるだけ。
+2. 国語：その年度の解説データ（marks）が要る。`k_2025.py` を写して、ページ番号（0はじまり）・本文の言葉・場面を書きかえる。
+3. 画像にして全ページを目で確かめる（札の重なり・うすくなりすぎ・下の行が切れていないか）。
+4. materials.json に「読み方マップ（…）」を足す（同じ単元に1つだけ）。

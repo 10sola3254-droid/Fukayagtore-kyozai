@@ -11,6 +11,8 @@ SIDE, GAP = 146, 6
 def region(M, S, n, i0, i1):
     """問題用紙の上に、読む順番の番号と、その範囲の線。"""
     ls = M.lines(i0, i1)
+    if not ls:
+        return
     y0, y1 = min(r.y0 for r in ls), max(r.y1 for r in ls)
     x = M.area.x0 + 4.5
 
@@ -25,29 +27,44 @@ def eigo_page(S, src, c, pageno):
     S.new()
     S.header("英語", c["title"], c.get("time"), c.get("sub"))
     st, rs = src.chars(pi)
-    body = [r for r in rs if r.y1 < 782]                      # ページ番号・著作権の行をのぞく
+    ispn = [ch.isdigit() and r.y0 > 760 and abs((r.x0 + r.x1) / 2 - 297.6) < 16 for ch, r in zip(st, rs)]
+    pnr = [r for r, f in zip(rs, ispn) if f]                  # 下のまん中のページ番号（貼る範囲に入ったら白でかくす）
+    body = [r for r, f in zip(rs, ispn) if not f]
     cy0 = min(r.y0 for r in body) - 9
-    cy1 = max(r.y1 for r in body) + 9
-    clip = pymupdf.Rect(25, cy0, 531, min(cy1, 781))
+    cy1 = min(max(r.y1 for r in body) + 7, 803)
+    clip = pymupdf.Rect(25, cy0, 531, cy1)
     px0, py0 = 8 + SIDE + GAP, 40
     s = min((S.W - px0 - 6) / clip.width, (S.H - py0 - 22) / clip.height)
     M = Map(S, src, pi, clip, px0, py0, s)
+    M.mask = [(r.x0 - 36, r.y0 - 3, r.x1 + 36, r.y1 + 3) for r in pnr if r.y0 < cy1]
+
+    def sp(ph):
+        """('#', i0, i1)＝文字の番号そのまま／それ以外＝言葉でさがす。"""
+        if not isinstance(ph, (tuple, list)):
+            ph = (ph,)
+        if ph and ph[0] == "#":
+            return ph[1], ph[2]
+        return src.span(pi, *ph)
 
     # ---- 本文：黄色（じっくり）／ふつう（たしかめ）／うすい（とばす）----
-    b0, b1 = src.span(pi, *c["body"])
+    b0, b1 = sp(c["body"]) if c.get("body") else (0, 0)
     state = [0] * len(st)                                     # 1=黄 2=ふつう
     starts = []                                               # (最初の行の四角, [問])
-    for qs, *ph in c["read"]:
-        i0, i1 = src.span(pi, *ph)
+    for qs, *ph in c.get("read", []):
+        i0, i1 = sp(ph)
         ls = M.yellow(i0, i1)
         for i in range(i0, i1):
             state[i] = 1
         qs = qs if isinstance(qs, tuple) else (qs,)
         starts.append((ls, qs))
     for ph in c.get("keep", []):
-        i0, i1 = src.span(pi, *(ph if isinstance(ph, tuple) else (ph,)))
+        i0, i1 = sp(ph)
         for i in range(i0, i1):
             state[i] = state[i] or 2
+    for ph in c.get("nofade", []):                            # 場面の間の〔注〕・設問：そのまま（本文の字数にも入れない）
+        i0, i1 = sp(ph)
+        for i in range(i0, i1):
+            state[i] = state[i] or 3
     i = b0
     while i < b1:
         if state[i]:
@@ -60,7 +77,7 @@ def eigo_page(S, src, c, pageno):
         i = j
     ny = sum(1 for i in range(b0, b1) if state[i] == 1)
     nk = sum(1 for i in range(b0, b1) if state[i] == 2)
-    nall = b1 - b0
+    nall = max(1, b1 - b0 - sum(1 for i in range(b0, b1) if state[i] == 3))
 
     # 黄色の所に、問の札と色の下線
     used = {}
@@ -81,42 +98,56 @@ def eigo_page(S, src, c, pageno):
         M.over.append(draw)
 
     for ph in c.get("ring", []):
-        i0, i1 = src.span(pi, *(ph if isinstance(ph, tuple) else (ph,)))
+        i0, i1 = sp(ph)
         M.ring(i0, i1)
 
     # 設問の「問 N」に色の枠
     import re as _re
     qpos = {}
+    qmid = []
     for m in _re.finditer(r"問([1-9１-９])", st):
         r = rs[m.start()]
-        if r.x0 < 84 and r.y0 > rs[b1 - 1].y1:
+        mid = b1 and m.start() < b1 and state[m.start()] == 3
+        if r.x0 < 84 and (mid or r.y0 > (rs[b1 - 1].y1 if b1 else 0)) and not (c.get("lead") and m.start() < sp(c["lead"])[1]):
             q = int(m.group(1).translate(str.maketrans("１２３４５６７８９", "123456789")))
             rr = M.R(r | rs[m.start() + 1], 2)
             qpos[q] = rr
+            if mid:
+                qmid.append(rr)
             M.over.append(lambda rr=rr, q=q: S.rect(rr, color=qc(q), fill=qc(q), width=1.2, radius=0.25, op=0.16))
 
     # 読む順番の番号（問題用紙の上）
     order = c.get("order", ["lead", "notes", "qs", "body"])
-    spans = {"lead": src.span(pi, *c["lead"]), "body": (b0, b1)}
+    spans = {}
+    if c.get("lead"):
+        spans["lead"] = sp(c["lead"])
+    if b1:
+        spans["body"] = (b0, b1)
     if c.get("notes"):
-        spans["notes"] = src.span(pi, *c["notes"])
+        spans["notes"] = sp(c["notes"])
     if qpos:
-        qy0 = min(v.y0 for v in qpos.values())
+        tail = [v for v in qpos.values() if v not in qmid] or list(qpos.values())
+        qy0 = min(v.y0 for v in tail)
+    order = [k for k in order if k in spans or (k == "qs" and (qpos or c.get("hints")))]
     for n, k in enumerate(order, 1):
         if k == "qs":
+            if not qpos:
+                continue
             x = M.area.x0 + 4.5
             y1 = M.Y(max(r.y1 for r in body))
             M.over.append(lambda x=x, n=n, y1=y1: (S.line((x, qy0 - 1), (x, y1), color=STEP, width=2.2), S.badge(x + 4.5, qy0 + 5, n, STEP, r=7.2)))
+            for rr in qmid:                                     # 場面の間にある設問
+                M.over.append(lambda rr=rr, x=x, n=n: (S.rect((x - 2, rr.y0 - 3, x + 2, rr.y1 + 3), fill=WHITE), S.badge(x + 4.5, (rr.y0 + rr.y1) / 2, n, STEP, r=7.2)))
         else:
             region(M, S, n, *spans[k])
     M.paste()
 
     # ---- 左：手順カード ----
     x, y, w = 8, 40, SIDE
-    cards = {"lead": (c.get("lead_title", "まず 日本語の説明"), c["lead_t"]),
+    cards = {"lead": (c.get("lead_title", "まず 日本語の説明"), c.get("lead_t", "")),
              "notes": ("〔注〕の日本語", c.get("notes_t", "")),
-             "qs": ("設問を先に見る", c.get("qs_t", "")),
-             "body": ("本文は色の所だけ", c["body_t"])}
+             "qs": (c.get("qs_title", "設問を先に見る"), c.get("qs_t", "")),
+             "body": ("本文は色の所だけ", c.get("body_t", ""))}
     for n, k in enumerate(order, 1):
         ti, h = cards[k]
         rows = [("問%d" % q, qc(q), t) for q, t in c["hints"]] if k == "qs" else None
@@ -126,7 +157,11 @@ def eigo_page(S, src, c, pageno):
     yy = y + 6
     S.t(x + 6, yy + 8, "色の見方", 8.6, NAVY)
     yy += 14
-    leg = [("y", "黄色", "じっくり読む（答えはここ）"), ("k", "ふつうの字", "ほかの選択肢のたしかめ"), ("s", "うすい字", "とばしてOK")]
+    leg = [("y", "黄色", "じっくり読む（答えはここ）")]
+    if nk:
+        leg.append(("k", "ふつうの字", c.get("keep_t", "ほかの選択肢のたしかめ")))
+    if b1:
+        leg.append(("s", "うすい字", "とばしてOK"))
     for kind, a, b in leg:
         if kind == "y":
             S.rect((x + 6, yy, x + 34, yy + 9), fill=rgb("FFF6B3"))
@@ -136,17 +171,20 @@ def eigo_page(S, src, c, pageno):
         else:
             S.t(x + 8, yy + 7.6, "abc", 7.5, rgb("C4C4C4"), bold=False)
         yy += S.para(x + 38, yy - 1.5, w - 44, "<b>%s</b>＝%s" % (a, b), 7.6, lh=1.22) + 3
-    S.pg.draw_oval((x + 7, yy, x + 33, yy + 9), color=RED, width=1)
-    yy += S.para(x + 38, yy - 1.5, w - 44, "<b>赤い丸</b>＝設問と本文の同じ言葉", 7.6, lh=1.22) + 5
+    if c.get("ring"):
+        S.pg.draw_oval((x + 7, yy, x + 33, yy + 9), color=RED, width=1)
+        yy += S.para(x + 38, yy - 1.5, w - 44, "<b>赤い丸</b>＝設問と本文の同じ言葉", 7.6, lh=1.22) + 3
+    yy += 2
     S.rect((x, y0, x + w, yy), color=rgb("9AA7B5"), width=0.8, radius=0.06, under=True)
     y = yy + 6
     # じっくり読む量
     pct = round(ny * 100 / nall)
-    S.t(x + 4, y + 9, "じっくり読むのは 本文の", 8, NAVY)
-    S.t(x + w - 4, y + 22, "約%d％" % pct, 13, RED, anchor="r")
-    S.rect((x + 4, y + 26, x + w - 4, y + 34), fill=rgb("E3E7EC"), radius=0.4)
-    S.rect((x + 4, y + 26, x + 4 + (w - 8) * ny / nall, y + 34), fill=rgb("FFD93B"), radius=0.4)
-    y += 40
+    if b1:
+        S.t(x + 4, y + 9, "じっくり読むのは 本文の", 8, NAVY)
+        S.t(x + w - 4, y + 22, "約%d％" % pct, 13, RED, anchor="r")
+        S.rect((x + 4, y + 26, x + w - 4, y + 34), fill=rgb("E3E7EC"), radius=0.4)
+        S.rect((x + 4, y + 26, x + 4 + (w - 8) * ny / nall, y + 34), fill=rgb("FFD93B"), radius=0.4)
+        y += 40
     if c.get("tip"):
         h = S.measure(w - 12, c["tip"], 8.3)
         S.rect((x, y, x + w, y + h + 22), fill=rgb("FFF3E0"), color=ORANGE, width=1, radius=0.06)
@@ -276,12 +314,15 @@ def cover(S, c, pageno):
 def build(key, out):
     import importlib
     d = importlib.import_module("d_" + key)
-    src = Src(d.SRC)
+    src = Src(d.SRC, sort_h=True)
+    pages = d.PAGES if hasattr(d, "PAGES") else __import__("eigo_auto").make_pages(src, d)
     S = Sheet()
     cover(S, d.COVER, 1)
-    for n, c in enumerate(d.PAGES, 2):
+    for n, c in enumerate(pages, 2):
         eigo_page(S, src, c, n)
     S.save(out)
+    dj = __import__("json").load(open(d.SRC.replace(".pdf", ".daimon.json"), encoding="utf-8"))
+    write_daimon(out, [(c.get("dai") or dj["pages"][c["pno"]], sorted(q for q, _h in c.get("hints", [])), c.get("qnums")) for c in pages])
 
 
 if __name__ == "__main__":
