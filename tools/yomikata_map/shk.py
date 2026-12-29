@@ -151,6 +151,9 @@ def find_marks(src, qs, pis, lim=None):
     """→ [(問, 種類 'hl'/'bs', ページ, i0, i1)]。ぴったり → あいまい（0.62 以上、短い言葉は 0.75 以上）。前のページを優先。"""
     out, miss = [], 0
     for q, kind, phrase, hint in qs:
+        tgt = None
+        if "｜" in phrase:                                        # 「印をつける言葉｜そのあとに続く文」：同じ言葉が何回も出るとき、続きの文で場所を決める
+            tgt, phrase = phrase.split("｜", 1)[0], phrase.replace("｜", "")
         ph = nz(re.sub(r"<[^>]+>", "", phrase))
         if len(ph) < 2:
             continue
@@ -178,6 +181,8 @@ def find_marks(src, qs, pis, lim=None):
             continue
         if hit[0] < 0.8 and os.environ.get("YM_LAB"):
             print("    %.2f 問%d %s「%s」→「%s」" % (hit[0], q, kind, ph[:24], src.chars(hit[1])[0][hit[2]:hit[3]][:24]))
+        if tgt:
+            hit = hit[:3] + (min(hit[3], hit[2] + len(nz(tgt))),)
         out.append((q, kind) + hit[1:])
     return out, miss
 
@@ -240,6 +245,7 @@ def body_range(src, pi, first, mk, qre, qword=None):
 def build(school, key, out):
     d = importlib.import_module("sk_" + school)
     src = VSrc(d.src(key), **getattr(d, "OCR", {}))
+    src.vmerge = getattr(d, "VMERGE", 0)
     dj = json.load(open(d.src(key).replace(".pdf", ".daimon.json"), encoding="utf-8"))
     dais = d.load(key)          # [dict(n=1, kind='論説文', title, pages=[0はじまり…] or None, qs=[(問, 種類, 言葉, ページ or None)], memo={問: 文})]
     wide = src.doc[0].rect.width > src.doc[0].rect.height          # 問題用紙が横長 → マップも横向き
@@ -276,7 +282,13 @@ def build(school, key, out):
         npg = 0
         for p in pages:
             _b0, _b1 = body_range(src, p, p == pages[0] and p == pis[0], mk, d.QRE, qword)
-            npg += not (_b1 - _b0 < 220 and not any(m[2] == p for m in mk))
+            shown = not (_b1 - _b0 < 220 and not any(m[2] == p for m in mk))
+            npg += shown
+            if shown and getattr(d, "MEMOALL", False):          # 印のない問の設問メモは、本文の最後のページ（作るページのうち最後）に
+                lastp = p
+        if getattr(d, "MEMOALL", False):
+            for q in D["memo"]:
+                home.setdefault(q, lastp)
         for pi in pages:
             st, rs = src.chars(pi)
             b0, b1 = body_range(src, pi, pi == pages[0] and pi == pis[0], mk, d.QRE, qword)
@@ -310,7 +322,7 @@ def build(school, key, out):
                      title="読み方マップ　大問%d %s%s" % (D["n"], D["kind"], " " + "①②③④⑤⑥⑦⑧⑨⑩"[min(n + 1, 9)] if npg > 1 else ""),
                      clip=(max(0, x0 - 10), max(0, y0 - 10), min(W, x1 + 12), min(H, y1 + 10)),
                      body=("#", b0, b1), keep=keep, cards=meta["cards"], legend=meta["legend"], conj=meta.get("conj", []),
-                     allring=meta.get("allring", []), fade=meta.get("fade", True), ctx=meta.get("ctx", 1),
+                     allring=meta.get("allring", []), fade=meta.get("fade", True), ctx=meta.get("ctx", 1), minread=getattr(d, "MINREAD", None),
                      memo=memo, memo_cols=2, memo_wide=True, memo_size=7.8, bottom=22 + 46 * rows if memo else 8)
             if sum(1 for m in mk if m[2] == pi and m[1] == "hl") < getattr(d, "MINHL", 1):   # 根拠の印がない（少ない）ページ：うすくしない（「読まなくてよい」とまちがえる）
                 c["fade"] = False

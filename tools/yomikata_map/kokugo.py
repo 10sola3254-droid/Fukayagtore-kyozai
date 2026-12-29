@@ -109,6 +109,9 @@ def kokugo_page(S, src, c, mk, pageno):
         keepc.add(col[i0])
         scenes.append((i0, lab))
     nv = 0
+    if c.get("fade", True) and b1 and c.get("minread"):      # 読む所が少なすぎるページは、うすくしない（「読まなくてよい」とまちがえる）
+        if sum(1 for i in range(b0, b1) if col[i] in keepc) < c["minread"] * (b1 - b0):
+            c = dict(c, fade=False)
     if c.get("fade", True) and b1:
         i = b0
         while i < b1:

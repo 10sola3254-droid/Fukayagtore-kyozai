@@ -113,6 +113,17 @@ class Src:
                     out[-1] = p | r
                     continue
             out.append(pymupdf.Rect(r))
+        m = getattr(self, "vmerge", 0)                         # 縦書きのOCR：同じ列なのに細かく分かれた四角をまとめる（傍線の線で字の位置がずれる問題用紙）
+        if vertical and m and len(out) > 1:
+            res = []
+            for r in out:
+                for k, p in enumerate(res):
+                    if abs((r.x0 + r.x1) - (p.x0 + p.x1)) < 2 * m and r.y0 - p.y1 < 24 and p.y0 - r.y1 < 24:
+                        res[k] = p | r
+                        break
+                else:
+                    res.append(pymupdf.Rect(r))
+            out = res
         return out
 
 
