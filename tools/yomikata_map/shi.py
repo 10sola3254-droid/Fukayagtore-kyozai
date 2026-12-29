@@ -95,6 +95,7 @@ def read_data(path):
     """くわしい解説の dN.py → (ASK, [(文, {問}, 段落のはじめか)])。r6 と同じ書き方（sl・para・[[問:…]]）。"""
     t = open(path, encoding="utf-8").read()
     t = re.sub(r"<[^>]+>", "", t)
+    t = re.sub(r"(?<![A-Za-z_])s\(", "sl(", t)                   # 本庄東：s(…) ＝ sl(…, label="")
     return EA.parse(t)
 
 
@@ -103,6 +104,7 @@ def align(src, pis, sents, dai):
     tk = {pi: tokens(src, pi) for pi in pis}
     found = {pi: [] for pi in pis}
     k, cur = 0, 0
+    lost = False                                                   # 根拠の文が読めなかった → 次に見つかる文までの間は、うすくしない
     sm = difflib.SequenceMatcher(None, autojunk=False)
     for text, qs, first in sents:
         V = [norm(x) for x in re.split(r"[\s／/]+", re.sub(r"\{\{|\}\}", "", text))]
@@ -111,11 +113,11 @@ def align(src, pis, sents, dai):
             continue
         sm.set_seq2(V)
         best = None
-        for kk in range(k, len(pis)):
+        for kk, win in [(k, 70), (k, 260)] + [(x, 400) for x in range(k + 1, len(pis))]:
             T = [x[0] for x in tk[pis[kk]]]
             s0 = cur if kk == k else 0
-            for p in range(s0, min(len(T), s0 + (70 if kk == k else 400))):
-                if T[p] not in V[:3] and not any(difflib.SequenceMatcher(None, T[p], v).ratio() > 0.74 for v in V[:2]):
+            for p in range(s0, min(len(T), s0 + win)):
+                if T[p] not in V[:3] and T[p][:3] != V[0][:3] and not any(difflib.SequenceMatcher(None, T[p], v).ratio() > 0.74 for v in V[:2]):
                     continue
                 for n in range(max(1, len(V) - 2), len(V) + 4):
                     W = T[p:p + n]
@@ -131,20 +133,38 @@ def align(src, pis, sents, dai):
         if (not best or best[0] < (0.6 if len(V) > 3 else 0.8)) and k + 1 < len(pis):
             # ページをまたぐ文：前半＝いまのページの終わり、後半＝次のページのはじめ
             T0, T1 = tk[pis[k]], tk[pis[k + 1]]
-            rest = [x[0] for x in T0[cur:]]
-            if 0 < len(rest) < len(V) and T1:
-                r1 = difflib.SequenceMatcher(None, rest, V[:len(rest)]).ratio()
-                V2 = V[len(rest):]
-                r2, n2 = max((difflib.SequenceMatcher(None, [x[0] for x in T1[:n]], V2).ratio(), n) for n in range(max(1, len(V2) - 2), len(V2) + 3))
-                if r1 >= 0.7 and r2 >= 0.6:
-                    found[pis[k]].append((T0[cur][1], T0[-1][2], set(qs), first))
-                    found[pis[k + 1]].append((T1[0][1], T1[n2 - 1][2], set(qs), False))
-                    k, cur = k + 1, n2
+            done = False
+            for m in range(len(V) - 1, 2, -1):                      # 前半 m 語（本文の下に語注があるページでも合うように、長いほうから）
+                if len(V) - m < 1 or not T1:
                     continue
+                hit1 = None
+                for p in range(cur, min(len(T0), cur + 40)):
+                    if T0[p][0] != V[0] and T0[p][0][:3] != V[0][:3]:
+                        continue
+                    r1 = difflib.SequenceMatcher(None, [x[0] for x in T0[p:p + m]], V[:m]).ratio()
+                    if r1 >= 0.8 and len(T0[p:p + m]) >= m - 1:
+                        hit1 = p
+                        break
+                if hit1 is None:
+                    continue
+                V2 = V[m:]
+                r2, n2 = max((difflib.SequenceMatcher(None, [x[0] for x in T1[:n]], V2).ratio(), n) for n in range(max(1, len(V2) - 1), len(V2) + 2))
+                if r2 >= 0.6:
+                    e1 = min(len(T0), hit1 + m) - 1
+                    found[pis[k]].append((T0[hit1][1], T0[e1][2], set(qs), first))
+                    found[pis[k + 1]].append((T1[0][1], T1[n2 - 1][2], set(qs), False))
+                    k, cur, done = k + 1, n2, True
+                    break
+            if done:
+                continue
         if not best or best[0] < (0.6 if len(V) > 3 else 0.8):
-            print("  %s 大問%s：見つからない文 %s%s" % ("⚠" if qs else "△", dai, text[:60], " ← 根拠の文！問%s" % sorted(qs) if qs else ""))
+            print("  %s 大問%s：見つからない文 %s%s" % ("⚠" if qs else "△", dai, text[:60], " ← 根拠の文！問%s（その場所は、うすくしない）" % sorted(qs) if qs else ""))
+            lost = lost or bool(qs)
             continue
         r, kk, p0, p1 = best
+        if lost and kk == k and p0 > cur:
+            found[pis[kk]].append((tk[pis[kk]][cur][1], tk[pis[kk]][p0 - 1][2], set(), True))
+        lost = False
         if r < 0.8:
             print("  △ あいまい一致 %.2f「%s」→「%s」" % (r, text[:40], " ".join(x[0] for x in tk[pis[kk]][p0:p1])[:40]))
         k, cur = kk, p1
@@ -185,11 +205,14 @@ def skew(src, pi):
     return ms[len(ms) // 2] if ms else 0.0
 
 
-def ocr_labels(pdf, pi):
+LABRE = {"mon": r"[問間門閲]([1-9])(?!\d)", "paren": r"[(（]([1-9])[)）]"}
+
+
+def ocr_labels(pdf, pi, style="mon"):
     """「問N」を、条件を変えた OCR 4回で読む（1回でも読めればよい）→ {問: (上の y, 左の x)}。ocr/<PDF名>/lab<ページ>.json に保存。"""
     import subprocess
     import tempfile
-    fn = os.path.join(HERE, "ocr", os.path.basename(pdf)[:-4], "lab%d.json" % pi)
+    fn = os.path.join(HERE, "ocr", os.path.basename(pdf)[:-4], "lab%d%s.json" % (pi, "" if style == "mon" else style))
     if os.path.exists(fn):
         return {int(k): v for k, v in json.load(open(fn)).items()}
     pg = pymupdf.open(pdf)[pi]
@@ -207,7 +230,7 @@ def ocr_labels(pdf, pi):
                     lines.setdefault((f[2], f[3], f[4]), []).append((int(f[6]) * 72 / dpi, int(f[7]) * 72 / dpi, f[11].strip()))
             for l in lines.values():
                 l.sort()
-                m = re.match(r"[問間門閲]([1-9])(?!\d)", "".join(w[2] for w in l))
+                m = re.match(LABRE[style], "".join(w[2] for w in l))
                 if m and l[0][0] < pg.rect.width * 0.22:
                     got.setdefault(int(m.group(1)), []).append((round(l[0][1], 1), round(l[0][0], 1)))
     out = {q: sorted(v)[len(v) // 2] for q, v in got.items()}
@@ -216,7 +239,7 @@ def ocr_labels(pdf, pi):
     return out
 
 
-def seq_labels(src, pis, ymins, nask, dai, manual=None):
+def seq_labels(src, pis, ymins, nask, dai, manual=None, style="mon", ymaxs=None):
     """大問の設問の行 → {ページ: [(問, 文字 i0, i1)]}。
     ① OCR で読めた「問N」（ocr_labels）が元。② 読めなかった番号は、読めた番号と同じ左はしから始まる日本語の行を、順番に当てはめる。"""
     C = []                                                         # (ページの順, y, 番号 or None, pi, 行の語)
@@ -224,7 +247,7 @@ def seq_labels(src, pis, ymins, nask, dai, manual=None):
         if ymins.get(pi) is None:                                  # 本文だけのページ
             continue
         rws = rows(src, pi)
-        known = {q: v for q, v in ocr_labels(src.path, pi).items() if v[0] >= ymins[pi] - 4}
+        known = {q: v for q, v in ocr_labels(src.path, pi, style).items() if v[0] >= ymins[pi] - 4 and v[0] < (ymaxs or {}).get(pi, 1e9)}
         m = skew(src, pi)
         pts = sorted((y, x) for y, x in known.values())
         if manual and pi in manual:                                # sh_*.py の LAB：{回: {ページ: [(問, y)]}}（読めない番号を手で足す）
@@ -245,11 +268,14 @@ def seq_labels(src, pis, ymins, nask, dai, manual=None):
             C.append((k, rws[best][0], q, pi, rws[best][1], (x, y) if x else None))
         if fit:
             for r, (yc, ws) in enumerate(rws):
-                if r in used or yc < ymins[pi]:
+                if r in used or yc < ymins[pi] or yc > (ymaxs or {}).get(pi, 1e9):
                     continue
                 ws2 = [w for w in ws if norm(w[2]) or CJK.search(w[2])]
                 txt = "".join(w[2] for w in ws2)
-                if len(txt) < 8 or len(CJK.findall(txt)) < len(txt) * 0.5:
+                if style == "paren":                               # (1)(2)…：英語の行でもよい。行のはじめが「(3)」「3)」の形
+                    if not re.match(r"[(（\[{]?[0-9A-Za-z][)）\]}]", txt):
+                        continue
+                elif len(txt) < 8 or len(CJK.findall(txt)) < len(txt) * 0.5:
                     continue
                 dx = ws2[0][3].x0 - fit(yc)
                 if -18 <= dx <= 6:
@@ -308,7 +334,7 @@ def make_pages(src, d, key):
         for pi in pis:
             _st, _rs = src.chars(pi)
             ymins[pi] = (_rs[max(f[1] for f in found[pi]) - 1].y1 + 3) if found[pi] else 0
-        labmap = seq_labels(src, pis, ymins, len(ask), dai, getattr(d, "LAB", {}).get(key))
+        labmap = seq_labels(src, pis, ymins, len(ask), dai, getattr(d, "LAB", {}).get(key), meta.get("lab", "mon"))
         for pi in pis:
             st, rs = src.chars(pi)
             H, Wd = src.doc[pi].rect.height, src.doc[pi].rect.width
@@ -323,7 +349,7 @@ def make_pages(src, d, key):
                 bx = sorted(r.x0 for r in src.lines(pi, min(f[0] for f in fs), max(f[1] for f in fs)) if r.width > 60)
                 if bx:
                     left = min(left, bx[min(2, len(bx) - 1)])
-            c = dict(pno=pi, dai=dai, time=meta["time"], sub=meta.get("sub"), mx=left,
+            c = dict(pno=pi, dai=dai, time=meta["time"], sub=meta.get("sub"), mx=left, qfmt=meta.get("qfmt", "問%d"),
                      clip=(max(0, left - 40), max(0, top - 10), min(Wd, right + 12), min(H, bot + 9)))
             part += 1
             c["title"] = "読み方マップ　大問%s %s" % (dai, meta["name"]) + (" %s" % "①②③④⑤"[part - 1] if len(pis) > 1 else "")

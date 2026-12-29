@@ -100,7 +100,7 @@ def eigo_page(S, src, c, pageno):
                 if (key, q) in used:
                     continue
                 used[(key, q)] = 1
-                w = S.chip(M.X(c.get("mx", 75)) - 3 - used.get(key, 0), r.y0 + 1.0, "問%d" % q, qc(q), size=6.4, padx=2.3, anchor="r")
+                w = S.chip(M.X(c.get("mx", 75)) - 3 - used.get(key, 0), r.y0 + 1.0, c.get("qfmt", "問%d") % q, qc(q), size=6.4, padx=2.3, anchor="r")
                 used[key] = used.get(key, 0) + w + 1.2
         M.over.append(draw)
 
@@ -163,7 +163,7 @@ def eigo_page(S, src, c, pageno):
              "body": ("本文は色の所だけ", c.get("body_t", ""))}
     for n, k in enumerate(order, 1):
         ti, h = cards[k]
-        rows = [("問%d" % q, qc(q), t) for q, t in c["hints"]] if k == "qs" else None
+        rows = [(c.get("qfmt", "問%d") % q, qc(q), t) for q, t in c["hints"]] if k == "qs" else None
         y = S.card(x, y, w, n, ti, h, STEP, rows=rows)
     # 色の見方
     y0 = y

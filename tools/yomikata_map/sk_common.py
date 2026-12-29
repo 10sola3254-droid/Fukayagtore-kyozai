@@ -20,6 +20,7 @@ def kinds(t_ron, t_sho, t_ko, t_zui=None):
                    legend=LEG),
     }
     K["随筆"] = dict(K["論説文"], time=t_zui or t_ron)
+    K["説明文"] = dict(K["論説文"])
     K["漢文"] = dict(K["古文"])
     return K
 
@@ -30,6 +31,8 @@ def kind_of(title):
             return k
     if "物語" in title and "古" not in title:
         return "小説"
+    if "説明文" in title:
+        return "説明文"
     return "論説文"
 
 
@@ -55,3 +58,78 @@ def cover(name, label, total, times, sub, kobun=True):
                  text="<b class='o'>① 設問の「問いの文」</b> → <b class='o'>② 本文</b>の順に目を動かします。<br>本文は、<b>赤わく（傍線部）まで来たら止まって解く</b>。<br>各ページの下の「設問メモ」に、その問題で<b>どこを読むか</b>が書いてあります。"),
         use="<b>① 1回目</b>：時間をはかって、ふつうに解く。<b>② 2回目</b>：このマップを横に置き、色の所をじっくり・うすい所を速く読んで解く。どれだけ速くなるかをくらべる。<br><b>③ 3回目</b>：ほかの回の過去問で、<b>自分で</b>傍線部の前後にマーカーをつけて解く。答え合わせは［解説］で。",
     )
+
+
+KAN = {c: i for i, c in enumerate("一二三四五六七八九十", 1)}
+
+
+def load_api(moddir, name, src):
+    """農大三・本庄東の解説データ（api.py の Dai・Q・B・E で書いたもの）を読む → shk.py の形。"""
+    import importlib
+    import json
+    import os
+    import re
+    import sys
+    import types
+    here = os.path.dirname(os.path.abspath(__file__))
+    for p in (os.path.join(here, "..", "nousan_kokugo"), moddir):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    kb = types.ModuleType("kobun")
+    kb.kobun_pages = lambda *a, **k: None
+    sys.modules["kobun"] = kb
+    import api
+    api.DAI.clear()
+    api.QS.clear()
+    sys.modules.pop(name, None)
+    importlib.import_module(name)
+    out = []
+    for did, D in api.DAI.items():
+        n = KAN[did]
+        qs, memo = [], {}
+        for q in api.QS:
+            if q["dai"] != did:
+                continue
+            m = re.match(r"問([一二三四五六七八九十])", q["no"])
+            if not m:
+                continue
+            qn = KAN[m.group(1)]
+            for x in q["m"]:
+                qs.append((qn, "bs" if x["k"] == "bou" else "hl", x["t"], None))
+            t = "<b>%s</b>" % (q.get("theme") or re.sub(r"<[^>]+>", "", q["ask"]))
+            if q.get("how"):
+                t += "<br>" + q["how"]
+            memo[qn] = t
+        if qs:
+            out.append(dict(n=n, kind=kind_of(D["title"]), title=D["title"], pages=None, qs=qs, memo=memo))
+    return out
+
+
+KSTEP = {
+    "小説": (["設問は<b>「問いの文」だけ</b>読む。傍線部の記号と聞かれることに○。<b>選択肢は読まない。</b>",
+            "本文は<b>人物と気持ちの言葉</b>に印をつけながら読む。",
+            "<b>傍線まで来たら、すぐその問題を解く。</b>根拠は傍線の前後に多い。"], "気持ちの言葉・会話をじっくり。様子の説明は速く。"),
+    "論説文": (["設問の<b>傍線部の言葉</b>と聞かれることに○。選択肢は読まない。",
+             "本文は<b>しかし・つまり</b>の後ろをじっくり読む。",
+             "<b>傍線まで来たら、すぐその問題を解く。</b>指示語は直前を見る。"], "たとえ・くわしい説明は、とばしてOK。"),
+    "古文": (["本文の横の<b>（注）</b>と、設問の<b>問いの文</b>を先に見る。",
+            "<b>主語</b>をおぎないながら読む。「　」はだれの言葉かを確かめる。",
+            "<b>傍線まで来たら、すぐその問題を解く。</b>"], "古文は短い。全部読むが、順番を変えるだけで速くなる。"),
+}
+KCOL = {"論説文": "2E7D32", "随筆": "2E7D32", "説明文": "2E7D32", "小説": "1565C0", "古文": "E65100", "漢文": "E65100"}
+
+
+def land(c, dais):
+    """cover() の表紙データ → 横向きの表紙（kokugo.cover_land）の形。問題用紙が横長の学校で使う。"""
+    c = dict(c)
+    kinds = []
+    for d in dais:
+        base = "小説" if d["kind"] == "小説" else "古文" if d["kind"] in ("古文", "漢文") else "論説文"
+        st, tail = KSTEP[base]
+        kinds.append(("%s（大問%d）" % (d["kind"], d["n"]), KCOL.get(d["kind"], "2E7D32"), st, tail))
+    c["kinds"] = kinds
+    c["kind_h"] = 168
+    c["legend"] = [("y", "黄色", "答えの根拠。じっくり読む。"), ("f", "赤わく", "傍線部。ここまで来たら解く。"),
+                   ("n", "丸の数字", "問の番号（設問メモと同じ色）。"), ("g", "緑の丸", "接続語。後ろが大事（論説文）。"), ("s", "うすい字", "速く目で追う所。")]
+    c["use"] = c["use"].replace("<br>", "")
+    return c

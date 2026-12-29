@@ -233,8 +233,13 @@ def build(school, key, out):
     src = VSrc(d.src(key), **getattr(d, "OCR", {}))
     dj = json.load(open(d.src(key).replace(".pdf", ".daimon.json"), encoding="utf-8"))
     dais = d.load(key)          # [dict(n=1, kind='論説文', title, pages=[0はじまり…] or None, qs=[(問, 種類, 言葉, ページ or None)], memo={問: 文})]
-    S = Sheet()
-    eigo.cover(S, d.cover(key, dais), 1)
+    wide = src.doc[0].rect.width > src.doc[0].rect.height          # 問題用紙が横長 → マップも横向き
+    S = Sheet(land=wide)
+    if wide:
+        import sk_common
+        kokugo.cover_land(S, sk_common.land(d.cover(key, dais), dais), 1)
+    else:
+        eigo.cover(S, d.cover(key, dais), 1)
     pageno, dm, tot_miss = 1, [], 0
     for D in dais:
         allp = [i for i, x in enumerate(dj["pages"]) if x == D["n"]]
@@ -293,6 +298,10 @@ def build(school, key, out):
                      body=("#", b0, b1), keep=keep, cards=meta["cards"], legend=meta["legend"], conj=meta.get("conj", []),
                      allring=meta.get("allring", []), fade=meta.get("fade", True), ctx=meta.get("ctx", 1),
                      memo=memo, memo_cols=2, memo_wide=True, memo_size=7.8, bottom=22 + 46 * rows if memo else 8)
+            if wide:
+                c.update(memo_cols=3 if len(memo) > 3 else None, memo_wide=False, bottom=(30 + 44 * (-(-len(memo) // 3)) if len(memo) > 3 else 100) if memo else 10)
+                if not c["memo_cols"]:
+                    c.pop("memo_size")
             pageno += 1
             n += 1
             kokugo.kokugo_page(S, src, c, mk, pageno)

@@ -42,6 +42,9 @@ def rows():
                 add(f'{sj} 問題用紙（入試問題）', latest(f'honjo-{y}-{k}-{s}-mondai'))
                 add(TITLE['kaisetsu'][s], latest(f'honjo-{y}-{k}-{s}-kaisetsu'))
                 add(TITLE['teinei'][s], latest(f'honjo-{y}-{k}-{s}-teinei'))
+                # 長文「読み方マップ」（tools/yomikata_map。名前は「読み方マップ」で始める＝［読み方］ボタン）
+                add('読み方マップ（長文は設問が先・読む順番と読む所に色 大問1・2）' if s == 'eigo' else '読み方マップ（長文は設問が先・読む所に色 大問1・2）',
+                    latest(f'honjo-{y}-{k}-{s}-yomikata'))
                 if s == 'eigo' and os.path.exists(os.path.join(PUB, 'study', f'honjo-{y}-{k}-eigo.html')):
                     add('英語 1問ずつ学習（タブレット用・なんとなくチェック・図解・スラッシュ和訳・覚えるチェッカー）', f'study/honjo-{y}-{k}-eigo.html')
                 add(f'{sj} 解説解答（原本の解答・解説）', latest(f'honjo-{y}-{k}-{s}-kaitou'))

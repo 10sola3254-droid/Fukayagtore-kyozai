@@ -33,41 +33,7 @@ def label(key):
 
 
 def load(key):
-    sys.path.insert(0, os.path.join(HERE, "..", "nousan_kokugo"))
-    kb = types.ModuleType("kobun")
-    kb.kobun_pages = lambda *a, **k: None
-    sys.modules["kobun"] = kb
-    import api
-    api.DAI.clear()
-    api.QS.clear()
-    name = "n" + key.replace("-", "_")
-    sys.modules.pop(name, None)
-    importlib.import_module(name)
-    dj = json.load(open(src(key).replace(".pdf", ".daimon.json"), encoding="utf-8"))
-    first = lambda p: p[0] if isinstance(p, tuple) else p
-    base = first(api.DAI["一"]["pages"][0]) - dj["pages"].index(1)
-    out = []
-    for did, D in api.DAI.items():
-        n = KAN[did]
-        pages = [first(p) - base for p in D["pages"]]
-        ok = pages and 0 <= pages[0] < len(dj["pages"]) and all(dj["pages"][p] == n for p in pages if p < len(dj["pages"]))
-        pages = None            # 問題用紙PDFとページがずれる回がある → 大問のページ全部からさがす
-        qs, memo = [], {}
-        for q in api.QS:
-            if q["dai"] != did:
-                continue
-            m = re.match(r"問([一二三四五六七八九十])", q["no"])
-            if not m:
-                continue
-            qn = KAN[m.group(1)]
-            for x in q["m"]:
-                qs.append((qn, "bs" if x["k"] == "bou" else "hl", x["t"], (x["p"] - base) if x.get("p") and pages else None))
-            t = "<b>%s</b>" % (q.get("theme") or re.sub(r"<[^>]+>", "", q["ask"]))
-            if q.get("how"):
-                t += "<br>" + q["how"]
-            memo[qn] = t
-        out.append(dict(n=n, kind=C.kind_of(D["title"]), title=D["title"], pages=pages, qs=qs, memo=memo))
-    return out
+    return C.load_api(os.path.join(HERE, "..", "nousan_kokugo"), "n" + key.replace("-", "_"), src(key))
 
 
 def cover(key, dais):
