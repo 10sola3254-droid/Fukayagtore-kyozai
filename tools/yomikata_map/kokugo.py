@@ -260,6 +260,15 @@ def build(key, out):
     import importlib
     d = importlib.import_module("k_" + key)
     src = OcrSrc(d.SRC, d.OCR) if hasattr(d, "OCR") else Src(d.SRC)
+    for pi, ps in getattr(d, "PATCH", {}).items():      # OCR が読み落とした列を手で足す：(前の言葉, 足す字, x0, x1, y0, y1)
+        st, rs = src.chars(pi)
+        rs = list(rs)
+        for after, text, x0, x1, y0, y1 in ps:
+            k = src.span(pi, after)[1]
+            n = len(text)
+            st = st[:k] + text + st[k:]
+            rs[k:k] = [pymupdf.Rect(x0, y0 + (y1 - y0) * i / n, x1, y0 + (y1 - y0) * (i + 1) / n) for i in range(n)]
+        src._c[pi] = (st, rs)
     S = Sheet(land=True)
     S2 = Sheet()                                   # 表紙も横向きにする
     cover_land(S, d.COVER, 1)
@@ -276,7 +285,8 @@ def build(key, out):
                 home = bs[0][2] if bs else max(m[2] for m in ms)
                 if home == c["pno"]:
                     info = d.QD["%d-問%d" % (dai, q)]
-                    memo.append((q, "<b>%s</b><br>%s" % (info["title"], info["toki"])))
+                    how = getattr(d, "MEMO", {}).get("%d-問%d" % (dai, q), info["toki"])   # MEMO＝答えが出てしまう解き方の言いかえ
+                    memo.append((q, "<b>%s</b><br>%s" % (info["title"], how)))
             c["memo"] = memo + list(c.get("memo_add", []))
         kokugo_page(S, src, c, mk[dai], n)
     S.save(out)
