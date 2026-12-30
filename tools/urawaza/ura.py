@@ -99,7 +99,7 @@ with sync_playwright() as p:
         for x,(h,o) in zip(bl,H):
             if used+h>985 and pgs[-1]: pgs.append([]);used=0
             pgs[-1].append(x);used+=h
-        s=''.join(f'<section class=pg>{it(head(sch.replace(" 2021〜2023","")+" 過去問で使える裏技",ttl))}{"".join(q)}<div class=no>{i+1}</div><div class=src>問題：入試問題より</div></section>' for i,q in enumerate(pgs))
+        s=''.join(f'<section class=pg>{it(head(sch.replace(" 2021〜2022","")+" 過去問で使える裏技",ttl))}{"".join(q)}<div class=no>{i+1}</div><div class=src>問題：入試問題より</div></section>' for i,q in enumerate(pgs))
         open('ura.html','w').write(doc(s));g_.goto('file:///home/claude/w/ura.html');g_.evaluate('document.fonts.ready')
         fn=f'kakomon-urawaza-{key}-{trick}';g_.pdf(path='u_'+fn+'.pdf',prefer_css_page_size=True,print_background=True)
         rep.append((fn,len(qs),len(pgs),[round(h) for h,_ in H],sum(o for _,o in H)))

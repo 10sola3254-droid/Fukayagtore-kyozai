@@ -96,4 +96,4 @@ dict(yr2='2021年度 学力検査',no='大問2⑵',t='',
 S=[S[i] for i in (6,2,8,4,5,1,7,0,9,3)]
 N=[N[i] for i in (4,2,3,5,0,1)]
 T=[T[i] for i in (1,0)]
-BOOKS=[(a,b,q) for (a,b,_),q in zip(BOOKS,(S,N,T,K))]+[('公立高校入試 2021〜2023','kako',G)]
+BOOKS=[(a,b,q) for (a,b,_),q in zip(BOOKS,(S,N,T,K))]+[('公立高校入試 2021〜2022','kako',G)]

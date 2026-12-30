@@ -1403,7 +1403,7 @@
   var GRID_KYOKA = ["国語", "数学", "英語", "理科", "社会"];
   var gridTargets = [];
   // 英語 タブレット演習（drill/eigo.html）がある年度
-  var DRILL_EIGO = { "2026": "drill/eigo.html?y=2026", "2025": "drill/eigo.html?y=2025", "2024": "drill/eigo.html?y=2024" };
+  var DRILL_EIGO = { "2026": "drill/eigo.html?y=2026", "2025": "drill/eigo.html?y=2025", "2024": "drill/eigo.html?y=2024", "2023": "drill/eigo.html?y=2023" };
   // 理科・社会 タブレット演習（drill/rika.html・shakai.html。過去問1問ずつ＋覚えるチェッカー）がある年度（先生の指示：2026-12-25。2021〜2023 もGトレに置く）
   var DRILL_KS = { "理科": "drill/rika.html", "社会": "drill/shakai.html" };
   var DRILL_KS_YEARS = ["2026", "2025", "2024", "2023", "2022", "2021"];
@@ -1520,7 +1520,7 @@
       });
       if (Object.keys(row.cells).length) rows.push(row);
     });
-    // 理科・社会のタブレット演習（年度のフォルダがない 2021〜2023 は、行を足す）
+    // 理科・社会のタブレット演習（年度のフォルダがない 2021・2022 は、行を足す）
     if (r.subject === "公立入試対策") {
       DRILL_KS_YEARS.forEach(function (y) {
         var row = rows.filter(function (x) { return x.year === y; })[0];
@@ -1531,7 +1531,7 @@
         });
       });
     }
-    // 古文チェッカー：年度のフォルダがない 2023〜2021 の行にも、国語のマスに「📱古文」を出す
+    // 古文チェッカー：年度のフォルダがない 2022・2021 の行にも、国語のマスに「📱古文」を出す
     if (r.subject === "公立入試対策") {
       Object.keys(KOBUN_KORITSU).forEach(function (y) {
         var row = rows.filter(function (x) { return x.year === y; })[0];
